@@ -106,7 +106,28 @@ function loadBars(code) {
   }
   return barGroups.get(key).then(group => group[code] || []);
 }
-function drawCandles(canvas, bars, code) {
+const zoom = $('chartZoom');
+const zoomCanvas = $('zoomCanvas');
+let zoomBars = [];
+let zoomCode;
+
+function redrawZoom() {
+  if (!zoom.open) return;
+  zoomCanvas.width = zoomCanvas.clientWidth;
+  zoomCanvas.height = zoomCanvas.clientHeight;
+  if (zoomCanvas.width && zoomCanvas.height) drawCandles(zoomCanvas, zoomBars, zoomCode, Number($('zoomDay').value));
+}
+function showZoomValues() {
+  const [date, open, high, low, close, volume] = zoomBars[Number($('zoomDay').value)];
+  const fmt = n => Number.isFinite(n) ? n.toLocaleString('ko-KR') : '—';
+  $('zoomDetails').textContent = date + ' · 시가 ' + fmt(open) + ' · 고가 ' + fmt(high) +
+    ' · 저가 ' + fmt(low) + ' · 종가 ' + fmt(close) + '원 · 거래량 ' + fmt(volume) + '주';
+  redrawZoom();
+}
+$('zoomDay').addEventListener('change', showZoomValues);
+window.addEventListener('resize', redrawZoom);
+
+function drawCandles(canvas, bars, code, selectedDay = -1) {
   const ctx = canvas.getContext('2d');
   const { width, height } = canvas;
   const range = bars.flatMap(bar => [bar[2], bar[3], ...bar.slice(6)].filter(Number.isFinite));
@@ -115,6 +136,10 @@ function drawCandles(canvas, bars, code) {
   const y = price => 8 + (high - price) * (height - 66) / (high - low || 1);
   ctx.clearRect(0, 0, width, height);
   const step = width / bars.length;
+  if (selectedDay >= 0) {
+    ctx.fillStyle = '#8398bb35';
+    ctx.fillRect(selectedDay * step, 0, step, height);
+  }
   const maxVolume = Math.max(1, ...bars.map(bar => bar[5] || 0));
   bars.forEach(([date, open, high, low, close, volume], i) => {
     const x = (i + 0.5) * step;
@@ -261,7 +286,22 @@ async function showCharts(theme) {
       canvas.height = 240;
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', name + ' 일봉 차트');
-      card.insertBefore(canvas, info);
+      const button = element('button', '');
+      button.type = 'button';
+      button.className = 'zoom-chart';
+      button.setAttribute('aria-label', name + ' 차트 확대');
+      button.title = '클릭하여 확대';
+      button.append(canvas);
+      button.addEventListener('click', () => {
+        zoomBars = bars;
+        zoomCode = code;
+        $('zoomTitle').textContent = name + ' (' + code + ')';
+        $('zoomDay').replaceChildren(...bars.map((bar, index) => new Option(bar[0], index)));
+        $('zoomDay').value = bars.length - 1;
+        zoom.showModal();
+        showZoomValues();
+      });
+      card.insertBefore(button, info);
       drawCandles(canvas, bars, code);
       const first = bars[0];
       const last = bars.at(-1);

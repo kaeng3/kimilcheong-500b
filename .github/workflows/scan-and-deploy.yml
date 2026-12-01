@@ -21,7 +21,7 @@ concurrency:
 jobs:
   scan-and-deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -50,11 +50,27 @@ jobs:
             git commit -m 'data: refresh 500B observations [skip ci]'
             git push
           fi
+      - name: Restore box history
+        id: box-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: box-history
+          key: box-history-v1-${{ github.run_id }}
+          restore-keys: box-history-v1-
+      - name: Refresh rolling box history
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
+        run: python build_box_history.py
+      - name: Preserve rolling box history
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
+        uses: actions/cache/save@v4
+        with:
+          path: box-history
+          key: box-history-v1-${{ github.run_id }}
       - name: Prepare public files
         run: |
           mkdir -p _site
           cp index.html style.css app.js engine.js latest.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js chart-similarity.js box-anchors.json box-levels.html box-levels.js _site/
-          cp -r theme-bars-ma _site/
+          cp -r theme-bars-ma box-history _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

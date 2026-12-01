@@ -16,7 +16,7 @@ async function readJson(path) {
   return response.json();
 }
 
-const anchors = readJson('./box-anchors.json').catch(() => ({}));
+let anchors;
 
 function levels(anchor, close) {
   if (!anchor) return [];
@@ -112,7 +112,8 @@ function render() {
   const { code, name, bars, anchor, automatic } = selection;
   const [date, , , , close] = bars.at(-1);
   $('boxTitle').textContent = name + ' · ' + code;
-  $('chartBasis').textContent = date + ' 기준 저장 일봉 · 최근 ' + bars.length + '거래일';
+  $('chartBasis').textContent = date + ' 기준 · 최근 ' + bars.length + '거래일 · ' +
+    (selection.rolling ? '네이버 일봉' : '기존 공개 일봉');
   $('boxPrice').textContent = fmt(close) + '원';
   $('anchorInfo').textContent = anchor
     ? '기준 고점 ' + fmt(anchor[0]) + '원 · ' + (anchor[1] || '수동 입력') +
@@ -144,13 +145,15 @@ async function lookup(code, name) {
   $('boxStatus').textContent = name + ' 일봉을 불러오는 중입니다.';
   $('boxResult').hidden = true;
   try {
-    const [history, saved] = await Promise.all([loadBars(code), anchors]);
+    const rolling = await readJson('./box-history/' + code + '.json').catch(() => null);
+    const history = rolling?.bars?.length ? rolling.bars : await loadBars(code);
+    const saved = rolling ? null : await (anchors ??= readJson('./box-anchors.json').catch(() => ({})));
     if (version !== request) return;
     const bars = history.filter(bar => bar.slice(1, 5).every(value => Number.isFinite(value) && value > 0)).slice(-120);
     if (!bars.length) throw Error('저장된 일봉이 없습니다.');
-    const anchor = saved[code];
+    const anchor = rolling ? rolling.anchor : saved[code];
     const automatic = anchor && anchor[2] <= bars.at(-1)[0] ? anchor : null;
-    selection = { code, name, bars, automatic, anchor: automatic };
+    selection = { code, name, bars, automatic, anchor: automatic, rolling: Boolean(rolling) };
     $('manualAnchor').value = '';
     $('boxStatus').textContent = '';
     render();

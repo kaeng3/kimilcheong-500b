@@ -9,9 +9,11 @@
     .box-search,.box-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:20px}
     .box-search{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
     .box-search input{flex:1;min-width:160px;padding:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px}
-    .box-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,350px);gap:18px;align-items:start}
+    .box-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,350px);gap:18px;align-items:stretch}
     .box-card{min-width:0}.box-card h2{margin-top:0}.box-card p,#boxStatus{color:var(--muted)}
     #boxCanvas{display:block;width:100%;height:clamp(300px,40vw,500px)}
+    .box-layout>section:first-child{display:flex;flex-direction:column}
+    #boxCanvas{flex:1 0 auto}
     #boxLegend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
     .support{color:#00896f}.resistance{color:var(--up)}
     .box-prices{max-height:420px;overflow:auto}.box-prices td,.box-prices th{padding:9px;text-align:right}

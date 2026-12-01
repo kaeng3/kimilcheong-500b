@@ -59,5 +59,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for Pages artifact registration
+        run: sleep 15
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}

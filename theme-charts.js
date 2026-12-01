@@ -151,10 +151,72 @@ function drawCandles(canvas, bars, code) {
     ctx.stroke();
   });
 }
-function showCharts(theme) {
+const referenceStock = $('referenceStock');
+const chartOrder = $('chartOrder');
+const similarityStatus = $('similarityStatus');
+let rankedTheme;
+let chartRecords = [];
+
+function compareBars(reference, candidate) {
+  const window = reference.slice(-20);
+  if (window.length !== 20) return null;
+  const byDay = new Map(candidate.map(bar => [bar[0], bar]));
+  const aligned = window.map(bar => byDay.get(bar[0]));
+  const valid = bar => bar && Number.isFinite(bar[4]) && bar[4] > 0 &&
+    Number.isFinite(bar[5]) && bar[5] >= 0;
+  if (!window.every(valid) || !aligned.every(valid)) return null;
+
+  function score(a, b) {
+    const dot = a.reduce((sum, value, i) => sum + value * b[i], 0);
+    const lengthA = Math.hypot(...a);
+    const lengthB = Math.hypot(...b);
+    if (lengthA < 1e-10 || lengthB < 1e-10) return lengthA < 1e-10 && lengthB < 1e-10 ? 100 : 0;
+    return Math.max(0, Math.min(100, 100 * dot / (lengthA * lengthB)));
+  }
+  const prices = rows => rows.map(bar => bar[4] / rows[0][4] - 1);
+  const volumes = rows => {
+    const logs = rows.map(bar => Math.log1p(bar[5]));
+    const mean = logs.reduce((sum, value) => sum + value, 0) / logs.length;
+    return logs.map(value => value - mean);
+  };
+  const price = score(prices(window), prices(aligned));
+  const volume = score(volumes(window), volumes(aligned));
+  return {price, volume, total: price * 0.7 + volume * 0.3};
+}
+
+function rankCharts() {
+  const reference = chartRecords.find(record => record.code === referenceStock.value);
+  const similar = chartOrder.value === 'similarity';
+  let comparable = 0;
+  for (const record of chartRecords) {
+    const baseline = record === reference;
+    const score = similar && !baseline && reference ? compareBars(reference.bars, record.bars) : null;
+    record.rank = !similar ? 0 : baseline ? -1 : score ? 100 - score.total : 101;
+    record.label.hidden = !similar;
+    record.label.textContent = baseline ? '기준 종목' : score
+      ? '유사도 ' + score.total.toFixed(1) + '점 · 가격 ' + Math.round(score.price) + ' · 거래량 ' + Math.round(score.volume)
+      : '비교 자료 부족';
+    if (score) comparable++;
+  }
+  chartRecords.slice().sort((a, b) => a.rank - b.rank).forEach(record => grid.append(record.card));
+  similarityStatus.textContent = !similar || !reference ? '' : '같은 날짜의 최근 20거래일 비교 · 가격 70%, 거래량 30% · ' +
+    comparable + '종목 비교 가능' + (comparable ? '' : ' · 일봉 이력이 더 긴 기준 종목을 선택해 보세요.');
+}
+referenceStock.addEventListener('change', rankCharts);
+chartOrder.addEventListener('change', rankCharts);
+
+async function showCharts(theme) {
   const request = ++chartRequest;
   const members = [...theme.members].sort((a, b) => Number(matches.has(b[0])) - Number(matches.has(a[0])));
+  if (rankedTheme !== theme.id) {
+    rankedTheme = theme.id;
+    referenceStock.replaceChildren(...members.map(([code, name]) => new Option(name, code)));
+    referenceStock.disabled = !members.length;
+  }
+  chartRecords = [];
+  similarityStatus.textContent = members.length ? '일봉을 불러오는 중입니다.' : '';
   grid.replaceChildren();
+  const pending = [];
   if (!members.length) grid.append(element('p', '구성종목이 없습니다.'));
   for (const [code, name] of members) {
     const card = element('article', '');
@@ -167,9 +229,13 @@ function showCharts(theme) {
     const info = element('p', '일봉 불러오는 중');
     card.append(title, link);
     if (matches.has(code)) card.append(element('strong', '500억봉'));
-    card.append(info);
+    const label = element('p', '');
+    label.hidden = true;
+    card.append(info, label);
+    const record = { code, card, label, bars: [] };
+    chartRecords.push(record);
     grid.append(card);
-    loadBars(code).catch(() => null).then(history => {
+    pending.push(loadBars(code).catch(() => null).then(history => {
       if (request !== chartRequest) return;
       const merged = new Map((history || []).map(bar => [bar[0], bar]));
       const fresh = currentBars.get(code) || [];
@@ -182,6 +248,7 @@ function showCharts(theme) {
         merged.set(bar[0], [...bar.slice(0, 6), ...averages]);
       }
       const bars = [...merged.values()].sort((a, b) => a[0].localeCompare(b[0])).slice(-30);
+      record.bars = bars;
       if (!bars.length) {
         info.textContent = history === null ? '일봉을 불러오지 못했습니다.' : '저장된 일봉이 없습니다.';
         return;
@@ -196,8 +263,10 @@ function showCharts(theme) {
       const first = bars[0];
       const last = bars.at(-1);
       info.textContent = first[0].slice(5) + ' ~ ' + last[0] + ' · ' + last[4].toLocaleString('ko-KR') + '원';
-    });
+    }));
   }
+  await Promise.allSettled(pending);
+  if (request === chartRequest) rankCharts();
 }
 
 function render() {

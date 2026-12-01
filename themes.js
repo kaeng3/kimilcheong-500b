@@ -160,10 +160,41 @@ function renderMembers(theme) {
   }));
 }
 
+const pendingKey = '500b-theme-drafts-v1';
+let pending = new Map();
+try { pending = new Map(JSON.parse(localStorage.getItem(pendingKey) || '[]')); } catch {}
+
+function writePending(next) {
+  localStorage.setItem(pendingKey, JSON.stringify([...next]));
+  pending = next;
+}
+
+function renderPending() {
+  $('publish').disabled = !pending.size || Boolean(draft);
+  $('publish').textContent = '일괄 반영 (' + pending.size + ')';
+  $('pendingThemes').replaceChildren(...[...pending].map(([id, change]) => {
+    const row = document.createElement('li');
+    const remove = element('button', '임시 저장 삭제');
+    remove.type = 'button';
+    remove.className = 'text-button';
+    remove.disabled = Boolean(draft);
+    remove.onclick = () => {
+      const next = new Map(pending);
+      next.delete(id);
+      try { writePending(next); render(); }
+      catch { $('themeStatus').textContent = '임시 저장을 변경하지 못했습니다.'; }
+    };
+    row.append(change.after.name + ' ', remove);
+    return row;
+  }));
+  $('pendingPanel').hidden = !pending.size;
+}
+
 function render() {
+  renderPending();
   renderList();
-  const theme = draft || source.themes.find(item => item.id === selected);
-  $('edit').disabled = !sha || !theme;
+  const theme = draft || pending.get(selected)?.after || source.themes.find(item => item.id === selected);
+  $('edit').disabled = !theme;
   $('edit').hidden = Boolean(draft);
   for (const id of ['editor', 'save', 'cancel', 'editHeading']) $(id).hidden = !draft;
   if (!theme) return;
@@ -178,7 +209,7 @@ function render() {
 $('query').addEventListener('input', renderList);
 $('category').addEventListener('change', renderList);
 $('edit').addEventListener('click', () => {
-  draft = structuredClone(source.themes.find(item => item.id === selected));
+  draft = structuredClone(pending.get(selected)?.after || source.themes.find(item => item.id === selected));
   $('name').value = draft.name;
   $('group').value = draft.group;
   $('add').reset();
@@ -202,10 +233,26 @@ $('save').addEventListener('click', () => {
     $('themeStatus').textContent = '테마명과 대분류명을 입력해 주세요.';
     return;
   }
+  const base = pending.get(selected)?.before || source.themes.find(theme => theme.id === selected);
+  const next = new Map(pending);
+  if (JSON.stringify(base) === JSON.stringify(draft)) next.delete(selected);
+  else next.set(selected, {before:base, after:draft});
+  try {
+    writePending(next);
+    draft = null;
+    render();
+    $('themeStatus').textContent = '수정 내용을 확인했습니다. 임시 저장 목록에서 일괄 반영할 수 있습니다.';
+  } catch {
+    $('themeStatus').textContent = '브라우저에 임시 저장하지 못했습니다. 현재 편집 내용은 열려 있습니다.';
+  }
+});
+$('publish').addEventListener('click', () => {
+  if (!pending.size || draft) return;
   $('saveStatus').textContent = '';
   $('authorize').showModal();
 });
-$('closeDialog').addEventListener('click', () => $('authorize').close());
+$('closeDialog').addEventListener('click', () => { if (!saving) $('authorize').close(); });
+$('authorize').addEventListener('cancel', event => { if (saving) event.preventDefault(); });
 $('authorize').addEventListener('close', () => { $('token').value = ''; });
 $('confirmSave').addEventListener('submit', async event => {
   event.preventDefault();
@@ -216,28 +263,35 @@ $('confirmSave').addEventListener('submit', async event => {
   saving = true;
   $('saveStatus').textContent = '저장하는 중입니다.';
   try {
-    const current = source.themes.find(item => item.id === selected);
-    if (JSON.stringify(current) === JSON.stringify(draft)) {
-      $('saveStatus').textContent = '변경된 내용이 없습니다.';
-      return;
+    await readSource();
+    for (const [id, change] of pending) {
+      const current = source.themes.find(theme => theme.id === id);
+      if (JSON.stringify(current) !== JSON.stringify(change.before) &&
+          JSON.stringify(current) !== JSON.stringify(change.after)) {
+        throw Error('원본에서 함께 변경된 테마가 있습니다: ' + change.after.name + '. 임시 저장을 확인해 주세요.');
+      }
     }
-    const next = { ...source, themes: source.themes.map(theme => theme.id === selected ? draft : theme) };
-    const response = await fetch(endpoint, {
-      method: 'PUT',
-      redirect: 'error',
-      headers: { ...accept, 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ branch: 'main', message: 'Update theme membership', sha,
-        content: encode(JSON.stringify(next) + '\n') })
-    });
-    if (response.status === 409 || response.status === 422) {
-      throw Error('원본이 변경되었거나 저장을 처리할 수 없습니다. 새 탭에서 최신 원본을 확인해 주세요. 현재 수정 내용은 이 탭에 남아 있습니다.');
+    const next = { ...source, themes: source.themes.map(theme => pending.get(theme.id)?.after || theme) };
+    if (JSON.stringify(next) !== JSON.stringify(source)) {
+      const response = await fetch(endpoint, {
+        method: 'PUT',
+        redirect: 'error',
+        headers: { ...accept, 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ branch: 'main', message: 'Update theme membership', sha,
+          content: encode(JSON.stringify(next) + '\n') })
+      });
+      if (response.status === 409 || response.status === 422) {
+        throw Error('원본이 변경되었거나 저장을 처리할 수 없습니다. 새 탭에서 최신 원본을 확인해 주세요. 임시 저장 내용은 이 브라우저에 남아 있습니다.');
+      }
+      if (!response.ok) throw Error('저장에 실패했습니다. 토큰의 저장소 선택과 Contents 쓰기 권한을 확인해 주세요. (' + response.status + ')');
+      sha = (await response.json()).content.sha;
     }
-    if (!response.ok) throw Error('저장에 실패했습니다. 토큰의 저장소 선택과 Contents 쓰기 권한을 확인해 주세요. (' + response.status + ')');
-    sha = (await response.json()).content.sha;
     source = next;
+    pending = new Map();
+    try { writePending(pending); } catch { /* 이미 GitHub에 반영됨 */ }
     draft = null;
     $('authorize').close();
-    $('themeStatus').textContent = 'GitHub 원본에 저장했습니다.';
+    $('themeStatus').textContent = '임시 저장한 테마를 GitHub에 일괄 반영했습니다.';
     categories();
     render();
   } catch (error) {
@@ -266,7 +320,7 @@ try {
   selected = source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
   categories();
   render();
-  $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 원본에 연결되면 수정할 수 있습니다.';
+  $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 수정 내용은 임시 저장할 수 있습니다.';
 } catch (error) {
   $('themeStatus').textContent = error.message;
 }

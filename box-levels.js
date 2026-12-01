@@ -1,0 +1,219 @@
+import { evaluate } from './engine.js';
+import { loadBars } from './chart-similarity.js';
+
+const $ = id => document.getElementById(id);
+const fmt = value => value.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
+const colours = { support: '#009778', resistance: '#e05362', equal: '#a97926' };
+const maColours = ['#b17a00', '#b03a94', '#008a91', '#8061d0'];
+const canvas = $('boxCanvas');
+const stocks = new Map();
+let selection;
+let request = 0;
+
+async function readJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw Error('자료를 불러오지 못했습니다.');
+  return response.json();
+}
+
+const anchors = readJson('./box-anchors.json').catch(() => ({}));
+
+function levels(anchor, close) {
+  if (!anchor) return [];
+  return Array.from({ length: 31 }, (_, index) => {
+    const price = anchor * (index + 1) / 16;
+    return { price, kind: price < close ? 'support' : price > close ? 'resistance' : 'equal' };
+  });
+}
+
+function draw() {
+  if (!selection || $('boxResult').hidden) return;
+  const { bars, anchor } = selection;
+  const close = bars.at(-1)[4];
+  const prices = levels(anchor?.[0], close);
+  const visible = [
+    ...prices.filter(level => level.kind === 'support').slice(-3),
+    ...prices.filter(level => level.kind === 'equal'),
+    ...prices.filter(level => level.kind === 'resistance').slice(0, 2),
+  ];
+  const { width, height } = canvas.getBoundingClientRect();
+  if (!width || !height) return;
+  const ratio = devicePixelRatio || 1;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(ratio, ratio);
+  const theme = getComputedStyle(canvas);
+  const grid = theme.getPropertyValue('--border').trim();
+  const muted = theme.getPropertyValue('--muted').trim();
+  const left = 54, right = width - 80, top = 16, volumeBottom = height - 26;
+  const bottom = volumeBottom - 67;
+  const low = Math.min(...bars.map(bar => bar[3]), ...visible.map(level => level.price));
+  const high = Math.max(...bars.map(bar => bar[2]), ...visible.map(level => level.price));
+  const range = high - low || high * 0.1;
+  const y = price => top + (high + range * 0.05 - price) / (range * 1.1) * (bottom - top);
+  const step = (right - left) / bars.length;
+  const x = i => left + (i + 0.5) * step;
+  const maxVolume = Math.max(1, ...bars.map(bar => bar[5] || 0));
+  function line(x1, y1, x2, y2, color) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+  }
+
+  ctx.font = '11px sans-serif';
+  for (let index = 0; index <= 4; index++) {
+    const price = low + range * index / 4;
+    line(left, y(price), right, y(price), grid);
+    ctx.fillStyle = muted;
+    ctx.fillText(fmt(Math.round(price)), 1, y(price) + 4);
+  }
+  bars.forEach(([, open, high, low, close, volume], index) => {
+    const pos = x(index);
+    const color = close >= open ? '#e05362' : '#3678cf';
+    const candle = Math.max(1, step * 0.62);
+    line(pos, y(high), pos, y(low), color);
+    ctx.fillStyle = color;
+    ctx.fillRect(pos - candle / 2, Math.min(y(open), y(close)), candle, Math.max(1, Math.abs(y(open) - y(close))));
+    const size = (volume || 0) / maxVolume * 48;
+    ctx.globalAlpha = 0.6;
+    ctx.fillRect(pos - candle / 2, volumeBottom - size, candle, size);
+    ctx.globalAlpha = 1;
+  });
+  maColours.forEach((color, index) => {
+    bars.slice(1).forEach((bar, offset) => {
+      const previous = bars[offset][6 + index];
+      const current = bar[6 + index];
+      if (Number.isFinite(previous) && Number.isFinite(current)) {
+        line(x(offset), y(previous), x(offset + 1), y(current), color);
+      }
+    });
+  });
+  let labelY = 0;
+  for (const level of visible.reverse()) {
+    const pos = y(level.price);
+    ctx.fillStyle = colours[level.kind];
+    ctx.globalAlpha = 0.09;
+    ctx.fillRect(left, y(level.price * 1.02), right - left, y(level.price * 0.98) - y(level.price * 1.02));
+    ctx.globalAlpha = 1;
+    line(left, pos, right, pos, colours[level.kind]);
+    labelY = Math.max(pos + 4, labelY + 13);
+    ctx.fillText(fmt(level.price), right + 5, labelY);
+  }
+  ctx.fillStyle = muted;
+  ctx.fillText(bars[0][0].slice(5), left, height - 7);
+  ctx.textAlign = 'right';
+  ctx.fillText(bars.at(-1)[0].slice(5), right, height - 7);
+}
+
+function render() {
+  const { code, name, bars, anchor, automatic } = selection;
+  const [date, , , , close] = bars.at(-1);
+  $('boxTitle').textContent = name + ' · ' + code;
+  $('chartBasis').textContent = date + ' 기준 저장 일봉 · 최근 ' + bars.length + '거래일';
+  $('boxPrice').textContent = fmt(close) + '원';
+  $('anchorInfo').textContent = anchor
+    ? '기준 고점 ' + fmt(anchor[0]) + '원 · ' + (anchor[1] || '수동 입력') +
+      (anchor[3] ? ' · 확보 기간 최고가' : '') + ' · 간격 ' + fmt(anchor[0] / 16) + '원'
+    : '자동 기준 고점 자료가 없습니다. 기준 고점을 입력해 주세요.';
+  $('resetAnchor').disabled = !automatic || anchor === automatic;
+  const prices = levels(anchor?.[0], close);
+  const nearest = [
+    ...prices.filter(level => level.kind === 'resistance').slice(0, 6).reverse(),
+    ...prices.filter(level => level.kind === 'equal'),
+    ...prices.filter(level => level.kind === 'support').slice(-6).reverse(),
+  ];
+  $('boxPrices').replaceChildren(...nearest.map(({ price, kind }) => {
+    const row = document.createElement('tr');
+    row.className = kind;
+    const change = (price / close - 1) * 100;
+    for (const value of [{ support: '지지', resistance: '저항', equal: '종가 도달' }[kind],
+      fmt(price) + '원', (change > 0 ? '+' : '') + change.toFixed(2) + '%']) {
+      row.insertCell().textContent = value;
+    }
+    return row;
+  }));
+  $('boxResult').hidden = false;
+  draw();
+}
+
+async function lookup(code, name) {
+  const version = ++request;
+  $('boxStatus').textContent = name + ' 일봉을 불러오는 중입니다.';
+  $('boxResult').hidden = true;
+  try {
+    const [history, saved] = await Promise.all([loadBars(code), anchors]);
+    if (version !== request) return;
+    const bars = history.filter(bar => bar.slice(1, 5).every(value => Number.isFinite(value) && value > 0)).slice(-120);
+    if (!bars.length) throw Error('저장된 일봉이 없습니다.');
+    const anchor = saved[code];
+    const automatic = anchor && anchor[2] <= bars.at(-1)[0] ? anchor : null;
+    selection = { code, name, bars, automatic, anchor: automatic };
+    $('manualAnchor').value = '';
+    $('boxStatus').textContent = '';
+    render();
+  } catch (error) {
+    if (version === request) $('boxStatus').textContent = error.message;
+  }
+}
+
+$('boxSearch').onsubmit = event => {
+  event.preventDefault();
+  const term = $('symbol').value.trim();
+  const code = term.match(/^[0-9A-Z]{6}(?=$|\s)/i)?.[0].toUpperCase() ||
+    [...stocks].find(([, name]) => name.toLowerCase() === term.toLowerCase())?.[0];
+  if (code) void lookup(code, stocks.get(code) || code);
+  else {
+    request++;
+    $('boxResult').hidden = true;
+    $('boxStatus').textContent = '종목명을 확인하거나 검색 목록에서 선택해 주세요.';
+  }
+};
+$('anchorForm').onsubmit = event => {
+  event.preventDefault();
+  if (selection && $('manualAnchor').valueAsNumber > 0) {
+    selection.anchor = [$('manualAnchor').valueAsNumber];
+    render();
+  }
+};
+$('resetAnchor').onclick = () => {
+  selection.anchor = selection.automatic;
+  $('manualAnchor').value = '';
+  render();
+};
+document.body.classList.toggle('light', localStorage.getItem('500b-theme') === 'light');
+$('appearance').onclick = () => {
+  const light = document.body.classList.toggle('light');
+  localStorage.setItem('500b-theme', light ? 'light' : 'dark');
+  draw();
+};
+new ResizeObserver(draw).observe(canvas);
+
+try {
+  const entries = await readJson('./stocks.json');
+  for (const [code, name] of entries) stocks.set(code, name);
+  $('symbols').replaceChildren(...entries.map(([code, name]) => new Option(name, code + ' ' + name)));
+  const initial = new URLSearchParams(location.search).get('code');
+  if (/^[0-9A-Z]{6}$/.test(initial)) {
+    $('symbol').value = stocks.get(initial) || initial;
+    void lookup(initial, stocks.get(initial) || initial);
+  } else $('boxStatus').textContent = '종목명이나 종목코드를 입력해 주세요.';
+} catch {
+  $('boxStatus').textContent = '종목 목록을 불러오지 못했습니다. 종목코드로 검색할 수 있습니다.';
+}
+readJson('./latest.json').then(data => {
+  const list = $('todayStocks');
+  for (const item of data.rows.map(evaluate).filter(row => row.status === 'match')) {
+    const button = document.createElement('button');
+    button.className = 'button secondary';
+    button.textContent = item.name;
+    button.onclick = () => {
+      $('symbol').value = item.name;
+      void lookup(item.code, item.name);
+    };
+    list.append(button);
+  }
+  list.hidden = !list.children.length;
+}).catch(() => {});

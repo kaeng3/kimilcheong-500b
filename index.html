@@ -6,7 +6,7 @@
   <meta name="description" content="거래대금 500억원과 세 가지 가격 조건으로 찾는 국내주식 500억봉 스캐너.">
   <title>500억봉 스캐너 · 김일청</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101419'/%3E%3Cpath d='M18 42V25m14 22V15m14 20V21' stroke='%2378e7bf' stroke-width='6'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1.0.1">
 </head>
 <body>
   <header class="topbar"><a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>김일청<span class="brand-divider">/</span><b>500B</b></span></a><span class="header-label">MARKET SCANNER</span><div class="top-actions"><span class="phase">PHASE 01</span><button id="theme" class="icon-button" aria-label="화면 밝기 전환" title="화면 밝기 전환">◐</button></div></header>
@@ -20,5 +20,5 @@
     <footer class="source-footer"><div><span class="source-dot"></span><b>데이터 안내</b><span id="sourceText">다음 금융 · 네이버 금융 공개 시세</span></div><p>공개 시세를 기준으로 계산합니다. 키움 HTS와 거래소·세션 기준이 다르면 결과가 달라질 수 있습니다.<br>갱신 실패 시 마지막 정상 결과를 유지하며, 누락된 자료는 미확인으로 표시합니다.</p><div class="footer-bottom"><span>김일청 · 500B SCANNER</span><a href="https://github.com/kaeng3/kimilcheong-500b" target="_blank" rel="noopener noreferrer">GitHub</a></div></footer>
   </main>
   <dialog id="importDialog"><form method="dialog"><button class="dialog-close" aria-label="닫기">×</button></form><p class="eyebrow">LOCAL SCANNER</p><h2>CSV로 직접 판정하기</h2><p>같은 기준일의 일봉 자료를 선택하면 브라우저에서 네 조건을 계산합니다. 파일은 서버로 전송되지 않습니다.</p><div class="import-format">필수 열: 종목코드, 종목명, 날짜, 시가, 고가, 저가, 종가, 거래대금, 전일종가<br>거래대금과 가격 단위: <b>원</b> / 종목코드는 6자리</div><div class="dialog-actions"><button class="button secondary" id="templateBtn">양식 내려받기</button><label class="button primary file-label">CSV 파일 선택<input id="csvFile" type="file" accept=".csv,text/csv" hidden></label></div><p class="small-note">영문 열 이름도 지원합니다. 전일 종가가 없거나 가격 범위가 잘못된 행은 미확인으로 표시합니다.</p><p id="importError" class="error" role="alert" hidden></p></dialog>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=1.0.1"></script>
 </body></html>

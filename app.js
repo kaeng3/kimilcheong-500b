@@ -52,7 +52,7 @@ function render() {
 }
 function detail() {
   const r=data?.rows.find(r=>r.code===selected);
-  $('detail').hidden=!r; $('detailPlaceholder').hidden=!!r;
+  $('detailPanel').hidden = $('similarPanel').hidden = !r;
   if (!r) { similarityRequest++; return; }
   $('detailName').textContent=r.name; $('detailMeta').textContent=`${r.code} · ${marketName(r.market)} · ${r.date}`;
   $('detailStatus').textContent=statusNames[r.status]; $('detailStatus').className=`status ${r.status}`;

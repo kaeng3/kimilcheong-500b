@@ -110,9 +110,80 @@ const zoom = $('chartZoom');
 const zoomCanvas = $('zoomCanvas');
 let zoomBars = [];
 let zoomCode;
+let zoomName;
+const watchKey = '500b-watchlist';
+function readWatch() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(watchKey) || '[]');
+    return Array.isArray(entries) ? entries.filter(item => /^[A-Z0-9]{6}$/.test(item?.code) && typeof item.name === 'string') : [];
+  } catch { return []; }
+}
+const watchToggle = $('watchToggle');
+function updateWatchButton() {
+  const saved = readWatch().some(item => item.code === zoomCode);
+  watchToggle.textContent = saved ? '관심종목에서 제거' : '관심종목에 추가';
+  watchToggle.setAttribute('aria-pressed', String(saved));
+}
+function saveWatch(entries) {
+  try {
+    localStorage.setItem(watchKey, JSON.stringify(entries));
+    return true;
+  } catch {
+    window.alert('브라우저에 관심종목을 저장할 수 없습니다.');
+    return false;
+  }
+}
+watchToggle.addEventListener('click', () => {
+  const entries = readWatch();
+  const next = entries.some(item => item.code === zoomCode)
+    ? entries.filter(item => item.code !== zoomCode)
+    : [...entries, {code: zoomCode, name: zoomName, theme: selected}];
+  if (saveWatch(next)) updateWatchButton();
+});
+function renderWatch() {
+  const list = $('watchList');
+  list.replaceChildren();
+  for (const item of readWatch()) {
+    const row = document.createElement('div');
+    const link = element('a', item.name + ' · ' + item.code);
+    link.href = './theme-charts.html?' + new URLSearchParams({theme: item.theme || '', stock: item.code});
+    const remove = element('button', '제거');
+    remove.type = 'button';
+    remove.className = 'button secondary';
+    remove.setAttribute('aria-label', item.name + ' 관심종목 제거');
+    remove.addEventListener('click', () => {
+      if (saveWatch(readWatch().filter(entry => entry.code !== item.code))) renderWatch();
+    });
+    row.append(link, remove);
+    list.append(row);
+  }
+  if (!list.children.length) list.append(element('p', '확대 차트에서 관심종목에 추가할 수 있습니다.'));
+}
+$('watchOpen').addEventListener('click', () => {
+  renderWatch();
+  $('watchDialog').showModal();
+});
 
 function redrawZoom() {
   if (!zoom.open) return;
+  const [date, , , , close] = zoomBars.at(-1);
+  const won = price => Math.round(price).toLocaleString('ko-KR') + '원';
+  $('latestClose').textContent = '최근 종가 ' + won(close);
+  $('latestCloseDate').textContent = date + ' 기준';
+  const levels = $('levelPrices');
+  levels.replaceChildren();
+  if (levelToggle.checked) {
+    const prices = stockLevels(zoomCode, close);
+    for (const [label, subset] of [
+      ['저항', prices.filter(price => price > close)],
+      ['지지', prices.filter(price => price < close).reverse()],
+      ['종가 도달', prices.filter(price => price === close)]
+    ]) {
+      if (label === '종가 도달' && !subset.length) continue;
+      levels.append(element('strong', label),
+        ...(!subset.length ? [element('p', '—')] : subset.map(price => element('p', won(price)))));
+    }
+  }
   zoomCanvas.width = zoomCanvas.clientWidth;
   zoomCanvas.height = zoomCanvas.clientHeight;
   if (zoomCanvas.width && zoomCanvas.height) drawCandles(zoomCanvas, zoomBars, zoomCode, Number($('zoomDay').value));
@@ -352,6 +423,8 @@ async function showCharts(theme) {
       button.addEventListener('click', () => {
         zoomBars = bars;
         zoomCode = code;
+        zoomName = name;
+        updateWatchButton();
         $('zoomTitle').textContent = name + ' (' + code + ')';
         $('zoomDay').replaceChildren(...bars.map((bar, index) => new Option(bar[0], index)));
         $('zoomDay').value = bars.length - 1;
@@ -403,6 +476,7 @@ try {
   selected = source.themes.find(theme => theme.id === chartParams.get('theme'))?.id || source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
   categories();
   render();
+  if (chartParams.get('watch') === '1') $('watchOpen').click();
   $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 원본에 연결되면 수정할 수 있습니다.';
 } catch (error) {
   $('themeStatus').textContent = error.message;

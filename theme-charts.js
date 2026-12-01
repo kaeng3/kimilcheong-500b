@@ -127,15 +127,72 @@ function showZoomValues() {
 $('zoomDay').addEventListener('change', showZoomValues);
 window.addEventListener('resize', redrawZoom);
 
+let anchors;
+const levelToggle = $('showLevels');
+levelToggle.addEventListener('change', redrawZoom);
+zoomCanvas.addEventListener('click', () => zoom.close());
+zoom.addEventListener('click', event => {
+  if (event.target !== zoom) return;
+  const box = zoom.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) zoom.close();
+});
+
+function stockLevels(code, close) {
+  const anchor = anchors?.[code];
+  if (!anchor) return [];
+  const prices = Array.from({length:31}, (_, i) => anchor[0] * (1 + (i - 15) / 16));
+  return [...prices.filter(price => price < close).slice(-3),
+    ...prices.filter(price => price >= close).slice(0, 3)];
+}
+
 function drawCandles(canvas, bars, code, selectedDay = -1) {
   const ctx = canvas.getContext('2d');
   const { width, height } = canvas;
   const range = bars.flatMap(bar => [bar[2], bar[3], ...bar.slice(6)].filter(Number.isFinite));
-  const low = Math.min(...range);
-  const high = Math.max(...range);
+  const enlarged = canvas === zoomCanvas;
+  const plotWidth = enlarged ? Math.max(1, width - 85) : width;
+  const low = Math.min(...range) * (enlarged ? 0.99 : 1);
+  const high = Math.max(...range) * (enlarged ? 1.01 : 1);
   const y = price => 8 + (high - price) * (height - 66) / (high - low || 1);
   ctx.clearRect(0, 0, width, height);
-  const step = width / bars.length;
+  const step = plotWidth / bars.length;
+  if (enlarged) {
+    const color = getComputedStyle(canvas).color;
+    ctx.font = '15px system-ui';
+    ctx.textBaseline = 'middle';
+    ctx.strokeStyle = color;
+    const format = price => Math.round(price).toLocaleString('ko-KR');
+    for (let i = 0; i <= 5; i++) {
+      const price = low + (high - low) * i / 5;
+      const line = y(price);
+      ctx.globalAlpha = 0.16;
+      ctx.beginPath();
+      ctx.moveTo(0, line);
+      ctx.lineTo(plotWidth, line);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = color;
+      ctx.fillText(format(price), plotWidth + 8, Math.max(10, line));
+    }
+    if (levelToggle.checked) {
+      const close = bars.at(-1)[4];
+      const anchor = anchors?.[code];
+      const info = $('levelInfo');
+      info.textContent = anchor ? '기준 고점 ' + format(anchor[0]) + '원 · ' + anchor[1] +
+        ' · ' + anchor[2] + ' 일봉 기준' + (anchor[3] ? ' · 확보 기간 최고가' : '') : '기준 고점 자료 없음';
+      ctx.setLineDash([6, 4]);
+      for (const price of stockLevels(code, close)) {
+        if (price < low || price > high) continue;
+        ctx.strokeStyle = price < close ? '#3883cd' : '#d45663';
+        ctx.beginPath();
+        ctx.moveTo(0, y(price));
+        ctx.lineTo(plotWidth, y(price));
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+    } else $('levelInfo').textContent = '';
+  }
   if (selectedDay >= 0) {
     ctx.fillStyle = '#8398bb35';
     ctx.fillRect(selectedDay * step, 0, step, height);
@@ -299,6 +356,10 @@ async function showCharts(theme) {
         $('zoomDay').replaceChildren(...bars.map((bar, index) => new Option(bar[0], index)));
         $('zoomDay').value = bars.length - 1;
         zoom.showModal();
+        if (!anchors) fetch('./box-anchors.json').then(response => {
+          if (!response.ok) throw Error('anchors unavailable');
+          return response.json();
+        }).then(data => { anchors = data; redrawZoom(); }).catch(() => {});
         showZoomValues();
       });
       card.insertBefore(button, info);

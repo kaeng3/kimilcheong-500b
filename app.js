@@ -66,17 +66,23 @@ function detail() {
   void renderSimilar(r);
 }
 function chart(r) {
-  const bars=(r.bars||[]).filter(b=>Array.isArray(b)&&b.length>=6&&b.slice(1,6).every(Number.isFinite)&&b[1]>0&&b[3]>0&&b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])).slice(-60);
+  const bars = chartBars(r.bars);
   document.querySelector('.chart-heading > span').textContent=`일봉 · 최근 ${bars.length}거래일`;
-  if (!bars.length) { $('chart').innerHTML='<div class="no-chart">이 결과에는 차트 이력이 없습니다.</div>';return; }
+  $('chart').innerHTML = candleChart(r.name, bars);
+}
+function chartBars(rows) {
+  return (rows||[]).filter(b=>Array.isArray(b)&&b.length>=6&&b.slice(1,6).every(Number.isFinite)&&b[1]>0&&b[3]>0&&b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])).slice(-60);
+}
+function candleChart(name, bars) {
+  if (!bars.length) return '<div class="no-chart">이 결과에는 차트 이력이 없습니다.</div>';
   const w=350,h=190,pad=7,right=52,bottom=25,priceHeight=125;
   let lo=Math.min(...bars.map(b=>b[3])), hi=Math.max(...bars.map(b=>b[2]));const range=(hi-lo)||hi*.1;lo-=range*.08;hi+=range*.08;
   const y=v=>pad+(hi-v)/(hi-lo)*(priceHeight-pad),step=(w-right-pad)/bars.length,candle=Math.max(1,step*.6),maxV=Math.max(...bars.map(b=>b[5]),1);
-  let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(r.name)} 최근 일봉 차트"><title>${esc(r.name)} ${bars[0][0]}부터 ${bars.at(-1)[0]}까지</title>`;
+  let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)} 최근 일봉 차트"><title>${esc(name)} ${bars[0][0]}부터 ${bars.at(-1)[0]}까지</title>`;
   for(let i=0;i<3;i++){const v=lo+(hi-lo)*i/2,py=y(v);svg+=`<line x1="${pad}" y1="${py}" x2="${w-right+2}" y2="${py}" stroke="var(--border)" stroke-dasharray="2 4"/><text x="${w-right+9}" y="${py+3}" font-size="8" fill="var(--dim)">${fmt(Math.round(v))}</text>`;}
   bars.forEach((b,i)=>{const x=pad+step*(i+.5),color=b[4]>=b[1]?'var(--up)':'var(--down)',bodyY=Math.min(y(b[1]),y(b[4])),bodyH=Math.max(1,Math.abs(y(b[1])-y(b[4])));svg+=`<g><title>${esc(b[0])} 시가 ${fmt(b[1])} 고가 ${fmt(b[2])} 저가 ${fmt(b[3])} 종가 ${fmt(b[4])}</title><line x1="${x}" x2="${x}" y1="${y(b[2])}" y2="${y(b[3])}" stroke="${color}"/><rect x="${x-candle/2}" y="${bodyY}" width="${candle}" height="${bodyH}" fill="${color}"/><rect x="${x-candle/2}" y="${h-bottom- b[5]/maxV*28}" width="${candle}" height="${b[5]/maxV*28}" fill="${color}" opacity=".35"/></g>`;});
   svg+=`<text x="${pad}" y="${h-5}" font-size="8" fill="var(--dim)">${esc(bars[0][0].slice(5).replace('-','.'))}</text><text x="${w-right}" y="${h-5}" text-anchor="end" font-size="8" fill="var(--dim)">${esc(bars.at(-1)[0].slice(5).replace('-','.'))}</text></svg>`;
-  $('chart').innerHTML=svg;
+  return svg;
 }
 async function refresh() {
   $('refresh').disabled=true;
@@ -146,16 +152,10 @@ async function renderSimilar(stock) {
       const label = document.createElement('small');
       label.textContent = entry.theme.name + ' · ' + entry.code;
       const bars = entry.bars.filter(bar => dates.has(bar[0]));
-      const prices = bars.map(bar => bar[4]);
-      const min = Math.min(...prices);
-      const range = Math.max(...prices) - min || 1;
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.setAttribute('viewBox', '0 0 160 36');
-      svg.setAttribute('aria-hidden', 'true');
-      const line = document.createElementNS(svg.namespaceURI, 'polyline');
-      line.setAttribute('points', prices.map((price, i) => (i * 160 / 19) + ',' + (32 - 28 * (price - min) / range)).join(' '));
-      svg.append(line);
-      link.append(label, svg);
+      const chart = document.createElement('div');
+      chart.className = 'chart';
+      chart.innerHTML = candleChart(entry.name, chartBars(bars));
+      link.append(label, chart);
       item.append(link);
       list.append(item);
     }

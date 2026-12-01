@@ -172,6 +172,7 @@ function render() {
     (scanDate ? ' · ' + scanDate + ' 기준 500억봉 ' +
       theme.members.filter(([code]) => matches.has(code)).length + '종목' : '');
   renderMembers(theme);
+  showCharts(theme);
 }
 
 $('query').addEventListener('input', renderList);
@@ -246,9 +247,100 @@ $('confirmSave').addEventListener('submit', async event => {
   }
 });
 
+
+const barGroups = new Map();
+const currentBars = new Map();
+const grid = $('chartGrid');
+let chartRequest = 0;
+function loadBars(code) {
+  const key = code[0];
+  if (!'012349'.includes(key)) return Promise.resolve([]);
+  if (!barGroups.has(key)) {
+    const request = fetch('./theme-bars/' + key + '.txt?v=20261201').then(async response => {
+      if (!response.ok) throw Error('일봉 자료 요청 실패');
+      const bytes = Uint8Array.from(atob(await response.text()), char => char.charCodeAt(0));
+      const text = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(text).json();
+    }).catch(error => {
+      barGroups.delete(key);
+      throw error;
+    });
+    barGroups.set(key, request);
+  }
+  return barGroups.get(key).then(group => group[code] || []);
+}
+function drawCandles(canvas, bars, code) {
+  const ctx = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const range = bars.flatMap(bar => [bar[2], bar[3]]);
+  const low = Math.min(...range);
+  const high = Math.max(...range);
+  const y = price => 8 + (high - price) * (height - 16) / (high - low || 1);
+  ctx.clearRect(0, 0, width, height);
+  const step = width / bars.length;
+  bars.forEach(([date, open, high, low, close], i) => {
+    const x = (i + 0.5) * step;
+    if (matches.has(code) && date === scanDate) {
+      ctx.fillStyle = '#10a87830';
+      ctx.fillRect(i * step, 0, step, height);
+    }
+    ctx.fillStyle = ctx.strokeStyle = close >= open ? '#e26068' : '#5c8fdf';
+    ctx.beginPath();
+    ctx.moveTo(x, y(high));
+    ctx.lineTo(x, y(low));
+    ctx.stroke();
+    ctx.fillRect(x - step / 4, Math.min(y(open), y(close)), step / 2, Math.max(1, Math.abs(y(close) - y(open))));
+  });
+}
+function showCharts(theme) {
+  const request = ++chartRequest;
+  grid.hidden = !$('chartView').checked || Boolean(draft);
+  $('memberTable').hidden = !grid.hidden;
+  if (grid.hidden) return;
+  const members = [...theme.members].sort((a, b) => Number(matches.has(b[0])) - Number(matches.has(a[0])));
+  grid.replaceChildren();
+  if (!members.length) grid.append(element('p', '구성종목이 없습니다.'));
+  for (const [code, name] of members) {
+    const card = element('article', '');
+    card.className = 'chart-card';
+    const title = element('h3', name);
+    const link = element('a', code);
+    link.href = 'https://m.stock.naver.com/domestic/stock/' + encodeURIComponent(code) + '/total';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const info = element('p', '일봉 불러오는 중');
+    card.append(title, link);
+    if (matches.has(code)) card.append(element('strong', '500억봉'));
+    card.append(info);
+    grid.append(card);
+    loadBars(code).catch(() => null).then(history => {
+      if (request !== chartRequest) return;
+      const merged = new Map((history || []).map(bar => [bar[0], bar]));
+      for (const bar of currentBars.get(code) || []) merged.set(bar[0], bar);
+      const bars = [...merged.values()].sort((a, b) => a[0].localeCompare(b[0])).slice(-30);
+      if (!bars.length) {
+        info.textContent = history === null ? '일봉을 불러오지 못했습니다.' : '저장된 일봉이 없습니다.';
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = 540;
+      canvas.height = 190;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', name + ' 일봉 차트');
+      card.insertBefore(canvas, info);
+      drawCandles(canvas, bars, code);
+      const first = bars[0];
+      const last = bars.at(-1);
+      info.textContent = first[0].slice(5) + ' ~ ' + last[0] + ' · ' + last[4].toLocaleString('ko-KR') + '원';
+    });
+  }
+}
+$('chartView').addEventListener('change', () => { if (source) render(); });
+
 const scan = fetch('./latest.json', { cache: 'no-store' }).then(response => response.json())
   .then(data => {
     scanDate = data.date;
+    for (const row of data.rows) if (row.bars?.length) currentBars.set(row.code, row.bars);
     matches = new Set(data.rows.filter(row => evaluate(row).status === 'match').map(row => row.code));
   }).catch(() => {});
 try {

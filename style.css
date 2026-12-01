@@ -4,3 +4,4 @@
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .side-nav{position:fixed;top:105px;left:16px;width:142px;display:grid;gap:6px;z-index:2}.side-nav a{padding:10px 12px;border-radius:7px;color:var(--muted);font-weight:600}.side-nav a:hover,.side-nav a[aria-current=page]{background:var(--soft);color:var(--accent)}@media(min-width:1101px){body.with-sidebar main{width:calc(100% - 172px);margin-left:max(172px,calc((100% - 1800px) / 2));margin-right:0}}@media(max-width:1100px){.side-nav{position:static;width:auto;display:flex;padding:10px 3.2% 0}}
+.side-nav{top:clamp(175px,23vh,250px)}@media(max-width:1100px){.side-nav{display:grid;grid-auto-flow:row;width:max-content;gap:3px}.side-nav a{min-width:125px}}

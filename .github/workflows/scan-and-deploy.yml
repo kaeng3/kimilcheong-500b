@@ -54,6 +54,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html style.css app.js engine.js latest.json update-status.json themes.html themes.js themes.json stocks.json _site/
+          cp -r theme-bars _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

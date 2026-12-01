@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>테마 · 500억봉 스캐너</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.1">
 <style>
 .theme-grid{display:grid;grid-template-columns:minmax(210px,1fr) 3fr;gap:18px}.theme-pane{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:9px;min-width:0}.theme-pane input,.theme-pane select{width:100%;margin:6px 0 12px;padding:10px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px}.theme-pane h2{margin-top:0}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.theme-meta{color:var(--muted)}#themeList{max-height:65vh;overflow:auto}.pick{display:block;text-align:left;width:100%;margin-bottom:5px;background:transparent;border:1px solid transparent;border-radius:5px;padding:9px}.pick[aria-current=true]{background:var(--soft);border-color:var(--accent)}#members td{white-space:normal}.member-scroll{overflow:auto}#themeStatus{min-height:24px;color:var(--accent)}.editor-fields{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}.editor-fields button{margin-bottom:12px}.theme-pane .button:disabled{cursor:default}@media(max-width:720px){.theme-grid,.editor-fields{grid-template-columns:1fr}#themeList{max-height:26vh}}
+#add.editor-fields{display:block}#stockResults .pick{border-color:var(--border)}#stockResults small{color:var(--muted)}
 </style>
 </head>
-<body>
-<header class="topbar"><a class="brand" href="./">김일청 / 500B</a><a href="./">500억봉 탐지</a><a href="themes.html" aria-current="page">테마</a></header>
-<main>
+<body class="with-sidebar">
+<header class="topbar"><a class="brand" href="./">김일청 / 500B</a><div class="top-actions"><button id="theme" class="button secondary" type="button">화이트 모드</button></div></header>
+<nav class="side-nav" aria-label="메인 메뉴"><a href="./">500억봉 탐지</a><a href="themes.html" aria-current="page">테마</a></nav><main>
 <h1>테마</h1>
 <p id="themeStatus" role="status">테마 분류를 불러오는 중입니다.</p>
 <div class="theme-grid">
@@ -28,9 +29,8 @@
 <label for="name">테마명</label><input id="name" maxlength="100">
 <label for="group">대분류명</label><input id="group" maxlength="100">
 <form id="add" class="editor-fields">
-<label>종목코드<input id="code" maxlength="6" required pattern="[0-9A-Za-z]{6}"></label>
-<label>종목명<input id="stock" maxlength="100" required></label>
-<button class="button secondary">구성종목 추가·수정</button>
+<label for="stock">종목명 검색</label><input id="stock" type="search" autocomplete="off" placeholder="예: 케이씨에스" aria-controls="stockResults">
+<div id="stockResults" aria-live="polite"></div>
 </form>
 </div>
 <div class="member-scroll"><table><thead><tr><th>종목코드</th><th>종목명</th><th>500억봉</th><th id="editHeading" hidden>수정</th></tr></thead><tbody id="members"></tbody></table></div>
@@ -48,6 +48,6 @@
 <p id="saveStatus" role="status"></p>
 </form>
 </dialog>
-<script type="module" src="themes.js"></script>
+<script type="module" src="themes.js?v=1.1"></script>
 </body>
 </html>

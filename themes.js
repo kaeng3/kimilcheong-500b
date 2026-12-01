@@ -10,6 +10,66 @@ let draft;
 let matches = new Set();
 let scanDate = '';
 let saving = false;
+let catalog = [];
+let catalogReady = false;
+
+const themeButton = $('theme');
+function applyTheme(light) {
+  document.body.classList.toggle('light', light);
+  themeButton.textContent = light ? '다크 모드' : '화이트 모드';
+}
+try { applyTheme(localStorage.getItem('500b-theme') === 'light'); } catch {}
+themeButton.addEventListener('click', () => {
+  const light = !document.body.classList.contains('light');
+  applyTheme(light);
+  try { localStorage.setItem('500b-theme', light ? 'light' : 'dark'); } catch {}
+});
+window.addEventListener('storage', event => {
+  if (event.key === '500b-theme') applyTheme(event.newValue === 'light');
+});
+
+function searchStocks() {
+  const query = $('stock').value.trim().toLowerCase().replace(/\s+/g, '');
+  const results = $('stockResults');
+  results.replaceChildren();
+  if (!query || !draft) return;
+  const byCode = new Map(source.themes.flatMap(theme => theme.members));
+  for (const [code, name] of catalog) byCode.set(code, name);
+  const found = [...byCode].filter(([code, name]) =>
+    name.toLowerCase().replace(/\s+/g, '').includes(query) || code.toLowerCase().startsWith(query));
+  found.sort((a, b) => Number(b[1].toLowerCase() === query) -
+    Number(a[1].toLowerCase() === query) || a[1].localeCompare(b[1], 'ko'));
+  for (const [code, name] of found.slice(0, 12)) {
+    const exists = draft.members.some(member => member[0] === code);
+    const button = element('button', name + ' · ' + code + (exists ? ' · 이미 포함됨' : ' · 추가'));
+    button.type = 'button';
+    button.className = 'pick';
+    button.disabled = exists;
+    button.addEventListener('click', () => {
+      if (!draft || draft.members.some(member => member[0] === code)) return;
+      draft.members.push([code, name]);
+      $('stock').value = '';
+      results.replaceChildren();
+      $('themeStatus').textContent = name + '을 추가했습니다. 원본에 저장을 눌러 반영하세요.';
+      render();
+      $('stock').focus();
+    });
+    results.append(button);
+  }
+  if (!found.length) results.append(element('p', catalogReady ?
+    '검색 결과가 없습니다. 종목명의 일부로 다시 검색해 주세요.' :
+    '테마 자료에서 일치하는 종목을 찾지 못했습니다.'));
+}
+
+$('stock').addEventListener('input', searchStocks);
+fetch('./stocks.json').then(response => {
+  if (!response.ok) throw Error('종목 목록을 불러오지 못했습니다.');
+  return response.json();
+}).then(stocks => {
+  catalog = stocks;
+  catalogReady = true;
+  searchStocks();
+}).catch(() => {});
 
 function element(tag, label) {
   const item = document.createElement(tag);
@@ -81,9 +141,10 @@ function renderMembers(theme) {
       const edit = element('button', '이름 수정');
       edit.className = 'text-button';
       edit.addEventListener('click', () => {
-        $('code').value = code;
-        $('stock').value = name;
-        $('stock').focus();
+        const updated = window.prompt('표시할 종목명', name)?.trim();
+        if (!updated || updated.length > 100) return;
+        draft.members = draft.members.map(member => member[0] === code ? [code, updated] : member);
+        render();
       });
       const remove = element('button', '제외');
       remove.className = 'button secondary';
@@ -120,6 +181,7 @@ $('edit').addEventListener('click', () => {
   $('name').value = draft.name;
   $('group').value = draft.group;
   $('add').reset();
+  $('stockResults').replaceChildren();
   render();
 });
 $('cancel').addEventListener('click', () => {
@@ -128,23 +190,11 @@ $('cancel').addEventListener('click', () => {
 });
 $('add').addEventListener('submit', event => {
   event.preventDefault();
-  const code = $('code').value.trim().toUpperCase();
-  const name = $('stock').value.trim();
-  if (!/^[A-Z0-9]{6}$/.test(code) || !name) {
-    $('themeStatus').textContent = '6자리 종목코드와 종목명을 입력해 주세요.';
-    return;
-  }
-  const index = draft.members.findIndex(member => member[0] === code);
-  if (index < 0) draft.members.push([code, name]);
-  else draft.members[index] = [code, name];
-  $('add').reset();
-  render();
+  const first = $('stockResults').querySelector('button:not(:disabled)');
+  const available = $('stockResults').querySelectorAll('button:not(:disabled)');
+  if (!event.isComposing && available.length === 1) first.click();
 });
 $('save').addEventListener('click', () => {
-  if ($('code').value.trim() || $('stock').value.trim()) {
-    $('themeStatus').textContent = '입력한 종목은 구성종목 추가·수정을 먼저 눌러 주세요.';
-    return;
-  }
   draft.name = $('name').value.trim();
   draft.group = $('group').value.trim();
   if (!draft.name || !draft.group) {

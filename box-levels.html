@@ -16,7 +16,10 @@
     .support{color:#00896f}.resistance{color:var(--up)}
     .box-prices{max-height:420px;overflow:auto}.box-prices td,.box-prices th{padding:9px;text-align:right}
     #todayStocks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-    @media(max-width:850px){.box-layout{grid-template-columns:1fr}}
+    .box-peers{margin-top:18px}.box-peer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .box-peer{display:block;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);text-decoration:none}
+    .box-peer small{display:block;color:var(--muted);margin-top:5px}.box-peer svg{display:block;width:100%;height:auto;margin-top:10px}
+    @media(max-width:850px){.box-layout,.box-peer-grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -46,7 +49,12 @@
         <p>기준 고점의 6.25% 간격 · 차트에는 근접 저항 2개와 지지 3개를 표시합니다.</p>
       </section>
     </div>
+    <section id="boxPeers" class="box-card box-peers" hidden aria-labelledby="boxPeerTitle">
+      <h2 id="boxPeerTitle">같은 테마 유사 차트 TOP 3</h2>
+      <p id="boxPeerStatus" role="status"></p>
+      <div id="boxPeerList" class="box-peer-grid"></div>
+    </section>
   </main>
-  <script type="module" src="box-levels.js?v=3"></script>
+  <script type="module" src="box-levels.js?v=4"></script>
 </body>
 </html>

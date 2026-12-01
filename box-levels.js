@@ -1,5 +1,5 @@
 import { evaluate } from './engine.js';
-import { loadBars } from './chart-similarity.js';
+import { compareBars, loadBars } from './chart-similarity.js';
 
 const $ = id => document.getElementById(id);
 const fmt = value => value.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
@@ -140,10 +140,103 @@ function render() {
   draw();
 }
 
+let themeCatalog;
+
+function miniChart(name, bars) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 320 145');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', name + ' 일봉과 거래량');
+  const valid = bars.filter(bar => bar.slice(1, 6).every(Number.isFinite) && bar[3] > 0);
+  if (!valid.length) return svg;
+  const low = Math.min(...valid.map(bar => bar[3]));
+  const high = Math.max(...valid.map(bar => bar[2]));
+  const maxVolume = Math.max(1, ...valid.map(bar => bar[5]));
+  const y = price => 8 + (high - price) / (high - low || 1) * 88;
+  const step = 316 / valid.length;
+  function shape(tag, attrs) {
+    const child = document.createElementNS(ns, tag);
+    for (const [key, value] of Object.entries(attrs)) child.setAttribute(key, value);
+    svg.append(child);
+    return child;
+  }
+  valid.forEach(([, open, high, low, close, volume], index) => {
+    const x = 2 + (index + 0.5) * step;
+    const colour = close >= open ? 'var(--up)' : 'var(--down)';
+    const width = step * 0.62;
+    shape('line', { x1:x, x2:x, y1:y(high), y2:y(low), stroke:colour });
+    shape('rect', { x:x-width/2, y:Math.min(y(open),y(close)), width, height:Math.max(1,Math.abs(y(open)-y(close))), fill:colour });
+    const height = volume / maxVolume * 28;
+    shape('rect', { x:x-width/2, y:127-height, width, height, fill:colour, opacity:0.4 });
+  });
+  shape('text', { x:2, y:142, fill:'var(--muted)', 'font-size':9 }).textContent = valid[0][0].slice(5);
+  shape('text', { x:318, y:142, fill:'var(--muted)', 'font-size':9, 'text-anchor':'end' }).textContent = valid.at(-1)[0].slice(5);
+  return svg;
+}
+
+async function showPeers(stock, version) {
+  const list = $('boxPeerList');
+  const status = $('boxPeerStatus');
+  list.replaceChildren();
+  status.textContent = '같은 테마의 일봉을 비교하는 중입니다.';
+  $('boxPeers').hidden = false;
+  try {
+    themeCatalog ??= readJson('./themes.json').catch(error => { themeCatalog = undefined; throw error; });
+    const {themes} = await themeCatalog;
+    const candidates = new Map();
+    for (const theme of themes.filter(item => item.members.some(([code]) => code === stock.code))) {
+      for (const [code, name] of theme.members) {
+        if (code === stock.code) continue;
+        const candidate = candidates.get(code) || {code, name, themes:[]};
+        candidate.themes.push(theme.name);
+        candidates.set(code, candidate);
+      }
+    }
+    const date = stock.bars.at(-1)[0];
+    const reference = stock.bars.slice(-20);
+    const dates = new Set(reference.map(bar => bar[0]));
+    const ranked = [];
+    const queue = candidates.values();
+    await Promise.all(Array.from({length: Math.min(8, candidates.size)}, async () => {
+      for (const candidate of queue) {
+        if (version !== request) return;
+        const history = await loadBars(candidate.code).catch(() => []);
+        let bars = history.filter(bar => dates.has(bar[0]) && bar[0] <= date);
+        let score = compareBars(reference, bars);
+        if (!score && reference.length === 20) {
+          const rolling = await readJson('./box-history/' + candidate.code + '.json').catch(() => null);
+          bars = (rolling?.bars || []).filter(bar => dates.has(bar[0]));
+          score = compareBars(reference, bars);
+        }
+        if (score) ranked.push({...candidate, bars, score});
+      }
+    }));
+    if (version !== request) return;
+    const top = ranked.sort((a,b) => b.score.total-a.score.total || a.code.localeCompare(b.code)).slice(0,3);
+    status.textContent = top.length ? '최근 20거래일 · 가격 70% · 거래량 30%' :
+      candidates.size ? '같은 날짜에 비교할 일봉이 부족합니다.' : '같은 테마에 비교할 종목이 없습니다.';
+    for (const [index, item] of top.entries()) {
+      const link = document.createElement('a');
+      link.className = 'box-peer';
+      link.href = './box-levels.html?' + new URLSearchParams({code:item.code});
+      const title = document.createElement('strong');
+      title.textContent = (index+1) + '. ' + item.name + ' · ' + item.score.total.toFixed(1) + '점';
+      const label = document.createElement('small');
+      label.textContent = item.themes.join(' · ') + ' / ' + item.code;
+      link.append(title,label,miniChart(item.name,item.bars));
+      list.append(link);
+    }
+  } catch {
+    if (version === request) status.textContent = '테마 비교 자료를 불러오지 못했습니다.';
+  }
+}
+
 async function lookup(code, name) {
   const version = ++request;
   $('boxStatus').textContent = name + ' 일봉을 불러오는 중입니다.';
   $('boxResult').hidden = true;
+  $('boxPeers').hidden = true;
   try {
     const rolling = await readJson('./box-history/' + code + '.json').catch(() => null);
     const history = rolling?.bars?.length ? rolling.bars : await loadBars(code);
@@ -157,6 +250,7 @@ async function lookup(code, name) {
     $('manualAnchor').value = '';
     $('boxStatus').textContent = '';
     render();
+    void showPeers(selection, version);
   } catch (error) {
     if (version === request) $('boxStatus').textContent = error.message;
   }
@@ -171,6 +265,7 @@ $('boxSearch').onsubmit = event => {
   else {
     request++;
     $('boxResult').hidden = true;
+  $('boxPeers').hidden = true;
     $('boxStatus').textContent = '종목명을 확인하거나 검색 목록에서 선택해 주세요.';
   }
 };

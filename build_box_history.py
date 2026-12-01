@@ -55,7 +55,7 @@ def refresh(code, output, cutoff, source):
         if source:
             xml = (source / (code + '.xml')).read_bytes()
         else:
-            params = urlencode(dict(symbol=code, timeFrame='day', count=240, requestType=0))
+            params = urlencode(dict(symbol=code, timeframe='day', count=240, requestType=0))
             request = Request('https://fchart.stock.naver.com/sise.nhn?' + params,
                               headers={'User-Agent': 'Mozilla/5.0'})
             with urlopen(request, timeout=8) as response:
@@ -90,6 +90,8 @@ def main():
     with ThreadPoolExecutor(max_workers=12) as pool:
         updated = sum(pool.map(lambda code: refresh(code, args.output, cutoff, args.source), codes))
     print(f'Box history: {updated}/{len(codes)} refreshed, {len(list(args.output.glob("*.json")))} available.')
+    if not any(args.output.glob('*.json')):
+        raise SystemExit('No box history files are available.')
 
 
 if __name__ == '__main__':

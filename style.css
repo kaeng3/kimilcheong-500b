@@ -19,3 +19,7 @@
 @media(max-width:850px){
 .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"results" "detail" "similar";grid-template-rows:auto}
 }
+
+.metrics.metrics-150{grid-template-columns:repeat(3,minmax(0,1fr))}
+#conditions150{grid-template-columns:auto 1fr}
+@media(max-width:600px){.metrics.metrics-150{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar .brand-divider{margin:0 6px}.topbar .brand{gap:5px;white-space:nowrap}}

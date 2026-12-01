@@ -40,6 +40,23 @@ function render() {
   const amountOnly = tab === '150b';
   const pool = amountOnly ? data150?.rows || [] : data.rows;
   $('conditions500').hidden = amountOnly;
+  $('conditions150').hidden = !amountOnly;
+  $('nav500').setAttribute('aria-current', amountOnly ? 'false' : 'page');
+  $('nav150').setAttribute('aria-current', amountOnly ? 'page' : 'false');
+  $('scannerEyebrow').textContent = amountOnly ? '당일 정규장 거래대금' : '거래대금과 가격, 네 가지 조건';
+  $('scannerTitle').textContent = amountOnly ? '150B' : '500억봉';
+  $('scannerIntro').textContent = amountOnly ? '거래대금 150억 원 이상 500억 원 미만 종목을 확인하세요.' : '강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.';
+  $('matchLabel').textContent = amountOnly ? '150B 탐지' : '500억봉 탐지';
+  $('matchBasis').textContent = amountOnly ? '거래대금 조건 충족' : '네 가지 조건을 모두 충족';
+  $('candidateMetric').hidden = amountOnly;
+  $('scannerMetrics').classList.toggle('metrics-150', amountOnly);
+  $('matchCount').textContent = amountOnly ? fmt(data150?.rows.length) : $('tabMatch').textContent;
+  const timestamp = amountOnly ? data150 : data;
+  $('dataDate').textContent = timestamp?.date.replaceAll('-', '.') || '—';
+  const time = new Date(timestamp?.as_of);
+  $('updateTime').textContent = Number.isFinite(+time) ? new Intl.DateTimeFormat('ko-KR', {
+    hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Seoul',
+  }).format(time) + ' KST 저장된 결과' : '수집 시각 미확인';
   $('tab150').textContent = data150 ? data150.rows.length : '—';
   document.querySelectorAll('[data-tab]').forEach(button => {
     button.classList.toggle('active', button.dataset.tab === tab);

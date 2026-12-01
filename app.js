@@ -97,29 +97,93 @@ function detail() {
   $('detailWarning').hidden=!r.warning; $('detailWarning').textContent=r.warning||'';
   $('stockLink').href=`https://m.stock.naver.com/domestic/stock/${encodeURIComponent(r.code)}/total`;
   chart(r);
-  if (r.status === 'amount150' && !r.bars?.length) {
-    loadBars(r.code).then(bars => {
-      if (selected === r.code && tab === '150b') chart({...r, bars: bars.filter(bar => bar[0] <= r.date)});
-    }).catch(() => {});
-  }
+  void enrichChart(r);
   void renderSimilar(r);
 }
-function chart(r) {
+let savedAnchors;
+const stockHistory = new Map();
+async function enrichChart(stock) {
+  if (!stockHistory.has(stock.code)) {
+    stockHistory.set(stock.code, fetch('./box-history/' + encodeURIComponent(stock.code) + '.json')
+      .then(response => response.ok ? response.json() : null)
+      .catch(() => null));
+  }
+  const history = await stockHistory.get(stock.code);
+  const fallback = history ? [] : await loadBars(stock.code).catch(() => []);
+  const historical = (history?.bars || fallback).filter(bar => bar[0] <= stock.date);
+  const merged = new Map(historical.map(bar => [bar[0], bar]));
+  for (const bar of stock.bars || []) {
+    if (bar[0] > stock.date) continue;
+    const old = merged.get(bar[0]);
+    merged.set(bar[0], old?.[4] === bar[4] ? [...bar.slice(0, 6), ...old.slice(6)] : bar);
+  }
+  const bars = [...merged.values()].sort((a, b) => a[0].localeCompare(b[0]));
+  const averages = bars.map((bar, index) => [
+    ...bar.slice(0, 6),
+    ...[5, 20, 60, 120].map((period, offset) => index + 1 >= period
+      ? bars.slice(index + 1 - period, index + 1).reduce((sum, item) => sum + item[4], 0) / period
+      : bar[6 + offset]),
+  ]);
+  let anchor = history?.anchor;
+  if (!anchor || anchor[2] > stock.date) {
+    savedAnchors ??= fetch('./box-anchors.json').then(response => response.ok ? response.json() : {}).catch(() => ({}));
+    anchor = (await savedAnchors)[stock.code];
+  }
+  if (visible.find(row => row.code === selected) !== stock) return;
+  chart({...stock, bars: averages}, anchor?.[2] <= stock.date ? anchor[0] : undefined);
+}
+
+const averageLines = [
+  [5, '#b17a00'], [20, '#b03a94'], [60, '#008a91'], [120, '#8061d0'],
+];
+function chart(r, anchor) {
   const bars = chartBars(r.bars);
   document.querySelector('.chart-heading > span').textContent=`일봉 · 최근 ${bars.length}거래일`;
-  $('chart').innerHTML = candleChart(r.name, bars, true);
+  const allLevels = anchor > 0 ? Array.from({length:31}, (_, i) => anchor * (i + 1) / 16) : [];
+  const close = r.close;
+  const levels = [
+    ...allLevels.filter(price => price < close).slice(-3).map(price => [price, '#009778', '지지']),
+    ...allLevels.filter(price => price === close).map(price => [price, '#a97926', '종가 도달']),
+    ...allLevels.filter(price => price > close).slice(0, 2).map(price => [price, 'var(--up)', '저항']),
+  ];
+  $('chart').innerHTML = candleChart(r.name, bars, true, levels);
+  const legend = averageLines.filter(([, colour], i) => bars.some(bar => Number.isFinite(bar[i + 6])))
+    .map(([period, colour]) => `<span style="color:${colour}">${period}일선</span>`);
+  if (levels.length) legend.push('<span style="color:#009778">━ 지지</span>','<span class="up">━ 저항</span>');
+  $('mainChartLegend').innerHTML = legend.join(' ');
 }
 function chartBars(rows) {
   return (rows||[]).filter(b=>Array.isArray(b)&&b.length>=6&&b.slice(1,6).every(Number.isFinite)&&b[1]>0&&b[3]>0&&b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])).slice(-60);
 }
-function candleChart(name, bars, wide = false) {
+function candleChart(name, bars, wide = false, levels = []) {
   if (!bars.length) return '<div class="no-chart">이 결과에는 차트 이력이 없습니다.</div>';
-  const w=wide?620:350, h=wide?265:190, pad=7, right=52, bottom=25, priceHeight=h-65;
-  let lo=Math.min(...bars.map(b=>b[3])), hi=Math.max(...bars.map(b=>b[2]));const range=(hi-lo)||hi*.1;lo-=range*.08;hi+=range*.08;
+  const w=wide?620:350, h=wide?265:190, pad=7, right=wide?85:52, bottom=25, priceHeight=h-65;
+  const overlays = wide ? [...levels.map(([price]) => price), ...bars.flatMap(bar => bar.slice(6,10)).filter(Number.isFinite)] : [];
+  let lo=Math.min(...bars.map(b=>b[3]), ...overlays), hi=Math.max(...bars.map(b=>b[2]), ...overlays);const range=(hi-lo)||hi*.1;lo-=range*.08;hi+=range*.08;
   const y=v=>pad+(hi-v)/(hi-lo)*(priceHeight-pad),step=(w-right-pad)/bars.length,candle=Math.max(1,step*.6),maxV=Math.max(...bars.map(b=>b[5]),1);
   let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)} 최근 일봉 차트"><title>${esc(name)} ${bars[0][0]}부터 ${bars.at(-1)[0]}까지</title>`;
-  for(let i=0;i<3;i++){const v=lo+(hi-lo)*i/2,py=y(v);svg+=`<line x1="${pad}" y1="${py}" x2="${w-right+2}" y2="${py}" stroke="var(--border)" stroke-dasharray="2 4"/><text x="${w-right+9}" y="${py+3}" font-size="8" fill="var(--dim)">${fmt(Math.round(v))}</text>`;}
+  for(let i=0;i<3;i++){const v=lo+(hi-lo)*i/2,py=y(v);svg+=`<line x1="${pad}" y1="${py}" x2="${w-right+2}" y2="${py}" stroke="var(--border)" stroke-dasharray="2 4"/><text x="${wide ? w-3 : w-right+9}" text-anchor="${wide ? 'end' : 'start'}" y="${py+3}" font-size="8" fill="var(--dim)">${fmt(Math.round(v))}</text>`;}
   bars.forEach((b,i)=>{const x=pad+step*(i+.5),color=b[4]>=b[1]?'var(--up)':'var(--down)',bodyY=Math.min(y(b[1]),y(b[4])),bodyH=Math.max(1,Math.abs(y(b[1])-y(b[4])));svg+=`<g><title>${esc(b[0])} 시가 ${fmt(b[1])} 고가 ${fmt(b[2])} 저가 ${fmt(b[3])} 종가 ${fmt(b[4])}</title><line x1="${x}" x2="${x}" y1="${y(b[2])}" y2="${y(b[3])}" stroke="${color}"/><rect x="${x-candle/2}" y="${bodyY}" width="${candle}" height="${bodyH}" fill="${color}"/><rect x="${x-candle/2}" y="${h-bottom- b[5]/maxV*28}" width="${candle}" height="${b[5]/maxV*28}" fill="${color}" opacity=".35"/></g>`;});
+  if (wide) {
+    averageLines.forEach(([period, colour], index) => {
+      let connected = false;
+      let path = '';
+      bars.forEach((bar, i) => {
+        const value = bar[index + 6];
+        if (!Number.isFinite(value)) { connected = false; return; }
+        path += (connected ? 'L' : 'M') + (pad + step * (i + .5)) + ',' + y(value);
+        connected = true;
+      });
+      if (path) svg += `<path data-average="${period}" d="${path}" stroke="${colour}" stroke-width="1.3" fill="none"/>`;
+    });
+    let labelY = 0;
+    for (const [price, colour, label] of [...levels].sort((a,b) => b[0] - a[0])) {
+      const pos = y(price);
+      labelY = Math.max(pos + 3, labelY + 11);
+      const priceLabel = price.toLocaleString('ko-KR', {maximumFractionDigits:4});
+      svg += `<g data-level="${label}"><title>${label} ${priceLabel}원</title><line x1="${pad}" y1="${pos}" x2="${w-right}" y2="${pos}" stroke="${colour}" stroke-dasharray="5 3"/><text x="${w-right+5}" y="${labelY}" fill="${colour}" font-size="8">${priceLabel}</text></g>`;
+    }
+  }
   svg+=`<text x="${pad}" y="${h-5}" font-size="8" fill="var(--dim)">${esc(bars[0][0].slice(5).replace('-','.'))}</text><text x="${w-right}" y="${h-5}" text-anchor="end" font-size="8" fill="var(--dim)">${esc(bars.at(-1)[0].slice(5).replace('-','.'))}</text></svg>`;
   return svg;
 }

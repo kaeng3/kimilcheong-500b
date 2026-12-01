@@ -27,9 +27,9 @@
 <p id="themeSummary" class="theme-meta"></p>
 <p class="theme-meta">최근 최대 30거래일 · 이동평균선은 필요한 일봉이 있는 구간부터 표시합니다.</p><p class="ma-legend"><span>5일</span> <span>20일</span> <span>60일</span> <span>120일</span> <span>하단 거래량</span></p><div class="controls"><label>기준 종목 <select id="referenceStock"></select></label><label>정렬 <select id="chartOrder"><option value="similarity">유사도순</option><option value="original">500억봉 우선</option></select></label></div><p id="similarityStatus" class="theme-meta" role="status"></p><div id="chartGrid" class="chart-grid" aria-label="테마 전체 종목 차트"></div></section>
 </div>
-</main><dialog id="watchDialog" aria-labelledby="watchTitle"><form method="dialog"><button class="dialog-close" aria-label="관심종목 닫기">×</button></form><h2 id="watchTitle">관심종목</h2><div id="watchList" class="watch-list"></div></dialog>
+</main><dialog id="watchDialog" aria-labelledby="watchTitle"><form method="dialog"><button class="dialog-close" aria-label="관심종목 닫기">×</button></form><h2 id="watchTitle">관심종목</h2><div class="controls"><button type="button" id="copyWatch" class="button secondary">종목코드 복사</button><button type="button" id="exportWatch" class="button secondary">CSV 내보내기</button></div><p id="watchStatus" role="status"></p><textarea id="watchCodes" aria-label="복사할 종목코드" readonly hidden></textarea><div id="watchList" class="watch-list"></div></dialog>
 
 <dialog id="chartZoom" aria-labelledby="zoomTitle"><form method="dialog"><button class="dialog-close" aria-label="확대 차트 닫기">×</button></form><h2 id="zoomTitle"></h2><p class="ma-legend"><span>5일</span> <span>20일</span> <span>60일</span> <span>120일</span> <span>하단 거래량</span></p><div class="zoom-layout"><canvas id="zoomCanvas" role="img" aria-label="확대 일봉 차트"></canvas><aside class="zoom-prices" aria-label="종가와 박스레벨"><strong id="latestClose"></strong><p id="latestCloseDate"></p><div id="levelPrices"></div></aside></div><button type="button" id="watchToggle" class="button secondary"></button><label for="zoomDay">거래일</label> <select id="zoomDay"></select><p id="zoomDetails"></p><label><input type="checkbox" id="showLevels" checked> 지지·저항선 (파랑: 지지, 빨강: 저항)</label><p id="levelInfo"></p></dialog>
-<script type="module" src="theme-charts.js?v=1.8"></script>
+<script type="module" src="theme-charts.js?v=1.9"></script>
 </body>
 </html>

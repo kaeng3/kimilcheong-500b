@@ -140,7 +140,49 @@ watchToggle.addEventListener('click', () => {
     : [...entries, {code: zoomCode, name: zoomName, theme: selected}];
   if (saveWatch(next)) updateWatchButton();
 });
+const copyWatch = $('copyWatch');
+const exportWatch = $('exportWatch');
+const watchStatus = $('watchStatus');
+const watchCodes = $('watchCodes');
+
+copyWatch.addEventListener('click', async () => {
+  const codes = readWatch().map(item => item.code).join('\n');
+  if (!codes) return;
+  try {
+    await navigator.clipboard.writeText(codes);
+    watchCodes.hidden = true;
+    watchStatus.textContent = '종목코드를 한 줄에 하나씩 복사했습니다.';
+  } catch {
+    watchCodes.value = codes;
+    watchCodes.hidden = false;
+    watchCodes.select();
+    watchStatus.textContent = '선택된 종목코드를 복사해 주세요.';
+  }
+});
+
+exportWatch.addEventListener('click', () => {
+  const entries = readWatch();
+  if (!entries.length) return;
+  const csvCell = value => {
+    const safe = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
+    return '"' + safe.replaceAll('"', '""') + '"';
+  };
+  const lines = entries.map(item => [item.code, item.name].map(csvCell).join(','));
+  const csv = '\uFEFF' + ['종목코드,종목명', ...lines].join('\r\n') + '\r\n';
+  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '500B-관심종목.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  watchStatus.textContent = entries.length + '종목을 CSV로 내보냈습니다.';
+});
+
 function renderWatch() {
+  copyWatch.disabled = exportWatch.disabled = readWatch().length === 0;
+  watchStatus.textContent = '';
+  watchCodes.hidden = true;
+  watchCodes.value = '';
   const list = $('watchList');
   list.replaceChildren();
   for (const item of readWatch()) {

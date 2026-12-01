@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테마 · 500억봉 스캐너</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.theme-grid{display:grid;grid-template-columns:minmax(210px,1fr) 3fr;gap:18px}.theme-pane{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:9px;min-width:0}.theme-pane input,.theme-pane select{width:100%;margin:6px 0 12px;padding:10px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px}.theme-pane h2{margin-top:0}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.theme-meta{color:var(--muted)}#themeList{max-height:65vh;overflow:auto}.pick{display:block;text-align:left;width:100%;margin-bottom:5px;background:transparent;border:1px solid transparent;border-radius:5px;padding:9px}.pick[aria-current=true]{background:var(--soft);border-color:var(--accent)}#members td{white-space:normal}.member-scroll{overflow:auto}#themeStatus{min-height:24px;color:var(--accent)}.editor-fields{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}.editor-fields button{margin-bottom:12px}.theme-pane .button:disabled{cursor:default}@media(max-width:720px){.theme-grid,.editor-fields{grid-template-columns:1fr}#themeList{max-height:26vh}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="./">김일청 / 500B</a><a href="./">500억봉 탐지</a><a href="themes.html" aria-current="page">테마</a></header>
+<main>
+<h1>테마</h1>
+<p id="themeStatus" role="status">테마 분류를 불러오는 중입니다.</p>
+<div class="theme-grid">
+<section class="theme-pane" aria-label="테마 목록">
+<label for="query">테마·종목 검색</label><input id="query" type="search" placeholder="테마명, 종목명 또는 종목코드">
+<label for="category">대분류</label><select id="category"></select>
+<div id="themeList"></div>
+</section>
+<section class="theme-pane" aria-label="선택 테마">
+<h2 id="themeName">테마를 선택해 주세요</h2>
+<p id="themeSummary" class="theme-meta"></p>
+<div class="controls"><button id="edit" class="button secondary" disabled>테마 수정</button><button id="save" class="button primary" hidden>원본에 저장</button><button id="cancel" class="button secondary" hidden>수정 취소</button></div>
+<div id="editor" hidden>
+<label for="name">테마명</label><input id="name" maxlength="100">
+<label for="group">대분류명</label><input id="group" maxlength="100">
+<form id="add" class="editor-fields">
+<label>종목코드<input id="code" maxlength="6" required pattern="[0-9A-Za-z]{6}"></label>
+<label>종목명<input id="stock" maxlength="100" required></label>
+<button class="button secondary">구성종목 추가·수정</button>
+</form>
+</div>
+<div class="member-scroll"><table><thead><tr><th>종목코드</th><th>종목명</th><th>500억봉</th><th id="editHeading" hidden>수정</th></tr></thead><tbody id="members"></tbody></table></div>
+</section>
+</div>
+</main>
+<dialog id="authorize">
+<h2>GitHub 원본에 저장</h2>
+<p>이 저장소에 한정된 GitHub 토큰이 필요합니다. 저장소 권한에서 Contents를 Read and write로 선택해 주세요.</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub 토큰 발급 열기</a></p>
+<form id="confirmSave">
+<label for="token">저장용 토큰</label><input id="token" type="password" autocomplete="off" required>
+<p>토큰은 이번 저장 요청에만 사용됩니다.</p>
+<div class="controls"><button class="button primary">원본에 저장</button><button id="closeDialog" class="button secondary" type="button">닫기</button></div>
+<p id="saveStatus" role="status"></p>
+</form>
+</dialog>
+<script type="module" src="themes.js"></script>
+</body>
+</html>

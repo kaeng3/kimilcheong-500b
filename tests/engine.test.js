@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {evaluate,parseCSV} from '../engine.js';
+import {evaluate} from '../engine.js';
 const valid={code:'005930',name:'경계 검증',date:'2026-12-01',open:100,high:115,low:100,close:109,previous_close:100,value:50_000_000_000};
 test('four thresholds are inclusive and checked together',()=>assert.equal(evaluate(valid).status,'match'));
 test('one won below amount threshold fails',()=>assert.equal(evaluate({...valid,value:49_999_999_999}).status,'rejected'));
@@ -10,8 +10,3 @@ test('close-open must be at least 9 percent',()=>assert.equal(evaluate({...valid
 test('missing or zero previous close is unresolved',()=>{for(const p of [null,undefined,0])assert.equal(evaluate({...valid,previous_close:p}).status,'unresolved');});
 test('invalid OHLC, negative amount, unsafe integer rejected as unresolved',()=>{for(const change of [{low:116},{open:0},{value:-1},{value:1e20}])assert.equal(evaluate({...valid,...change}).status,'unresolved');});
 test('source warning prevents definitive match',()=>assert.equal(evaluate({...valid,warning:'종가 불일치'}).status,'unresolved'));
-const header='종목코드,종목명,날짜,시가,고가,저가,종가,거래대금,전일종가';
-test('CSV BOM, quoted name and quoted comma in amount',()=>{const rows=parseCSV('\uFEFF'+header+'\r\n005930,"검증,종목",2026-12-01,100,115,100,109,"50,000,000,000",100');assert.equal(rows[0].status,'match');assert.equal(rows[0].name,'검증,종목');});
-test('CSV duplicate stock, mixed date and impossible date fail',()=>{for(const second of ['005930,B,2026-12-01,100,115,100,109,50000000000,100','000660,B,2026-11-30,100,115,100,109,50000000000,100','000660,B,2026-02-30,100,115,100,109,50000000000,100'])assert.throws(()=>parseCSV(header+'\n005930,A,2026-12-01,100,115,100,109,50000000000,100\n'+second));});
-test('CSV missing previous value stays unresolved',()=>assert.equal(parseCSV(header+'\n005930,A,2026-12-01,100,115,100,109,50000000000,')[0].status,'unresolved'));
-test('CSV empty and missing required header errors',()=>{assert.throws(()=>parseCSV(header));assert.throws(()=>parseCSV('code,name\n005930,A'));});

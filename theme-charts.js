@@ -1,3 +1,4 @@
+import { compareBars, loadBars } from './chart-similarity.js';
 import { evaluate } from './engine.js';
 
 const $ = id => document.getElementById(id);
@@ -85,127 +86,13 @@ function renderList() {
   if (!items.length) $('themeList').append(element('p', '검색 결과가 없습니다.'));
 }
 
-const barGroups = new Map();
 const currentBars = new Map();
 const grid = $('chartGrid');
 let chartRequest = 0;
-function loadBars(code) {
-  const key = code.slice(0, 2);
-  if (!["10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","90","95","00","01","02","03","04","05","06","07","08","09"].includes(key)) return Promise.resolve([]);
-  if (!barGroups.has(key)) {
-    const request = fetch('./theme-bars-ma/' + key + '.txt?v=20261201').then(async response => {
-      if (!response.ok) throw Error('일봉 자료 요청 실패');
-      const bytes = Uint8Array.from(atob(await response.text()), char => char.charCodeAt(0));
-      const text = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-      return new Response(text).json();
-    }).catch(error => {
-      barGroups.delete(key);
-      throw error;
-    });
-    barGroups.set(key, request);
-  }
-  return barGroups.get(key).then(group => group[code] || []);
-}
 const zoom = $('chartZoom');
 const zoomCanvas = $('zoomCanvas');
 let zoomBars = [];
 let zoomCode;
-let zoomName;
-const watchKey = '500b-watchlist';
-function readWatch() {
-  try {
-    const entries = JSON.parse(localStorage.getItem(watchKey) || '[]');
-    return Array.isArray(entries) ? entries.filter(item => /^[A-Z0-9]{6}$/.test(item?.code) && typeof item.name === 'string') : [];
-  } catch { return []; }
-}
-const watchToggle = $('watchToggle');
-function updateWatchButton() {
-  const saved = readWatch().some(item => item.code === zoomCode);
-  watchToggle.textContent = saved ? '관심종목에서 제거' : '관심종목에 추가';
-  watchToggle.setAttribute('aria-pressed', String(saved));
-}
-function saveWatch(entries) {
-  try {
-    localStorage.setItem(watchKey, JSON.stringify(entries));
-    return true;
-  } catch {
-    window.alert('브라우저에 관심종목을 저장할 수 없습니다.');
-    return false;
-  }
-}
-watchToggle.addEventListener('click', () => {
-  const entries = readWatch();
-  const next = entries.some(item => item.code === zoomCode)
-    ? entries.filter(item => item.code !== zoomCode)
-    : [...entries, {code: zoomCode, name: zoomName, theme: selected}];
-  if (saveWatch(next)) updateWatchButton();
-});
-const copyWatch = $('copyWatch');
-const exportWatch = $('exportWatch');
-const watchStatus = $('watchStatus');
-const watchCodes = $('watchCodes');
-
-copyWatch.addEventListener('click', async () => {
-  const codes = readWatch().map(item => item.code).join('\n');
-  if (!codes) return;
-  try {
-    await navigator.clipboard.writeText(codes);
-    watchCodes.hidden = true;
-    watchStatus.textContent = '종목코드를 한 줄에 하나씩 복사했습니다.';
-  } catch {
-    watchCodes.value = codes;
-    watchCodes.hidden = false;
-    watchCodes.select();
-    watchStatus.textContent = '선택된 종목코드를 복사해 주세요.';
-  }
-});
-
-exportWatch.addEventListener('click', () => {
-  const entries = readWatch();
-  if (!entries.length) return;
-  const csvCell = value => {
-    const safe = /^[\s]*[=+@-]/.test(value) ? "'" + value : value;
-    return '"' + safe.replaceAll('"', '""') + '"';
-  };
-  const lines = entries.map(item => [item.code, item.name].map(csvCell).join(','));
-  const csv = '\uFEFF' + ['종목코드,종목명', ...lines].join('\r\n') + '\r\n';
-  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = '500B-관심종목.csv';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  watchStatus.textContent = entries.length + '종목을 CSV로 내보냈습니다.';
-});
-
-function renderWatch() {
-  copyWatch.disabled = exportWatch.disabled = readWatch().length === 0;
-  watchStatus.textContent = '';
-  watchCodes.hidden = true;
-  watchCodes.value = '';
-  const list = $('watchList');
-  list.replaceChildren();
-  for (const item of readWatch()) {
-    const row = document.createElement('div');
-    const link = element('a', item.name + ' · ' + item.code);
-    link.href = './theme-charts.html?' + new URLSearchParams({theme: item.theme || '', stock: item.code});
-    const remove = element('button', '제거');
-    remove.type = 'button';
-    remove.className = 'button secondary';
-    remove.setAttribute('aria-label', item.name + ' 관심종목 제거');
-    remove.addEventListener('click', () => {
-      if (saveWatch(readWatch().filter(entry => entry.code !== item.code))) renderWatch();
-    });
-    row.append(link, remove);
-    list.append(row);
-  }
-  if (!list.children.length) list.append(element('p', '확대 차트에서 관심종목에 추가할 수 있습니다.'));
-}
-$('watchOpen').addEventListener('click', () => {
-  renderWatch();
-  $('watchDialog').showModal();
-});
-
 function redrawZoom() {
   if (!zoom.open) return;
   const [date, , , , close] = zoomBars.at(-1);
@@ -353,33 +240,6 @@ const similarityStatus = $('similarityStatus');
 let rankedTheme;
 let chartRecords = [];
 
-function compareBars(reference, candidate) {
-  const window = reference.slice(-20);
-  if (window.length !== 20) return null;
-  const byDay = new Map(candidate.map(bar => [bar[0], bar]));
-  const aligned = window.map(bar => byDay.get(bar[0]));
-  const valid = bar => bar && Number.isFinite(bar[4]) && bar[4] > 0 &&
-    Number.isFinite(bar[5]) && bar[5] >= 0;
-  if (!window.every(valid) || !aligned.every(valid)) return null;
-
-  function score(a, b) {
-    const dot = a.reduce((sum, value, i) => sum + value * b[i], 0);
-    const lengthA = Math.hypot(...a);
-    const lengthB = Math.hypot(...b);
-    if (lengthA < 1e-10 || lengthB < 1e-10) return lengthA < 1e-10 && lengthB < 1e-10 ? 100 : 0;
-    return Math.max(0, Math.min(100, 100 * dot / (lengthA * lengthB)));
-  }
-  const prices = rows => rows.map(bar => bar[4] / rows[0][4] - 1);
-  const volumes = rows => {
-    const logs = rows.map(bar => Math.log1p(bar[5]));
-    const mean = logs.reduce((sum, value) => sum + value, 0) / logs.length;
-    return logs.map(value => value - mean);
-  };
-  const price = score(prices(window), prices(aligned));
-  const volume = score(volumes(window), volumes(aligned));
-  return {price, volume, total: price * 0.7 + volume * 0.3};
-}
-
 function rankCharts() {
   const reference = chartRecords.find(record => record.code === referenceStock.value);
   const similar = chartOrder.value === 'similarity';
@@ -465,8 +325,6 @@ async function showCharts(theme) {
       button.addEventListener('click', () => {
         zoomBars = bars;
         zoomCode = code;
-        zoomName = name;
-        updateWatchButton();
         $('zoomTitle').textContent = name + ' (' + code + ')';
         $('zoomDay').replaceChildren(...bars.map((bar, index) => new Option(bar[0], index)));
         $('zoomDay').value = bars.length - 1;
@@ -518,7 +376,6 @@ try {
   selected = source.themes.find(theme => theme.id === chartParams.get('theme'))?.id || source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
   categories();
   render();
-  if (chartParams.get('watch') === '1') $('watchOpen').click();
   $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 원본에 연결되면 수정할 수 있습니다.';
 } catch (error) {
   $('themeStatus').textContent = error.message;

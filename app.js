@@ -1,4 +1,5 @@
-import {evaluate, parseCSV} from './engine.js';
+import { compareBars, loadBars } from './chart-similarity.js';
+import {evaluate} from './engine.js';
 const $ = id => document.getElementById(id);
 const fmt = n => Number.isFinite(n) ? n.toLocaleString('ko-KR') : '—';
 const amount = n => Number.isFinite(n) ? (n/1e8).toLocaleString('ko-KR',{maximumFractionDigits:1}) : '—';
@@ -11,28 +12,24 @@ const statusNames = {match:'500억봉',rejected:'조건 미충족',unresolved:'�
 const letters = ['B','A','C','D'];
 const notice = (text,error=false) => { $('notice').hidden = !text; $('notice').textContent=text; $('notice').classList.toggle('error',error); };
 
-function setData(next, imported=false) {
+function setData(next) {
   if (!Array.isArray(next.rows) || !/^\d{4}-\d{2}-\d{2}$/.test(next.date)) throw Error('결과 데이터 형식이 올바르지 않습니다.');
   data = {...next, rows:next.rows.map(evaluate)};
-  data.imported = imported;
   selected = null;
   const matches=data.rows.filter(r=>r.status==='match').length;
   $('matchCount').textContent=fmt(matches); $('candidateCount').textContent=fmt(data.candidates);
   $('universeCount').textContent=fmt(data.universe); $('dataDate').textContent=data.date.replaceAll('-','.');
   const when = new Date(data.as_of);
-  $('updateTime').textContent = Number.isFinite(+when) ? `${new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}).format(when)} KST ${imported?'직접 판정':'저장된 결과'}` : '수집 시각 미확인';
-  $('sessionBadge').textContent=imported?'CSV 직접 판정':data.provisional?'장중 · 잠정 결과':'공개 시세 · 마감 후';
+  $('updateTime').textContent = Number.isFinite(+when) ? `${new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}).format(when)} KST 저장된 결과` : '수집 시각 미확인';
+  $('sessionBadge').textContent=data.provisional?'장중 · 잠정 결과':'공개 시세 · 마감 후';
   $('tabMatch').textContent=matches; $('tabAll').textContent=data.rows.length;
   $('tabUnresolved').textContent=data.rows.filter(r=>r.status==='unresolved').length;
-  $('sourceText').textContent=imported?'사용자가 선택한 CSV · 브라우저에서 계산':`${data.source} / ${data.basis}`;
+  $('sourceText').textContent=`${data.source} / ${data.basis}`;
   const messages=[];
-  if (imported) messages.push('CSV 파일의 가격·거래대금으로 직접 계산한 결과입니다. 제공처·거래 세션은 검증하지 않았습니다.');
-  else {
-    if (data.provisional) messages.push('장중에는 가격과 거래대금이 변하므로 판정이 달라질 수 있습니다.');
-    if (!data.complete) messages.push(`일부 자료가 미확인입니다. 전체 결과로 단정하지 마세요.${data.stale?` 기준일 시세 미수신 ${fmt(data.stale)}종목.`:''}`);
-    if (Date.now()- +when>36*3600*1000) messages.push(`마지막 저장 결과(${data.date})입니다. 최신 거래일 여부를 확인해 주세요.`);
-    if (data.errors?.length) messages.push(data.errors.slice(0,2).join(' · '));
-  }
+  if (data.provisional) messages.push('장중에는 가격과 거래대금이 변하므로 판정이 달라질 수 있습니다.');
+  if (!data.complete) messages.push(`일부 자료가 미확인입니다. 전체 결과로 단정하지 마세요.${data.stale?` 기준일 시세 미수신 ${fmt(data.stale)}종목.`:''}`);
+  if (Date.now()- +when>36*3600*1000) messages.push(`마지막 저장 결과(${data.date})입니다. 최신 거래일 여부를 확인해 주세요.`);
+  if (data.errors?.length) messages.push(data.errors.slice(0,2).join(' · '));
   notice(messages.join(' '));
   $('loading').hidden=true;
   render();
@@ -56,18 +53,17 @@ function render() {
 function detail() {
   const r=data?.rows.find(r=>r.code===selected);
   $('detail').hidden=!r; $('detailPlaceholder').hidden=!!r;
-  if (!r) return;
+  if (!r) { similarityRequest++; return; }
   $('detailName').textContent=r.name; $('detailMeta').textContent=`${r.code} · ${marketName(r.market)} · ${r.date}`;
   $('detailStatus').textContent=statusNames[r.status]; $('detailStatus').className=`status ${r.status}`;
   $('detailPrice').textContent=`${fmt(r.close)}원`;
   const change=percent(r.close,r.previous_close);
   $('detailChange').textContent=`${pct(change)} 전일 대비`; $('detailChange').className=change>=0?'up':'down';
   $('ohlc').innerHTML=[['시가',r.open],['고가',r.high],['저가',r.low],['전일 종가',r.previous_close]].map(([k,v])=>`<div><span>${k}</span><b>${fmt(v)}</b></div>`).join('');
-  const checks=[['당일 거래대금',amount(r.value)+'억원','500억원 이상','실제 거래대금 ÷ 1억'],['저가 대비 고가',pct(percent(r.high,r.low)),'+15% 이상',`고가 ${fmt(r.high)} ÷ 저가 ${fmt(r.low)}`],['전일 종가 대비 고가',pct(percent(r.high,r.previous_close)),'+15% 이상',`고가 ${fmt(r.high)} ÷ 전일 종가 ${fmt(r.previous_close)}`],['시가 대비 종가',pct(percent(r.close,r.open)),'+9% 이상',`종가 ${fmt(r.close)} ÷ 시가 ${fmt(r.open)}`]];
-  $('checks').innerHTML=checks.map(([label,value,threshold,formula],i)=>`<div class="check"><div><div class="check-title"><span>${letters[i]}</span>${label}</div><div class="check-formula">${formula}</div></div><div class="check-value ${r.gates?(r.gates[i]?'pass':'fail'):''}"><strong>${value}</strong><small>${threshold} · ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}</small></div></div>`).join('');
   $('detailWarning').hidden=!r.warning; $('detailWarning').textContent=r.warning||'';
   $('stockLink').href=`https://m.stock.naver.com/domestic/stock/${encodeURIComponent(r.code)}/total`;
   chart(r);
+  void renderSimilar(r);
 }
 function chart(r) {
   const bars=(r.bars||[]).filter(b=>Array.isArray(b)&&b.length>=6&&b.slice(1,6).every(Number.isFinite)&&b[1]>0&&b[3]>0&&b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])).slice(-60);
@@ -89,25 +85,13 @@ async function refresh() {
     if (!response.ok) throw Error('저장된 결과를 가져오지 못했습니다.');
     const next=await response.json();setData(next);
     try { const status=await fetch(`./update-status.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}
-  } catch(e) { $('loading').hidden=true;notice(`${e.message} 잠시 후 다시 시도해 주세요.`,true);if(!data){$('empty').hidden=false;$('emptyText').textContent='데이터를 불러오지 못했습니다. 새로고침하거나 CSV로 직접 판정해 주세요.';} }
+  } catch(e) { $('loading').hidden=true;notice(`${e.message} 잠시 후 다시 시도해 주세요.`,true);if(!data){$('empty').hidden=false;$('emptyText').textContent='데이터를 불러오지 못했습니다. 다시 새로고침해 주세요.';} }
   finally { $('refresh').disabled=false; }
 }
-function download(filename,text) { const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); }
-function csvCell(value) { let s=String(value??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'; }
 let themeData;
-let themeRequest = 0;
-async function openStockThemes(code) {
-  const request = ++themeRequest;
-  const dialog = $('stockThemes');
-  const status = $('stockThemesStatus');
-  const list = $('stockThemesList');
-  const stock = data?.rows.find(row => row.code === code);
-  $('stockThemesTitle').textContent = (stock?.name || code) + ' 테마';
-  list.replaceChildren();
-  status.textContent = '소속 테마를 불러오는 중입니다.';
-  dialog.showModal();
-  try {
-    themeData ??= fetch('https://api.github.com/repos/kaeng3/kimilcheong-500b/contents/themes.json', {
+let similarityRequest = 0;
+function loadThemes() {
+  themeData ??= fetch('https://api.github.com/repos/kaeng3/kimilcheong-500b/contents/themes.json', {
       headers: {Accept: 'application/vnd.github.raw+json'}
     }).then(response => {
       if (!response.ok) throw Error('원본 조회 실패');
@@ -120,7 +104,78 @@ async function openStockThemes(code) {
       themeData = undefined;
       throw error;
     });
-    const {themes} = await themeData;
+  return themeData;
+}
+
+async function renderSimilar(stock) {
+  const request = ++similarityRequest;
+  const list = $('similarList');
+  const status = $('similarStatus');
+  list.replaceChildren();
+  status.textContent = '같은 테마의 일봉을 비교하는 중입니다.';
+  try {
+    const { themes } = await loadThemes();
+    const candidates = new Map();
+    for (const theme of themes.filter(theme => theme.members.some(([code]) => code === stock.code))) {
+      for (const [code, name] of theme.members) {
+        if (code !== stock.code && !candidates.has(code)) candidates.set(code, {code, name, theme});
+      }
+    }
+    const rows = async code => {
+      const history = await loadBars(code).catch(() => []);
+      const live = data.rows.find(row => row.code === code)?.bars || [];
+      const byDate = new Map([...history, ...live].filter(bar => bar[0] <= stock.date).map(bar => [bar[0], bar]));
+      return [...byDate.values()].sort((a,b) => a[0].localeCompare(b[0]));
+    };
+    const reference = await rows(stock.code);
+    const dates = new Set(reference.slice(-20).map(bar => bar[0]));
+    const scored = await Promise.all([...candidates.values()].map(async entry => {
+      const bars = await rows(entry.code);
+      return {...entry, bars, score: compareBars(reference, bars)};
+    }));
+    if (request !== similarityRequest || selected !== stock.code) return;
+    const top = scored.filter(entry => entry.score)
+      .sort((a,b) => b.score.total - a.score.total || a.code.localeCompare(b.code)).slice(0, 3);
+    status.textContent = top.length ? '최근 20거래일 · 가격 70% · 거래량 30%' :
+      candidates.size ? '비교 가능한 일봉이 부족합니다.' : '같은 테마에 비교할 종목이 없습니다.';
+    for (const entry of top) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = './theme-charts.html?' + new URLSearchParams({theme:entry.theme.id, stock:entry.code});
+      link.textContent = entry.name + ' · ' + entry.score.total.toFixed(1) + '점';
+      const label = document.createElement('small');
+      label.textContent = entry.theme.name + ' · ' + entry.code;
+      const bars = entry.bars.filter(bar => dates.has(bar[0]));
+      const prices = bars.map(bar => bar[4]);
+      const min = Math.min(...prices);
+      const range = Math.max(...prices) - min || 1;
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 160 36');
+      svg.setAttribute('aria-hidden', 'true');
+      const line = document.createElementNS(svg.namespaceURI, 'polyline');
+      line.setAttribute('points', prices.map((price, i) => (i * 160 / 19) + ',' + (32 - 28 * (price - min) / range)).join(' '));
+      svg.append(line);
+      link.append(label, svg);
+      item.append(link);
+      list.append(item);
+    }
+  } catch {
+    if (request === similarityRequest) status.textContent = '유사 차트 자료를 불러오지 못했습니다.';
+  }
+}
+let themeRequest = 0;
+async function openStockThemes(code) {
+  const request = ++themeRequest;
+  const dialog = $('stockThemes');
+  const status = $('stockThemesStatus');
+  const list = $('stockThemesList');
+  const stock = data?.rows.find(row => row.code === code);
+  $('stockThemesTitle').textContent = (stock?.name || code) + ' 테마';
+  list.replaceChildren();
+  status.textContent = '소속 테마를 불러오는 중입니다.';
+  dialog.showModal();
+  try {
+    const {themes} = await loadThemes();
     if (request !== themeRequest || !dialog.open) return;
     const memberships = themes.filter(theme => theme.members.some(([memberCode]) => memberCode === code));
     status.textContent = memberships.length ? '테마를 선택하면 구성종목 차트를 볼 수 있습니다.' : '등록된 테마가 없습니다.';
@@ -140,13 +195,6 @@ for(const id of ['search','market','sort']) $(id).addEventListener(id==='search'
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-selected',String(t===b));});render();}));
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-code]');if(e.target.closest('[data-stock-themes]') && tr){openStockThemes(tr.dataset.code);return;}if(tr){selected=tr.dataset.code;render();}});
 $('rows').addEventListener('keydown',e=>{if(e.target.matches('tr[data-code]') && (e.key==='Enter'||e.key===' ')){const tr=e.target.closest('tr[data-code]');if(tr){e.preventDefault();selected=tr.dataset.code;render();}}});
-$('export').addEventListener('click',()=>{if(!data)return;const header=['종목코드','종목명','날짜','시가','고가','저가','종가','거래대금','전일종가','시장','판정'];download(`500억봉_${data.date}.csv`,[header,...visible.map(r=>[r.code,r.name,r.date,r.open,r.high,r.low,r.close,r.value,r.previous_close,r.market,statusNames[r.status]])].map(r=>r.map(csvCell).join(',')).join('\r\n'));});
-$('importBtn').addEventListener('click',()=>{$('importError').hidden=true;$('csvFile').value='';$('importDialog').showModal();});
-$('templateBtn').addEventListener('click',()=>download('500억봉_입력양식.csv','종목코드,종목명,날짜,시가,고가,저가,종가,거래대금,전일종가,시장\r\n'));
-$('csvFile').addEventListener('change',async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{if(file.size>10*1024*1024)throw Error('10MB 이하의 CSV 파일을 선택해 주세요.');const bytes=await file.arrayBuffer();let text=new TextDecoder('utf-8').decode(bytes);if(text.includes('\uFFFD'))text=new TextDecoder('euc-kr').decode(bytes);const rows=parseCSV(text);setData({schema:1,date:rows[0].date,as_of:new Date().toISOString(),rows,universe:rows.length,candidates:rows.length,complete:false,source:'CSV',errors:[]},true);$('importDialog').close();}catch(err){$('importError').textContent=err.message;$('importError').hidden=false;}
-});
 try{if(localStorage.getItem('500b-theme')==='light')document.body.classList.add('light');}catch{}
 $('theme').addEventListener('click',()=>{document.body.classList.toggle('light');try{localStorage.setItem('500b-theme',document.body.classList.contains('light')?'light':'dark');}catch{}});
 refresh();

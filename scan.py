@@ -6,6 +6,7 @@ scanner/five_hundred_bar.py. Data/session verification remains independent.
 import argparse
 import concurrent.futures
 import datetime as dt
+from decimal import Decimal
 import json
 import math
 import pathlib
@@ -21,9 +22,11 @@ def integer(value, positive=False):
     if isinstance(value, bool) or value is None:
         raise ValueError('숫자 누락')
     text = str(value).replace(',', '').strip()
-    if not re.fullmatch(r'\d+', text):
+    if not re.fullmatch(r'\d+(?:\.0+)?', text):
         raise ValueError('0 이상의 정수 필요')
-    value = int(text)
+    value = int(Decimal(text))
+    if value > 9_007_199_254_740_991:
+        raise ValueError('정확하게 표시할 수 있는 정수 범위 초과')
     if positive and value <= 0:
         raise ValueError('가격은 0보다 커야 합니다')
     return value
@@ -58,7 +61,7 @@ def get_json(url, referer=None):
     for attempt in range(2):
         try:
             with urllib.request.urlopen(request, timeout=20) as response:
-                return json.loads(response.read())
+                return json.loads(response.read(), parse_float=Decimal)
         except Exception:
             if attempt:
                 raise
@@ -189,7 +192,8 @@ def collect(now=None):
     rows.sort(key=lambda r: -(r.get('value') or 0))
     checked = sum(r['status'] != 'unresolved' for r in rows)
     if candidates and checked == 0:
-        raise RuntimeError('후보 일봉을 검증하지 못했습니다. 기존 결과를 유지합니다.')
+        reasons = sorted(set(r.get('warning', '자료 미확인') for r in rows))[:3]
+        raise RuntimeError('후보 일봉을 검증하지 못했습니다. 기존 결과를 유지합니다. ' + ' · '.join(reasons))
     provisional = target == now.date().isoformat() and now.time() < dt.time(15, 40)
     return dict(schema=1, date=target, as_of=now.isoformat(), source='다음 금융 · 네이버 금융 공개 시세',
                 basis='KRX 정규장 일봉 OHLC·실제 거래대금', provisional=provisional,

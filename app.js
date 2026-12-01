@@ -71,6 +71,7 @@ function detail() {
 }
 function chart(r) {
   const bars=(r.bars||[]).filter(b=>Array.isArray(b)&&b.length>=6&&b.slice(1,6).every(Number.isFinite)&&b[1]>0&&b[3]>0&&b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])).slice(-60);
+  document.querySelector('.chart-heading > span').textContent=`일봉 · 최근 ${bars.length}거래일`;
   if (!bars.length) { $('chart').innerHTML='<div class="no-chart">이 결과에는 차트 이력이 없습니다.</div>';return; }
   const w=350,h=190,pad=7,right=52,bottom=25,priceHeight=125;
   let lo=Math.min(...bars.map(b=>b[3])), hi=Math.max(...bars.map(b=>b[2]));const range=(hi-lo)||hi*.1;lo-=range*.08;hi+=range*.08;

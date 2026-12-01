@@ -3,7 +3,7 @@ from unittest.mock import patch
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from scan import evaluate, normalize_days, collect
+from scan import evaluate, normalize_days, collect, integer
 
 class ScannerTests(unittest.TestCase):
     def setUp(self):
@@ -17,6 +17,12 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(evaluate(dict(self.row, previous_close=None))['status'], 'unresolved')
     def test_invalid_ohlc(self):
         self.assertEqual(evaluate(dict(self.row, high=99))['status'], 'unresolved')
+    def test_integral_json_decimals_and_precision(self):
+        self.assertEqual(integer('14440.0'), 14440)
+        self.assertEqual(integer(14440.0), 14440)
+        for invalid in ('1.5', -1, '9007199254740992'):
+            with self.assertRaises(ValueError):
+                integer(invalid)
     def test_unverified_source_not_confirmed(self):
         self.assertEqual(evaluate(dict(self.row, warning='시세 불일치'))['status'], 'unresolved')
     def test_mismatched_symbol_rejected(self):

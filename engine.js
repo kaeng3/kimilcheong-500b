@@ -8,13 +8,19 @@ export function integer(value, positive = false) {
   return number;
 }
 export function evaluate(row) {
+  return evaluateWithTurnover(row, THRESHOLD, Infinity);
+}
+export function evaluate150(row) {
+  return evaluateWithTurnover(row, 15_000_000_000, THRESHOLD);
+}
+function evaluateWithTurnover(row, minimum, maximum) {
   const result = {...row};
   try {
     for (const key of ['open','high','low','close','previous_close']) result[key] = integer(row[key], true);
     result.value = integer(row.value);
     const {open:o,high:h,low:l,close:c,previous_close:p,value:v} = result;
     if (!(l <= Math.min(o,c) && Math.max(o,c) <= h)) throw Error('OHLC 가격 범위 오류');
-    result.gates = [v >= THRESHOLD, h*100 >= l*115, h*100 >= p*115, c*100 >= o*109];
+    result.gates = [v >= minimum && v < maximum, h*100 >= l*115, h*100 >= p*115, c*100 >= o*109];
     result.status = result.gates.every(Boolean) ? 'match' : 'rejected';
   } catch {
     result.status = 'unresolved'; result.gates = null;

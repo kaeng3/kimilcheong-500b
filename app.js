@@ -1,5 +1,5 @@
 import { compareBars, loadBars } from './chart-similarity.js';
-import {evaluate} from './engine.js';
+import {evaluate, evaluate150} from './engine.js?v=2.6';
 const $ = id => document.getElementById(id);
 const fmt = n => Number.isFinite(n) ? n.toLocaleString('ko-KR') : '—';
 const amount = n => Number.isFinite(n) ? (n/1e8).toLocaleString('ko-KR',{maximumFractionDigits:1}) : '—';
@@ -37,21 +37,21 @@ function setData(next) {
 }
 function render() {
   if (!data) return;
-  const amountOnly = tab === '150b';
-  const pool = amountOnly ? data150?.rows || [] : data.rows;
-  $('conditions500').hidden = amountOnly;
-  $('conditions150').hidden = !amountOnly;
-  $('nav500').setAttribute('aria-current', amountOnly ? 'false' : 'page');
-  $('nav150').setAttribute('aria-current', amountOnly ? 'page' : 'false');
-  $('scannerEyebrow').textContent = amountOnly ? '당일 정규장 거래대금' : '거래대금과 가격, 네 가지 조건';
-  $('scannerTitle').textContent = amountOnly ? '150B' : '500억봉';
-  $('scannerIntro').textContent = amountOnly ? '거래대금 150억 원 이상 500억 원 미만 종목을 확인하세요.' : '강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.';
-  $('matchLabel').textContent = amountOnly ? '150B 탐지' : '500억봉 탐지';
-  $('matchBasis').textContent = amountOnly ? '거래대금 조건 충족' : '네 가지 조건을 모두 충족';
-  $('candidateMetric').hidden = amountOnly;
-  $('scannerMetrics').classList.toggle('metrics-150', amountOnly);
-  $('matchCount').textContent = amountOnly ? fmt(data150?.rows.length) : $('tabMatch').textContent;
-  const timestamp = amountOnly ? data150 : data;
+  const mode150 = tab === '150b';
+  const pool = mode150 ? data150?.rows || [] : data.rows;
+  $('conditions500').setAttribute('aria-label', mode150 ? '150B 조건식' : '500억봉 조건식');
+  $('turnoverCondition').textContent = mode150 ? '150억 원 이상 · 500억 원 미만' : '500억원 이상';
+  $('nav500').setAttribute('aria-current', mode150 ? 'false' : 'page');
+  $('nav150').setAttribute('aria-current', mode150 ? 'page' : 'false');
+  $('scannerEyebrow').textContent = '거래대금과 가격, 네 가지 조건';
+  $('scannerTitle').textContent = mode150 ? '150B' : '500억봉';
+  $('scannerIntro').textContent = mode150 ? '거래대금과 가격 네 가지 조건을 충족한 종목을 확인하세요.' : '강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.';
+  $('matchLabel').textContent = mode150 ? '150B 탐지' : '500억봉 탐지';
+  $('matchBasis').textContent = '네 가지 조건을 모두 충족';
+  $('candidateMetric').hidden = mode150;
+  $('scannerMetrics').classList.toggle('metrics-150', mode150);
+  $('matchCount').textContent = mode150 ? fmt(data150?.rows.length) : $('tabMatch').textContent;
+  const timestamp = mode150 ? data150 : data;
   $('dataDate').textContent = timestamp?.date.replaceAll('-', '.') || '—';
   const time = new Date(timestamp?.as_of);
   $('updateTime').textContent = Number.isFinite(+time) ? new Intl.DateTimeFormat('ko-KR', {
@@ -63,17 +63,17 @@ function render() {
     button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   });
   const query=$('search').value.trim().toLowerCase(), market=$('market').value;
-  visible=pool.filter(r=>(amountOnly||tab==='all'||r.status===tab)&&(market==='all'||r.market===market)&&(!query||r.name.toLowerCase().includes(query)||r.code.toLowerCase().includes(query)));
+  visible=pool.filter(r=>(mode150||tab==='all'||r.status===tab)&&(market==='all'||r.market===market)&&(!query||r.name.toLowerCase().includes(query)||r.code.toLowerCase().includes(query)));
   const sort=$('sort').value;
   visible.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'ko'):sort==='rise'?(percent(b.close,b.open)||0)-(percent(a.close,a.open)||0):(b.value||0)-(a.value||0));
   if (!visible.some(r=>r.code===selected)) selected=visible[0]?.code || null;
   $('rows').innerHTML=visible.map(r=>{
     const rise=percent(r.close,r.open);
-    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${amountOnly ? '—' : letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">테마</button></td></tr>`;
+    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">테마</button></td></tr>`;
   }).join('');
   $('empty').hidden=visible.length>0;
   $('emptyText').textContent=tab==='match'&&!data.rows.some(r=>r.status==='match')?'기준일의 확인된 후보 중 네 조건을 모두 충족한 종목이 없습니다.':'검색어 또는 시장 필터를 확인해 주세요.';
-  if (amountOnly) {
+  if (mode150) {
     $('emptyText').textContent = !data150 ? '150B 자료를 확인하는 중이거나 아직 수집되지 않았습니다.' :
       '조건에 맞는 종목이 없거나 검색 결과가 없습니다.';
     $('rowCount').textContent = data150 ? data150.date + ' · 거래대금 150억 이상 ~ 500억 미만 · ' +
@@ -133,8 +133,8 @@ async function refresh() {
       const amountResponse = await fetch('./150b.json', {cache:'no-cache'});
       if (!amountResponse.ok) throw Error();
       const result = await amountResponse.json();
-      data150 = {...result, rows:result.rows.filter(row => Number.isSafeInteger(row.value) &&
-        row.value >= 15_000_000_000 && row.value < 50_000_000_000).map(row => ({...row, status:'amount150'}))};
+      data150 = {...result, rows:result.rows.map(evaluate150).filter(row => row.status === 'match')
+        .map(row => ({...row, status:'amount150'}))};
     } catch { data150 = undefined; }
     render();
     try { const status=await fetch(`./update-status.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}

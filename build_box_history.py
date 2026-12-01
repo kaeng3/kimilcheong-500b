@@ -8,6 +8,7 @@ import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+from scan import integer
 
 LIMIT = 120
 PERIODS = (5, 20, 60, 120)
@@ -16,10 +17,10 @@ KST = timezone(timedelta(hours=9))
 
 def parse_history(xml, cutoff):
     rows = {}
-    for item in ElementTree.fromstring(xml).iter('item'):
+    for item in ElementTree.fromstring(xml.decode('euc-kr')).iter('item'):
         day, *prices = item.attrib['data'].split('|')
         day = date(int(day[:4]), int(day[4:6]), int(day[6:])).isoformat()
-        opening, high, low, close, volume = map(int, prices)
+        opening, high, low, close, volume = map(integer, prices)
         if day <= cutoff and 0 < low <= min(opening, close) <= max(opening, close) <= high and volume >= 0:
             rows[day] = [day, opening, high, low, close, volume]
     return [rows[day] for day in sorted(rows)]
@@ -72,7 +73,9 @@ def refresh(code, output, cutoff, source):
         temporary.write_text(json.dumps(payload, separators=(',', ':')), encoding='utf-8')
         temporary.replace(path)
         return True
-    except (OSError, ValueError, KeyError, ElementTree.ParseError):
+    except (OSError, ValueError, KeyError, ElementTree.ParseError) as error:
+        if code == '085620':
+            print(f'{code} refresh failed: {error}')
         return False
 
 

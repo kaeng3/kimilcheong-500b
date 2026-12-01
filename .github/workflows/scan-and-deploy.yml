@@ -55,17 +55,20 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: box-history
-          key: box-history-v2-${{ github.run_id }}
-          restore-keys: box-history-v2-
+          key: box-history-v3-${{ github.run_id }}
+          restore-keys: box-history-v3-
       - name: Refresh rolling box history
         if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
-        run: python build_box_history.py
+        run: |
+          mkdir -p box-history
+          cp -n box-history-seed/*.json box-history/
+          python build_box_history.py
       - name: Preserve rolling box history
         if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
         uses: actions/cache/save@v4
         with:
           path: box-history
-          key: box-history-v2-${{ github.run_id }}
+          key: box-history-v3-${{ github.run_id }}
       - name: Prepare public files
         run: |
           mkdir -p _site

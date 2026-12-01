@@ -113,7 +113,7 @@ function render() {
   const [date, , , , close] = bars.at(-1);
   $('boxTitle').textContent = name + ' · ' + code;
   $('chartBasis').textContent = date + ' 기준 · 최근 ' + bars.length + '거래일 · ' +
-    (selection.rolling ? '네이버 일봉' : '기존 공개 일봉');
+    (selection.source);
   $('boxPrice').textContent = fmt(close) + '원';
   $('anchorInfo').textContent = anchor
     ? '기준 고점 ' + fmt(anchor[0]) + '원 · ' + (anchor[1] || '수동 입력') +
@@ -153,7 +153,7 @@ async function lookup(code, name) {
     if (!bars.length) throw Error('저장된 일봉이 없습니다.');
     const anchor = rolling ? rolling.anchor : saved[code];
     const automatic = anchor && anchor[2] <= bars.at(-1)[0] ? anchor : null;
-    selection = { code, name, bars, automatic, anchor: automatic, rolling: Boolean(rolling) };
+    selection = { code, name, bars, automatic, anchor: automatic, source: rolling?.source || (rolling ? '네이버 일봉' : '기존 공개 일봉') };
     $('manualAnchor').value = '';
     $('boxStatus').textContent = '';
     render();

@@ -68,14 +68,14 @@ function detail() {
 function chart(r) {
   const bars = chartBars(r.bars);
   document.querySelector('.chart-heading > span').textContent=`일봉 · 최근 ${bars.length}거래일`;
-  $('chart').innerHTML = candleChart(r.name, bars);
+  $('chart').innerHTML = candleChart(r.name, bars, true);
 }
 function chartBars(rows) {
   return (rows||[]).filter(b=>Array.isArray(b)&&b.length>=6&&b.slice(1,6).every(Number.isFinite)&&b[1]>0&&b[3]>0&&b[2]>=Math.max(b[1],b[4])&&b[3]<=Math.min(b[1],b[4])).slice(-60);
 }
-function candleChart(name, bars) {
+function candleChart(name, bars, wide = false) {
   if (!bars.length) return '<div class="no-chart">이 결과에는 차트 이력이 없습니다.</div>';
-  const w=350,h=190,pad=7,right=52,bottom=25,priceHeight=125;
+  const w=wide?620:350, h=wide?265:190, pad=7, right=52, bottom=25, priceHeight=h-65;
   let lo=Math.min(...bars.map(b=>b[3])), hi=Math.max(...bars.map(b=>b[2]));const range=(hi-lo)||hi*.1;lo-=range*.08;hi+=range*.08;
   const y=v=>pad+(hi-v)/(hi-lo)*(priceHeight-pad),step=(w-right-pad)/bars.length,candle=Math.max(1,step*.6),maxV=Math.max(...bars.map(b=>b[5]),1);
   let svg=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(name)} 최근 일봉 차트"><title>${esc(name)} ${bars[0][0]}부터 ${bars.at(-1)[0]}까지</title>`;

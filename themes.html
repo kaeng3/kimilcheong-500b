@@ -13,8 +13,8 @@
 </head>
 <body class="with-sidebar">
 <header class="topbar"><a class="brand" href="./">김일청 / 500B</a><div class="top-actions"><button id="theme" class="button secondary" type="button">화이트 모드</button></div></header>
-<nav class="side-nav" aria-label="메인 메뉴"><a href="./">500억봉 탐지</a><a href="themes.html" aria-current="page">테마</a></nav><main>
-<h1>테마</h1>
+<nav class="side-nav" aria-label="메인 메뉴"><a href="./">500억봉 탐지</a><a href="themes.html" aria-current="page">테마 데이터</a><a href="theme-charts.html">테마 차트</a></nav><main>
+<h1>테마 데이터</h1>
 <p id="themeStatus" role="status">테마 분류를 불러오는 중입니다.</p>
 <div class="theme-grid">
 <section class="theme-pane" aria-label="테마 목록">
@@ -34,7 +34,7 @@
 <div id="stockResults" aria-live="polite"></div>
 </form>
 </div>
-<label class="view-switch"><input id="chartView" type="checkbox" checked> 전체 종목 차트</label><div id="chartGrid" class="chart-grid" aria-label="테마 전체 종목 차트"></div><div id="memberTable" class="member-scroll"><table><thead><tr><th>종목코드</th><th>종목명</th><th>500억봉</th><th id="editHeading" hidden>수정</th></tr></thead><tbody id="members"></tbody></table></div>
+<div id="memberTable" class="member-scroll"><table><thead><tr><th>종목코드</th><th>종목명</th><th>500억봉</th><th id="editHeading" hidden>수정</th></tr></thead><tbody id="members"></tbody></table></div>
 </section>
 </div>
 </main>
@@ -49,6 +49,6 @@
 <p id="saveStatus" role="status"></p>
 </form>
 </dialog>
-<script type="module" src="themes.js?v=1.2"></script>
+<script type="module" src="themes.js?v=1.3"></script>
 </body>
 </html>

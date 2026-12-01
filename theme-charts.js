@@ -1,0 +1,236 @@
+import { evaluate } from './engine.js';
+
+const $ = id => document.getElementById(id);
+const endpoint = 'https://api.github.com/repos/kaeng3/kimilcheong-500b/contents/themes.json';
+const accept = { Accept: 'application/vnd.github+json' };
+let source;
+let sha;
+let selected;
+let draft;
+let matches = new Set();
+let scanDate = '';
+let saving = false;
+const themeButton = $('theme');
+function applyTheme(light) {
+  document.body.classList.toggle('light', light);
+  themeButton.textContent = light ? '다크 모드' : '화이트 모드';
+}
+try { applyTheme(localStorage.getItem('500b-theme') === 'light'); } catch {}
+themeButton.addEventListener('click', () => {
+  const light = !document.body.classList.contains('light');
+  applyTheme(light);
+  try { localStorage.setItem('500b-theme', light ? 'light' : 'dark'); } catch {}
+});
+window.addEventListener('storage', event => {
+  if (event.key === '500b-theme') applyTheme(event.newValue === 'light');
+});
+
+function element(tag, label) {
+  const item = document.createElement(tag);
+  item.textContent = label;
+  return item;
+}
+
+function decode(content) {
+  return new TextDecoder().decode(Uint8Array.from(atob(content), c => c.charCodeAt(0)));
+}
+
+function encode(content) {
+  const bytes = new TextEncoder().encode(content);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 8192) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  }
+  return btoa(binary);
+}
+
+async function readSource() {
+  const response = await fetch(endpoint, { headers: accept, cache: 'no-store' });
+  if (!response.ok) throw Error('GitHub의 최신 테마 데이터를 읽지 못했습니다.');
+  const file = await response.json();
+  source = JSON.parse(decode(file.content));
+  sha = file.sha;
+}
+
+function categories() {
+  const select = $('category');
+  const previous = select.value;
+  const groups = [...new Set(source.themes.map(theme => theme.group))].sort((a, b) => a.localeCompare(b, 'ko'));
+  select.replaceChildren(new Option('전체 대분류', ''), ...groups.map(group => new Option(group, group)));
+  select.value = groups.includes(previous) ? previous : '';
+}
+
+function renderList() {
+  const query = $('query').value.trim().toLowerCase();
+  const group = $('category').value;
+  const items = source.themes.filter(theme => {
+    if (group && theme.group !== group) return false;
+    return !query || [theme.name, theme.group, ...theme.members.flat()]
+      .some(text => text.toLowerCase().includes(query));
+  });
+  const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
+  items.sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
+  $('themeList').replaceChildren(...items.map(theme => {
+    const button = element('button', theme.name + ' · ' + theme.members.length +
+      (count(theme) ? ' / 500억봉 ' + count(theme) : ''));
+    button.className = 'pick';
+    button.setAttribute('aria-current', String(theme.id === selected));
+    button.disabled = Boolean(draft);
+    button.addEventListener('click', () => {
+      selected = theme.id;
+      render();
+    });
+    return button;
+  }));
+  if (!items.length) $('themeList').append(element('p', '검색 결과가 없습니다.'));
+}
+
+const barGroups = new Map();
+const currentBars = new Map();
+const grid = $('chartGrid');
+let chartRequest = 0;
+function loadBars(code) {
+  const key = code.slice(0, 2);
+  if (!["10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","90","95","00","01","02","03","04","05","06","07","08","09"].includes(key)) return Promise.resolve([]);
+  if (!barGroups.has(key)) {
+    const request = fetch('./theme-bars-ma/' + key + '.txt?v=20261201').then(async response => {
+      if (!response.ok) throw Error('일봉 자료 요청 실패');
+      const bytes = Uint8Array.from(atob(await response.text()), char => char.charCodeAt(0));
+      const text = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(text).json();
+    }).catch(error => {
+      barGroups.delete(key);
+      throw error;
+    });
+    barGroups.set(key, request);
+  }
+  return barGroups.get(key).then(group => group[code] || []);
+}
+function drawCandles(canvas, bars, code) {
+  const ctx = canvas.getContext('2d');
+  const { width, height } = canvas;
+  const range = bars.flatMap(bar => [bar[2], bar[3], ...bar.slice(6)].filter(Number.isFinite));
+  const low = Math.min(...range);
+  const high = Math.max(...range);
+  const y = price => 8 + (high - price) * (height - 66) / (high - low || 1);
+  ctx.clearRect(0, 0, width, height);
+  const step = width / bars.length;
+  const maxVolume = Math.max(1, ...bars.map(bar => bar[5] || 0));
+  bars.forEach(([date, open, high, low, close, volume], i) => {
+    const x = (i + 0.5) * step;
+    if (matches.has(code) && date === scanDate) {
+      ctx.fillStyle = '#10a87830';
+      ctx.fillRect(i * step, 0, step, height);
+    }
+    ctx.fillStyle = ctx.strokeStyle = close >= open ? '#e26068' : '#5c8fdf';
+    if (Number.isFinite(volume)) {
+      const size = volume / maxVolume * 42;
+      ctx.globalAlpha = 0.55;
+      ctx.fillRect(x - step / 4, height - size, step / 2, size);
+      ctx.globalAlpha = 1;
+    }
+    ctx.beginPath();
+    ctx.moveTo(x, y(high));
+    ctx.lineTo(x, y(low));
+    ctx.stroke();
+    ctx.fillRect(x - step / 4, Math.min(y(open), y(close)), step / 2, Math.max(1, Math.abs(y(close) - y(open))));
+  });
+  ['#b17a00', '#b03a94', '#008a91', '#8061d0'].forEach((color, index) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    let connected = false;
+    bars.forEach((bar, i) => {
+      const average = bar[6 + index];
+      if (!Number.isFinite(average)) { connected = false; return; }
+      const x = (i + 0.5) * step;
+      if (connected) ctx.lineTo(x, y(average));
+      else ctx.moveTo(x, y(average));
+      connected = true;
+    });
+    ctx.stroke();
+  });
+}
+function showCharts(theme) {
+  const request = ++chartRequest;
+  const members = [...theme.members].sort((a, b) => Number(matches.has(b[0])) - Number(matches.has(a[0])));
+  grid.replaceChildren();
+  if (!members.length) grid.append(element('p', '구성종목이 없습니다.'));
+  for (const [code, name] of members) {
+    const card = element('article', '');
+    card.className = 'chart-card';
+    const title = element('h3', name);
+    const link = element('a', code);
+    link.href = 'https://m.stock.naver.com/domestic/stock/' + encodeURIComponent(code) + '/total';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const info = element('p', '일봉 불러오는 중');
+    card.append(title, link);
+    if (matches.has(code)) card.append(element('strong', '500억봉'));
+    card.append(info);
+    grid.append(card);
+    loadBars(code).catch(() => null).then(history => {
+      if (request !== chartRequest) return;
+      const merged = new Map((history || []).map(bar => [bar[0], bar]));
+      const fresh = currentBars.get(code) || [];
+      for (let i = 0; i < fresh.length; i++) {
+        const bar = fresh[i];
+        if (merged.has(bar[0])) continue;
+        const averages = [5, 20, 60, 120].map(days => i + 1 >= days
+          ? fresh.slice(i + 1 - days, i + 1).reduce((sum, item) => sum + item[4], 0) / days
+          : null);
+        merged.set(bar[0], [...bar.slice(0, 6), ...averages]);
+      }
+      const bars = [...merged.values()].sort((a, b) => a[0].localeCompare(b[0])).slice(-30);
+      if (!bars.length) {
+        info.textContent = history === null ? '일봉을 불러오지 못했습니다.' : '저장된 일봉이 없습니다.';
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = 540;
+      canvas.height = 240;
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', name + ' 일봉 차트');
+      card.insertBefore(canvas, info);
+      drawCandles(canvas, bars, code);
+      const first = bars[0];
+      const last = bars.at(-1);
+      info.textContent = first[0].slice(5) + ' ~ ' + last[0] + ' · ' + last[4].toLocaleString('ko-KR') + '원';
+    });
+  }
+}
+
+function render() {
+  renderList();
+  const theme = source.themes.find(item => item.id === selected);
+  if (!theme) return;
+  $('themeName').textContent = theme.name;
+  $('themeSummary').textContent = theme.group + ' · ' + theme.members.length + '종목' +
+    (scanDate ? ' · ' + scanDate + ' 기준 500억봉 ' +
+      theme.members.filter(([code]) => matches.has(code)).length + '종목' : '');
+  showCharts(theme);
+}
+$('query').addEventListener('input', () => { if (source) renderList(); });
+$('category').addEventListener('change', () => { if (source) renderList(); });
+const scan = fetch('./latest.json', { cache: 'no-store' }).then(response => response.json())
+  .then(data => {
+    scanDate = data.date;
+    for (const row of data.rows) if (row.bars?.length) currentBars.set(row.code, row.bars);
+    matches = new Set(data.rows.filter(row => evaluate(row).status === 'match').map(row => row.code));
+  }).catch(() => {});
+try {
+  try {
+    await readSource();
+  } catch {
+    const response = await fetch('./themes.json', { cache: 'no-store' });
+    if (!response.ok) throw Error('테마 자료를 불러오지 못했습니다.');
+    source = await response.json();
+  }
+  await scan;
+  selected = source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
+  categories();
+  render();
+  $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 원본에 연결되면 수정할 수 있습니다.';
+} catch (error) {
+  $('themeStatus').textContent = error.message;
+}

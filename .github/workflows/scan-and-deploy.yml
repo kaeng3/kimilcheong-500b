@@ -53,8 +53,8 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p _site
-          cp index.html style.css app.js engine.js latest.json update-status.json themes.html themes.js themes.json stocks.json _site/
-          cp -r theme-bars _site/
+          cp index.html style.css app.js engine.js latest.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js _site/
+          cp -r theme-bars-ma _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

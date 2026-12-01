@@ -151,6 +151,7 @@ function drawCandles(canvas, bars, code) {
     ctx.stroke();
   });
 }
+const chartParams = new URLSearchParams(location.search);
 const referenceStock = $('referenceStock');
 const chartOrder = $('chartOrder');
 const similarityStatus = $('similarityStatus');
@@ -211,6 +212,8 @@ async function showCharts(theme) {
   if (rankedTheme !== theme.id) {
     rankedTheme = theme.id;
     referenceStock.replaceChildren(...members.map(([code, name]) => new Option(name, code)));
+    const requested = chartParams.get('stock');
+    if (members.some(([code]) => code === requested)) referenceStock.value = requested;
     referenceStock.disabled = !members.length;
   }
   chartRecords = [];
@@ -296,7 +299,7 @@ try {
     source = await response.json();
   }
   await scan;
-  selected = source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
+  selected = source.themes.find(theme => theme.id === chartParams.get('theme'))?.id || source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
   categories();
   render();
   $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 원본에 연결되면 수정할 수 있습니다.';

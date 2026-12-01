@@ -46,7 +46,7 @@ function render() {
   if (!visible.some(r=>r.code===selected)) selected=visible[0]?.code || null;
   $('rows').innerHTML=visible.map(r=>{
     const rise=percent(r.close,r.open);
-    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td></tr>`;
+    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">테마</button></td></tr>`;
   }).join('');
   $('empty').hidden=visible.length>0;
   $('emptyText').textContent=tab==='match'&&!data.rows.some(r=>r.status==='match')?'기준일의 확인된 후보 중 네 조건을 모두 충족한 종목이 없습니다.':'검색어 또는 시장 필터를 확인해 주세요.';
@@ -94,11 +94,52 @@ async function refresh() {
 }
 function download(filename,text) { const url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); }
 function csvCell(value) { let s=String(value??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'; }
+let themeData;
+let themeRequest = 0;
+async function openStockThemes(code) {
+  const request = ++themeRequest;
+  const dialog = $('stockThemes');
+  const status = $('stockThemesStatus');
+  const list = $('stockThemesList');
+  const stock = data?.rows.find(row => row.code === code);
+  $('stockThemesTitle').textContent = (stock?.name || code) + ' 테마';
+  list.replaceChildren();
+  status.textContent = '소속 테마를 불러오는 중입니다.';
+  dialog.showModal();
+  try {
+    themeData ??= fetch('https://api.github.com/repos/kaeng3/kimilcheong-500b/contents/themes.json', {
+      headers: {Accept: 'application/vnd.github.raw+json'}
+    }).then(response => {
+      if (!response.ok) throw Error('원본 조회 실패');
+      return response.json();
+    }).catch(async () => {
+      const response = await fetch('./themes.json', {cache:'no-cache'});
+      if (!response.ok) throw Error('테마 자료 조회 실패');
+      return response.json();
+    }).catch(error => {
+      themeData = undefined;
+      throw error;
+    });
+    const {themes} = await themeData;
+    if (request !== themeRequest || !dialog.open) return;
+    const memberships = themes.filter(theme => theme.members.some(([memberCode]) => memberCode === code));
+    status.textContent = memberships.length ? '테마를 선택하면 구성종목 차트를 볼 수 있습니다.' : '등록된 테마가 없습니다.';
+    for (const theme of memberships) {
+      const link = document.createElement('a');
+      link.className = 'button secondary';
+      link.textContent = theme.name + ' · ' + theme.group;
+      link.href = './theme-charts.html?' + new URLSearchParams({theme:theme.id, stock:code});
+      list.append(link);
+    }
+  } catch {
+    if (request === themeRequest && dialog.open) status.textContent = '테마를 불러오지 못했습니다. 창을 닫고 다시 시도해 주세요.';
+  }
+}
 $('refresh').addEventListener('click',refresh);
 for(const id of ['search','market','sort']) $(id).addEventListener(id==='search'?'input':'change',render);
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-selected',String(t===b));});render();}));
-$('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-code]');if(tr){selected=tr.dataset.code;render();}});
-$('rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const tr=e.target.closest('tr[data-code]');if(tr){e.preventDefault();selected=tr.dataset.code;render();}}});
+$('rows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-code]');if(e.target.closest('[data-stock-themes]') && tr){openStockThemes(tr.dataset.code);return;}if(tr){selected=tr.dataset.code;render();}});
+$('rows').addEventListener('keydown',e=>{if(e.target.matches('tr[data-code]') && (e.key==='Enter'||e.key===' ')){const tr=e.target.closest('tr[data-code]');if(tr){e.preventDefault();selected=tr.dataset.code;render();}}});
 $('export').addEventListener('click',()=>{if(!data)return;const header=['종목코드','종목명','날짜','시가','고가','저가','종가','거래대금','전일종가','시장','판정'];download(`500억봉_${data.date}.csv`,[header,...visible.map(r=>[r.code,r.name,r.date,r.open,r.high,r.low,r.close,r.value,r.previous_close,r.market,statusNames[r.status]])].map(r=>r.map(csvCell).join(',')).join('\r\n'));});
 $('importBtn').addEventListener('click',()=>{$('importError').hidden=true;$('csvFile').value='';$('importDialog').showModal();});
 $('templateBtn').addEventListener('click',()=>download('500억봉_입력양식.csv','종목코드,종목명,날짜,시가,고가,저가,종가,거래대금,전일종가,시장\r\n'));

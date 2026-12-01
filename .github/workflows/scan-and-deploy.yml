@@ -45,7 +45,7 @@ jobs:
         run: |
           git config user.name '500B Scanner'
           git config user.email 'action@github.com'
-          git add latest.json update-status.json
+          git add latest.json update-status.json 150b.json
           if ! git diff --cached --quiet; then
             git commit -m 'data: refresh 500B observations [skip ci]'
             git push
@@ -72,7 +72,7 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p _site
-          cp index.html style.css app.js engine.js latest.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js chart-similarity.js box-anchors.json box-levels.html box-levels.js _site/
+          cp index.html style.css app.js engine.js latest.json 150b.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js chart-similarity.js box-anchors.json box-levels.html box-levels.js _site/
           cp -r theme-bars-ma box-history _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

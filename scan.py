@@ -16,6 +16,7 @@ import urllib.request
 
 KST = dt.timezone(dt.timedelta(hours=9))
 THRESHOLD = 50_000_000_000
+THRESHOLD_150 = 15_000_000_000
 
 
 def integer(value, positive=False):
@@ -172,6 +173,7 @@ def collect(now=None):
     if not target:
         raise RuntimeError('시장 기준일 확인 실패')
     candidates, unknown = [], []
+    original_codes = set()
     stale = 0
     for quote in quotes:
         if quote.get('localTradedAt', '')[:10] != target:
@@ -179,27 +181,36 @@ def collect(now=None):
             continue
         try:
             # Broad public quote candidate filter only. Final amount is from daily OHLCV.
-            if integer(quote.get('accumulatedTradingValueRaw')) >= THRESHOLD - 10_000_000:
+            estimate = integer(quote.get('accumulatedTradingValueRaw'))
+            if estimate >= THRESHOLD_150 - 10_000_000:
                 candidates.append(quote)
+            if estimate >= THRESHOLD - 10_000_000:
+                original_codes.add(quote['itemCode'])
         except ValueError:
             unknown.append(dict(code=quote['itemCode'], name=quote['stockName'], market=quote['market'],
                                 date=target, status='unresolved', gates=None, bars=[], warning='목록 거래대금 미확인'))
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         rows = list(pool.map(lambda q: inspect_stock(q, target), candidates))
+    rows150 = [row for row in rows if THRESHOLD_150 <= (row.get('value') or 0) < THRESHOLD]
+    rows150.sort(key=lambda row: -row['value'])
+    checked150 = sum('value' in row for row in rows)
+    unresolved150 = len(rows) - checked150 + len(unknown)
+    rows = [row for row in rows if row['code'] in original_codes or (row.get('value') or 0) >= THRESHOLD]
     rows.extend(unknown)
     if stale:
         errors.append(f'기준일 시세 없는 {stale}종목은 미수신으로 집계')
     rows.sort(key=lambda r: -(r.get('value') or 0))
     checked = sum(r['status'] != 'unresolved' for r in rows)
-    if candidates and checked == 0:
+    if original_codes and checked == 0:
         reasons = sorted(set(r.get('warning', '자료 미확인') for r in rows))[:3]
         raise RuntimeError('후보 일봉을 검증하지 못했습니다. 기존 결과를 유지합니다. ' + ' · '.join(reasons))
     provisional = target == now.date().isoformat() and now.time() < dt.time(15, 40)
     return dict(schema=1, date=target, as_of=now.isoformat(), source='다음 금융 · 네이버 금융 공개 시세',
                 basis='KRX 정규장 일봉 OHLC·실제 거래대금', provisional=provisional,
-                universe=len(quotes), candidates=len(candidates), stale=stale, errors=errors,
+                universe=len(quotes), candidates=len(rows) - len(unknown), stale=stale, errors=errors,
                 complete=not errors and not unknown and all(r['status'] != 'unresolved' for r in rows),
-                rows=rows, note='공개 시세 기준 조건 판정. 키움 HTS 결과와의 일치 여부는 별도 대조가 필요합니다.')
+                rows=rows, rows150=rows150, unresolved150=unresolved150,
+                checked150=checked150, note='공개 시세 기준 조건 판정. 키움 HTS 결과와의 일치 여부는 별도 대조가 필요합니다.')
 
 
 def main():
@@ -216,6 +227,16 @@ def main():
         if not out.exists():
             raise
         return
+    rows150 = result.pop('rows150')
+    unresolved150 = result.pop('unresolved150')
+    checked150 = result.pop('checked150')
+    path150 = out.with_name('150b.json')
+    if checked150 or not path150.exists():
+        temporary150 = path150.with_suffix('.tmp')
+        temporary150.write_text(json.dumps(dict(date=result['date'], as_of=result['as_of'],
+            rows=rows150, unresolved=unresolved150, partial=bool(result['errors'])),
+            ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        temporary150.replace(path150)
     temporary = out.with_suffix('.tmp')
     temporary.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     temporary.replace(out)

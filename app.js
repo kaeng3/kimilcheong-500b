@@ -7,11 +7,12 @@ const percent = (a,b) => Number.isFinite(a)&&b>0 ? (a/b-1)*100 : NaN;
 const pct = n => Number.isFinite(n) ? `${n>=0?'+':''}${n.toFixed(2)}%` : '—';
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const marketName = s => s==='KOSPI'?'코스피':s==='KOSDAQ'?'코스닥':s||'—';
-let data = null, tab = 'match', selected = null, visible = [];
-const statusNames = {match:'500억봉',rejected:'조건 미충족',unresolved:'미확인'};
+let data = null, tab = new URLSearchParams(location.search).get('tab') === '150b' ? '150b' : 'match', selected = null, visible = [];
+const statusNames = {amount150:'150B',match:'500억봉',rejected:'조건 미충족',unresolved:'미확인'};
 const letters = ['B','A','C','D'];
 const notice = (text,error=false) => { $('notice').hidden = !text; $('notice').textContent=text; $('notice').classList.toggle('error',error); };
 
+let data150;
 function setData(next) {
   if (!Array.isArray(next.rows) || !/^\d{4}-\d{2}-\d{2}$/.test(next.date)) throw Error('결과 데이터 형식이 올바르지 않습니다.');
   data = {...next, rows:next.rows.map(evaluate)};
@@ -36,22 +37,38 @@ function setData(next) {
 }
 function render() {
   if (!data) return;
+  const amountOnly = tab === '150b';
+  const pool = amountOnly ? data150?.rows || [] : data.rows;
+  $('conditions500').hidden = amountOnly;
+  $('tab150').textContent = data150 ? data150.rows.length : '—';
+  document.querySelectorAll('[data-tab]').forEach(button => {
+    button.classList.toggle('active', button.dataset.tab === tab);
+    button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+  });
   const query=$('search').value.trim().toLowerCase(), market=$('market').value;
-  visible=data.rows.filter(r=>(tab==='all'||r.status===tab)&&(market==='all'||r.market===market)&&(!query||r.name.toLowerCase().includes(query)||r.code.toLowerCase().includes(query)));
+  visible=pool.filter(r=>(amountOnly||tab==='all'||r.status===tab)&&(market==='all'||r.market===market)&&(!query||r.name.toLowerCase().includes(query)||r.code.toLowerCase().includes(query)));
   const sort=$('sort').value;
   visible.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'ko'):sort==='rise'?(percent(b.close,b.open)||0)-(percent(a.close,a.open)||0):(b.value||0)-(a.value||0));
   if (!visible.some(r=>r.code===selected)) selected=visible[0]?.code || null;
   $('rows').innerHTML=visible.map(r=>{
     const rise=percent(r.close,r.open);
-    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">테마</button></td></tr>`;
+    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${amountOnly ? '—' : letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">테마</button></td></tr>`;
   }).join('');
   $('empty').hidden=visible.length>0;
   $('emptyText').textContent=tab==='match'&&!data.rows.some(r=>r.status==='match')?'기준일의 확인된 후보 중 네 조건을 모두 충족한 종목이 없습니다.':'검색어 또는 시장 필터를 확인해 주세요.';
+  if (amountOnly) {
+    $('emptyText').textContent = !data150 ? '150B 자료를 확인하는 중이거나 아직 수집되지 않았습니다.' :
+      '조건에 맞는 종목이 없거나 검색 결과가 없습니다.';
+    $('rowCount').textContent = data150 ? data150.date + ' · 거래대금 150억 이상 ~ 500억 미만 · ' +
+      fmt(visible.length) + '종목 표시' + (data150.partial || data150.unresolved ? ' · 일부 자료 미확인' : '') : '거래대금 150억 이상 ~ 500억 미만';
+    detail();
+    return;
+  }
   $('rowCount').textContent=`${fmt(visible.length)}종목 표시 / ${fmt(data.rows.length)}후보`;
   detail();
 }
 function detail() {
-  const r=data?.rows.find(r=>r.code===selected);
+  const r=visible.find(r=>r.code===selected);
   $('detailPanel').hidden = $('similarPanel').hidden = !r;
   if (!r) { similarityRequest++; return; }
   $('detailName').textContent=r.name; $('detailMeta').textContent=`${r.code} · ${marketName(r.market)} · ${r.date}`;
@@ -63,6 +80,11 @@ function detail() {
   $('detailWarning').hidden=!r.warning; $('detailWarning').textContent=r.warning||'';
   $('stockLink').href=`https://m.stock.naver.com/domestic/stock/${encodeURIComponent(r.code)}/total`;
   chart(r);
+  if (r.status === 'amount150' && !r.bars?.length) {
+    loadBars(r.code).then(bars => {
+      if (selected === r.code && tab === '150b') chart({...r, bars: bars.filter(bar => bar[0] <= r.date)});
+    }).catch(() => {});
+  }
   void renderSimilar(r);
 }
 function chart(r) {
@@ -90,6 +112,14 @@ async function refresh() {
     const response=await fetch(`./latest.json?t=${Date.now()}`,{cache:'no-store'});
     if (!response.ok) throw Error('저장된 결과를 가져오지 못했습니다.');
     const next=await response.json();setData(next);
+    try {
+      const amountResponse = await fetch('./150b.json', {cache:'no-cache'});
+      if (!amountResponse.ok) throw Error();
+      const result = await amountResponse.json();
+      data150 = {...result, rows:result.rows.filter(row => Number.isSafeInteger(row.value) &&
+        row.value >= 15_000_000_000 && row.value < 50_000_000_000).map(row => ({...row, status:'amount150'}))};
+    } catch { data150 = undefined; }
+    render();
     try { const status=await fetch(`./update-status.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}
   } catch(e) { $('loading').hidden=true;notice(`${e.message} 잠시 후 다시 시도해 주세요.`,true);if(!data){$('empty').hidden=false;$('emptyText').textContent='데이터를 불러오지 못했습니다. 다시 새로고침해 주세요.';} }
   finally { $('refresh').disabled=false; }
@@ -169,7 +199,7 @@ async function openStockThemes(code) {
   const dialog = $('stockThemes');
   const status = $('stockThemesStatus');
   const list = $('stockThemesList');
-  const stock = data?.rows.find(row => row.code === code);
+  const stock = visible.find(row => row.code === code);
   $('stockThemesTitle').textContent = (stock?.name || code) + ' 테마';
   list.replaceChildren();
   status.textContent = '소속 테마를 불러오는 중입니다.';

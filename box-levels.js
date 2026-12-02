@@ -102,6 +102,21 @@ function draw() {
     labelY = Math.max(pos + 4, labelY + 13);
     ctx.fillText(fmt(level.price), right + 5, labelY);
   }
+  const anchorIndex = anchor?.[1]
+    ? bars.findIndex(bar => bar[0] === anchor[1] && bar[2] === anchor[0])
+    : -1;
+  if (anchorIndex >= 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x(anchorIndex), y(bars[anchorIndex][2]), 6, 0, Math.PI * 2);
+    ctx.strokeStyle = theme.getPropertyValue('--panel').trim();
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.strokeStyle = theme.getPropertyValue('--text').trim();
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+  }
   ctx.fillStyle = muted;
   ctx.fillText(bars[0][0].slice(5), left, height - 7);
   ctx.textAlign = 'right';

@@ -58,13 +58,13 @@ jobs:
           key: box-history-v3-${{ github.run_id }}
           restore-keys: box-history-v3-
       - name: Refresh rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Collect and publish 2026-12-02 scanner results')
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Refresh stale chart bars from regular-session data')
         run: |
           mkdir -p box-history
           cp -n box-history-seed/*.json box-history/
           python build_box_history.py
       - name: Preserve rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Collect and publish 2026-12-02 scanner results')
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Refresh stale chart bars from regular-session data')
         uses: actions/cache/save@v4
         with:
           path: box-history

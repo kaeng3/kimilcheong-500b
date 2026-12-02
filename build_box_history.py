@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
-from scan import integer
+from scan import get_json, integer, normalize_days
 
 LIMIT = 120
 PERIODS = (5, 20, 60, 120)
@@ -50,7 +50,20 @@ def rolling_payload(rows):
     return {'bars': bars, 'anchor': anchor}
 
 
-def refresh(code, output, cutoff, source):
+def recent_daum_bar(code, cutoff):
+    symbol = 'A' + code
+    history = normalize_days(get_json(
+        f'https://finance.daum.net/api/quote/{symbol}/days?symbolCode={symbol}&page=1&perPage=10&pagination=true',
+        f'https://finance.daum.net/quotes/{symbol}'), code)
+    row = next((row for row in history if row['date'] == cutoff), None)
+    if not row:
+        return None
+    bar = [row[key] for key in ('date', 'open', 'high', 'low', 'close', 'volume')]
+    _, opening, high, low, close, volume = bar
+    return bar if 0 < low <= min(opening, close) <= max(opening, close) <= high and volume >= 0 else None
+
+
+def refresh(code, output, cutoff, source, scanner_bars):
     path = output / (code + '.json')
     try:
         if source:
@@ -59,9 +72,30 @@ def refresh(code, output, cutoff, source):
             params = urlencode(dict(symbol=code, timeframe='day', count=240, requestType=0))
             request = Request('https://fchart.stock.naver.com/sise.nhn?' + params,
                               headers={'User-Agent': 'Mozilla/5.0'})
-            with urlopen(request, timeout=8) as response:
-                xml = response.read()
-        rows = parse_history(xml, cutoff)
+            try:
+                with urlopen(request, timeout=8) as response:
+                    xml = response.read()
+            except OSError:
+                xml = b'<chart/>'
+        try:
+            rows = parse_history(xml, cutoff)
+        except (ValueError, KeyError, ElementTree.ParseError):
+            if source:
+                raise
+            rows = []
+        if not rows and not source and path.exists():
+            rows = [row[:6] for row in json.loads(path.read_text(encoding='utf-8'))['bars'] if row[0] <= cutoff]
+        fresh = scanner_bars.get(code)
+        if not fresh and not source and (not rows or rows[-1][0] < cutoff):
+            try:
+                fresh = recent_daum_bar(code, cutoff)
+            except (OSError, ValueError, KeyError):
+                fresh = None
+        if fresh and rows and rows[-1][0] <= fresh[0]:
+            if rows[-1][0] == fresh[0]:
+                rows[-1] = fresh
+            else:
+                rows.append(fresh)
         if not rows:
             return False
         if path.exists():
@@ -69,10 +103,14 @@ def refresh(code, output, cutoff, source):
             if previous and (previous[-1][0] > rows[-1][0] or len(previous) > len(rows)):
                 return False
         payload = rolling_payload(rows)
+        if fresh and rows[-1][0] == fresh[0]:
+            payload['source'] = '네이버 일봉 · 최신 봉 다음 금융 KRX'
         temporary = path.with_suffix('.tmp')
         temporary.write_text(json.dumps(payload, separators=(',', ':')), encoding='utf-8')
         temporary.replace(path)
-        return True
+        if code == '250060':
+            print(f'{code} chart latest: {rows[-1][0]}, close={rows[-1][4]}')
+        return rows[-1][0] == cutoff
     except (OSError, ValueError, KeyError, ElementTree.ParseError) as error:
         if code == '085620':
             print(f'{code} refresh failed: {error}')
@@ -87,12 +125,25 @@ def main():
     args = parser.parse_args()
     now = datetime.now(KST)
     cutoff = (now.date() - timedelta(days=now.hour * 60 + now.minute < 940)).isoformat()
+    scanner_bars = {}
+    if not args.source:
+        for filename in ('latest.json', '150b.json'):
+            path = Path(filename)
+            if not path.exists():
+                continue
+            snapshot = json.loads(path.read_text(encoding='utf-8'))
+            if snapshot.get('date') != cutoff or snapshot.get('provisional'):
+                continue
+            for row in snapshot['rows']:
+                bars = row.get('bars')
+                if not row.get('warning') and bars and bars[-1][0] == cutoff:
+                    scanner_bars[row['code']] = bars[-1][:6]
     codes = args.code or [code for code, _ in json.loads(Path('stocks.json').read_text(encoding='utf-8'))]
     codes = sorted({code for code in codes if re.fullmatch(r'[0-9A-Z]{6}', code)})
     args.output.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=12) as pool:
-        updated = sum(pool.map(lambda code: refresh(code, args.output, cutoff, args.source), codes))
-    print(f'Box history: {updated}/{len(codes)} refreshed, {len(list(args.output.glob("*.json")))} available.')
+        updated = sum(pool.map(lambda code: refresh(code, args.output, cutoff, args.source, scanner_bars), codes))
+    print(f'Box history: {updated}/{len(codes)} at {cutoff}, {len(list(args.output.glob("*.json")))} available.')
     if not any(args.output.glob('*.json')):
         raise SystemExit('No box history files are available.')
 

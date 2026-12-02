@@ -102,16 +102,8 @@ function redrawZoom() {
   const levels = $('levelPrices');
   levels.replaceChildren();
   if (levelToggle.checked) {
-    const prices = stockLevels(zoomCode, close);
-    for (const [label, subset] of [
-      ['저항', prices.filter(price => price > close)],
-      ['지지', prices.filter(price => price < close).reverse()],
-      ['종가 도달', prices.filter(price => price === close)]
-    ]) {
-      if (label === '종가 도달' && !subset.length) continue;
-      levels.append(element('strong', label),
-        ...(!subset.length ? [element('p', '—')] : subset.map(price => element('p', won(price)))));
-    }
+    const prices = stockLevels(zoomCode, close).sort((a, b) => b - a);
+    levels.append(...prices.map(price => element('p', won(price))));
   }
   zoomCanvas.width = zoomCanvas.clientWidth;
   zoomCanvas.height = zoomCanvas.clientHeight;

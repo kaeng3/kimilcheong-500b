@@ -38,10 +38,10 @@ jobs:
           python -m unittest discover -s tests -p 'test_*.py' -v
           node --test tests/engine.test.js
       - name: Refresh public observations
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Collect and publish 2026-12-02 scanner results')
         run: python scan.py
       - name: Preserve latest observations
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Collect and publish 2026-12-02 scanner results')
         run: |
           git config user.name '500B Scanner'
           git config user.email 'action@github.com'
@@ -58,13 +58,13 @@ jobs:
           key: box-history-v3-${{ github.run_id }}
           restore-keys: box-history-v3-
       - name: Refresh rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Collect and publish 2026-12-02 scanner results')
         run: |
           mkdir -p box-history
           cp -n box-history-seed/*.json box-history/
           python build_box_history.py
       - name: Preserve rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market)
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && github.event.head_commit.message == 'Collect and publish 2026-12-02 scanner results')
         uses: actions/cache/save@v4
         with:
           path: box-history

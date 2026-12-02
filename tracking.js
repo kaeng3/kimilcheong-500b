@@ -72,14 +72,17 @@ function draw(canvas, stock, origin) {
 const resize = new ResizeObserver(() => charts.forEach(args => draw(...args)));
 resize.observe(groups);
 document.querySelector('#openTracking').addEventListener('click', async () => {
+  const amount150 = document.querySelector('[data-tab="150b"]').getAttribute('aria-selected') === 'true';
+  document.querySelector('#trackingTitle').textContent = (amount150 ? '150억봉' : '500억봉') + ' 3거래일 추적';
   dialog.showModal();
   groups.replaceChildren();
   charts.length = 0;
   status.textContent = '추적 결과를 불러오는 중입니다.';
   try {
-    const response = await fetch('./tracking.json', {cache:'no-cache'});
+    const response = await fetch('./tracking.json?v=3', {cache:'no-cache'});
     if (!response.ok) throw Error();
-    const data = await response.json();
+    const tracking = await response.json();
+    const data = amount150 ? tracking.amount150 : tracking;
     status.textContent = data.date + ' 기준 · 초록 배경은 발생일(0일차)입니다.';
     for (const group of data.groups) {
       const section = element('section', '');

@@ -21,11 +21,22 @@
     .box-peers{margin-top:18px}.box-peer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     .box-peer{display:block;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);text-decoration:none}
     .box-peer small{display:block;color:var(--muted);margin-top:5px}.box-peer svg{display:block;width:100%;height:auto;margin-top:10px}
-    @media(max-width:850px){.box-layout,.box-peer-grid{grid-template-columns:1fr}}
+    .topbar #appearance{margin-inline-start:-16px}
+    @media(max-width:850px){
+      .box-layout,.box-peer-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(max-width:650px){
+      .topbar{height:auto;min-height:64px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding-block:10px}
+      .topbar .top-actions{margin:0;gap:6px;flex-wrap:wrap}
+      .topbar #appearance{margin:0;justify-self:end;line-height:1}
+      .box-search,.box-card{padding:14px}
+      .box-search input{min-width:0;flex:1 1 140px;width:100%}
+      #boxCanvas{min-width:0;max-width:100%}
+    }
   </style>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="./?tab=500b&v=2.7">김일청 / 500B</a><div class="top-actions"><a class="button secondary" href="./?tab=500b&v=2.7">500억봉 스캐너</a><a class="button secondary" href="box-levels.html" aria-current="page">박스 지지저항선</a><button id="appearance" class="icon-button" aria-label="화면 밝기 전환">◐</button></div></header>
+  <header class="topbar"><a class="brand" href="./?tab=500b&v=2.7">김일청 / 500B</a><div class="top-actions"><a class="button secondary" href="./?tab=500b&v=2.7">500억봉 스캐너</a><a class="button secondary" href="box-levels.html" aria-current="page">박스 지지저항선</a></div><button id="appearance" class="icon-button" aria-label="화면 밝기 전환">◐</button></header>
   <main>
     <h1>박스 지지저항선</h1>
     <form class="box-search" id="boxSearch">

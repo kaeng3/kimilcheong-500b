@@ -19,17 +19,20 @@ function draw(canvas, stock, origin) {
   ctx.scale(scale, scale);
   const valid = stock.bars.filter(Boolean);
   if (!valid.length) return;
-  const high = Math.max(...valid.map(bar => bar[2]));
-  const low = Math.min(...valid.map(bar => bar[3]));
+  const averages = valid.flatMap(bar => bar.slice(6, 8)).filter(Number.isFinite);
+  const high = Math.max(...valid.map(bar => bar[2]), ...averages);
+  const low = Math.min(...valid.map(bar => bar[3]), ...averages);
+  const volumeMax = Math.max(1, ...valid.map(bar => bar[5]));
+  const volumeBottom = height - 19;
   const step = width / stock.slots.length;
   const x = i => (i + .5) * step;
-  const y = price => 8 + (high - price) / (high - low || 1) * (height - 37);
+  const y = price => 8 + (high - price) / (high - low || 1) * (height - 52);
   const start = stock.slots.indexOf(origin);
   ctx.fillStyle = 'rgba(28, 155, 104, .18)';
   ctx.fillRect(start * step, 0, step, height - 22);
   stock.bars.forEach((bar, i) => {
     if (!bar) return;
-    const [, open, high, low, close] = bar;
+    const [, open, high, low, close, volume] = bar;
     ctx.fillStyle = ctx.strokeStyle = close >= open ? '#d54451' : '#4381d7';
     ctx.beginPath();
     ctx.moveTo(x(i), y(high));
@@ -37,7 +40,27 @@ function draw(canvas, stock, origin) {
     ctx.stroke();
     const body = Math.max(2, step * .55);
     ctx.fillRect(x(i) - body / 2, y(Math.max(open, close)), body, Math.max(1, Math.abs(y(open) - y(close))));
+    const volumeHeight = volume / volumeMax * 19;
+    ctx.globalAlpha = .4;
+    ctx.fillRect(x(i) - body / 2, volumeBottom - volumeHeight, body, volumeHeight);
+    ctx.globalAlpha = 1;
   });
+  for (const [offset, color] of [[6, '#b17a00'], [7, '#b03a94']]) {
+    ctx.strokeStyle = color;
+    ctx.beginPath();
+    let connected = false;
+    stock.bars.forEach((bar, i) => {
+      const average = bar?.[offset];
+      if (!Number.isFinite(average)) {
+        connected = false;
+        return;
+      }
+      if (connected) ctx.lineTo(x(i), y(average));
+      else ctx.moveTo(x(i), y(average));
+      connected = true;
+    });
+    ctx.stroke();
+  }
   ctx.fillStyle = getComputedStyle(canvas).color;
   ctx.font = '10px system-ui';
   ctx.textAlign = 'right';
@@ -68,7 +91,7 @@ document.querySelector('#openTracking').addEventListener('click', async () => {
         const card = element('article', '');
         const canvas = element('canvas', '');
         canvas.setAttribute('role', 'img');
-        canvas.setAttribute('aria-label', stock.name + ' 발생일과 이후 일봉');
+        canvas.setAttribute('aria-label', stock.name + ' 발생일과 이후 일봉, 거래량, 5일·20일 이동평균선');
         card.append(element('strong', stock.name), canvas);
         if (!stock.bars.at(-1)) card.append(element('small', '기준일 일봉 미수집'));
         grid.append(card);

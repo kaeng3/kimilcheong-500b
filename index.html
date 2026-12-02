@@ -13,7 +13,7 @@
     #trackingGroups section+section{margin-top:16px}
     .tracking-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px}
     .tracking-grid article{min-width:0;padding:10px;border:1px solid var(--border);border-radius:8px}
-    .tracking-grid canvas{display:block;width:100%;height:104px;color:var(--muted)}
+    .tracking-grid canvas{display:block;width:100%;height:128px;color:var(--muted)}
   </style>
 </head>
 <body class="scanner-page">
@@ -39,7 +39,8 @@
     <form method="dialog"><button class="dialog-close" aria-label="추적 창 닫기">×</button></form>
     <h2 id="trackingTitle">500억봉 3거래일 추적</h2>
     <p id="trackingStatus" role="status"></p>
+    <p><span style="color:#b17a00">5일선</span> · <span style="color:#b03a94">20일선</span> · 하단 거래량</p>
     <div id="trackingGroups"></div>
   </dialog>
-  <script type="module" src="tracking.js?v=1"></script>
+  <script type="module" src="tracking.js?v=2"></script>
 </body></html>

@@ -36,8 +36,16 @@ for day, origin in enumerate(reversed(dates[:-1]), 1):
         path = Path('box-history') / f'{code}.json'
         bars = {bar[0]: bar[:6] for bar in row.get('bars', [])}
         if path.exists():
-            bars.update((bar[0], bar[:6]) for bar in read(path)['bars'])
-        before = sorted(d for d in bars if d < origin)[-12:]
+            bars.update((bar[0], bar[:8]) for bar in read(path)['bars'])
+        ordered = sorted(bars)
+        for i, day_key in enumerate(ordered):
+            bar = bars[day_key]
+            averages = [bar[offset] if len(bar) > offset and bar[offset] is not None
+                        else sum(bars[d][4] for d in ordered[i + 1 - period:i + 1]) / period
+                        if i + 1 >= period else None
+                        for offset, period in ((6, 5), (7, 20))]
+            bars[day_key] = bar[:6] + averages
+        before = [d for d in ordered if d < origin][-12:]
         slots = before + dates[dates.index(origin):]
         stocks.append(dict(name=row['name'], code=code, slots=slots,
                            bars=[bars.get(d) for d in slots]))

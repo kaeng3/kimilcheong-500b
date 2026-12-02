@@ -91,8 +91,8 @@ def refresh(code, output, cutoff, source, scanner_bars):
                 fresh = recent_daum_bar(code, cutoff)
             except (OSError, ValueError, KeyError):
                 fresh = None
-        if fresh and rows and rows[-1][0] <= fresh[0]:
-            if rows[-1][0] == fresh[0]:
+        if fresh and (not rows or rows[-1][0] <= fresh[0]):
+            if rows and rows[-1][0] == fresh[0]:
                 rows[-1] = fresh
             else:
                 rows.append(fresh)
@@ -142,7 +142,15 @@ def main():
     codes = sorted({code for code in codes if re.fullmatch(r'[0-9A-Z]{6}', code)})
     args.output.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=12) as pool:
-        updated = sum(pool.map(lambda code: refresh(code, args.output, cutoff, args.source, scanner_bars), codes))
+        def refresh_code(code):
+            return refresh(code, args.output, cutoff, args.source, scanner_bars)
+
+        missing = [code for code, ok in zip(codes, pool.map(refresh_code, codes)) if not ok]
+        if missing and not args.source:
+            missing = [code for code, ok in zip(missing, pool.map(refresh_code, missing)) if not ok]
+    updated = len(codes) - len(missing)
+    if missing:
+        print(f'No {cutoff} bar after collection: {", ".join(missing)}')
     print(f'Box history: {updated}/{len(codes)} at {cutoff}, {len(list(args.output.glob("*.json")))} available.')
     if not any(args.output.glob('*.json')):
         raise SystemExit('No box history files are available.')

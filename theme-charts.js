@@ -340,6 +340,7 @@ async function showCharts(theme) {
       const first = bars[0];
       const last = bars.at(-1);
       info.textContent = first[0].slice(5) + ' ~ ' + last[0] + ' · ' + last[4].toLocaleString('ko-KR') + '원';
+      if (scanDate && last[0] < scanDate) info.textContent += ' · 최신 일봉 미수집';
     }));
   }
   await Promise.allSettled(pending);

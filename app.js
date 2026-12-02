@@ -18,7 +18,7 @@ function setData(next) {
   data = {...next, rows:next.rows.map(evaluate)};
   selected = null;
   const matches=data.rows.filter(r=>r.status==='match').length;
-  $('matchCount').textContent=fmt(matches); $('candidateCount').textContent=fmt(data.candidates);
+  $('matchCount').textContent=fmt(matches);
   $('universeCount').textContent=fmt(data.universe); $('dataDate').textContent=data.date.replaceAll('-','.');
   const when = new Date(data.as_of);
   $('updateTime').textContent = Number.isFinite(+when) ? `${new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}).format(when)} KST 저장된 결과` : '수집 시각 미확인';
@@ -44,12 +44,12 @@ function render() {
   $('nav500').setAttribute('aria-current', mode150 ? 'false' : 'page');
   $('nav150').setAttribute('aria-current', mode150 ? 'page' : 'false');
   $('scannerEyebrow').textContent = '거래대금과 가격, 네 가지 조건';
-  $('scannerTitle').textContent = mode150 ? '150B' : '500억봉';
+  $('scannerTitle').textContent = mode150 ? '150억봉' : '500억봉';
   $('scannerIntro').textContent = mode150 ? '거래대금과 가격 네 가지 조건을 충족한 종목을 확인하세요.' : '강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.';
-  $('matchLabel').textContent = mode150 ? '150B 탐지' : '500억봉 탐지';
+  $('matchLabel').textContent = mode150 ? '150억봉 탐지' : '500억봉 탐지';
   $('matchBasis').textContent = '네 가지 조건을 모두 충족';
-  $('candidateMetric').hidden = mode150;
-  $('scannerMetrics').classList.toggle('metrics-150', mode150);
+  $('candidateCount').textContent = fmt(mode150 ? data150?.candidates : data.candidates);
+  $('candidateBasis').textContent = mode150 ? '150억원 이상 · 500억원 미만' : '500억원 전후 후보 일봉 대조';
   $('matchCount').textContent = mode150 ? fmt(data150?.rows.length) : $('tabMatch').textContent;
   const timestamp = mode150 ? data150 : data;
   $('dataDate').textContent = timestamp?.date.replaceAll('-', '.') || '—';
@@ -203,7 +203,7 @@ async function refresh() {
       const amountResponse = await fetch('./150b.json', {cache:'no-cache'});
       if (!amountResponse.ok) throw Error();
       const result = await amountResponse.json();
-      data150 = {...result, rows:result.rows.map(evaluate150).filter(row => row.status === 'match')
+      data150 = {...result, candidates: result.rows.length, rows:result.rows.map(evaluate150).filter(row => row.status === 'match')
         .map(row => ({...row, status:'amount150'}))};
     } catch { data150 = undefined; }
     render();

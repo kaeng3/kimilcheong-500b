@@ -1,4 +1,4 @@
-import { compareBars, loadBars } from './chart-similarity.js';
+import { compareBars, loadBars } from './chart-similarity.js?v=20261202';
 import { evaluate } from './engine.js';
 
 const $ = id => document.getElementById(id);

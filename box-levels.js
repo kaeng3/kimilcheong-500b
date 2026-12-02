@@ -1,5 +1,5 @@
 import { evaluate } from './engine.js';
-import { compareBars, loadBars } from './chart-similarity.js';
+import { compareBars, loadBars } from './chart-similarity.js?v=20261202';
 
 const $ = id => document.getElementById(id);
 const fmt = value => value.toLocaleString('ko-KR', { maximumFractionDigits: 4 });

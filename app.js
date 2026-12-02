@@ -1,4 +1,4 @@
-import { compareBars, loadBars } from './chart-similarity.js';
+import { compareBars, loadBars, loadRollingHistory } from './chart-similarity.js?v=20261202';
 import {evaluate, evaluate150} from './engine.js?v=2.6';
 const $ = id => document.getElementById(id);
 const fmt = n => Number.isFinite(n) ? n.toLocaleString('ko-KR') : '—';
@@ -101,16 +101,10 @@ function detail() {
   void renderSimilar(r);
 }
 let savedAnchors;
-const stockHistory = new Map();
 async function enrichChart(stock) {
-  if (!stockHistory.has(stock.code)) {
-    stockHistory.set(stock.code, fetch('./box-history/' + encodeURIComponent(stock.code) + '.json')
-      .then(response => response.ok ? response.json() : null)
-      .catch(() => null));
-  }
-  const history = await stockHistory.get(stock.code);
+  const history = await loadRollingHistory(stock.code);
   const fallback = history ? [] : await loadBars(stock.code).catch(() => []);
-  const historical = (history?.bars || fallback).filter(bar => bar[0] <= stock.date);
+  const historical = history?.bars || fallback;
   const merged = new Map(historical.map(bar => [bar[0], bar]));
   for (const bar of stock.bars || []) {
     if (bar[0] > stock.date) continue;
@@ -124,13 +118,25 @@ async function enrichChart(stock) {
       ? bars.slice(index + 1 - period, index + 1).reduce((sum, item) => sum + item[4], 0) / period
       : bar[6 + offset]),
   ]);
+  const last = bars.at(-1);
+  const chartDate = last?.[0] || stock.date;
+  const close = last?.[4] ?? stock.close;
   let anchor = history?.anchor;
-  if (!anchor || anchor[2] > stock.date) {
+  if (!anchor || anchor[2] > chartDate) {
     savedAnchors ??= fetch('./box-anchors.json').then(response => response.ok ? response.json() : {}).catch(() => ({}));
     anchor = (await savedAnchors)[stock.code];
   }
   if (visible.find(row => row.code === selected) !== stock) return;
-  chart({...stock, bars: averages}, anchor?.[2] <= stock.date ? anchor[0] : undefined);
+  if (last && chartDate > stock.date) {
+    const previousClose = bars.at(-2)?.[4];
+    const change = percent(close, previousClose);
+    $('detailMeta').textContent = `${stock.code} · ${marketName(stock.market)} · ${chartDate} 일봉`;
+    $('detailPrice').textContent = `${fmt(close)}원`;
+    $('detailChange').textContent = `${pct(change)} 전일 대비`;
+    $('detailChange').className = change >= 0 ? 'up' : 'down';
+    $('ohlc').querySelectorAll('b').forEach((node, i) => { node.textContent = fmt([last[1], last[2], last[3], previousClose][i]); });
+  }
+  chart({...stock, close, bars: averages}, anchor?.[2] <= chartDate ? anchor[0] : undefined);
 }
 
 const averageLines = [
@@ -138,7 +144,7 @@ const averageLines = [
 ];
 function chart(r, anchor) {
   const bars = chartBars(r.bars);
-  document.querySelector('.chart-heading > span').textContent=`일봉 · 최근 ${bars.length}거래일`;
+  document.querySelector('.chart-heading > span').textContent=`일봉 · ${bars.at(-1)?.[0] || r.date} 기준 · 최근 ${bars.length}거래일`;
   const allLevels = anchor > 0 ? Array.from({length:31}, (_, i) => anchor * (i + 1) / 16) : [];
   const close = r.close;
   const levels = [
@@ -241,7 +247,7 @@ async function renderSimilar(stock) {
     const rows = async code => {
       const history = await loadBars(code).catch(() => []);
       const live = data.rows.find(row => row.code === code)?.bars || [];
-      const byDate = new Map([...history, ...live].filter(bar => bar[0] <= stock.date).map(bar => [bar[0], bar]));
+      const byDate = new Map([...live, ...history].map(bar => [bar[0], bar]));
       return [...byDate.values()].sort((a,b) => a[0].localeCompare(b[0]));
     };
     const reference = await rows(stock.code);

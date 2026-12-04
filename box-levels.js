@@ -11,7 +11,7 @@ let selection;
 let request = 0;
 
 async function readJson(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, {cache: 'no-store'});
   if (!response.ok) throw Error('자료를 불러오지 못했습니다.');
   return response.json();
 }

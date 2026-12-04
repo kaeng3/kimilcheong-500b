@@ -83,8 +83,6 @@ def refresh(code, output, cutoff, source, scanner_bars):
             if source:
                 raise
             rows = []
-        if not rows and not source and path.exists():
-            rows = [row[:6] for row in json.loads(path.read_text(encoding='utf-8'))['bars'] if row[0] <= cutoff]
         fresh = scanner_bars.get(code)
         if not fresh and not source and (not rows or rows[-1][0] < cutoff):
             try:
@@ -96,13 +94,23 @@ def refresh(code, output, cutoff, source, scanner_bars):
                 rows[-1] = fresh
             else:
                 rows.append(fresh)
-        if not rows:
-            return False
-        if path.exists():
-            previous = json.loads(path.read_text(encoding='utf-8'))['bars']
-            if previous and (previous[-1][0] > rows[-1][0] or len(previous) > len(rows)):
-                return False
+        previous = json.loads(path.read_text(encoding='utf-8')) if path.exists() and not source else None
+        previous_bars = {bar[0]: bar for bar in (previous or {}).get('bars', [])}
+        if previous_bars and max(previous_bars) > cutoff:
+            return cutoff in previous_bars
+        if not rows or (previous_bars and max(previous_bars) >= rows[-1][0]
+                        and rows[-1][0] < cutoff):
+            return cutoff in previous_bars
+        incoming = {bar[0]: bar for bar in rows}
+        combined = {**{day: bar[:6] for day, bar in previous_bars.items() if day <= cutoff}, **incoming}
+        rows = [combined[day] for day in sorted(combined)]
         payload = rolling_payload(rows)
+        for bar in payload['bars']:
+            old = previous_bars.get(bar[0])
+            if old and old[:6] == bar[:6]:
+                for i in range(6, min(len(old), len(bar))):
+                    if bar[i] is None:
+                        bar[i] = old[i]
         if fresh and rows[-1][0] == fresh[0]:
             payload['source'] = '네이버 일봉 · 최신 봉 다음 금융 KRX'
         temporary = path.with_suffix('.tmp')

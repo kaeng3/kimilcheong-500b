@@ -61,13 +61,13 @@ jobs:
           key: box-history-v3-${{ github.run_id }}
           restore-keys: box-history-v3-
       - name: Refresh rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh market]'))
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh market]') || contains(github.event.head_commit.message, '[refresh charts]')))
         run: |
           mkdir -p box-history
           cp -n box-history-seed/*.json box-history/
           python build_box_history.py
       - name: Preserve rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh market]'))
+        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh market]') || contains(github.event.head_commit.message, '[refresh charts]')))
         uses: actions/cache/save@v4
         with:
           path: box-history

@@ -118,7 +118,7 @@ function renderList() {
     button.setAttribute('aria-pressed', String(value === group));
     button.onclick = () => {
       $('category').value = value;
-      renderList();
+      render();
       [...bookmarks.children].find(item => item.getAttribute('aria-pressed') === 'true')?.focus();
     };
     return button;
@@ -130,6 +130,7 @@ function renderList() {
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
   items.sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
+  if (!draft && !items.some(theme => theme.id === selected)) selected = items[0]?.id;
   $('themeList').replaceChildren(...items.map(theme => {
     const button = element('button', theme.name + ' · ' + theme.members.length +
       (count(theme) ? ' / 500억봉 ' + count(theme) : ''));
@@ -211,7 +212,12 @@ function render() {
   $('edit').disabled = !theme;
   $('edit').hidden = Boolean(draft);
   for (const id of ['editor', 'save', 'cancel', 'editHeading']) $(id).hidden = !draft;
-  if (!theme) return;
+  if (!theme) {
+    $('themeName').textContent = '테마를 선택해 주세요';
+    $('themeSummary').textContent = '';
+    $('members').replaceChildren();
+    return;
+  }
   $('themeName').textContent = theme.name;
   $('themeSummary').textContent = theme.group + ' · 전체 ' + theme.members.length + '종목' +
     (scanDate ? ' · ' + scanDate + ' 기준 500억봉 ' +
@@ -220,8 +226,8 @@ function render() {
 
 }
 
-$('query').addEventListener('input', renderList);
-$('category').addEventListener('change', renderList);
+$('query').addEventListener('input', render);
+$('category').addEventListener('change', render);
 $('edit').addEventListener('click', () => {
   draft = structuredClone(pending.get(selected)?.after || source.themes.find(item => item.id === selected));
   $('name').value = draft.name;

@@ -75,7 +75,7 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p _site
-          cp index.html style.css app.js engine.js latest.json 150b.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js chart-similarity.js box-anchors.json box-levels.html box-levels.js _site/
+          cp index.html watchlist.html style.css app.js engine.js latest.json 150b.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js chart-similarity.js box-anchors.json box-levels.html box-levels.js _site/
           cp -r theme-bars-ma box-history _site/
           cp tracking.js _site/
           python build_tracking.py

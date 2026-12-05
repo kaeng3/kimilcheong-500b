@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 관심종목 · 김일청</title>
+<link rel="stylesheet" href="style.css?v=2.6">
+<style>
+.watch{max-width:1000px}.watch aside,.watch article,.watch form{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px}.watch aside,.watch form{margin:16px 0}.watch form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.watch label{display:grid;gap:4px;min-width:0}.watch label:first-child{flex:1 1 210px}.watch input{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:9px}.watch ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;list-style:none;padding:0}.watch article h2,.watch article dl{margin:0}.watch article dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:10px}.watch dt,.watch small{color:var(--muted)}.watch dd{margin:0;font-weight:700;font-size:19px}.watch .target{color:var(--accent)}.watch article footer{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.watch-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+</style>
+</head>
+<body class="light"><main class="watch">
+<nav class="watch-nav" aria-label="페이지 이동"><a class="button secondary" href="./">500B</a><a class="button secondary" href="./?tab=150b">150B</a><a class="button secondary" href="box-levels.html">박스 지지저항선</a></nav>
+<h1>내 관심종목</h1>
+<aside><strong>실시간 알림 · API 연결 대기</strong><div>관심종목과 목표가는 이 브라우저에 저장됩니다.</div></aside>
+<form id="watchForm">
+<label>종목명 또는 코드<input id="stock" list="catalog" required autocomplete="off"></label>
+<datalist id="catalog"></datalist>
+<label>목표가 (원)<input id="target" type="number" min="1" step="1" required inputmode="numeric"></label>
+<button class="button primary" id="save" disabled>저장</button>
+</form>
+<p id="status" role="status"></p>
+<p id="empty">관심종목을 등록하면 여기에 표시됩니다.</p>
+<ul id="list"></ul>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+const key = 'kimilcheong-watchlist-v1';
+const money = value => value.toLocaleString('ko-KR') + '원';
+let items = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '[]');
+  if (Array.isArray(saved)) items = saved.filter(item => item && /^[A-Z0-9]{6}$/.test(item.code)
+    && typeof item.name === 'string' && Number.isSafeInteger(item.target) && item.target > 0);
+} catch {
+  el('status').textContent = '저장된 관심종목을 읽지 못했습니다.';
+}
+let catalog = [];
+let revision = 0;
+function node(tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  return element;
+}
+function save(next) {
+  try { localStorage.setItem(key, JSON.stringify(next)); }
+  catch { el('status').textContent = '이 브라우저에 저장하지 못했습니다.'; return false; }
+  items = next;
+  return true;
+}
+function render() {
+  const version = ++revision;
+  el('list').replaceChildren();
+  el('empty').hidden = items.length > 0;
+  for (const {code, name, target} of items) {
+    const li = node('li', '');
+    const card = node('article', '');
+    const prices = node('dl', '');
+    const close = node('dd', '—');
+    const goal = node('dd', money(target));
+    goal.className = 'target';
+    for (const [title, value] of [['최근 종가', close], ['목표가', goal]]) {
+      const field = node('div', '');
+      field.append(node('dt', title), value);
+      prices.append(field);
+    }
+    const info = node('small', '종가 확인 중');
+    const actions = node('footer', '');
+    const chart = node('a', '박스 차트');
+    chart.href = 'box-levels.html?code=' + encodeURIComponent(code);
+    const edit = node('button', '목표가 수정');
+    edit.onclick = () => {
+      el('stock').value = code + ' ' + name;
+      el('target').value = target;
+      el('target').focus();
+    };
+    const remove = node('button', '삭제');
+    remove.onclick = () => {
+      if (save(items.filter(item => item.code !== code))) render();
+    };
+    for (const action of [chart, edit, remove]) action.className = 'button secondary';
+    actions.append(chart, edit, remove);
+    card.append(node('h2', name), node('small', code), prices, info, actions);
+    li.append(card);
+    el('list').append(li);
+    fetch('box-history/' + encodeURIComponent(code) + '.json', {cache:'no-cache'})
+      .then(response => { if (!response.ok) throw Error(); return response.json(); })
+      .then(data => {
+        if (version !== revision) return;
+        const bar = data.bars.at(-1);
+        if (!bar || !Number.isFinite(bar[4])) throw Error();
+        close.textContent = money(bar[4]);
+        const distance = target - bar[4];
+        info.textContent = bar[0] + ' 종가 기준 · ' + (distance
+          ? '목표가까지 ' + money(Math.abs(distance)) + (distance > 0 ? ' 상승' : ' 하락')
+          : '종가와 목표가가 같음');
+      })
+      .catch(() => { info.textContent = '게시된 종가를 불러오지 못했습니다.'; });
+  }
+}
+el('watchForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const query = el('stock').value.trim().toLowerCase();
+  const stock = catalog.find(([code,name]) => [code,name,code + ' ' + name].some(value => value.toLowerCase() === query));
+  const target = el('target').valueAsNumber;
+  if (!stock) { el('status').textContent = '검색 목록에서 종목을 선택해 주세요.'; return; }
+  if (!Number.isSafeInteger(target) || target < 1) return;
+  const [code,name] = stock;
+  if (!save([...items.filter(item => item.code !== code), {code,name,target}])) return;
+  event.target.reset();
+  el('status').textContent = name + ' 목표가를 저장했습니다.';
+  render();
+});
+render();
+try {
+  const response = await fetch('stocks.json');
+  if (!response.ok) throw Error();
+  catalog = await response.json();
+  el('catalog').replaceChildren(...catalog.map(([code,name]) => new Option(name, code + ' ' + name)));
+  el('save').disabled = false;
+} catch { el('status').textContent = '종목 목록을 불러오지 못했습니다. 새로고침해 주세요.'; }
+</script>
+</body>
+</html>

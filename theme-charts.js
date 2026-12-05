@@ -56,7 +56,7 @@ async function readSource() {
 function categories() {
   const select = $('category');
   const previous = select.value;
-  const groups = [...new Set(source.themes.map(theme => theme.group))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const groups = [...new Set(source.themes.flatMap(theme => [theme.group, ...(theme.categories || [])]))].sort((a, b) => a.localeCompare(b, 'ko'));
   select.replaceChildren(new Option('전체 대분류', ''), ...groups.map(group => new Option(group, group)));
   select.value = groups.includes(previous) ? previous : '';
 }
@@ -65,7 +65,7 @@ function renderList() {
   const query = $('query').value.trim().toLowerCase();
   const group = $('category').value;
   const items = source.themes.filter(theme => {
-    if (group && theme.group !== group) return false;
+    if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
     return !query || [theme.name, theme.group, ...theme.members.flat()]
       .some(text => text.toLowerCase().includes(query));
   });

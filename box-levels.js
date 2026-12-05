@@ -247,7 +247,7 @@ async function showPeers(stock, version) {
   }
 }
 
-async function lookup(code, name) {
+async function lookup(code, name, announce = false) {
   const version = ++request;
   $('boxStatus').textContent = name + ' 일봉을 불러오는 중입니다.';
   $('boxResult').hidden = true;
@@ -265,11 +265,99 @@ async function lookup(code, name) {
     $('manualAnchor').value = '';
     $('boxStatus').textContent = '';
     render();
+    if (announce) announcePrices(selection);
     void showPeers(selection, version);
   } catch (error) {
     if (version === request) $('boxStatus').textContent = error.message;
   }
 }
+
+const voiceStatus = $('voiceStatus');
+const voiceButton = $('voiceSearch');
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function speak(message) {
+  voiceStatus.textContent = message;
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(message);
+  utterance.lang = 'ko-KR';
+  window.speechSynthesis.speak(utterance);
+}
+
+function announcePrices({name, bars, anchor}) {
+  const [date, , , , close] = bars.at(-1);
+  const [, month, day] = date.split('-').map(Number);
+  const prices = levels(anchor?.[0], close);
+  const nearby = [
+    ...prices.filter(level => level.kind === 'resistance').slice(0, 2),
+    ...prices.filter(level => level.kind === 'equal'),
+    ...prices.filter(level => level.kind === 'support').slice(-3),
+  ].sort((a, b) => b.price - a.price);
+  const summary = nearby.length
+    ? '가까운 박스 가격대는 ' + nearby.map(({price}) => fmt(price) + '원').join(', ') + '입니다.'
+    : '계산된 박스 가격대가 없습니다.';
+  speak(name + ', ' + month + '월 ' + day + '일 종가 ' + fmt(close) + '원. ' + summary);
+}
+
+function findSpokenStock(transcript) {
+  const term = transcript.replace(/[.!?。]+$/u, '').trim()
+    .replace(/(?:\s*(?:박스\s*가격대|가격대|지지저항선|조회))(?:\s*(?:알려\s*줘|보여\s*줘))?$/u, '')
+    .replace(/\s/g, '').toUpperCase();
+  return [...stocks].find(([code, name]) =>
+    code === term || name.replace(/\s/g, '').toUpperCase() === term);
+}
+
+voiceButton.addEventListener('click', () => {
+  if (!Recognition) {
+    voiceStatus.textContent = '이 브라우저는 음성 검색을 지원하지 않습니다. 종목명을 직접 입력해 주세요.';
+    return;
+  }
+  if (!stocks.size) {
+    voiceStatus.textContent = '종목 목록이 준비된 뒤 다시 눌러 주세요.';
+    return;
+  }
+  const recognition = new Recognition();
+  recognition.lang = 'ko-KR';
+  recognition.maxAlternatives = 3;
+  recognition.onstart = () => {
+    voiceStatus.textContent = '듣고 있습니다. 종목명을 말씀해 주세요.';
+  };
+  recognition.onresult = ({results}) => {
+    const alternatives = Array.from(results[0]);
+    const match = alternatives.map(({transcript}) => findSpokenStock(transcript)).find(Boolean);
+    if (!match) {
+      voiceStatus.textContent = '인식한 말: ' + alternatives[0].transcript + '. 종목명을 다시 말씀해 주세요.';
+      return;
+    }
+    const [code, name] = match;
+    $('symbol').value = name;
+    voiceStatus.textContent = name + ' 가격대를 조회합니다.';
+    void lookup(code, name, true);
+  };
+  recognition.onerror = ({error}) => {
+    const messages = {
+      'not-allowed': '브라우저에서 이 사이트의 마이크 사용을 허용해 주세요.',
+      'audio-capture': '연결된 마이크를 확인해 주세요.',
+      'no-speech': '음성이 들리지 않았습니다. 다시 눌러 말씀해 주세요.',
+    };
+    voiceStatus.textContent = messages[error] || '음성을 인식하지 못했습니다. 다시 시도해 주세요.';
+  };
+  recognition.onend = () => { voiceButton.disabled = false; };
+  try {
+    window.speechSynthesis?.cancel();
+    voiceButton.disabled = true;
+    recognition.start();
+  } catch {
+    voiceButton.disabled = false;
+    voiceStatus.textContent = '마이크를 시작하지 못했습니다.';
+  }
+});
+
+$('testPriceVoice').addEventListener('click', () => {
+  if (selection && !$('boxResult').hidden) announcePrices(selection);
+  else speak('가격대 음성 안내 테스트입니다. 종목을 조회하면 종가와 박스 가격대를 읽어 드립니다.');
+});
 
 $('boxSearch').onsubmit = event => {
   event.preventDefault();

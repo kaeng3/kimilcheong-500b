@@ -33,6 +33,8 @@
       .box-search input{min-width:0;flex:1 1 140px;width:100%}
       #boxCanvas{min-width:0;max-width:100%}
     }
+    .voice-status{color:var(--muted);overflow-wrap:anywhere}
+    .voice-status:empty{display:none}
   </style>
 </head>
 <body>
@@ -41,8 +43,9 @@
     <h1>박스 지지저항선</h1>
     <form class="box-search" id="boxSearch">
       <label for="symbol">종목 검색</label><input id="symbol" list="symbols" placeholder="종목명 또는 코드 · 예: 미래에셋생명 / 085620" required>
-      <datalist id="symbols"></datalist><button class="button primary">조회</button>
+      <datalist id="symbols"></datalist><button class="button primary">조회</button><button id="voiceSearch" class="button secondary" type="button">🎙 음성 검색</button><button id="testPriceVoice" class="button secondary" type="button">음성 안내 테스트</button>
     </form>
+    <p id="voiceStatus" class="voice-status" role="status"></p>
     <div id="todayStocks" aria-label="500억봉 탐지 종목" hidden></div>
     <p id="boxStatus" role="status">종목 목록을 불러오는 중입니다.</p>
     <div class="box-layout" id="boxResult" hidden>
@@ -68,6 +71,6 @@
       <div id="boxPeerList" class="box-peer-grid"></div>
     </section>
   </main>
-  <script type="module" src="box-levels.js?v=20261204"></script>
+  <script type="module" src="box-levels.js?v=20261205-voice"></script>
 </body>
 </html>

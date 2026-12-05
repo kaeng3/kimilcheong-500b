@@ -36,6 +36,7 @@
     .voice-status{color:var(--muted);overflow-wrap:anywhere}
     .voice-status:empty{display:none}
     #candleTooltip{position:fixed;z-index:10;pointer-events:none;white-space:pre-line;padding:8px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:12px}
+  .box-stock-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}.box-stock-heading h2{margin:0}
   </style>
 </head>
 <body>
@@ -51,7 +52,7 @@
     <p id="boxStatus" role="status">종목 목록을 불러오는 중입니다.</p>
     <div class="box-layout" id="boxResult" hidden>
       <section class="box-card" aria-label="일봉 차트">
-        <h2 id="boxTitle"></h2><p id="chartBasis"></p>
+        <div class="box-stock-heading"><h2 id="boxTitle"></h2><a id="boxWatchAdd" class="button secondary" href="watchlist.html">관심 추가</a></div><p id="chartBasis"></p>
         <canvas id="boxCanvas" role="img" aria-label="일봉 캔들·거래량과 지지저항선"></canvas>
         <div id="boxLegend"><span class="support">━ 지지</span><span class="resistance">━ 저항</span><span style="color:#b17a00">5일선</span><span style="color:#b03a94">20일선</span><span style="color:#008a91">60일선</span><span style="color:#8061d0">120일선</span><span>거래량</span></div>
       </section>
@@ -73,6 +74,6 @@
     </section>
   </main>
   <div id="candleTooltip" role="tooltip" hidden></div>
-  <script type="module" src="box-levels.js?v=20261205-ohlc"></script>
+  <script type="module" src="box-levels.js?v=20261205-watch"></script>
 </body>
 </html>

@@ -128,6 +128,7 @@ function render() {
   const { code, name, bars, anchor, automatic } = selection;
   const [date, , , , close] = bars.at(-1);
   $('boxTitle').textContent = name + ' · ' + code;
+  $('boxWatchAdd').href = 'watchlist.html?code=' + encodeURIComponent(code);
   $('chartBasis').textContent = date + ' 기준 · 최근 ' + bars.length + '거래일 · ' +
     (selection.source);
   $('boxPrice').textContent = fmt(close) + '원';

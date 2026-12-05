@@ -117,6 +117,14 @@ try {
   catalog = await response.json();
   el('catalog').replaceChildren(...catalog.map(([code,name]) => new Option(name, code + ' ' + name)));
   el('save').disabled = false;
+  const requestedCode = new URLSearchParams(location.search).get('code');
+  const requested = catalog.find(([code]) => code === requestedCode);
+  if (requested) {
+    const [code, name] = requested;
+    el('stock').value = code + ' ' + name;
+    el('target').value = items.find(item => item.code === code)?.target ?? '';
+    el('target').focus();
+  }
 } catch { el('status').textContent = '종목 목록을 불러오지 못했습니다. 새로고침해 주세요.'; }
 </script>
 </body>

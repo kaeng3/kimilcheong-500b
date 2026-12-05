@@ -18,7 +18,7 @@
 <style>.scanner-page .top-actions{flex-wrap:wrap}</style>
 </head>
 <body class="scanner-page">
-  <header class="topbar"><nav class="brand" aria-label="스캐너 선택"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><a href="./?tab=500b&v=2.7">김일청</a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=500b&v=2.7" id="nav500"><b>500B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=150b&v=2.7" id="nav150"><b>150B</b></a></span></nav><div class="top-actions"><a class="button secondary" href="box-levels.html">박스 지지저항선</a><a class="button secondary" href="watchlist.html">내 관심종목</a><button class="button secondary" id="openOllamaChat" type="button">Ollama 채팅</button><span class="phase">PHASE 01</span><button id="theme" class="icon-button" aria-label="화면 밝기 전환" title="화면 밝기 전환">◐</button></div></header>
+  <header class="topbar"><nav class="brand" aria-label="스캐너 선택"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><a href="./?tab=500b&v=2.7">김일청</a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=500b&v=2.7" id="nav500"><b>500B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=150b&v=2.7" id="nav150"><b>150B</b></a></span></nav><div class="top-actions"><a class="button secondary" href="box-levels.html">박스 지지저항선</a><a class="button secondary" href="watchlist.html">내 관심종목</a><span class="phase">PHASE 01</span><button id="theme" class="icon-button" aria-label="화면 밝기 전환" title="화면 밝기 전환">◐</button></div></header>
   <main>
     <section class="page-heading"><div><p class="eyebrow" id="scannerEyebrow">거래대금과 가격, 네 가지 조건</p><h1>오늘의 <span id="scannerTitle">500억봉</span></h1><p class="intro" id="scannerIntro">강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.</p></div><div class="heading-actions"><a class="button secondary" href="themes.html">테마 사전</a><span id="sessionBadge" class="session-badge">데이터 확인 중</span><button class="button secondary" id="openTracking" type="button">3거래일 추적</button><button class="button primary" id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 3M4 15l2 3a7 7 0 0 0 12-2"/></svg>결과 새로고침</button></div></section>
     <div id="notice" class="notice" role="status" hidden></div>
@@ -44,76 +44,4 @@
     <div id="trackingGroups"></div>
   </dialog>
   <script type="module" src="tracking.js?v=3"></script>
-<dialog id="ollamaChat" aria-labelledby="ollamaChatTitle" style="width:min(640px,calc(100% - 24px));max-width:100%;max-height:85dvh;overflow:auto;background:Canvas;color:CanvasText;border:1px solid currentColor;border-radius:12px;padding:20px">
-  <form method="dialog" style="float:right"><button class="button secondary" type="submit">닫기</button></form>
-  <h2 id="ollamaChatTitle">Ollama 채팅</h2>
-  <p>이 PC의 Qwen3 4B에 연결합니다. 기사나 자료를 붙여 넣어 질문할 수 있습니다.</p>
-  <div id="ollamaMessages" role="log" aria-label="대화" aria-live="polite" style="max-height:42dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere"></div>
-  <form id="ollamaChatForm">
-    <label for="ollamaQuestion">질문</label>
-    <textarea id="ollamaQuestion" required maxlength="12000" rows="4" style="width:100%;box-sizing:border-box;font:inherit"></textarea>
-    <button class="button primary" id="ollamaSend" type="submit">보내기</button>
-    <button class="button secondary" id="ollamaClear" type="button">대화 지우기</button>
-    <p id="ollamaStatus" role="status"></p>
-  </form>
-</dialog>
-<script type="module">
-  const dialog = document.getElementById('ollamaChat');
-  const form = document.getElementById('ollamaChatForm');
-  const question = document.getElementById('ollamaQuestion');
-  const messages = document.getElementById('ollamaMessages');
-  const send = document.getElementById('ollamaSend');
-  const clear = document.getElementById('ollamaClear');
-  const status = document.getElementById('ollamaStatus');
-  const conversation = [];
-
-  document.getElementById('openOllamaChat').addEventListener('click', () => dialog.showModal());
-  clear.addEventListener('click', () => {
-    conversation.length = 0;
-    messages.replaceChildren();
-    question.value = '';
-    status.textContent = '';
-    question.focus();
-  });
-
-  function showMessage(label, content) {
-    const item = document.createElement('p');
-    const name = document.createElement('strong');
-    name.textContent = label;
-    item.append(name, document.createTextNode('\n' + content));
-    messages.append(item);
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    const content = question.value.trim();
-    if (!content || send.disabled) return;
-    send.disabled = clear.disabled = question.readOnly = true;
-    status.textContent = 'Ollama 답변을 기다리는 중…';
-    const userMessage = {role: 'user', content};
-    try {
-      const response = await fetch('http://127.0.0.1:11435/chat', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify([...conversation.slice(-10), userMessage]),
-        signal: AbortSignal.timeout(210000),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || '연결 오류');
-      conversation.push(userMessage, {role: 'assistant', content: result.answer});
-      showMessage('나', content);
-      showMessage('Ollama', result.answer);
-      question.value = '';
-      status.textContent = '';
-    } catch (error) {
-      status.textContent = error instanceof TypeError
-        ? '이 PC에서 start-ollama-chat.cmd를 실행하고, 브라우저가 로컬 네트워크 권한을 요청하면 허용해 주세요.'
-        : error.message;
-    } finally {
-      send.disabled = clear.disabled = question.readOnly = false;
-      if (dialog.open) question.focus();
-    }
-  });
-</script>
 </body></html>

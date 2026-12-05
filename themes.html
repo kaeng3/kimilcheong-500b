@@ -9,12 +9,24 @@
 .theme-grid{display:grid;grid-template-columns:minmax(210px,1fr) 3fr;gap:18px}.theme-pane{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:9px;min-width:0}.theme-pane input,.theme-pane select{width:100%;margin:6px 0 12px;padding:10px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px}.theme-pane h2{margin-top:0}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.theme-meta{color:var(--muted)}#themeList{max-height:65vh;overflow:auto}.pick{display:block;text-align:left;width:100%;margin-bottom:5px;background:transparent;border:1px solid transparent;border-radius:5px;padding:9px}.pick[aria-current=true]{background:var(--soft);border-color:var(--accent)}#members td{white-space:normal}.member-scroll{overflow:auto}#themeStatus{min-height:24px;color:var(--accent)}.editor-fields{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}.editor-fields button{margin-bottom:12px}.theme-pane .button:disabled{cursor:default}@media(max-width:720px){.theme-grid,.editor-fields{grid-template-columns:1fr}#themeList{max-height:26vh}}
 #add.editor-fields{display:block}#stockResults .pick{border-color:var(--border)}#stockResults small{color:var(--muted)}
 .view-switch{display:flex;align-items:center;gap:8px;margin:12px 0}.view-switch input{width:auto;margin:0}.chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.chart-card{padding:12px;border:1px solid var(--border);border-radius:8px}.chart-card h3{margin:0}.chart-card a,.chart-card p{color:var(--muted);font-size:12px}.chart-card strong{color:var(--accent);font-size:12px;margin-left:8px}.chart-card canvas{width:100%;display:block;margin-top:8px}
+
+body.light{--bg:#e9dfcc;--panel:#fff9eb;--panel2:#f0e5cf;--border:#d9c6a6;--text:#32261c;--muted:#65503b;--accent:#77502e;--soft:#f2e3c6;--shadow:0 12px 28px #593b251c}
+body:not(.light){--bg:#221c18;--panel:#30271f;--panel2:#3a3026;--border:#5b4735;--muted:#cfbca3;--accent:#e3bc81;--soft:#493724}
+main>h1,.theme-pane h2{font-family:Georgia,'Batang',serif;letter-spacing:-.04em}
+#themeBookmarks{display:flex;gap:6px;overflow:auto;padding:10px 2px 4px}
+#themeBookmarks button{flex:none;border:1px solid var(--border);border-radius:7px 7px 0 0;padding:8px 12px;background:var(--panel2)}
+#themeBookmarks button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.theme-grid{gap:2px;border:1px solid var(--border);border-radius:11px;background:var(--border);box-shadow:var(--shadow)}
+.theme-pane{background:linear-gradient(110deg,var(--panel2) 0,var(--panel) 26px);border:0}
+.theme-pane:first-child{background:linear-gradient(250deg,var(--panel2) 0,var(--panel) 26px)}
+@media(max-width:720px){.theme-grid{grid-template-columns:minmax(0,1fr)}.theme-pane{padding:14px}.topbar{gap:8px}.topbar .brand{white-space:normal}}
 </style>
 </head>
 <body>
 <header class="topbar"><a class="brand" href="./?tab=500b&v=2.7">김일청 / 500B</a><div class="top-actions"><button id="theme" class="button secondary" type="button">화이트 모드</button></div></header>
 <main>
-<h1>테마 데이터</h1>
+<h1>테마 사전</h1>
+<nav id="themeBookmarks" aria-label="대분류 책갈피"></nav>
 <p id="themeStatus" role="status">테마 분류를 불러오는 중입니다.</p>
 <div class="theme-grid">
 <section class="theme-pane" aria-label="테마 목록">
@@ -50,6 +62,6 @@
 <p id="saveStatus" role="status"></p>
 </form>
 </dialog>
-<script type="module" src="themes.js?v=20261205-hierarchy"></script>
+<script type="module" src="themes.js?v=20261205-book"></script>
 </body>
 </html>

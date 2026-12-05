@@ -110,9 +110,8 @@ function renderList() {
   const query = $('query').value.trim().toLowerCase();
   const group = $('category').value;
   const bookmarks = $('themeBookmarks');
-  const shortcuts = ['', '2차전지/전기차', 'AI/데이터센터/로봇', '반도체', '바이오/의료AI', '전력'];
-  if (group && !shortcuts.includes(group)) shortcuts.push(group);
-  bookmarks.replaceChildren(...shortcuts.filter(value => [...$('category').options].some(option => option.value === value)).map(value => {
+  const categories = [...$('category').options].map(option => option.value);
+  bookmarks.replaceChildren(...categories.map(value => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = value || '전체';

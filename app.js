@@ -1,5 +1,5 @@
 import { compareBars, loadBars, loadRollingHistory } from './chart-similarity.js?v=20261202';
-import {evaluate, evaluate150} from './engine.js?v=2.6';
+import {boxPrices, evaluate, evaluate150} from './engine.js?v=20261205-ticks';
 const $ = id => document.getElementById(id);
 const fmt = n => Number.isFinite(n) ? n.toLocaleString('ko-KR') : '—';
 const amount = n => Number.isFinite(n) ? (n/1e8).toLocaleString('ko-KR',{maximumFractionDigits:1}) : '—';
@@ -145,7 +145,7 @@ const averageLines = [
 function chart(r, anchor) {
   const bars = chartBars(r.bars);
   document.querySelector('.chart-heading > span').textContent=`일봉 · ${bars.at(-1)?.[0] || r.date} 기준 · 최근 ${bars.length}거래일`;
-  const allLevels = anchor > 0 ? Array.from({length:31}, (_, i) => anchor * (i + 1) / 16) : [];
+  const allLevels = boxPrices(anchor);
   const close = r.close;
   const levels = [
     ...allLevels.filter(price => price < close).slice(-3).map(price => [price, '#009778', '지지']),

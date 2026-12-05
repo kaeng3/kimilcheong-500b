@@ -1,4 +1,4 @@
-import { evaluate } from './engine.js';
+import { boxPrices, roundToStockTick, evaluate } from './engine.js?v=20261205-ticks';
 import { compareBars, loadBars } from './chart-similarity.js?v=20261202';
 
 const $ = id => document.getElementById(id);
@@ -19,9 +19,7 @@ async function readJson(path) {
 let anchors;
 
 function levels(anchor, close) {
-  if (!anchor) return [];
-  return Array.from({ length: 31 }, (_, index) => {
-    const price = anchor * (index + 1) / 16;
+  return boxPrices(anchor).map(price => {
     return { price, kind: price < close ? 'support' : price > close ? 'resistance' : 'equal' };
   });
 }
@@ -132,7 +130,7 @@ function render() {
   $('boxPrice').textContent = fmt(close) + '원';
   $('anchorInfo').textContent = anchor
     ? '기준 고점 ' + fmt(anchor[0]) + '원 · ' + (anchor[1] || '수동 입력') +
-      (anchor[3] ? ' · 확보 기간 최고가' : '') + ' · 간격 ' + fmt(anchor[0] / 16) + '원'
+      (anchor[3] ? ' · 확보 기간 최고가' : '')
     : '자동 기준 고점 자료가 없습니다. 기준 고점을 입력해 주세요.';
   $('resetAnchor').disabled = !automatic || anchor === automatic;
   const prices = levels(anchor?.[0], close);
@@ -375,7 +373,8 @@ $('boxSearch').onsubmit = event => {
 $('anchorForm').onsubmit = event => {
   event.preventDefault();
   if (selection && $('manualAnchor').valueAsNumber > 0) {
-    selection.anchor = [$('manualAnchor').valueAsNumber];
+    selection.anchor = [roundToStockTick($('manualAnchor').valueAsNumber)];
+    $('manualAnchor').value = selection.anchor[0];
     render();
   }
 };

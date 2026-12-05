@@ -1,5 +1,5 @@
 import { compareBars, loadBars } from './chart-similarity.js?v=20261202';
-import { evaluate } from './engine.js';
+import { boxPrices, evaluate } from './engine.js?v=20261205-ticks';
 
 const $ = id => document.getElementById(id);
 const endpoint = 'https://api.github.com/repos/kaeng3/kimilcheong-500b/contents/themes.json';
@@ -133,7 +133,7 @@ zoom.addEventListener('click', event => {
 function stockLevels(code, close) {
   const anchor = anchors?.[code];
   if (!anchor) return [];
-  const prices = Array.from({length:31}, (_, i) => anchor[0] * (1 + (i - 15) / 16));
+  const prices = boxPrices(anchor[0]);
   return [...prices.filter(price => price < close).slice(-3),
     ...prices.filter(price => price >= close).slice(0, 3)];
 }

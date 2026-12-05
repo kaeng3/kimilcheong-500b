@@ -9,6 +9,8 @@ const canvas = $('boxCanvas');
 const stocks = new Map();
 let selection;
 let request = 0;
+let candlePlot;
+const candleTooltip = $('candleTooltip');
 
 async function readJson(path) {
   const response = await fetch(path, {cache: 'no-store'});
@@ -51,6 +53,7 @@ function draw() {
   const range = high - low || high * 0.1;
   const y = price => top + (high + range * 0.05 - price) / (range * 1.1) * (bottom - top);
   const step = (right - left) / bars.length;
+  candlePlot = {bars, left, right, top, bottom, step};
   const x = i => left + (i + 0.5) * step;
   const maxVolume = Math.max(1, ...bars.map(bar => bar[5] || 0));
   function line(x1, y1, x2, y2, color) {
@@ -247,6 +250,7 @@ async function showPeers(stock, version) {
 
 async function lookup(code, name, announce = false) {
   const version = ++request;
+  candleTooltip.hidden = true;
   $('boxStatus').textContent = name + ' 일봉을 불러오는 중입니다.';
   $('boxResult').hidden = true;
   $('boxPeers').hidden = true;
@@ -417,3 +421,25 @@ readJson('./latest.json').then(data => {
   }
   list.hidden = !list.children.length;
 }).catch(() => {});
+
+canvas.addEventListener('pointermove', event => {
+  if (!candlePlot || event.pointerType === 'touch') return;
+  const {bars, left, right, top, bottom, step} = candlePlot;
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  if (x < left || x >= right || y < top || y > bottom) {
+    candleTooltip.hidden = true;
+    return;
+  }
+  const [date, open, high, low, close] = bars[Math.floor((x - left) / step)];
+  candleTooltip.textContent = date + '\n시가 ' + fmt(open) + '원  ·  고가 ' + fmt(high)
+    + '원\n저가 ' + fmt(low) + '원  ·  종가 ' + fmt(close) + '원';
+  candleTooltip.hidden = false;
+  const width = candleTooltip.offsetWidth;
+  const height = candleTooltip.offsetHeight;
+  candleTooltip.style.left = Math.max(8, Math.min(event.clientX + 14, document.documentElement.clientWidth - width - 8)) + 'px';
+  candleTooltip.style.top = Math.max(8, Math.min(event.clientY + 14, window.innerHeight - height - 8)) + 'px';
+});
+canvas.addEventListener('pointerleave', () => { candleTooltip.hidden = true; });
+window.addEventListener('scroll', () => { candleTooltip.hidden = true; }, {passive: true});

@@ -35,6 +35,7 @@
     }
     .voice-status{color:var(--muted);overflow-wrap:anywhere}
     .voice-status:empty{display:none}
+    #candleTooltip{position:fixed;z-index:10;pointer-events:none;white-space:pre-line;padding:8px 12px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);font-size:12px}
   </style>
 </head>
 <body>
@@ -71,6 +72,7 @@
       <div id="boxPeerList" class="box-peer-grid"></div>
     </section>
   </main>
-  <script type="module" src="box-levels.js?v=20261205-ticks"></script>
+  <div id="candleTooltip" role="tooltip" hidden></div>
+  <script type="module" src="box-levels.js?v=20261205-ohlc"></script>
 </body>
 </html>

@@ -220,7 +220,7 @@ function render() {
   }
   $('themeName').textContent = theme.name;
   $('themeSummary').textContent = theme.membershipPending
-    ? theme.group + ' · 구성 종목 검토 중 (원본 ' + theme.sourceCount + '종목)'
+    ? theme.group + ' · 확인 ' + theme.members.length + ' / 원본 ' + theme.sourceCount + '종목 · 검토 중'
     : theme.group + ' · 전체 ' + theme.members.length + '종목' +
     (scanDate ? ' · ' + scanDate + ' 기준 500억봉 ' +
       theme.members.filter(([code]) => matches.has(code)).length + '종목' : '');

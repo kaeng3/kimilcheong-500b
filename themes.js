@@ -111,7 +111,7 @@ function renderList() {
   const group = $('category').value;
   const items = source.themes.filter(theme => {
     if (group && theme.group !== group) return false;
-    return !query || [theme.name, theme.group, ...theme.members.flat()]
+    return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat()]
       .some(text => text.toLowerCase().includes(query));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;

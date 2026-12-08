@@ -23,6 +23,7 @@
 <ul id="list"></ul>
 </main>
 <script type="module">
+import { chartDateNote, loadBars, loadChartIndex } from './chart-similarity.js?v=20261208';
 const el = id => document.getElementById(id);
 const key = 'kimilcheong-watchlist-v1';
 const money = value => value.toLocaleString('ko-KR') + '원';
@@ -97,17 +98,16 @@ function render() {
     card.append(node('h2', name), node('small', code), prices, info, targetForm, actions);
     li.append(card);
     el('list').append(li);
-    fetch('box-history/' + encodeURIComponent(code) + '.json', {cache:'no-cache'})
-      .then(response => { if (!response.ok) throw Error(); return response.json(); })
-      .then(data => {
+    Promise.all([loadBars(code), loadChartIndex()])
+      .then(([bars, coverage]) => {
         if (version !== revision) return;
-        const bar = data.bars.at(-1);
+        const bar = bars.at(-1);
         if (!bar || !Number.isFinite(bar[4])) throw Error();
         close.textContent = money(bar[4]);
         const distance = target === null ? null : target - bar[4];
         info.textContent = bar[0] + ' 종가 기준 · ' + (distance === null ? '목표가 미설정' : distance
           ? '목표가까지 ' + money(Math.abs(distance)) + (distance > 0 ? ' 상승' : ' 하락')
-          : '종가와 목표가가 같음');
+          : '종가와 목표가가 같음') + chartDateNote(coverage, code, bar[0]);
       })
       .catch(() => { info.textContent = '게시된 종가를 불러오지 못했습니다.'; });
   }
@@ -131,9 +131,13 @@ el('watchForm').addEventListener('submit', event => {
 });
 render();
 try {
-  const response = await fetch('stocks.json');
-  if (!response.ok) throw Error();
-  catalog = await response.json();
+    const coverage = await loadChartIndex();
+    if (coverage?.stocks) catalog = coverage.stocks;
+    else {
+      const response = await fetch('stocks.json');
+      if (!response.ok) throw Error();
+      catalog = await response.json();
+    }
   el('catalog').replaceChildren(...catalog.map(([code,name]) => new Option(name, code + ' ' + name)));
   el('save').disabled = false;
   const requestedCode = new URLSearchParams(location.search).get('code');

@@ -17,6 +17,7 @@ import urllib.request
 KST = dt.timezone(dt.timedelta(hours=9))
 THRESHOLD = 50_000_000_000
 THRESHOLD_150 = 15_000_000_000
+MARKET_LIST_FILE = pathlib.Path('.market-rows.json')
 
 
 def integer(value, positive=False):
@@ -69,42 +70,60 @@ def get_json(url, referer=None):
             time.sleep(.6)
 
 
+def market_pages(market, page_size):
+    url = (f'https://m.stock.naver.com/api/stocks/marketValue/{market}'
+           f'?page={{}}&pageSize={page_size}')
+    first = get_json(url.format(1))
+    total = integer(first['totalCount'], positive=True)
+    rows, errors = {}, []
+    for number in range(1, math.ceil(total / page_size) + 1):
+        try:
+            if number > 1:
+                time.sleep(.08)
+            batch = first if number == 1 else get_json(url.format(number))
+            if integer(batch['totalCount']) != total:
+                errors.append(f'{market} 수집 중 종목 수 변동')
+            for row in batch['stocks']:
+                code = row.get('itemCode', '')
+                if not re.fullmatch(r'[0-9A-Z]{6}', code):
+                    errors.append(f'{market} 종목코드 형식 미확인')
+                    continue
+                rows[code] = dict(row, market=market)
+        except Exception as exc:
+            errors.append(f'{market} {number}페이지 수집 실패: {type(exc).__name__}')
+    return rows, total, errors
+
+
 def market_rows():
     stocks, errors = {}, []
     for market in ('KOSPI', 'KOSDAQ'):
-        url = f'https://m.stock.naver.com/api/stocks/marketValue/{market}?page={{}}&pageSize=100'
-        try:
-            first = get_json(url.format(1))
-            total = integer(first['totalCount'], positive=True)
-            pages = math.ceil(total / 100)
-            batches = [first]
-            for number in range(2, pages + 1):
-                time.sleep(.08)
-                try:
-                    batches.append(get_json(url.format(number)))
-                except Exception as exc:
-                    errors.append(f'{market} {number}페이지 수집 실패: {type(exc).__name__}')
-            received = 0
-            for batch in batches:
-                rows = batch.get('stocks', [])
-                received += len(rows)
-                for row in rows:
-                    if row.get('stockEndType') != 'stock':
-                        continue
-                    if re.search(r'스팩|SPAC', row.get('stockName', ''), re.I):
-                        continue
-                    code = row.get('itemCode', '')
-                    if not re.fullmatch(r'[0-9A-Z]{6}', code):
-                        errors.append('종목코드 형식 미확인')
-                        continue
-                    if code in stocks:
-                        errors.append(f'{code} 중복 목록')
-                    stocks[code] = dict(row, market=market)
-            if received != total:
-                errors.append(f'{market} 목록 {received}/{total}행 수신')
-        except Exception as exc:
-            errors.append(f'{market} 목록 수집 실패: {type(exc).__name__}')
+        rows, total, page_errors = {}, None, []
+        # A different page boundary can recover symbols skipped when a sorted list moves.
+        for page_size in (100, 97):
+            try:
+                batch, expected, issues = market_pages(market, page_size)
+            except Exception as exc:
+                page_errors.append(f'{market} 목록 수집 실패: {type(exc).__name__}')
+                continue
+            rows = {**rows, **batch} if total == expected else batch
+            total, page_errors = expected, issues
+            if len(rows) == total and not page_errors:
+                break
+        if len(rows) != total:
+            errors.append(f'{market} 고유 종목 {len(rows)}/{total or "미확인"}개 수신')
+        errors.extend(dict.fromkeys(page_errors))
+        for code, row in rows.items():
+            if row.get('stockEndType') != 'stock':
+                continue
+            if code in stocks:
+                errors.append(f'{code} 시장 중복')
+            stocks[code] = row
     return list(stocks.values()), errors
+
+
+def chart_market(listings, errors):
+    return dict(stocks=[[row['itemCode'], row['stockName'], (row.get('localTradedAt') or '')[:10]]
+                        for row in listings], errors=errors)
 
 
 def normalize_days(payload, code):
@@ -162,9 +181,11 @@ def inspect_stock(quote, target):
         return base
 
 
-def collect(now=None):
+def collect(now=None, market=None):
     now = now or dt.datetime.now(KST)
-    quotes, errors = market_rows()
+    listings, list_errors = market if market is not None else market_rows()
+    quotes = [row for row in listings if not re.search(r'스팩|SPAC', row['stockName'], re.I)]
+    errors = list(list_errors)
     if not quotes:
         raise RuntimeError('시장 목록 수신 실패. 기존 결과를 유지합니다.')
     # Use the actually observed date, never invent the prior business day.
@@ -219,7 +240,9 @@ def main():
     args = parser.parse_args()
     out = pathlib.Path(args.output)
     try:
-        result = collect()
+        listings, errors = market_rows()
+        MARKET_LIST_FILE.write_text(json.dumps(chart_market(listings, errors), ensure_ascii=False), encoding='utf-8')
+        result = collect(market=(listings, errors))
     except Exception as exc:
         status = dict(ok=False, attempted_at=dt.datetime.now(KST).isoformat(), error=str(exc))
         out.with_name('update-status.json').write_text(json.dumps(status, ensure_ascii=False), encoding='utf-8')
@@ -231,10 +254,11 @@ def main():
     unresolved150 = result.pop('unresolved150')
     checked150 = result.pop('checked150')
     path150 = out.with_name('150b.json')
-    if checked150 or not path150.exists():
+    if checked150 or not unresolved150 or not path150.exists():
         temporary150 = path150.with_suffix('.tmp')
         temporary150.write_text(json.dumps(dict(date=result['date'], as_of=result['as_of'],
-            rows=rows150, unresolved=unresolved150, partial=bool(result['errors'])),
+            rows=rows150, unresolved=unresolved150, partial=bool(result['errors'] or unresolved150),
+            provisional=result['provisional']),
             ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         temporary150.replace(path150)
     temporary = out.with_suffix('.tmp')

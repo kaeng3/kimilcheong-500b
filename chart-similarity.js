@@ -1,7 +1,30 @@
 const rollingHistory = new Map();
+let chartIndex;
+
+export function loadChartIndex() {
+  chartIndex ??= fetch('./box-history/index.json', {cache: 'no-store'})
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null);
+  return chartIndex;
+}
+
+export function resetChartData() {
+  chartIndex = undefined;
+  rollingHistory.clear();
+}
+
+export function chartDateNote(index, code, day) {
+  if (!index?.date || day >= index.date) return '';
+  return index.exceptions?.[code]?.outside_market_list ? ' · 현재 시장 목록에 없음' :
+    ` · ${index.date} 일봉 미수신`;
+}
+
 export function loadRollingHistory(code) {
   if (!rollingHistory.has(code)) {
-    rollingHistory.set(code, fetch('./box-history/' + encodeURIComponent(code) + '.json', {cache: 'no-cache'})
+    rollingHistory.set(code, loadChartIndex().then(index => {
+      const version = index?.checked_at ? '?v=' + encodeURIComponent(index.checked_at) : '';
+      return fetch('./box-history/' + encodeURIComponent(code) + '.json' + version, {cache: 'no-cache'});
+    })
       .then(response => response.ok ? response.json() : null)
       .catch(() => null));
   }
@@ -10,6 +33,20 @@ export function loadRollingHistory(code) {
 export async function loadBars(code) {
   const rolling = await loadRollingHistory(code);
   return rolling?.bars?.length ? rolling.bars : loadArchivedBars(code);
+}
+
+export function mergeBars(primary, supplemental = []) {
+  const byDate = new Map(supplemental.map(bar => [bar[0], bar]));
+  for (const bar of primary) byDate.set(bar[0], bar);
+  const ordered = [...byDate.values()].sort((a, b) => a[0].localeCompare(b[0]));
+  const closes = [0];
+  for (const bar of ordered) closes.push(closes.at(-1) + bar[4]);
+  const first = Math.max(0, ordered.length - 120);
+  return ordered.slice(first).map((bar, i) => {
+    const end = first + i + 1;
+    return [...bar.slice(0, 6), ...[5, 20, 60, 120].map((period, offset) =>
+      bar[6 + offset] ?? (end >= period ? (closes[end] - closes[end - period]) / period : null))];
+  });
 }
 const barGroups = new Map();
 function loadArchivedBars(code) {

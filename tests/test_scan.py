@@ -3,7 +3,7 @@ from unittest.mock import patch
 import sys
 import pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from scan import evaluate, normalize_days, collect, integer
+from scan import evaluate, normalize_days, collect, integer, market_rows
 
 class ScannerTests(unittest.TestCase):
     def setUp(self):
@@ -32,6 +32,22 @@ class ScannerTests(unittest.TestCase):
     def test_failed_universe_is_not_empty_success(self, mocked):
         with self.assertRaises(RuntimeError):
             collect()
+
+    @patch('scan.market_pages')
+    def test_market_recovers_codes_skipped_between_pages(self, pages):
+        def listing(code):
+            return {code: dict(itemCode=code, stockName='종목 ' + code, stockEndType='stock')}
+
+        pages.side_effect = [
+            (listing('000001'), 2, []),
+            (listing('000002'), 2, []),
+            (listing('000003'), 1, []),
+        ]
+        rows, errors = market_rows()
+        self.assertEqual([row['itemCode'] for row in rows], ['000001', '000002', '000003'])
+        self.assertEqual(errors, [])
+        self.assertEqual([call.args for call in pages.call_args_list],
+                         [('KOSPI', 100), ('KOSPI', 97), ('KOSDAQ', 100)])
 
 if __name__ == '__main__':
     unittest.main()

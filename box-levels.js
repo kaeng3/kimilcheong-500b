@@ -1,5 +1,5 @@
 import { boxPrices, roundToStockTick, evaluate } from './engine.js?v=20261205-ticks';
-import { compareBars, loadBars } from './chart-similarity.js?v=20261202';
+import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory } from './chart-similarity.js?v=20261208';
 
 const $ = id => document.getElementById(id);
 const fmt = value => value.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
@@ -130,7 +130,7 @@ function render() {
   $('boxTitle').textContent = name + ' · ' + code;
   $('boxWatchAdd').href = 'watchlist.html?code=' + encodeURIComponent(code);
   $('chartBasis').textContent = date + ' 기준 · 최근 ' + bars.length + '거래일 · ' +
-    (selection.source);
+    selection.source + chartDateNote(selection.coverage, code, date);
   $('boxPrice').textContent = fmt(close) + '원';
   $('anchorInfo').textContent = anchor
     ? '기준 고점 ' + fmt(anchor[0]) + '원 · ' + (anchor[1] || '수동 입력') +
@@ -219,13 +219,8 @@ async function showPeers(stock, version) {
       for (const candidate of queue) {
         if (version !== request) return;
         const history = await loadBars(candidate.code).catch(() => []);
-        let bars = history.filter(bar => dates.has(bar[0]) && bar[0] <= date);
-        let score = compareBars(reference, bars);
-        if (!score && reference.length === 20) {
-          const rolling = await readJson('./box-history/' + candidate.code + '.json').catch(() => null);
-          bars = (rolling?.bars || []).filter(bar => dates.has(bar[0]));
-          score = compareBars(reference, bars);
-        }
+        const bars = history.filter(bar => dates.has(bar[0]) && bar[0] <= date);
+        const score = compareBars(reference, bars);
         if (score) ranked.push({...candidate, bars, score});
       }
     }));
@@ -256,7 +251,7 @@ async function lookup(code, name, announce = false) {
   $('boxResult').hidden = true;
   $('boxPeers').hidden = true;
   try {
-    const rolling = await readJson('./box-history/' + code + '.json').catch(() => null);
+    const [rolling, coverage] = await Promise.all([loadRollingHistory(code), loadChartIndex()]);
     const history = rolling?.bars?.length ? rolling.bars : await loadBars(code);
     const saved = rolling ? null : await (anchors ??= readJson('./box-anchors.json').catch(() => ({})));
     if (version !== request) return;
@@ -264,7 +259,8 @@ async function lookup(code, name, announce = false) {
     if (!bars.length) throw Error('저장된 일봉이 없습니다.');
     const anchor = rolling ? rolling.anchor : saved[code];
     const automatic = anchor && anchor[2] <= bars.at(-1)[0] ? anchor : null;
-    selection = { code, name, bars, automatic, anchor: automatic, source: rolling?.source || (rolling ? '네이버 일봉' : '기존 공개 일봉') };
+    selection = { code, name, bars, automatic, anchor: automatic, coverage,
+      source: rolling?.source || (rolling ? '네이버 일봉' : '기존 공개 일봉') };
     $('manualAnchor').value = '';
     $('boxStatus').textContent = '';
     render();
@@ -397,7 +393,8 @@ $('appearance').onclick = () => {
 new ResizeObserver(draw).observe(canvas);
 
 try {
-  const entries = await readJson('./stocks.json');
+  const coverage = await loadChartIndex();
+  const entries = coverage?.stocks || await readJson('./stocks.json');
   for (const [code, name] of entries) stocks.set(code, name);
   $('symbols').replaceChildren(...entries.map(([code, name]) => new Option(name, code + ' ' + name)));
   const initial = new URLSearchParams(location.search).get('code');

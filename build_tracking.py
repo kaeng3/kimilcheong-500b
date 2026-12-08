@@ -10,9 +10,13 @@ def read(path):
 
 def build(filename, evaluator=None):
     latest = read(filename)
-    date = latest['date']
-    dates = sorted({bar[0] for row in latest['rows'] for bar in row.get('bars', [])
-                    if bar[0] <= date} | {date})[-4:]
+    coverage = Path('box-history/index.json')
+    date = max(latest['date'], read(coverage)['date']) if coverage.exists() else latest['date']
+    benchmark = Path('box-history/005930.json')
+    trading_days = {bar[0] for row in latest['rows'] for bar in row.get('bars', []) if bar[0] <= date}
+    if benchmark.exists():
+        trading_days.update(bar[0] for bar in read(benchmark)['bars'] if bar[0] <= date)
+    dates = sorted(trading_days | {date})[-4:]
     if len(dates) < 4:
         reference = read('latest.json')
         dates = sorted(set(dates) | {bar[0] for row in reference['rows']

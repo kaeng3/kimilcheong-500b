@@ -8,7 +8,7 @@ import re
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
-from scan import get_json, integer, normalize_days
+from scan import MARKET_LIST_FILE, chart_market, get_json, integer, market_rows, normalize_days
 
 LIMIT = 120
 PERIODS = (5, 20, 60, 120)
@@ -24,6 +24,16 @@ def parse_history(xml, cutoff):
         if day <= cutoff and 0 < low <= min(opening, close) <= max(opening, close) <= high and volume >= 0:
             rows[day] = [day, opening, high, low, close, volume]
     return [rows[day] for day in sorted(rows)]
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
+
+
+def write_json(path, payload):
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    temporary.replace(path)
 
 
 def rolling_payload(rows):
@@ -63,9 +73,11 @@ def recent_daum_bar(code, cutoff):
     return bar if 0 < low <= min(opening, close) <= max(opening, close) <= high and volume >= 0 else None
 
 
-def refresh(code, output, cutoff, source, scanner_bars):
+def refresh(code, output, cutoff, source, scanner_bars, historical):
     path = output / (code + '.json')
+    previous_bars = {}
     try:
+        previous_bars = {bar[0]: bar for bar in (read_json(path) if not source else {}).get('bars', [])}
         if source:
             xml = (source / (code + '.xml')).read_bytes()
         else:
@@ -83,8 +95,9 @@ def refresh(code, output, cutoff, source, scanner_bars):
             if source:
                 raise
             rows = []
-        fresh = scanner_bars.get(code)
-        if not fresh and not source and (not rows or rows[-1][0] < cutoff):
+        scan = scanner_bars.get(code, [])
+        fresh = scan[-1] if scan else None
+        if not fresh and not source and not historical and (not rows or rows[-1][0] < cutoff):
             try:
                 fresh = recent_daum_bar(code, cutoff)
             except (OSError, ValueError, KeyError):
@@ -94,13 +107,13 @@ def refresh(code, output, cutoff, source, scanner_bars):
                 rows[-1] = fresh
             else:
                 rows.append(fresh)
-        previous = json.loads(path.read_text(encoding='utf-8')) if path.exists() and not source else None
-        previous_bars = {bar[0]: bar for bar in (previous or {}).get('bars', [])}
         if previous_bars and max(previous_bars) > cutoff:
-            return cutoff in previous_bars
+            return max(previous_bars)
+        if len(rows) <= 1 and scan:
+            rows = scan
         if not rows or (previous_bars and max(previous_bars) >= rows[-1][0]
                         and rows[-1][0] < cutoff):
-            return cutoff in previous_bars
+            return max(previous_bars, default=None)
         incoming = {bar[0]: bar for bar in rows}
         combined = {**{day: bar[:6] for day, bar in previous_bars.items() if day <= cutoff}, **incoming}
         rows = [combined[day] for day in sorted(combined)]
@@ -113,16 +126,25 @@ def refresh(code, output, cutoff, source, scanner_bars):
                         bar[i] = old[i]
         if fresh and rows[-1][0] == fresh[0]:
             payload['source'] = '네이버 일봉 · 최신 봉 다음 금융 KRX'
-        temporary = path.with_suffix('.tmp')
-        temporary.write_text(json.dumps(payload, separators=(',', ':')), encoding='utf-8')
-        temporary.replace(path)
-        if code == '250060':
-            print(f'{code} chart latest: {rows[-1][0]}, close={rows[-1][4]}')
-        return rows[-1][0] == cutoff
-    except (OSError, ValueError, KeyError, ElementTree.ParseError) as error:
-        if code == '085620':
-            print(f'{code} refresh failed: {error}')
-        return False
+        write_json(path, payload)
+        return rows[-1][0]
+    except (OSError, ValueError, KeyError, ElementTree.ParseError):
+        return max(previous_bars, default=None)
+
+
+def report_history(output, cutoff, catalog, listed, market_errors, dates):
+    latest = {code for code, day in dates.items() if day and day >= cutoff}
+    exceptions = {code: {'date': day, 'outside_market_list': bool(listed and not market_errors and code not in listed)}
+                  for code, day in dates.items() if code not in latest}
+    checked_at = datetime.now(KST).isoformat()
+    write_json(output / 'index.json', dict(date=cutoff, checked_at=checked_at,
+        stocks=sorted(catalog.items()), current=len(latest), available=sum(bool(day) for day in dates.values()),
+        listed=len(listed), listed_current=len(listed & latest), market_errors=market_errors,
+        exceptions=exceptions))
+    if exceptions:
+        print(f'No {cutoff} bar: {", ".join(exceptions)}')
+    print(f'Chart history: {len(latest)}/{len(dates)} at {cutoff}, '
+          f'{len(listed & latest)}/{len(listed)} in the current market list.')
 
 
 def main():
@@ -130,38 +152,50 @@ def main():
     parser.add_argument('--source', type=Path)
     parser.add_argument('--output', type=Path, default=Path('box-history'))
     parser.add_argument('--code', action='append')
+    parser.add_argument('--date', type=date.fromisoformat)
     args = parser.parse_args()
-    now = datetime.now(KST)
-    cutoff = (now.date() - timedelta(days=now.hour * 60 + now.minute < 940)).isoformat()
+    snapshots = [read_json(Path(name)) for name in ('latest.json', '150b.json')]
+    market = {} if args.source else (read_json(MARKET_LIST_FILE) or chart_market(*market_rows()))
+    market_dates = [day for _, _, day in market.get('stocks', []) if day]
+    observed_dates = market_dates + [snapshot['date'] for snapshot in snapshots if snapshot.get('date')]
+    cutoff = args.date.isoformat() if args.date else max(observed_dates)
     scanner_bars = {}
     if not args.source:
-        for filename in ('latest.json', '150b.json'):
-            path = Path(filename)
-            if not path.exists():
-                continue
-            snapshot = json.loads(path.read_text(encoding='utf-8'))
-            if snapshot.get('date') != cutoff or snapshot.get('provisional'):
+        for snapshot in snapshots:
+            if snapshot.get('date') != cutoff:
                 continue
             for row in snapshot['rows']:
                 bars = row.get('bars')
                 if not row.get('warning') and bars and bars[-1][0] == cutoff:
-                    scanner_bars[row['code']] = bars[-1][:6]
-    codes = args.code or [code for code, _ in json.loads(Path('stocks.json').read_text(encoding='utf-8'))]
-    codes = sorted({code for code in codes if re.fullmatch(r'[0-9A-Z]{6}', code)})
+                    scanner_bars[row['code']] = [bar[:6] for bar in bars]
+    listed = {code: name for code, name, _ in market.get('stocks', [])}
+    market_errors = market.get('errors', [])
+    catalog = dict(read_json(args.output / 'index.json').get('stocks', []))
+    catalog.update(read_json(Path('stocks.json')))
+    for theme in read_json(Path('themes.json')).get('themes', []):
+        for code, name in theme['members']:
+            catalog.setdefault(code, name)
+    for snapshot in snapshots:
+        catalog.update((row['code'], row['name']) for row in snapshot.get('rows', []))
+    catalog.update(listed)
+    catalog = {code: name for code, name in catalog.items() if re.fullmatch(r'[0-9A-Z]{6}', code)}
+    codes = sorted(set(args.code) if args.code else catalog)
+    if not all(re.fullmatch(r'[0-9A-Z]{6}', code) for code in codes):
+        parser.error('Invalid stock code')
+    historical = set(catalog) - listed.keys() if listed and not market_errors else set()
     args.output.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=12) as pool:
         def refresh_code(code):
-            return refresh(code, args.output, cutoff, args.source, scanner_bars)
+            return refresh(code, args.output, cutoff, args.source, scanner_bars, code in historical)
 
-        missing = [code for code, ok in zip(codes, pool.map(refresh_code, codes)) if not ok]
+        dates = dict(zip(codes, pool.map(refresh_code, codes)))
+        missing = [code for code, day in dates.items() if (not day or day < cutoff) and code not in historical]
         if missing and not args.source:
-            missing = [code for code, ok in zip(missing, pool.map(refresh_code, missing)) if not ok]
-    updated = len(codes) - len(missing)
-    if missing:
-        print(f'No {cutoff} bar after collection: {", ".join(missing)}')
-    print(f'Box history: {updated}/{len(codes)} at {cutoff}, {len(list(args.output.glob("*.json")))} available.')
-    if not any(args.output.glob('*.json')):
+            dates.update(zip(missing, pool.map(refresh_code, missing)))
+    if not any(dates.values()):
         raise SystemExit('No box history files are available.')
+    if not args.code:
+        report_history(args.output, cutoff, catalog, set(listed), market_errors, dates)
 
 
 if __name__ == '__main__':

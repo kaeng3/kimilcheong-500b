@@ -1,4 +1,4 @@
-import { compareBars, loadBars } from './chart-similarity.js?v=20261202';
+import { chartDateNote, compareBars, loadBars, loadChartIndex, mergeBars } from './chart-similarity.js?v=20261208';
 import { boxPrices, evaluate } from './engine.js?v=20261205-ticks';
 
 const $ = id => document.getElementById(id);
@@ -255,6 +255,7 @@ chartOrder.addEventListener('change', rankCharts);
 
 async function showCharts(theme) {
   const request = ++chartRequest;
+  const index = loadChartIndex();
   const members = [...theme.members].sort((a, b) => Number(matches.has(b[0])) - Number(matches.has(a[0])));
   if (rankedTheme !== theme.id) {
     rankedTheme = theme.id;
@@ -285,19 +286,10 @@ async function showCharts(theme) {
     const record = { code, card, label, bars: [] };
     chartRecords.push(record);
     grid.append(card);
-    pending.push(loadBars(code).catch(() => null).then(history => {
+    pending.push(loadBars(code).catch(() => null).then(async history => {
+      const coverage = await index;
       if (request !== chartRequest) return;
-      const merged = new Map((history || []).map(bar => [bar[0], bar]));
-      const fresh = currentBars.get(code) || [];
-      for (let i = 0; i < fresh.length; i++) {
-        const bar = fresh[i];
-        if (merged.has(bar[0])) continue;
-        const averages = [5, 20, 60, 120].map(days => i + 1 >= days
-          ? fresh.slice(i + 1 - days, i + 1).reduce((sum, item) => sum + item[4], 0) / days
-          : null);
-        merged.set(bar[0], [...bar.slice(0, 6), ...averages]);
-      }
-      const bars = [...merged.values()].sort((a, b) => a[0].localeCompare(b[0])).slice(-30);
+      const bars = mergeBars(history || [], currentBars.get(code)).slice(-30);
       record.bars = bars;
       if (!bars.length) {
         info.textContent = history === null ? '일봉을 불러오지 못했습니다.' : '저장된 일봉이 없습니다.';
@@ -332,7 +324,7 @@ async function showCharts(theme) {
       const first = bars[0];
       const last = bars.at(-1);
       info.textContent = first[0].slice(5) + ' ~ ' + last[0] + ' · ' + last[4].toLocaleString('ko-KR') + '원';
-      if (scanDate && last[0] < scanDate) info.textContent += ' · 최신 일봉 미수집';
+      info.textContent += chartDateNote(coverage || {date: scanDate}, code, last[0]);
     }));
   }
   await Promise.allSettled(pending);
@@ -353,12 +345,20 @@ function render() {
 }
 $('query').addEventListener('input', () => { if (source) renderList(); });
 $('category').addEventListener('change', () => { if (source) renderList(); });
+function storeScannerBars(rows) {
+  for (const row of rows) {
+    const day = row.bars?.at(-1)?.[0];
+    if (day && day >= (currentBars.get(row.code)?.at(-1)?.[0] || '')) currentBars.set(row.code, row.bars);
+  }
+}
 const scan = fetch('./latest.json', { cache: 'no-store' }).then(response => response.json())
   .then(data => {
     scanDate = data.date;
-    for (const row of data.rows) if (row.bars?.length) currentBars.set(row.code, row.bars);
+    storeScannerBars(data.rows);
     matches = new Set(data.rows.filter(row => evaluate(row).status === 'match').map(row => row.code));
   }).catch(() => {});
+const scan150 = fetch('./150b.json', {cache: 'no-cache'}).then(response => response.json())
+  .then(data => storeScannerBars(data.rows)).catch(() => {});
 try {
   try {
     await readSource();
@@ -367,7 +367,7 @@ try {
     if (!response.ok) throw Error('테마 자료를 불러오지 못했습니다.');
     source = await response.json();
   }
-  await scan;
+  await Promise.all([scan, scan150]);
   selected = source.themes.find(theme => theme.id === chartParams.get('theme'))?.id || source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
   categories();
   render();

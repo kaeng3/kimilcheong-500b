@@ -79,7 +79,7 @@ document.querySelector('#openTracking').addEventListener('click', async () => {
   charts.length = 0;
   status.textContent = '추적 결과를 불러오는 중입니다.';
   try {
-    const response = await fetch('./tracking.json?v=3', {cache:'no-cache'});
+    const response = await fetch('./tracking.json', {cache:'no-store'});
     if (!response.ok) throw Error();
     const tracking = await response.json();
     const data = amount150 ? tracking.amount150 : tracking;

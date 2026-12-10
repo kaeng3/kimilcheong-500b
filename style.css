@@ -34,3 +34,27 @@
   .scanner-page .condition{min-width:0}
   .scanner-page .tabs{height:auto;min-height:62px;flex-wrap:wrap;gap:4px 14px}
 }
+
+.condition-filter {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border);
+  text-align: left;
+}
+.condition-filter:not(:disabled):hover,
+.condition-filter[aria-pressed="true"] {
+  background: var(--soft);
+}
+.condition-filter[aria-pressed="true"] .condition-letter {
+  background: var(--accent);
+  color: var(--panel);
+  border-color: var(--accent);
+}
+.condition-filter:disabled {
+  opacity: 1;
+  cursor: default;
+}
+@media (max-width: 650px) {
+  .condition-filter { border-top: 1px solid var(--border); }
+}

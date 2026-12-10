@@ -10,6 +10,8 @@ const marketName = s => s==='KOSPI'?'코스피':s==='KOSDAQ'?'코스닥':s||'—
 let data = null, tab = new URLSearchParams(location.search).get('tab') === '150b' ? '150b' : 'match', selected = null, visible = [];
 const statusNames = {amount150:'150B',match:'500억봉',rejected:'조건 미충족',unresolved:'미확인'};
 const letters = ['B','A','C','D'];
+const activeGates = new Set();
+const gateButtons = document.querySelectorAll('[data-gate-filter]');
 const notice = (text,error=false) => { $('notice').hidden = !text; $('notice').textContent=text; $('notice').classList.toggle('error',error); };
 
 let data150;
@@ -64,8 +66,13 @@ function render() {
     button.classList.toggle('active', button.dataset.tab === tab);
     button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   });
+  const gateIndices = mode150 ? [] : [...activeGates].map(letter => letters.indexOf(letter));
+  gateButtons.forEach(button => {
+    button.disabled = mode150;
+    button.setAttribute('aria-pressed', String(activeGates.has(button.dataset.gateFilter)));
+  });
   const query=$('search').value.trim().toLowerCase(), market=$('market').value;
-  visible=pool.filter(r=>(mode150||tab==='all'||r.status===tab)&&(market==='all'||r.market===market)&&(!query||r.name.toLowerCase().includes(query)||r.code.toLowerCase().includes(query)));
+  visible=pool.filter(r=>(mode150||tab==='all'||r.status===tab)&&gateIndices.every(index => r.gates?.[index] === true)&&(market==='all'||r.market===market)&&(!query||r.name.toLowerCase().includes(query)||r.code.toLowerCase().includes(query)));
   const themeFilter = $('themeFilter');
   themeFilter.disabled = !classifiedCodes;
   if (classifiedCodes) {
@@ -95,7 +102,10 @@ function render() {
     detail();
     return;
   }
-  $('rowCount').textContent=`${fmt(visible.length)}종목 표시 / ${fmt(data.rows.length)}후보`;
+  const gateLabel = letters.filter(letter => activeGates.has(letter)).join(' + ');
+  if (gateLabel && !visible.length) $('emptyText').textContent = '선택한 필터를 충족하는 후보가 없습니다.';
+  $('rowCount').textContent = (gateLabel ? gateLabel + ' 충족 · ' : '') +
+    `${fmt(visible.length)}종목 표시 / ${fmt(data.rows.length)}후보`;
   detail();
 }
 function detail() {
@@ -326,7 +336,18 @@ $('refresh').addEventListener('click', () => {
   refreshClassification();
 });
 for(const id of ['search','market','sort','themeFilter']) $(id).addEventListener(id==='search'?'input':'change',render);
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-selected',String(t===b));});render();}));
+gateButtons.forEach(button => button.addEventListener('click', () => {
+  const letter = button.dataset.gateFilter;
+  if (activeGates.has(letter)) activeGates.delete(letter);
+  else activeGates.add(letter);
+  tab = 'all';
+  render();
+}));
+document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+  tab = button.dataset.tab;
+  if (tab !== 'all') activeGates.clear();
+  render();
+}));
 $('rows').addEventListener('click',e=>{if(e.target.closest('[data-watch-add]'))return;const tr=e.target.closest('tr[data-code]');if(e.target.closest('[data-stock-themes]') && tr){openStockThemes(tr.dataset.code);return;}if(tr){selected=tr.dataset.code;render();}});
 $('rows').addEventListener('keydown',e=>{if(e.target.matches('tr[data-code]') && (e.key==='Enter'||e.key===' ')){const tr=e.target.closest('tr[data-code]');if(tr){e.preventDefault();selected=tr.dataset.code;render();}}});
 try{if(localStorage.getItem('500b-theme')==='light')document.body.classList.add('light');}catch{}

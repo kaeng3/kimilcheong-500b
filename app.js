@@ -42,7 +42,8 @@ let classificationError = false;
 function render() {
   if (!data) return;
   const mode150 = tab === '150b';
-  const pool = mode150 ? data150?.rows || [] : data.rows;
+  const pool150 = activeGates.size ? data150?.candidateRows : data150?.rows;
+  const pool = mode150 ? pool150 || [] : data.rows;
   $('conditions500').setAttribute('aria-label', mode150 ? '150B 조건식' : '500억봉 조건식');
   $('turnoverCondition').textContent = mode150 ? '150억 원 이상 · 500억 원 미만' : '500억원 이상';
   $('nav500').setAttribute('aria-current', mode150 ? 'false' : 'page');
@@ -66,9 +67,9 @@ function render() {
     button.classList.toggle('active', button.dataset.tab === tab);
     button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   });
-  const gateIndices = mode150 ? [] : [...activeGates].map(letter => letters.indexOf(letter));
+  const gateIndices = [...activeGates].map(letter => letters.indexOf(letter));
+  const gateLabel = letters.filter(letter => activeGates.has(letter)).join(' + ');
   gateButtons.forEach(button => {
-    button.disabled = mode150;
     button.setAttribute('aria-pressed', String(activeGates.has(button.dataset.gateFilter)));
   });
   const query=$('search').value.trim().toLowerCase(), market=$('market').value;
@@ -98,11 +99,10 @@ function render() {
     if (themeFilter.value !== 'unclassified' || !classifiedCodes) $('emptyText').textContent = !data150 ? '150B 자료를 확인하는 중이거나 아직 수집되지 않았습니다.' :
       '조건에 맞는 종목이 없거나 검색 결과가 없습니다.';
     $('rowCount').textContent = data150 ? data150.date + ' · 거래대금 150억 이상 ~ 500억 미만 · ' +
-      fmt(visible.length) + '종목 표시' + (data150.partial || data150.unresolved ? ' · 일부 자료 미확인' : '') : '거래대금 150억 이상 ~ 500억 미만';
+      (gateLabel ? gateLabel + ' 충족 · ' : '') + fmt(visible.length) + '종목 표시' + (data150.partial || data150.unresolved ? ' · 일부 자료 미확인' : '') : '거래대금 150억 이상 ~ 500억 미만';
     detail();
     return;
   }
-  const gateLabel = letters.filter(letter => activeGates.has(letter)).join(' + ');
   if (gateLabel && !visible.length) $('emptyText').textContent = '선택한 필터를 충족하는 후보가 없습니다.';
   $('rowCount').textContent = (gateLabel ? gateLabel + ' 충족 · ' : '') +
     `${fmt(visible.length)}종목 표시 / ${fmt(data.rows.length)}후보`;
@@ -217,8 +217,11 @@ async function refresh() {
       const amountResponse = await fetch('./150b.json', {cache:'no-cache'});
       if (!amountResponse.ok) throw Error();
       const result = await amountResponse.json();
-      data150 = {...result, candidates: result.rows.length, rows:result.rows.map(evaluate150).filter(row => row.status === 'match')
-        .map(row => ({...row, status:'amount150'}))};
+      const candidateRows = result.rows.map(evaluate150)
+        .filter(row => row.gates?.[0] && row.status !== 'unresolved')
+        .map(row => row.status === 'match' ? {...row, status:'amount150'} : row);
+      data150 = {...result, candidates: result.rows.length, candidateRows,
+        rows: candidateRows.filter(row => row.status === 'amount150')};
     } catch { data150 = undefined; }
     render();
     try { const status=await fetch(`./update-status.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}
@@ -340,12 +343,12 @@ gateButtons.forEach(button => button.addEventListener('click', () => {
   const letter = button.dataset.gateFilter;
   if (activeGates.has(letter)) activeGates.delete(letter);
   else activeGates.add(letter);
-  tab = 'all';
+  if (tab !== '150b') tab = 'all';
   render();
 }));
 document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
+  if (tab !== button.dataset.tab) activeGates.clear();
   tab = button.dataset.tab;
-  if (tab !== 'all') activeGates.clear();
   render();
 }));
 $('rows').addEventListener('click',e=>{if(e.target.closest('[data-watch-add]'))return;const tr=e.target.closest('tr[data-code]');if(e.target.closest('[data-stock-themes]') && tr){openStockThemes(tr.dataset.code);return;}if(tr){selected=tr.dataset.code;render();}});

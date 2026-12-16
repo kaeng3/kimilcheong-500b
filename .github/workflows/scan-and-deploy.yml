@@ -137,6 +137,7 @@ jobs:
           python build_tracking.py
           node build_leader_levels.mjs _site/leader-levels.json
           python build_leader_research.py
+          node build_integrated_leaders.mjs
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

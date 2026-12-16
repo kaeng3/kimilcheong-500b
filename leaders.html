@@ -38,6 +38,8 @@ function scheduleNews(){clearInterval(newsTimer);$('newsPause').textContent=news
 function stepNews(delta){if(!newsItems.length)return;newsIndex=(newsIndex+delta+newsItems.length)%newsItems.length;showNews();}
 function renderTicker(){const next=data.newsDate===data.date&&Array.isArray(data.news)?data.news.filter(n=>{try{return new URL(n.url).protocol==='https:'}catch{return false}}):[];const sig=JSON.stringify([data.date,next]);if(sig===newsSignature)return;newsSignature=sig;newsItems=next;newsIndex=0;$('newsDate').textContent=data.newsDate===data.date?data.newsDate.slice(5).replace('-','/'):'';showNews();scheduleNews();}
 $('newsPrev').onclick=()=>{stepNews(-1);scheduleNews()};$('newsNext').onclick=()=>{stepNews(1);scheduleNews()};$('newsPause').onclick=()=>{newsPaused=!newsPaused;scheduleNews()};
+const integratedSession=new URLSearchParams(location.search).get('session')==='integrated';
+const leaderPath=p=>integratedSession?'integrated/'+p:p;
 let levelData=null;
 function updateLeaderCharts(){window.leaderChartInputs=[data,levelData];window.leaderChartsUpdate?.(data,levelData);}
 function paintLevels(){for(const el of document.querySelectorAll('[data-level-code]')){
@@ -51,7 +53,7 @@ function paintLevels(){for(const el of document.querySelectorAll('[data-level-co
  const picks=groups.sort((a,b)=>b.rank-a.rank||b.price-a.price).filter((x,i,a)=>!a.slice(0,i).some(y=>Math.abs(y.price/x.price-1)<=.0025)).slice(0,3).sort((a,b)=>b.price-a.price);
  el.innerHTML='<div class="compact-support-title">주요 지지 후보 <small>'+esc(levelData.date.slice(5))+'</small></div>'+(picks.length?picks.map(x=>'<div class="compact-support-row"><strong>'+num(x.price)+'원</strong><span>'+esc([...x.labels].join(' · '))+(x.rank>=3?' ★★★':'')+'</span></div>').join(''):'<small>확인된 후보 없음</small>');
  }}
-async function loadLevels(){try{const res=await fetch('leader-levels.json',{cache:'no-store'});if(!res.ok)throw Error();levelData=await res.json();}catch{levelData=null;}paintLevels();updateLeaderCharts();}
+async function loadLevels(){try{const res=await fetch(leaderPath('leader-levels.json'),{cache:'no-store'});if(!res.ok)throw Error();levelData=await res.json();}catch{levelData=null;}paintLevels();updateLeaderCharts();}
 let themeCatalogPromise,themePopupRequest=0;
 const themeDialog=$('leaderThemeDialog'),themeFrame=$('leaderThemeFrame');
 async function openLeaderTheme(t){
@@ -69,7 +71,7 @@ async function openLeaderTheme(t){
   const match=catalog.themes.find(x=>norm(x.name)===norm(t.name));
   if(!match){$('leaderThemeStatus').textContent='테마사전에서 일치하는 테마를 찾지 못했습니다.';return;}
   $('leaderThemeInfo').textContent=match.members.length+'종목 · 일봉 · 5/20/60/120일선 · 거래량';
-  const params=new URLSearchParams({embed:'1',theme:match.id});
+  const params=new URLSearchParams({embed:'1',theme:match.id});if(integratedSession){$('leaderThemeStatus').textContent='통합 테마 전체 차트 준비 중 · 정규장으로 대체하지 않습니다.';return;}
   if(t.leaders?.[0]&&match.members.some(([code])=>code===t.leaders[0]))params.set('stock',t.leaders[0]);
   themeFrame.src='theme-charts.html?'+params;themeFrame.hidden=false;
   $('leaderThemeStatus').textContent='';
@@ -93,7 +95,7 @@ function paintResearch(){
  el.innerHTML='<details><summary>누적 거래집중 · '+c.sessions+'거래일</summary>'+table(['대표가','누적금액','발생일'],c.zones.map(z=>['<strong>'+num(z.price)+'</strong>'+(z.box.length?' ✓박스':'')+(z.ma.length?' ✓이평':''),(z.value/1e8).toFixed(1)+'억'+(z.estimated?'*':''),z.dates.length+'일']))+'<small>최근 최대 20개 저장일 · 대표가 근사 · 부분수집/추정 포함 가능</small></details><details><summary>휴식·돌파 준비 분석 · '+esc(p.status)+'</summary><p>최근 5일 거래량 비율 '+fmt(p.volumeRatio==null?null:p.volumeRatio*100)+' · 변동폭 '+fmt(p.rangePct)+'<br>이전 20일 고점 '+num(p.resistance)+' · 거리 '+fmt(p.distancePct)+'</p><small>거래량 60% 이하, 5일 변동폭 10% 이하, 고점 거리 0~5% 초기 관찰 기준. 선정 상태 자동 변경 없음.</small></details><details><summary>테마 상대강도 · 선정 이력 '+r.observedSelections+'회</summary>'+table(['기간','수익률','동료 중앙값','백분위'],r.strength.map(s=>[s.period+'일',fmt(s.return),fmt(s.peerMedian),fmt(s.percentile)+' ('+s.peerCount+')']))+'<small>같은 시작·종료 거래일의 테마 종목 비교. 시장지수 대비 아님.</small><p>'+r.history.map(x=>esc(x.date.slice(5)+' '+x.state)).join(' / ')+'</p></details>';
  }}
 window.paintLeaderResearch=paintResearch;
-async function loadResearch(){try{const r=await fetch('leader-research.json',{cache:'no-store'});if(!r.ok)throw Error();research=await r.json();paintResearch();window.leaderChartRefreshDetail?.()}catch{$('themeCalendar').textContent='연구 자료 미확보';}}
+async function loadResearch(){if(integratedSession){$('themeCalendar').textContent='통합시장 선정 이력 준비 중';$('history').textContent='자동 탐지 후보이며 선정 이력과 구분';return;}try{const r=await fetch('leader-research.json',{cache:'no-store'});if(!r.ok)throw Error();research=await r.json();paintResearch();window.leaderChartRefreshDetail?.()}catch{$('themeCalendar').textContent='연구 자료 미확보';}}
 function render(){const rows=data.leaders;$('total').textContent=rows.length;$('themeCount').textContent=data.themes.length;$('date').textContent=data.date+' · 선정 기준일';$('method').textContent=data.method;
 renderTicker();
 $('themes').innerHTML=data.themes.map((t,i)=>'<article class="theme-card clickable-theme"><small>THEME '+(i+1)+'</small><h3><button type="button" class="theme-open" data-theme-index="'+i+'">'+esc(t.name)+' <span aria-hidden="true">↗</span></button></h3><p>'+esc(t.state)+'</p><strong>'+esc(t.leaders.map(code=>rows.find(r=>r.code===code)?.name||code).join(' · ')||'대장 후보 검증 중')+'</strong></article>').join('');
@@ -101,6 +103,6 @@ const states=['전체','신규','지속 관찰','휴식','돌파 준비','조정
 const shown=rows.filter(r=>filter==='전체'||r.state===filter);$('list').innerHTML=shown.map(r=>'<article class="leader-card"><header><div><small>'+esc(r.theme)+' · '+esc(r.code)+'</small><h3>'+esc(r.name)+'</h3></div><span class="leader-tag">'+esc(r.classification)+'</span></header><div class="leader-price">'+num(r.close)+'원 <span class="'+(r.changePct>=0?'up':'down')+'">'+pct(r.changePct)+'</span></div><div class="leader-mini-chart" data-leader-chart="'+esc(r.code)+'"><button type="button" disabled aria-label="'+esc(r.name)+' 일봉 차트 확대"><canvas role="img" aria-label="'+esc(r.name)+' 일봉"></canvas></button><small>일봉 조회 중</small></div><div class="leader-levels" data-level-code="'+esc(r.code)+'"><small>주요 지지 후보 조회 중</small></div><button type="button" class="button secondary leader-detail-open" data-open-leader="'+esc(r.code)+'">상세 분석 ↗</button></article>').join('')||'<p class="leader-note">해당 상태로 선정된 종목이 없습니다.</p>';
 $('history').textContent=data.history.map(x=>x.date+' · 최초 주도주 후보 '+x.codes.length+'종목 선정').join(' / ');paintLevels();paintResearch();updateLeaderCharts();}
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-state]');if(b){filter=b.dataset.state;render()}});
-async function load(){try{$('refresh').disabled=true;const res=await fetch('leaders.json',{cache:'no-store'});if(!res.ok)throw Error();data=await res.json();if(!Array.isArray(data.leaders)||!Array.isArray(data.themes))throw Error();render();void loadLevels();void loadResearch();$('status').textContent='';}catch{$('status').textContent='주도주 자료를 불러오지 못했습니다. 새로고침해 주세요.';}finally{$('refresh').disabled=false;}}$('refresh').onclick=load;load();
+async function load(){try{$('refresh').disabled=true;const res=await fetch(leaderPath('leaders.json'),{cache:'no-store'});if(!res.ok)throw Error();data=await res.json();if(!Array.isArray(data.leaders)||!Array.isArray(data.themes))throw Error();render();void loadLevels();void loadResearch();$('status').textContent=integratedSession?'통합시장 자동 관찰 후보 · 분봉 미수집 · 최종 선정 아님'+(data.complete===false?' · 일부 수집 누락':''):'';}catch{$('status').textContent=integratedSession?'통합시장 주도주 자료 미확보 · 정규장으로 대체하지 않습니다.':'주도주 자료를 불러오지 못했습니다. 새로고침해 주세요.';}finally{$('refresh').disabled=false;}}$('refresh').onclick=load;load();
 </script><a class="th-report-fab" href="https://premier2124-stack.github.io/thci-report/" target="_blank" rel="noopener noreferrer" aria-label="TH리포트 뉴스 사이트 새 탭에서 열기">TH리포트</a>
-<script type="module" src="leader-charts.js?v=20261216-compact2"></script></body></html>
+<script type="module" src="leader-charts.js?v=20261217-market"></script><script type="module" src="market-mode.js?v=3"></script></body></html>

@@ -1,4 +1,4 @@
-import {loadBars} from './chart-similarity.js?v=20261208';
+import {loadBars} from './chart-similarity.js?v=20261217-session';
 const $=id=>document.getElementById(id);
 const fmt=n=>Math.round(n).toLocaleString('ko-KR');
 const periods=[5,10,20,60,120], colors=['#b17a00','#0eaa70','#b03a94','#008a91','#8061d0'];
@@ -71,8 +71,8 @@ function redrawZoom(){
  const ma=(r?.mas||[]).map(m=>({price:m.price,label:'예상 '+m.period+'일선'}));
  const today=periods.flatMap((n,i)=>Number.isFinite(last[6+i])?[n+'일 '+fmt(last[6+i])+'원']:[]);
  $('leaderZoomLevels').innerHTML=category('① 박스 지지저항선','box',box.map(price=>({price,label:'박스'})),close,r?.boxDate?'<small>기준일 '+escape(r.boxDate)+'</small>':'')+category('② 분봉 거래대금 TOP 5','volume',top,close,'<small>5분봉 거래대금/거래량 대표가 · * 추정 포함'+(r?.status==='partial'?' · 부분 수집':'')+'</small>')+category('③ 일봉 이동평균선','ma',ma,close,'<small>다음 거래일 종가가 오늘과 같다고 가정</small><p>오늘 이평선<br>'+escape(today.join(' · ')||'자료 없음')+'</p>');
- $('leaderZoomInfo').innerHTML='<strong>선정 정보 · '+escape(stock.state)+'</strong><p>'+escape(stock.reason)+'</p><p>선정일 '+escape(stock.selectedDate)+' · 거래대금 '+fmt(stock.turnoverEok)+'억 · 선정일 고점 '+(Number.isFinite(stock.levels?.dayHigh)?fmt(stock.levels.dayHigh):'—')+'원</p><a class="button secondary" href="https://finance.naver.com/item/main.naver?code='+encodeURIComponent(stock.code)+'" target="_blank" rel="noopener noreferrer">종목 정보 ↗</a> <a class="button secondary" href="watchlist.html?code='+encodeURIComponent(stock.code)+'">관심 추가</a>';
- const research=$('leaderZoomResearch');research.innerHTML='<div class="research-card" data-research-code="'+escape(stock.code)+'"></div>';window.paintLeaderResearch?.();
+ $('leaderZoomInfo').innerHTML='<strong>선정 정보 · '+escape(stock.state)+'</strong><p>'+escape(stock.reason)+'</p><p>선정일 '+escape(stock.selectedDate||'미선정')+' · 거래대금 '+fmt(stock.turnoverEok)+'억 · 선정일 고점 '+(Number.isFinite(stock.levels?.dayHigh)?fmt(stock.levels.dayHigh):'—')+'원</p><a class="button secondary" href="https://finance.naver.com/item/main.naver?code='+encodeURIComponent(stock.code)+'" target="_blank" rel="noopener noreferrer">종목 정보 ↗</a> <a class="button secondary" href="watchlist.html?code='+encodeURIComponent(stock.code)+'">관심 추가</a>';
+ const research=$('leaderZoomResearch');if(new URLSearchParams(location.search).get('session')==='integrated'){research.textContent='통합시장 분봉 집중 가격대·선정 이력·상대강도는 별도 검증 준비 중';return;}research.innerHTML='<div class="research-card" data-research-code="'+escape(stock.code)+'"></div>';window.paintLeaderResearch?.();
 }
 window.leaderChartRefreshDetail=redrawZoom;
 async function paint(){

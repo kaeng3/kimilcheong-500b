@@ -13,7 +13,7 @@ const style=document.createElement('style');style.textContent='.market-mode{disp
 for(const a of document.querySelectorAll('a[href]')){
  if(a.closest('.market-mode'))continue;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.startsWith(location.pathname.slice(0,location.pathname.lastIndexOf('/')+1)))continue;
- if(/(?:\/|\.html)$/.test(u.pathname)&&(!integrated||/(?:\/|index\.html|box-levels\.html)$/.test(u.pathname))){u.searchParams.set('session',mode);a.href=u.href;}
+ if(/(?:\/|\.html)$/.test(u.pathname)&&(!integrated||/(?:\/|index\.html|box-levels\.html|leaders\.html)$/.test(u.pathname))){u.searchParams.set('session',mode);a.href=u.href;}
 }
 
-if(integrated){const tracking=document.querySelector('#trackingDialog');if(tracking){for(const e of document.querySelectorAll('button')){if(/3일 추적|3일간 추적|3거래일 추적/.test(e.textContent)){e.disabled=true;e.title='통합시장 추적 이력 준비 중';}}}const note=document.createElement('small');note.textContent='주도주 및 3거래일 추적은 아직 정규장 기준입니다.';document.querySelector('.market-mode')?.append(note);}
+if(integrated){const tracking=document.querySelector('#trackingDialog');if(tracking){for(const e of document.querySelectorAll('button')){if(/3일 추적|3일간 추적|3거래일 추적/.test(e.textContent)){e.disabled=true;e.title='통합시장 추적 이력 준비 중';}}}const note=document.createElement('small');note.textContent='통합시장 분봉 및 3거래일 추적은 준비 중입니다.';document.querySelector('.market-mode')?.append(note);}

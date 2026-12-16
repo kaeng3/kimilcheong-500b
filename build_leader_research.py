@@ -1,0 +1,99 @@
+"""Offline leader research from saved public observations, no API calls."""
+import json
+from pathlib import Path
+from statistics import median
+from collections import defaultdict
+from build_box_history import write_json
+
+def read(p,default=None):
+    return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
+
+def snapshot(selection):
+    return {k:selection[k] for k in ("date","leaders","themes")}
+
+def save_selection(selection,folder=Path("leader-history")):
+    folder.mkdir(exist_ok=True,parents=True)
+    write_json(folder/(selection["date"]+".json"),snapshot(selection))
+
+def daily_bars(code,date):
+    d=read(Path("box-history")/(code+".json"),{}) or {}
+    return sorted({b[0]:b[:6] for b in d.get("bars",[]) if len(b)>=6 and b[0]<=date and b[4]>0}.values())
+
+def returns(bars,n):
+    return (bars[-1][4]/bars[-n-1][4]-1)*100 if len(bars)>n and bars[-n-1][4]>0 else None
+
+def pattern(bars,date):
+    if len(bars)<21 or bars[-1][0]!=date:
+        return {"status":"자료 부족"}
+    latest=bars[-5:]; prior=bars[-20:-5]
+    baseline=median(b[5] for b in prior)
+    ratio=median(b[5] for b in latest)/baseline if baseline>0 else None
+    spread=(max(b[2] for b in latest)/min(b[3] for b in latest)-1)*100
+    resistance=max(b[2] for b in bars[-21:-1])
+    distance=(resistance/bars[-1][4]-1)*100
+    # Research flags, not an automatic change to the manually selected state.
+    quiet=ratio is not None and ratio<=.6 and spread<=10
+    status="돌파 준비 관찰" if quiet and 0<=distance<=5 else "휴식 관찰" if quiet else "횡보 조건 미충족"
+    return {"status":status,"volumeRatio":ratio,"rangePct":spread,"resistance":resistance,"distancePct":distance,"window":5}
+
+def cumulative(code,date,levels):
+    folder=Path("intraday")/code
+    paths=sorted(p for p in folder.glob("*.json") if p.stem<=date)[-20:]
+    groups=[]
+    for p in paths:
+        obj=read(p,{})
+        bars=[b for b in obj.get("bars",[]) if b.get("volume",0)>0 and b.get("value",0)>0 and b["low"]<=b["value"]/b["volume"]<=b["high"]]
+        ranked=sorted(bars,key=lambda b:b["value"],reverse=True)
+        for b in ranked[:max(5,(len(ranked)+3)//4)]:
+            point=b["value"]/b["volume"]
+            near=next((g for g in groups if abs(point/g["seed"]-1)<=.003),None)
+            if near is None:
+                near={"seed":point,"value":0,"volume":0,"dates":set(),"estimated":False,"partial":False}
+                groups.append(near)
+            near["value"]+=b["value"];near["volume"]+=b["volume"];near["dates"].add(p.stem)
+            near["estimated"] |= bool(b.get("estimatedMinutes"))
+            near["partial"] |= obj.get("status")!="complete_window"
+    out=[]
+    box=levels.get("nearestBoxSupport",[])+levels.get("nearestBoxResistance",[])
+    mas=levels.get("mas",[])
+    for g in groups:
+        price=g["value"]/g["volume"]
+        low,high=price*.9975,price*1.0025
+        out.append({"price":round(price),"low":round(low),"high":round(high),"value":g["value"],"dates":sorted(g["dates"]),"estimated":g["estimated"],"partial":g["partial"],"box":[p for p in box if low<=p<=high],"ma":[m for m in mas if low<=m["price"]<=high]})
+    return {"sessions":len(paths),"zones":sorted(out,key=lambda x:(len(x["dates"]),x["value"]),reverse=True)[:5]}
+
+def build():
+    selection=read("leaders.json")
+    market=read("latest.json")
+    date=market["date"]
+    save_selection(selection)
+    history=[read(p) for p in sorted(Path("leader-history").glob("*.json")) if p.stem<=date]
+    catalog=read("themes.json")["themes"]
+    theme_map={t["name"]:t for t in catalog}
+    names=sorted({t["name"] for h in history for t in h["themes"]})
+    calendar=[]
+    for name in names:
+        marks=[next((t["state"] for t in h["themes"] if t["name"]==name),None) for h in history]
+        calendar.append({"name":name,"marks":marks,"count":sum(m is not None for m in marks)})
+    levels=read("_site/leader-levels.json",{}) or {}
+    by_code={r["code"]:r for r in levels.get("results",[]) if r.get("status")!="missing"} if levels.get("date")==date else {}
+    results=[]
+    for r in selection["leaders"]:
+        code=r["code"]
+        bars=daily_bars(code,date)
+        current=bool(bars and bars[-1][0]==date)
+        observed=[{"date":h["date"],"state":next((x["state"] for x in h["leaders"] if x["code"]==code),"목록 외")} for h in history]
+        theme=theme_map.get(r["theme"],{})
+        peers=[daily_bars(c,date) for c,_ in theme.get("members",[]) if c!=code]
+        peers=[b for b in peers if b and b[-1][0]==date]
+        strength=[]
+        for n in (5,10,20,60,120):
+            own=returns(bars,n) if current else None
+            # Match starting session as well as ending session.
+            sample=[returns(b,n) for b in peers if len(b)>n and len(bars)>n and b[-n-1][0]==bars[-n-1][0]]
+            sample=[v for v in sample if v is not None]
+            strength.append({"period":n,"return":own,"peerMedian":median(sample) if sample else None,"peerCount":len(sample),"percentile":round(100*sum(v<=own for v in sample)/len(sample),1) if own is not None and sample else None})
+        results.append({"code":code,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":cumulative(code,date,by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
+    write_json(Path("_site/leader-research.json"),{"date":date,"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"results":results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
+
+if __name__=="__main__":build()

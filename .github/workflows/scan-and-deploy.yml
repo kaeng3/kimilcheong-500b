@@ -116,6 +116,17 @@ jobs:
               git push origin HEAD:main
             fi
           fi
+      - name: Archive selected leader snapshot
+        run: |
+          python -c "from build_leader_research import save_selection,read; save_selection(read('leaders.json'))"
+          git config user.name 'Leader Research'
+          git config user.email 'action@github.com'
+          git add leader-history
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: archive leader selection'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
       - name: Prepare public files
         run: |
           mkdir -p _site
@@ -124,6 +135,7 @@ jobs:
           cp tracking.js _site/
           python build_tracking.py
           node build_leader_levels.mjs _site/leader-levels.json
+          python build_leader_research.py
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-16",
+  "leaders": [
+    {
+      "code": "008970",
+      "name": "KBI동양철관",
+      "theme": "알래스카 LNG",
+      "classification": "신규 대장 후보",
+      "state": "신규",
+      "close": 1430,
+      "changePct": 27.22,
+      "turnoverEok": 691,
+      "levels": {
+        "previous20High": 1141,
+        "dayHigh": 1461,
+        "ma20": 1069
+      },
+      "reason": "강관·밸브 동반 강세와 장중 상한가, 테마 내 주도 후보.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "036540",
+      "name": "SFA반도체",
+      "theme": "반도체",
+      "classification": "자금 주도주",
+      "state": "지속 관찰",
+      "close": 9650,
+      "changePct": 15.57,
+      "turnoverEok": 1274,
+      "levels": {
+        "previous20High": 9780,
+        "dayHigh": 10090,
+        "ma20": 8587
+      },
+      "reason": "반도체 조사 그룹 내 거래대금 상위, 후공정 동반 강세.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "345290",
+      "name": "영광와이케이엠씨",
+      "theme": "반도체",
+      "classification": "상한가 주도주",
+      "state": "신규",
+      "close": 9510,
+      "changePct": 29.92,
+      "turnoverEok": 1063,
+      "levels": {
+        "previous20High": 9250,
+        "dayHigh": 9510,
+        "ma20": 7153
+      },
+      "reason": "거래대금 1,000억 이상 상한가 마감, 장비부품 증설 재료 재부각.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "490470",
+      "name": "세미파이브",
+      "theme": "반도체",
+      "classification": "주도 후보",
+      "state": "검증",
+      "close": 16720,
+      "changePct": 9.64,
+      "turnoverEok": 776,
+      "levels": {
+        "previous20High": 16250,
+        "dayHigh": 17550,
+        "ma20": 13098
+      },
+      "reason": "시스템반도체 강세와 거래대금 확대, 주도권 지속 여부 관찰.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "053580",
+      "name": "웹케시",
+      "theme": "지역화폐",
+      "classification": "기존 테마 주도 후보",
+      "state": "지속 관찰",
+      "close": 9720,
+      "changePct": 14.89,
+      "turnoverEok": 1065,
+      "levels": {
+        "previous20High": 8460,
+        "dayHigh": 10470,
+        "ma20": 6417
+      },
+      "reason": "전일 지역화폐 테마 지속 여부 및 거래대금 관찰.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "448900",
+      "name": "한국피아이엠",
+      "theme": "로봇",
+      "classification": "개별 이슈 · 검증",
+      "state": "검증",
+      "close": 102800,
+      "changePct": 20.23,
+      "turnoverEok": 1150,
+      "levels": {
+        "previous20High": null,
+        "dayHigh": 106200,
+        "ma20": null
+      },
+      "reason": "12월 16일 주당 2주 무상증자 결정 공시 확인. 로봇 사업 연관성과 별개로 개별 이슈이며 테마 파급력은 미검증.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "theme": "사이버보안",
+      "classification": "기존 대장주 조정",
+      "state": "조정",
+      "close": 245000,
+      "changePct": -10.91,
+      "turnoverEok": 2911,
+      "levels": {
+        "previous20High": 280000,
+        "dayHigh": 297000,
+        "ma20": 181740
+      },
+      "reason": "기존 주도 테마의 조정, 하락 방어력과 회복력 관찰.",
+      "selectedDate": "2026-12-16",
+      "intradayVerified": false,
+      "alertEnabled": false
+    }
+  ],
+  "themes": [
+    {
+      "name": "반도체",
+      "state": "자금 확산",
+      "leaders": [
+        "036540",
+        "345290"
+      ]
+    },
+    {
+      "name": "알래스카 LNG",
+      "state": "신규 부각",
+      "leaders": [
+        "008970"
+      ]
+    },
+    {
+      "name": "자율주행",
+      "state": "동반 상승 · 대장 검증 필요",
+      "leaders": []
+    },
+    {
+      "name": "지역화폐",
+      "state": "지속성 관찰",
+      "leaders": [
+        "053580"
+      ]
+    },
+    {
+      "name": "로봇",
+      "state": "개별 이슈 구분 필요",
+      "leaders": [
+        "448900"
+      ]
+    },
+    {
+      "name": "사이버보안",
+      "state": "기존 테마 조정",
+      "leaders": [
+        "053800"
+      ]
+    }
+  ]
+}

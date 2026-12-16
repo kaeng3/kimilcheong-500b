@@ -226,6 +226,7 @@ function drawCandles(canvas, bars, code, selectedDay = -1) {
   });
 }
 const chartParams = new URLSearchParams(location.search);
+const embedded = chartParams.get('embed') === '1';
 const referenceStock = $('referenceStock');
 const chartOrder = $('chartOrder');
 const similarityStatus = $('similarityStatus');
@@ -361,6 +362,7 @@ const scan150 = fetch('./150b.json', {cache: 'no-cache'}).then(response => respo
   .then(data => storeScannerBars(data.rows)).catch(() => {});
 try {
   try {
+    if (embedded) throw Error('Use deployed catalog in embedded view');
     await readSource();
   } catch {
     const response = await fetch('./themes.json', { cache: 'no-store' });
@@ -369,6 +371,7 @@ try {
   }
   await Promise.all([scan, scan150]);
   selected = source.themes.find(theme => theme.id === chartParams.get('theme'))?.id || source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
+  if(embedded && !source.themes.some(theme=>theme.id===chartParams.get('theme'))) throw Error('해당 테마가 사전에 없습니다.');
   categories();
   render();
   $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 원본에 연결되면 수정할 수 있습니다.';

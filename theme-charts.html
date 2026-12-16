@@ -25,8 +25,8 @@
   .top-actions{gap:8px}
 }
 </style>
-</head>
-<body>
+<style>body.theme-embed .topbar,body.theme-embed main>h1,body.theme-embed .theme-grid>section:first-child{display:none}body.theme-embed main{padding:10px;max-width:none}body.theme-embed .theme-grid{display:block}body.theme-embed .theme-pane{padding:12px;border:0}body.theme-embed #themeName{color:var(--accent)}body.theme-embed .chart-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}body.theme-embed #themeStatus:empty{display:none}body.theme-embed .chart-card{min-width:0}@media(max-width:650px){body.theme-embed main{padding:4px}body.theme-embed .theme-pane{padding:8px}body.theme-embed .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}body.theme-embed .chart-card{padding:6px}body.theme-embed .chart-card h3{font-size:13px;overflow-wrap:anywhere}body.theme-embed .chart-card p{font-size:10px}body.theme-embed .chart-card canvas{max-width:100%}}</style></head>
+<body><script>if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('theme-embed')</script>
 <header class="topbar"><a class="brand" href="./?tab=500b&v=2.7">김일청 / 500B</a><div class="top-actions"><button id="theme" class="button secondary" type="button">화이트 모드</button></div></header>
 <main>
 <h1>테마 차트</h1>
@@ -45,6 +45,6 @@
 </main>
 
 <dialog id="chartZoom" aria-labelledby="zoomTitle"><form method="dialog"><button class="dialog-close" aria-label="확대 차트 닫기">×</button></form><h2 id="zoomTitle"></h2><p class="ma-legend"><span>5일</span> <span>20일</span> <span>60일</span> <span>120일</span> <span>하단 거래량</span></p><div class="zoom-layout"><canvas id="zoomCanvas" role="img" aria-label="확대 일봉 차트"></canvas><aside class="zoom-prices" aria-label="종가와 박스레벨"><strong id="latestClose"></strong><p id="latestCloseDate"></p><div id="levelPrices"></div></aside></div><label for="zoomDay">거래일</label> <select id="zoomDay"></select><p id="zoomDetails"></p><label><input type="checkbox" id="showLevels" checked> 지지·저항선 (파랑: 지지, 빨강: 저항)</label><p id="levelInfo"></p></dialog>
-<script type="module" src="theme-charts.js?v=20261208"></script>
+<script type="module" src="theme-charts.js?v=20261216-popup"></script>
 </body>
 </html>

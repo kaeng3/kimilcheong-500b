@@ -1,0 +1,39 @@
+name: KIS daily comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [probe_kis_daily.py, .github/workflows/kis-daily-probe.yml]
+permissions:
+  contents: write
+concurrency:
+  group: scanner500-pages
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare KIS daily bars after close
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python probe_kis_daily.py
+      - name: Save comparison
+        run: |
+          if [[ -f kis-daily-probe.json ]]; then
+            git config user.name 'KIS Daily Probe'
+            git config user.email 'action@github.com'
+            git add kis-daily-probe.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'data: compare KIS daily market observations'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi

@@ -17,6 +17,35 @@
   </style>
 <style>.scanner-page .top-actions{flex-wrap:wrap}</style>
 <style>#market-brief{width:min(820px,calc(100% - 24px));max-width:none;max-height:88dvh;overflow:auto;padding:clamp(16px,4vw,30px);font-size:16px;line-height:1.75}#market-brief h2{font-size:clamp(20px,4vw,26px);padding-right:36px;margin:0 0 12px}#market-brief h3{font-size:19px;margin:24px 0 8px}#market-brief p,#market-brief li{font-size:16px;line-height:1.75;overflow-wrap:anywhere}#market-brief ul{padding-left:22px}#market-brief li+li{margin-top:6px}#market-brief .brief-archive{margin-top:24px;border-top:1px solid var(--border);padding-top:16px}#market-brief summary{cursor:pointer;font-weight:700}#openMarketBrief{white-space:nowrap;font-weight:700}</style><style>#market-brief{width:min(960px,calc(100% - 24px));box-sizing:border-box}#market-brief .brief-leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}#market-brief .brief-leader{border:1px solid var(--border);border-radius:12px;padding:14px;display:grid;gap:5px}#market-brief .brief-leader strong{font-size:20px}#market-brief .brief-leader b,#market-brief .brief-rise{color:#d94b52}#market-brief .brief-leader small,#market-brief .brief-method,#market-brief .brief-theme td small{color:var(--muted)}#market-brief .brief-theme{border-top:1px solid var(--border);margin-top:20px}#market-brief .brief-theme h3 small{font-size:13px;font-weight:400;color:var(--muted)}#market-brief .brief-theme td small{display:block;font-size:13px}#market-brief .brief-table-wrap{overflow-x:auto}#market-brief table{width:100%;border-collapse:collapse;min-width:0}#market-brief th,#market-brief td{padding:10px 6px;border-bottom:1px solid var(--border);text-align:right;white-space:normal;font-size:14px}#market-brief th:first-child,#market-brief td:first-child{text-align:left}#market-brief .brief-first td{font-weight:700}#market-brief .brief-badge{font-size:11px;border:1px solid currentColor;border-radius:5px;padding:2px 4px;color:#d94b52;white-space:nowrap}@media(max-width:540px){#market-brief th,#market-brief td{padding:8px 4px;font-size:12px}#market-brief .brief-theme td small{font-size:11px}#market-brief .brief-leader strong{font-size:18px}}</style><style>#rows tr:has(+ .stock-news-row)>td{border-bottom:0;padding-bottom:6px}#rows .stock-news-row{cursor:default;background:var(--panel)}#rows .stock-news-row>td{padding:0 21px 11px!important;white-space:normal}#rows .stock-news-row.news-selected{background:color-mix(in srgb,var(--accent) 6%,var(--panel));box-shadow:inset 3px 0 var(--accent)}.stock-news-line{display:flex;align-items:baseline;gap:9px;padding:7px 10px;border-radius:5px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));color:var(--text);font-size:13px;line-height:1.6;overflow-wrap:anywhere}.stock-news-badge{flex:none;color:var(--accent);font-size:11px;font-weight:700;white-space:nowrap}.stock-news-badge.news-unknown{color:var(--muted)}@media(max-width:600px){#rows .stock-news-row>td{padding:0 10px 8px!important}.stock-news-line{font-size:12px;gap:6px;padding:5px 7px}}</style>
+<style>
+#market-brief{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-width:calc(100vw - 24px)}
+#market-brief .brief-table-wrap{width:100%;min-width:0;overflow:visible}
+#market-brief .brief-theme table{table-layout:fixed;width:100%;min-width:0;max-width:100%;white-space:normal}
+#market-brief .brief-theme th{position:static;background:#087348;color:#fff;font-weight:700;border-color:#087348}
+#market-brief .brief-theme th:first-child{border-radius:5px 0 0 5px;width:46%}
+#market-brief .brief-theme th:nth-child(2){width:14%}
+#market-brief .brief-theme th:nth-child(3){width:21%}
+#market-brief .brief-theme th:last-child{width:19%;border-radius:0 5px 5px 0}
+#market-brief .brief-theme td{min-width:0;overflow-wrap:anywhere;word-break:normal}
+#market-brief .brief-theme td:not(:first-child){font-variant-numeric:tabular-nums}
+#market-brief .brief-theme h3{background:var(--soft);color:var(--accent);border-left:4px solid var(--accent);padding:10px 12px;border-radius:5px;margin-top:16px}
+#market-brief .brief-theme h3 small{color:var(--accent)}
+@media(max-width:650px){
+#market-brief{width:calc(100% - 12px);max-width:calc(100vw - 12px);max-height:94dvh;margin:auto;padding:12px;min-width:0}
+#market-brief .brief-leaders{grid-template-columns:minmax(0,1fr)}
+#market-brief .brief-theme table,#market-brief .brief-theme th,#market-brief .brief-theme td{min-width:0!important;max-width:100%}
+#market-brief .brief-theme th,#market-brief .brief-theme td{font-size:12px;padding:8px 3px;white-space:normal}
+#market-brief .brief-theme th:first-child{width:43%}
+#market-brief .brief-theme th:nth-child(2){width:15%}
+#market-brief .brief-theme th:nth-child(3){width:22%}
+#market-brief .brief-theme th:last-child{width:20%}
+#market-brief .brief-theme td:first-child strong{display:block;overflow-wrap:anywhere}
+#market-brief .brief-badge{display:inline-block;margin:3px 0;white-space:normal}
+#market-brief .brief-theme td small{font-size:11px;overflow-wrap:anywhere}
+#market-brief .brief-theme h3 small{display:block;font-size:12px}
+#market-brief p,#market-brief li{font-size:14px}
+}
+</style>
 </head>
 <body class="scanner-page">
   <header class="topbar"><nav class="brand" aria-label="스캐너 선택"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><a href="./?tab=500b&v=2.7">김일청</a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=500b&v=2.7" id="nav500"><b>500B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=150b&v=2.7" id="nav150"><b>150B</b></a></span></nav><div class="top-actions"><button class="button primary" type="button" id="openMarketBrief" aria-haspopup="dialog">오늘의 시장 요약</button><a class="button secondary" href="box-levels.html">박스 지지저항선</a><a class="button secondary" href="watchlist.html">내 관심종목</a><span class="phase">PHASE 01</span><button id="theme" class="icon-button" aria-label="화면 밝기 전환" title="화면 밝기 전환">◐</button></div></header>

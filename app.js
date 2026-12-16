@@ -14,6 +14,13 @@ const activeGates = new Set();
 const gateButtons = document.querySelectorAll('[data-gate-filter]');
 const notice = (text,error=false) => { $('notice').hidden = !text; $('notice').textContent=text; $('notice').classList.toggle('error',error); };
 
+const dailyNewsSummaries = {"2026-12-16":{"100790":["미확인","당일 개별 상승 재료 미확인"],"101730":["추정","모회사 지배구조 변화 관련 기대"],"170920":["추정","반도체 소재 관련 동반 강세"],"232140":["추정","메모리 검사장비 관련 강세"],"281740":["추정","반도체 소재 관련 동반 강세"],"319660":["추정","반도체 전공정 장비 관련 강세"],"345290":["뉴스","반도체 장비부품 수요 확대에 따른 증설 재료 재부각"],"356860":["추정","DDR5·메모리 기판 관련 강세"],"448900":["추정","로봇용 정밀 금속부품 관련 기대"],"490470":["추정","AI·시스템반도체 관련 동반 강세"],"036540":["추정","AI·메모리 반도체 후공정 수요 확대 기대"],"008970":["뉴스","알래스카 LNG 사업 기대에 강관주 동반 상승"],"000700":["뉴스","경영권 매각·공개매수 관련"],"039610":["뉴스","알래스카 LNG 관련 밸브주 동반 강세"],"092870":["추정","반도체 검사장비 관련 강세"],"0162D0":["추정","반도체 장비·소재 동반 강세"],"003160":["추정","HBM 검사장비 관련 강세"],"054450":["추정","자율주행·차량용 반도체 동반 강세"],"001450":["미확인","당일 개별 상승 재료 미확인"],"071090":["뉴스","알래스카 LNG 관련 강관주 동반 강세"],"031980":["추정","HBM·반도체 후공정 관련 강세"],"0015M0":["미확인","열교환기·플랜트 사업 관련주, 직접 촉매 미확인"],"032620":["미확인","당일 개별 상승 재료 미확인"],"011170":["미확인","석유화학 관련주, 당일 직접 촉매 미확인"]}};
+function newsRow(r) {
+  const entry=dailyNewsSummaries[r.date]?.[r.code];
+  if (!entry) return '';
+  const [label,summary]=entry;
+  return `<tr class="stock-news-row ${r.code===selected?'news-selected':''}"><td colspan="7"><div class="stock-news-line"><span class="stock-news-badge ${label==='미확인'?'news-unknown':''}">${esc(label)}</span><span>${esc(summary)}</span></div></td></tr>`;
+}
 let data150;
 function setData(next) {
   if (!Array.isArray(next.rows) || !/^\d{4}-\d{2}-\d{2}$/.test(next.date)) throw Error('결과 데이터 형식이 올바르지 않습니다.');
@@ -88,7 +95,7 @@ function render() {
   if (!visible.some(r=>r.code===selected)) selected=visible[0]?.code || null;
   $('rows').innerHTML=visible.map(r=>{
     const rise=percent(r.close,r.open);
-    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">${classifiedCodes && !classifiedCodes.has(r.code) ? "테마 미분류" : "테마"}</button> <a class="button secondary" style="padding:5px 9px" data-watch-add href="watchlist.html?code=${encodeURIComponent(r.code)}" aria-label="${esc(r.name)} 관심종목 추가">관심 추가</a></td></tr>`;
+    return `<tr tabindex="0" data-code="${esc(r.code)}" aria-label="${esc(r.name)} 상세 보기" aria-selected="${r.code===selected}" class="${r.code===selected?'selected':''}"><td><span class="stock-name">${esc(r.name)}</span><div class="stock-meta">${esc(r.code)} · ${esc(marketName(r.market))}</div></td><td class="num">${fmt(r.close)}</td><td class="num ${rise>=0?'up':'down'}">${pct(rise)}</td><td class="num">${amount(r.value)}<small>억</small></td><td><div class="gate-dots">${letters.map((k,i)=>`<span class="gate-dot ${r.gates?(r.gates[i]?'pass':'fail'):''}" title="${k}: ${r.gates?(r.gates[i]?'충족':'미충족'):'미확인'}">${k}</span>`).join('')}</div></td><td><span class="status ${r.status}">${statusNames[r.status]}</span></td><td><button type="button" class="button secondary" style="padding:5px 9px" data-stock-themes aria-label="${esc(r.name)} 테마">${classifiedCodes && !classifiedCodes.has(r.code) ? "테마 미분류" : "테마"}</button> <a class="button secondary" style="padding:5px 9px" data-watch-add href="watchlist.html?code=${encodeURIComponent(r.code)}" aria-label="${esc(r.name)} 관심종목 추가">관심 추가</a></td></tr>${newsRow(r)}`;
   }).join('');
   $('empty').hidden=visible.length>0;
   $('emptyText').textContent=tab==='match'&&!data.rows.some(r=>r.status==='match')?'기준일의 확인된 후보 중 네 조건을 모두 충족한 종목이 없습니다.':'검색어 또는 시장 필터를 확인해 주세요.';

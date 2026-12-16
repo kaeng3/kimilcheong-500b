@@ -1,5 +1,6 @@
+import {integrated,marketPath} from './market-mode.js?v=2';
 import { boxPrices, roundToStockTick, evaluate } from './engine.js?v=20261205-ticks';
-import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory } from './chart-similarity.js?v=20261208';
+import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory } from './chart-similarity.js?v=20261217-session';
 
 const $ = id => document.getElementById(id);
 const fmt = value => value.toLocaleString('ko-KR', { maximumFractionDigits: 4 });
@@ -19,6 +20,7 @@ async function readJson(path) {
 }
 
 let anchors;
+function historyReplace(url){window.history.replaceState(null,'',url);for(const a of document.querySelectorAll('.market-mode a')){const u=new URL(a.href);u.searchParams.set('code',url.searchParams.get('code'));a.href=u.href;}}
 
 function levels(anchor, close) {
   return boxPrices(anchor).map(price => {
@@ -231,7 +233,7 @@ async function showPeers(stock, version) {
     for (const [index, item] of top.entries()) {
       const link = document.createElement('a');
       link.className = 'box-peer';
-      link.href = './box-levels.html?' + new URLSearchParams({code:item.code});
+      link.href = './box-levels.html?' + new URLSearchParams({code:item.code,session:integrated?'integrated':'regular'});
       const title = document.createElement('strong');
       title.textContent = (index+1) + '. ' + item.name + ' · ' + item.score.total.toFixed(1) + '점';
       const label = document.createElement('small');
@@ -253,14 +255,15 @@ async function lookup(code, name, announce = false) {
   try {
     const [rolling, coverage] = await Promise.all([loadRollingHistory(code), loadChartIndex()]);
     const history = rolling?.bars?.length ? rolling.bars : await loadBars(code);
-    const saved = rolling ? null : await (anchors ??= readJson('./box-anchors.json').catch(() => ({})));
+    const saved = rolling || integrated ? {} : await (anchors ??= readJson('./box-anchors.json').catch(() => ({})));
     if (version !== request) return;
     const bars = history.filter(bar => bar.slice(1, 5).every(value => Number.isFinite(value) && value > 0)).slice(-120);
-    if (!bars.length) throw Error('저장된 일봉이 없습니다.');
+    if (!bars.length) throw Error(integrated?'통합시장 일봉 미확보 · 정규장 자료로 대체하지 않습니다.':'저장된 일봉이 없습니다.');
     const anchor = rolling ? rolling.anchor : saved[code];
     const automatic = anchor && anchor[2] <= bars.at(-1)[0] ? anchor : null;
+    const url=new URL(location.href);url.searchParams.set('code',code);historyReplace(url);
     selection = { code, name, bars, automatic, anchor: automatic, coverage,
-      source: rolling?.source || (rolling ? '네이버 일봉' : '기존 공개 일봉') };
+      source: integrated ? '통합시장 UN 일봉 · 미수정주가' : rolling?.source || (rolling ? '네이버 일봉' : '기존 공개 일봉') };
     $('manualAnchor').value = '';
     $('boxStatus').textContent = '';
     render();
@@ -405,7 +408,7 @@ try {
 } catch {
   $('boxStatus').textContent = '종목 목록을 불러오지 못했습니다. 종목코드로 검색할 수 있습니다.';
 }
-readJson('./latest.json').then(data => {
+readJson(marketPath('./latest.json')).then(data => {
   const list = $('todayStocks');
   for (const item of data.rows.map(evaluate).filter(row => row.status === 'match')) {
     const button = document.createElement('button');

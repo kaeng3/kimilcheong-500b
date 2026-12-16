@@ -1,0 +1,30 @@
+{
+  "code": "032620",
+  "date": "2026-12-16",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0004038890078253774,
+    "valueRatio": 0.0004082501316799958,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 3635,
+      "high": 3635,
+      "low": 3625,
+      "close": 3630,
+      "volume": 1813,
+      "value": 6583456,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 3630,
+  "probe": false
+}

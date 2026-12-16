@@ -1,0 +1,30 @@
+{
+  "code": "092870",
+  "date": "2026-12-16",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0018093614392523931,
+    "valueRatio": 0.0018753994829857601,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 64100,
+      "high": 64100,
+      "low": 63700,
+      "close": 63700,
+      "volume": 1195,
+      "value": 76360500,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 63700,
+  "probe": false
+}

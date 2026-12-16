@@ -1,0 +1,30 @@
+{
+  "code": "0162D0",
+  "date": "2026-12-16",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0006758111018033621,
+    "valueRatio": 0.0006982968849830424,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 23550,
+      "high": 23550,
+      "low": 23500,
+      "close": 23500,
+      "volume": 1052,
+      "value": 24748300,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 23500,
+  "probe": false
+}

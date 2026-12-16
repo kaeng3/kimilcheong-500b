@@ -1,0 +1,54 @@
+name: KIS integrated daily collection
+on:
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        type: boolean
+        default: false
+      target_date:
+        description: 'Historical date YYYY-MM-DD (optional)'
+        type: string
+        default: ''
+  schedule:
+    - cron: '5 11 * * 1-5'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kis-integrated-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect separate integrated history
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          TARGET: ${{ inputs.target_date }}
+          BOOTSTRAP: ${{ inputs.bootstrap }}
+        run: |
+          args=()
+          if [[ -n "$TARGET" ]]; then args+=(--date "$TARGET"); fi
+          if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
+          python collect_integrated_daily.py "${args[@]}"
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! -f integrated/latest.json ]]; then exit 0; fi
+          git config user.name 'KIS Integrated'
+          git config user.email 'action@github.com'
+          git add integrated
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: integrated market history'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run scan-and-deploy.yml --ref main -f refresh_market=false -f collect_leader_minutes=false

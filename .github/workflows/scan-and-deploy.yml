@@ -132,7 +132,8 @@ jobs:
           mkdir -p _site
           cp index.html leaders.html leader-charts.js leaders.json watchlist.html style.css app.js engine.js latest.json 150b.json update-status.json themes.html themes.js themes.json stocks.json theme-charts.html theme-charts.js chart-similarity.js box-anchors.json box-levels.html box-levels.js _site/
           cp -r theme-bars-ma box-history _site/
-          cp tracking.js _site/
+          cp tracking.js market-mode.js _site/
+          if [[ -d integrated ]]; then cp -r integrated _site/; fi
           python build_tracking.py
           node build_leader_levels.mjs _site/leader-levels.json
           python build_leader_research.py

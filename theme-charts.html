@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>테마 차트 · 500억봉 스캐너</title>
-<link rel="stylesheet" href="style.css?v=1.2">
+<link rel="stylesheet" href="style.css?v=20261216-th-report">
 <style>
 .theme-grid{display:grid;grid-template-columns:minmax(210px,1fr) 3fr;gap:18px}.theme-pane{padding:20px;background:var(--panel);border:1px solid var(--border);border-radius:9px;min-width:0}.theme-pane input,.theme-pane select{width:100%;margin:6px 0 12px;padding:10px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px}.theme-pane h2{margin-top:0}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.theme-meta{color:var(--muted)}#themeList{max-height:65vh;overflow:auto}.pick{display:block;text-align:left;width:100%;margin-bottom:5px;background:transparent;border:1px solid transparent;border-radius:5px;padding:9px}.pick[aria-current=true]{background:var(--soft);border-color:var(--accent)}#members td{white-space:normal}.member-scroll{overflow:auto}#themeStatus{min-height:24px;color:var(--accent)}.editor-fields{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:8px}.editor-fields button{margin-bottom:12px}.theme-pane .button:disabled{cursor:default}@media(max-width:720px){.theme-grid,.editor-fields{grid-template-columns:1fr}#themeList{max-height:26vh}}
 #add.editor-fields{display:block}#stockResults .pick{border-color:var(--border)}#stockResults small{color:var(--muted)}
@@ -46,5 +46,6 @@
 
 <dialog id="chartZoom" aria-labelledby="zoomTitle"><form method="dialog"><button class="dialog-close" aria-label="확대 차트 닫기">×</button></form><h2 id="zoomTitle"></h2><p class="ma-legend"><span>5일</span> <span>20일</span> <span>60일</span> <span>120일</span> <span>하단 거래량</span></p><div class="zoom-layout"><canvas id="zoomCanvas" role="img" aria-label="확대 일봉 차트"></canvas><aside class="zoom-prices" aria-label="종가와 박스레벨"><strong id="latestClose"></strong><p id="latestCloseDate"></p><div id="levelPrices"></div></aside></div><label for="zoomDay">거래일</label> <select id="zoomDay"></select><p id="zoomDetails"></p><label><input type="checkbox" id="showLevels" checked> 지지·저항선 (파랑: 지지, 빨강: 저항)</label><p id="levelInfo"></p></dialog>
 <script type="module" src="theme-charts.js?v=20261216-popup"></script>
+<a class="th-report-fab" href="https://premier2124-stack.github.io/thci-report/" target="_blank" rel="noopener noreferrer" aria-label="TH리포트 뉴스 사이트 새 탭에서 열기">TH리포트</a>
 </body>
 </html>

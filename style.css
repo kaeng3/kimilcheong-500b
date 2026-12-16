@@ -58,3 +58,6 @@
 @media (max-width: 650px) {
   .condition-filter { border-top: 1px solid var(--border); }
 }
+
+/* Fixed external report shortcut */
+.th-report-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:#087348;color:#fff!important;font-size:13px;font-weight:800;letter-spacing:-.4px;text-decoration:none!important;box-shadow:0 5px 18px #0003;border:2px solid #ffffff55;transition:background .15s,transform .15s}.th-report-fab:hover{background:#075c3d;transform:translateY(-2px)}.th-report-fab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}body.theme-embed .th-report-fab{display:none}@media(max-width:650px){.th-report-fab{width:62px;height:62px;font-size:12px;right:max(10px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}body:not(.theme-embed) main{padding-bottom:90px}}@media(prefers-reduced-motion:reduce){.th-report-fab{transition:none}}

@@ -1,0 +1,37 @@
+name: KIS full market shadow comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [compare_kis_market.py, .github/workflows/kis-market-comparison.yml]
+permissions:
+  contents: write
+concurrency:
+  group: kis-market-shadow
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare full equity universe
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python compare_kis_market.py
+      - name: Save independent comparison report
+        run: |
+          git config user.name 'KIS Market Comparison'
+          git config user.email 'action@github.com'
+          git add kis-market-comparison.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: full market KIS shadow comparison'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

@@ -179,3 +179,5 @@ node --test tests/engine.test.js
 ## 14. KIS 일봉 전환 검증
 
 - 속도보다 장후 정확성 우선. 기존 정규장 스캐너 및 자동 수집 일정은 비교 검증 전 유지. probe_kis_daily.py / kis-daily-probe.yml로 주도주 J(KRX), NX(NXT), UN(통합) 날짜 일봉 OHLCV·거래대금·응답시간 비교. 당일 20시 이후에만 시험하고 kis-daily-probe.json에 저장. 실제 마지막 체결 시각과 세션 포함 범위는 별도 검증. 통합 일봉을 기존 정규장 조건식에 무단 혼합하지 않는다.
+
+- 2026-12-16 KIS 7종목 시험 성공(J/UN 7건, NX 1건). 전체 코스피·코스닥 주식 목록(스팩 제외) 대상으로 compare_kis_market.py / kis-market-comparison.yml 독립 대조 실행. J/UN 순차 조회, 0.6초 간격 및 실패 재시도. 기존 공개 후보 및 신규 150억원 이상 후보의 정규장 일봉 대조. 결과 kis-market-comparison.json에 별도 저장. 기존 운영 가격·차트·스캐너는 변경하지 않음. 실제 마지막 체결 시각 및 통합 전일 종가는 미검증.

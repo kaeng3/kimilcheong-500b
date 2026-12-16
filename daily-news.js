@@ -1,0 +1,4 @@
+let pending;
+export function loadDailyNews(){return pending??=fetch('./daily-news.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('news unavailable');return r.json()}).catch(()=>({}));}
+export function stockNews(data,date,code){return data?.[date]?.[code]||null;}
+export function paintStockNews(node,entry,date){node.replaceChildren();node.className='shared-stock-news';const badge=document.createElement('strong');badge.textContent=entry?entry[0]:'미확인';const text=document.createElement('span');text.textContent=entry?entry[1]:'해당 거래일 상승 재료 정리 없음';node.append(badge,text);if(entry?.[2]){try{const u=new URL(entry[2]);if(u.protocol==='https:'){const a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='등록 근거 ↗';node.append(a);}}catch{}}if(date){const small=document.createElement('small');small.textContent=date+' · 등록 자료';node.append(small);}}

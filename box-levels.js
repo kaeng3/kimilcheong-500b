@@ -1,4 +1,5 @@
-import {integrated,marketPath} from './market-mode.js?v=2';
+import {loadDailyNews,stockNews,paintStockNews} from './daily-news.js';
+import {integrated,marketPath} from './market-mode.js?v=4';
 import { boxPrices, roundToStockTick, evaluate } from './engine.js?v=20261205-ticks';
 import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory } from './chart-similarity.js?v=20261217-session';
 
@@ -130,6 +131,7 @@ function render() {
   const { code, name, bars, anchor, automatic } = selection;
   const [date, , , , close] = bars.at(-1);
   $('boxTitle').textContent = name + ' · ' + code;
+  let note=$('boxDailyNews');if(!note){note=document.createElement('div');note.id='boxDailyNews';$('chartBasis').after(note);}const current=selection;void loadDailyNews().then(data=>{if(selection===current)paintStockNews(note,stockNews(data,date,code),date);});
   $('boxWatchAdd').href = 'watchlist.html?code=' + encodeURIComponent(code);
   $('chartBasis').textContent = date + ' 기준 · 최근 ' + bars.length + '거래일 · ' +
     selection.source + chartDateNote(selection.coverage, code, date);

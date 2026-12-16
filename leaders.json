@@ -33,7 +33,7 @@
     },
     {
       "name": "로봇",
-      "state": "개별 이슈 구분 필요",
+      "state": "사업 테마 유지 · 한국피아이엠 당일 재료는 무상증자",
       "leaders": [
         "448900"
       ]
@@ -146,7 +146,7 @@
       "code": "448900",
       "name": "한국피아이엠",
       "theme": "로봇",
-      "classification": "개별 이슈 · 검증",
+      "classification": "무상증자 · 개별 이슈",
       "state": "검증",
       "close": 102800,
       "changePct": 20.23,
@@ -156,7 +156,7 @@
         "dayHigh": 106200,
         "ma20": null
       },
-      "reason": "12월 16일 주당 2주 무상증자 결정 공시 확인. 로봇 사업 연관성과 별개로 개별 이슈이며 테마 파급력은 미검증.",
+      "reason": "200% 무상증자 결정(1주당 신주 2주) · 14:19 거래정지, 오후 급등 재료. 오전 상승 전체의 원인으로 단정하지 않음.",
       "selectedDate": "2026-12-16",
       "intradayVerified": false,
       "alertEnabled": false
@@ -199,6 +199,13 @@
   "newsDate": "2026-12-16",
   "news": [
     {
+      "theme": "마감 시황",
+      "title": "코스피 반도체 반등 · 코스닥 약세",
+      "url": "https://www.infostockdaily.co.kr/news/articleView.html?idxno=219496",
+      "source": "인포스탁데일리",
+      "summary": "코스피 5,039.69(+0.59%), 코스닥 732.52(-1.08%)"
+    },
+    {
       "theme": "반도체",
       "title": "영광와이케이엠씨, 반도체 소부장 강세에 급등",
       "url": "https://www.widedaily.com/news/articleView.html?idxno=306528",
@@ -231,7 +238,7 @@
       "title": "한국피아이엠, 주당 2주 무상증자 결정",
       "url": "https://www.yna.co.kr/view/AKR20261216120100008",
       "source": "연합뉴스",
-      "summary": "당일 공시 확인 · 로봇 테마 공통 재료와 구분"
+      "summary": "200% 무상증자 · 신주 1,214만8,914주 · 배정기준일 2027-01-04"
     },
     {
       "theme": "반도체",

@@ -3,6 +3,20 @@ import {evaluate,evaluate150,boxPrices,roundToStockTick} from './engine.js';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 const write=(p,x)=>writeFileSync(p,JSON.stringify(x));
 const root='integrated/',out='_site/integrated/';
+function minuteZones(d,box,mas,close){
+ const valid=d.bars.filter(b=>b.volume>0&&b.value>0&&b.low<=b.value/b.volume&&b.value/b.volume<=b.high).sort((a,b)=>b.value-a.value);
+ const groups=[];
+ for(const b of valid.slice(0,Math.max(5,Math.ceil(valid.length*.25)))){
+ const p=b.value/b.volume;let g=groups.find(g=>Math.abs(p/g.seed-1)<=.003);
+ if(!g){g={seed:p,bars:[]};groups.push(g);}g.bars.push(b);
+ }
+ return groups.map(g=>{
+ const value=g.bars.reduce((s,b)=>s+b.value,0),volume=g.bars.reduce((s,b)=>s+b.volume,0),center=roundToStockTick(value/volume);
+ const low=roundToStockTick(center*.9975),high=roundToStockTick(center*1.0025),bx=box.filter(p=>p>=low&&p<=high),ma=mas.filter(m=>m.price>=low&&m.price<=high);
+ return {center,low,high,value,box:bx,ma,score:1+Number(!!bx.length)+Number(!!ma.length),estimated:g.bars.some(b=>b.estimatedMinutes>0),side:high<close?'support':low>close?'resistance':'near',times:g.bars.map(b=>b.time)};
+ });
+}
+
 if(existsSync(root+'latest.json')&&existsSync(root+'150b.json')){
  const a=read(root+'latest.json'),b=read(root+'150b.json'),date=a.date;
  if(b.date!==date)throw Error('Integrated date mismatch');
@@ -21,7 +35,10 @@ if(existsSync(root+'latest.json')&&existsSync(root+'150b.json')){
  const prior=bars.slice(-21,-1),mas=[5,10,20,60,120].flatMap(n=>bars.length>=n-1?[{period:n,price:roundToStockTick((bars.slice(-(n-1)).reduce((s,x)=>s+x[4],0)+r.close)/n)}]:[]);
  const box=boxPrices(h.anchor?.[0]);const prev=r.previous_close;
  leaders.push({code:r.code,name:r.name,theme,classification:r.value>=5e10?'500B 탐지 후보':'150B 탐지 후보',state:'검증',close:r.close,changePct:prev>0?(r.close/prev-1)*100:null,turnoverEok:Math.round(r.value/1e8),selectedDate:null,levels:{dayHigh:r.high,previous20High:prior.length===20?Math.max(...prior.map(x=>x[2])):null,ma20:bars.at(-1)[7]},reason:'통합시장 네 조건 충족 · '+(known?'정규장 선정 이력 참고: '+known.reason:'테마 연관성만 표시; 직접 상승 재료 및 장중 선행성 미검증'),intradayVerified:false,alertEnabled:false});
- results.push({code:r.code,status:'daily_only',close:r.close,boxPrices:box,boxDate:h.anchor?.[2]||null,mas,nearestBoxSupport:box.filter(x=>x<r.close).slice(-3).reverse(),nearestBoxResistance:box.filter(x=>x>r.close).slice(0,3),topTurnover:[],support:[],near:[],resistance:[],ladder:[]});
+ const minutePath=root+'intraday/'+r.code+'/'+date+'.json';const d=existsSync(minutePath)?read(minutePath):null;
+ const usable=d&&d.date===date&&d.close===r.close&&d.source?.startsWith('KIS UN')&&!d.probe;
+ const zones=usable?minuteZones(d,box,mas,r.close):[];const rank=(a,b)=>b.score-a.score||b.value-a.value;
+ results.push({code:r.code,status:usable?d.status:'daily_only',coverage:usable?d.coverage:null,close:r.close,boxPrices:box,boxDate:h.anchor?.[2]||null,mas,nearestBoxSupport:box.filter(x=>x<r.close).slice(-3).reverse(),nearestBoxResistance:box.filter(x=>x>r.close).slice(0,3),topTurnover:zones.slice().sort((a,b)=>b.value-a.value).slice(0,5),support:zones.filter(z=>z.side==='support').sort(rank).slice(0,3),near:zones.filter(z=>z.side==='near').sort(rank).slice(0,2),resistance:zones.filter(z=>z.side==='resistance').sort(rank).slice(0,3),ladder:[]});
  }
  write(out+'leaders.json',{date,leaders,themes,history:[],method:'통합 일봉 조건 충족 자동 관찰 후보이며 최종 주도주 선정 아님. 테마 중복 합산 가능. 분봉·뉴스·선행성 별도 검증 필요.',newsDate:manual.newsDate===date?date:null,news:manual.newsDate===date?manual.news:[],complete:a.complete&&b.complete});
  write(out+'leader-levels.json',{date,selectionDate:date,results});

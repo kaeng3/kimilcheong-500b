@@ -1,4 +1,4 @@
-const integratedSession = new URLSearchParams(location.search).get('session') === 'integrated';
+const integratedSession = new URLSearchParams(globalThis.location?.search||'').get('session') === 'integrated';
 const historyRoot = integratedSession ? './integrated/box-history/' : './box-history/';
 const rollingHistory = new Map();
 let chartIndex;

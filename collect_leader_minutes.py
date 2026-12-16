@@ -15,16 +15,16 @@ def minute(t):
     return int(t[:2])*60+int(t[2:4])
 def clock(m):
     return f"{m//60:02d}{m%60:02d}00"
-def collect(headers,code,day):
-    rows={}; cursor="153000"
-    for _ in range(30):
+def collect(headers,code,day,market="J",start=540,end=930):
+    rows={}; cursor=clock(end)
+    for _ in range(65 if market=="UN" else 30):
         time.sleep(.55)
-        j=request("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",headers,{"FID_COND_MRKT_DIV_CODE":"J","FID_INPUT_ISCD":code,"FID_INPUT_HOUR_1":cursor,"FID_INPUT_DATE_1":day,"FID_PW_DATA_INCU_YN":"N","FID_FAKE_TICK_INCU_YN":""})
+        j=request("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",headers,{"FID_COND_MRKT_DIV_CODE":market,"FID_INPUT_ISCD":code,"FID_INPUT_HOUR_1":cursor,"FID_INPUT_DATE_1":day,"FID_PW_DATA_INCU_YN":"N","FID_FAKE_TICK_INCU_YN":""})
         if j.get("rt_cd")!="0": raise RuntimeError("minute API rejected request")
         page=[]
         for r in j.get("output2",[]):
             t=r.get("stck_cntg_hour","")
-            if r.get("stck_bsop_date")!=day or len(t)!=6 or not t.isdigit() or not 540<=minute(t)<=930: continue
+            if r.get("stck_bsop_date")!=day or len(t)!=6 or not t.isdigit() or not start<=minute(t)<=end: continue
             if t>cursor: continue
             try:
                 o,h,l,c,v=(int(r[k]) for k in ("stck_oprc","stck_hgpr","stck_lwpr","stck_prpr","cntg_vol"))
@@ -35,12 +35,12 @@ def collect(headers,code,day):
             except (KeyError,ValueError,TypeError): continue
         if not page: break
         oldest=min(page)
-        if minute(oldest)<=540: break
+        if minute(oldest)<=start: break
         next_cursor=clock(minute(oldest)-1)
         if next_cursor>=cursor: break
         cursor=next_cursor
     return [rows[t] for t in sorted(rows)]
-def aggregate(rows):
+def aggregate(rows,start=540):
     buckets={}; prev=None
     for r in rows:
         m=minute(r["time"]); key=clock(m//5*5)
@@ -50,7 +50,7 @@ def aggregate(rows):
         if prev is not None and minute(prev["time"])+1==m and a is not None and prev["cumulativeValue"] is not None:
             delta=a-prev["cumulativeValue"]
             if r["low"]*r["volume"]<=delta<=r["high"]*r["volume"]: value=delta
-        if value is None and m==540 and a is not None and r["low"]*r["volume"]<=a<=r["high"]*r["volume"]: value=a
+        if value is None and m==start and a is not None and r["low"]*r["volume"]<=a<=r["high"]*r["volume"]: value=a
         exact=value is not None
         if not exact: value=round((r["open"]+r["high"]+r["low"]+r["close"])*r["volume"]/4)
         b=buckets.setdefault(key,{"time":key,"open":r["open"],"high":r["high"],"low":r["low"],"close":r["close"],"volume":0,"value":0,"estimatedMinutes":0,"minutes":0})

@@ -1,0 +1,45 @@
+name: KIS integrated minute verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kis-integrated-minutes.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['KIS integrated daily collection']
+    types: [completed]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: kis-integrated-minutes
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect and reconcile UN minutes
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python collect_integrated_minutes.py
+      - name: Save independent minute data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'KIS Integrated Minutes'
+          git config user.email 'action@github.com'
+          git add integrated/intraday integrated/minute-report.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'data: integrated minute observations'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run scan-and-deploy.yml --ref main -f refresh_market=false -f collect_leader_minutes=false

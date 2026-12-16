@@ -1,3 +1,4 @@
+import {integrated,marketPath} from './market-mode.js?v=1';
 import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory, mergeBars, resetChartData } from './chart-similarity.js?v=20261208';
 import {boxPrices, evaluate, evaluate150} from './engine.js?v=20261205-ticks';
 const $ = id => document.getElementById(id);
@@ -31,7 +32,7 @@ function setData(next) {
   $('universeCount').textContent=fmt(data.universe); $('dataDate').textContent=data.date.replaceAll('-','.');
   const when = new Date(data.as_of);
   $('updateTime').textContent = Number.isFinite(+when) ? `${new Intl.DateTimeFormat('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Seoul'}).format(when)} KST 저장된 결과` : '수집 시각 미확인';
-  $('sessionBadge').textContent=data.provisional?'장중 · 잠정 결과':'공개 시세 · 마감 후';
+  $('sessionBadge').textContent=data.provisional?'장중 · 잠정 결과':integrated?'통합시장 · 마감 후 조회':'KRX 정규장 · 마감 후';
   $('tabMatch').textContent=matches; $('tabAll').textContent=data.rows.length;
   $('tabUnresolved').textContent=data.rows.filter(r=>r.status==='unresolved').length;
   $('sourceText').textContent=`${data.source} / ${data.basis}`;
@@ -136,13 +137,13 @@ async function enrichChart(stock) {
   const history = await loadRollingHistory(stock.code);
   const index = await loadChartIndex();
   const historical = history?.bars?.length ? history.bars : await loadBars(stock.code).catch(() => []);
-  const bars = mergeBars(historical, (stock.bars || []).filter(bar => bar[0] <= stock.date));
+  const bars = mergeBars(historical.filter(bar=>bar[0]<=stock.date), (stock.bars || []).filter(bar => bar[0] <= stock.date));
   const last = bars.at(-1);
   const chartDate = last?.[0] || stock.date;
   const close = last?.[4] ?? stock.close;
   let anchor = history?.anchor;
-  if (!anchor || anchor[2] > chartDate) {
-    savedAnchors ??= fetch('./box-anchors.json').then(response => response.ok ? response.json() : {}).catch(() => ({}));
+  if (!integrated && (!anchor || anchor[2] > chartDate)) {
+    savedAnchors ??= fetch(marketPath('./box-anchors.json')).then(response => response.ok ? response.json() : {}).catch(() => ({}));
     anchor = (await savedAnchors)[stock.code];
   }
   if (visible.find(row => row.code === selected) !== stock) return;
@@ -216,11 +217,11 @@ function candleChart(name, bars, wide = false, levels = []) {
 async function refresh() {
   resetChartData();
   try {
-    const response=await fetch(`./latest.json?t=${Date.now()}`,{cache:'no-store'});
-    if (!response.ok) throw Error('저장된 결과를 가져오지 못했습니다.');
+    const response=await fetch(marketPath(`./latest.json?t=${Date.now()}`),{cache:'no-store'});
+    if (!response.ok) throw Error(integrated?'통합시장 수집 자료 아직 미확보 (정규장으로 대체하지 않습니다).':'저장된 결과를 가져오지 못했습니다.');
     const next=await response.json();setData(next);
     try {
-      const amountResponse = await fetch('./150b.json', {cache:'no-cache'});
+      const amountResponse = await fetch(marketPath('./150b.json'), {cache:'no-cache'});
       if (!amountResponse.ok) throw Error();
       const result = await amountResponse.json();
       const candidateRows = result.rows.map(evaluate150)
@@ -230,7 +231,7 @@ async function refresh() {
         rows: candidateRows.filter(row => row.status === 'amount150')};
     } catch { data150 = undefined; }
     render();
-    try { const status=await fetch(`./update-status.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}
+    try { const status=await fetch(marketPath(`./update-status.json?t=${Date.now()}`),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}
   } catch(e) { $('loading').hidden=true;notice(`${e.message} 잠시 후 다시 시도해 주세요.`,true);if(!data){$('empty').hidden=false;$('emptyText').textContent='데이터를 불러오지 못했습니다. 다시 새로고침해 주세요.';} }
 
 }

@@ -56,8 +56,9 @@ def main():
         path=hist/(code+".json");catalog.append([code,q["stockName"]])
         old=read(path) if path.exists() else {}
         oldrows=old.get("raw",{})
+        if old.get('date','')>day: raise RuntimeError('Historical collection must not overwrite newer snapshot')
         try:
-            incoming=fetch_days(headers,code,target-dt.timedelta(days=14),target)
+            incoming=fetch_days(headers,code,target-dt.timedelta(days=160 if a.bootstrap or len(oldrows)<120 else 14),target)
             if a.bootstrap or len(oldrows)<120:
                 # KIS endpoint returns up to 100 daily bars per request. Page by oldest date.
                 for _ in range(4):

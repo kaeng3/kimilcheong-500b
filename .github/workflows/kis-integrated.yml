@@ -1,5 +1,8 @@
 name: KIS integrated daily collection
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kis-integrated.yml']
   workflow_dispatch:
     inputs:
       bootstrap:
@@ -34,8 +37,10 @@ jobs:
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
           TARGET: ${{ inputs.target_date }}
           BOOTSTRAP: ${{ inputs.bootstrap }}
+          EVENT: ${{ github.event_name }}
         run: |
           args=()
+          if [[ "$EVENT" == push ]]; then TARGET=2026-12-16; BOOTSTRAP=true; fi
           if [[ -n "$TARGET" ]]; then args+=(--date "$TARGET"); fi
           if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
           python collect_integrated_daily.py "${args[@]}"

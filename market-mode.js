@@ -11,6 +11,9 @@ if(root&&!document.body.classList.contains('theme-embed')){
 }
 const style=document.createElement('style');style.textContent='.market-mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:10px;border:1px solid var(--border);border-radius:8px}.market-mode small{color:var(--muted)}';document.head.append(style);
 for(const a of document.querySelectorAll('a[href]')){
+ if(a.closest('.market-mode'))continue;
  const u=new URL(a.href,location.href);if(u.origin!==location.origin||!u.pathname.startsWith(location.pathname.slice(0,location.pathname.lastIndexOf('/')+1)))continue;
- if(/(?:\/|\.html)$/.test(u.pathname)){u.searchParams.set('session',mode);a.href=u.href;}
+ if(/(?:\/|\.html)$/.test(u.pathname)&&(!integrated||/(?:\/|index\.html)$/.test(u.pathname))){u.searchParams.set('session',mode);a.href=u.href;}
 }
+
+if(integrated){const tracking=document.querySelector('#trackingDialog');if(tracking){for(const e of document.querySelectorAll('button')){if(/3일 추적|3일간 추적/.test(e.textContent)){e.disabled=true;e.title='통합시장 추적 이력 준비 중';}}}const note=document.createElement('small');note.textContent='주도주·박스 별도 페이지는 아직 정규장 기준입니다.';document.querySelector('.market-mode')?.append(note);}

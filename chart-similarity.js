@@ -1,8 +1,10 @@
+const integratedSession = new URLSearchParams(location.search).get('session') === 'integrated';
+const historyRoot = integratedSession ? './integrated/box-history/' : './box-history/';
 const rollingHistory = new Map();
 let chartIndex;
 
 export function loadChartIndex() {
-  chartIndex ??= fetch('./box-history/index.json', {cache: 'no-store'})
+  chartIndex ??= fetch(historyRoot+'index.json', {cache: 'no-store'})
     .then(response => response.ok ? response.json() : null)
     .catch(() => null);
   return chartIndex;
@@ -23,7 +25,7 @@ export function loadRollingHistory(code) {
   if (!rollingHistory.has(code)) {
     rollingHistory.set(code, loadChartIndex().then(index => {
       const version = index?.checked_at ? '?v=' + encodeURIComponent(index.checked_at) : '';
-      return fetch('./box-history/' + encodeURIComponent(code) + '.json' + version, {cache: 'no-cache'});
+      return fetch(historyRoot + encodeURIComponent(code) + '.json' + version, {cache: 'no-cache'});
     })
       .then(response => response.ok ? response.json() : null)
       .catch(() => null));
@@ -32,7 +34,7 @@ export function loadRollingHistory(code) {
 }
 export async function loadBars(code) {
   const rolling = await loadRollingHistory(code);
-  return rolling?.bars?.length ? rolling.bars : loadArchivedBars(code);
+  return rolling?.bars?.length ? rolling.bars : integratedSession ? [] : loadArchivedBars(code);
 }
 
 export function mergeBars(primary, supplemental = []) {

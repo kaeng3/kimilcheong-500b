@@ -79,6 +79,7 @@ jobs:
           cp -r theme-bars-ma box-history _site/
           cp tracking.js _site/
           python build_tracking.py
+          node build_leader_levels.mjs _site/leader-levels.json
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

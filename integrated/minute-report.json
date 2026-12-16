@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-16",
+  "probe": true,
+  "results": [
+    {
+      "code": "448900",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "reconciled",
+      "coverage": {
+        "minutes": 651,
+        "first": "080000",
+        "last": "195900",
+        "volumeRatio": 0.9996650102713005,
+        "valueRatio": 0.9997968541317083,
+        "closeMatches": true,
+        "estimatedMinutes": 5
+      },
+      "close": 97200,
+      "probe": true
+    },
+    {
+      "code": "100790",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "partial",
+      "coverage": {
+        "minutes": 1,
+        "first": "195900",
+        "last": "195900",
+        "volumeRatio": 0.0010497711306169325,
+        "valueRatio": 0.0010445277052470632,
+        "closeMatches": true,
+        "estimatedMinutes": 1
+      },
+      "close": 22250,
+      "probe": true
+    },
+    {
+      "code": "036540",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "partial",
+      "coverage": {
+        "minutes": 1,
+        "first": "195900",
+        "last": "195900",
+        "volumeRatio": 0.0031599103653478706,
+        "valueRatio": 0.0032455623462108265,
+        "closeMatches": true,
+        "estimatedMinutes": 1
+      },
+      "close": 9850,
+      "probe": true
+    },
+    {
+      "code": "345290",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "partial",
+      "coverage": {
+        "minutes": 1,
+        "first": "195900",
+        "last": "195900",
+        "volumeRatio": 1.7849307706487282e-06,
+        "valueRatio": 1.961027916155069e-06,
+        "closeMatches": true,
+        "estimatedMinutes": 1
+      },
+      "close": 9510,
+      "probe": true
+    },
+    {
+      "code": "490470",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "partial",
+      "coverage": {
+        "minutes": 1,
+        "first": "195900",
+        "last": "195900",
+        "volumeRatio": 0.0009666023198455677,
+        "valueRatio": 0.0009741188740469113,
+        "closeMatches": true,
+        "estimatedMinutes": 1
+      },
+      "close": 16920,
+      "probe": true
+    },
+    {
+      "code": "008970",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "partial",
+      "coverage": {
+        "minutes": 1,
+        "first": "195900",
+        "last": "195900",
+        "volumeRatio": 3.7906354700905406e-08,
+        "valueRatio": 4.056483115889234e-08,
+        "closeMatches": true,
+        "estimatedMinutes": 1
+      },
+      "close": 1461,
+      "probe": true
+    },
+    {
+      "code": "039610",
+      "date": "2026-12-16",
+      "source": "KIS UN minute, requested 08:00–20:00",
+      "status": "partial",
+      "coverage": {
+        "minutes": 1,
+        "first": "195900",
+        "last": "195900",
+        "volumeRatio": 0.002516235896769951,
+        "valueRatio": 0.0025209073383678448,
+        "closeMatches": true,
+        "estimatedMinutes": 1
+      },
+      "close": 7050,
+      "probe": true
+    }
+  ]
+}

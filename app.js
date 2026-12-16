@@ -215,7 +215,6 @@ function candleChart(name, bars, wide = false, levels = []) {
 }
 async function refresh() {
   resetChartData();
-  $('refresh').disabled=true;
   try {
     const response=await fetch(`./latest.json?t=${Date.now()}`,{cache:'no-store'});
     if (!response.ok) throw Error('저장된 결과를 가져오지 못했습니다.');
@@ -233,7 +232,7 @@ async function refresh() {
     render();
     try { const status=await fetch(`./update-status.json?t=${Date.now()}`,{cache:'no-store'}).then(r=>r.ok?r.json():null);if(status&&status.ok===false) notice(`최근 수집이 실패하여 ${data.date}의 마지막 정상 결과를 표시합니다. ${status.error||''}`); }catch{}
   } catch(e) { $('loading').hidden=true;notice(`${e.message} 잠시 후 다시 시도해 주세요.`,true);if(!data){$('empty').hidden=false;$('emptyText').textContent='데이터를 불러오지 못했습니다. 다시 새로고침해 주세요.';} }
-  finally { $('refresh').disabled=false; }
+
 }
 let themeData;
 let similarityRequest = 0;
@@ -341,10 +340,6 @@ function refreshClassification() {
     render();
   });
 }
-$('refresh').addEventListener('click', () => {
-  refresh();
-  refreshClassification();
-});
 for(const id of ['search','market','sort','themeFilter']) $(id).addEventListener(id==='search'?'input':'change',render);
 gateButtons.forEach(button => button.addEventListener('click', () => {
   const letter = button.dataset.gateFilter;

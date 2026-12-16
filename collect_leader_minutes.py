@@ -64,29 +64,75 @@ def analyze(bars,close):
 def write(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
     tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(path)
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def target_date(market, selection, now, automatic):
+    target=dt.date.fromisoformat(market["date"])
+    if target<dt.date.fromisoformat(selection["date"]) or target>now.date():
+        return None
+    if automatic and (target!=now.date() or now.hour<16 or now.weekday()>=5):
+        return None
+    return target
+
+def quality(obj):
+    bars=obj.get("bars",[])
+    return (obj.get("coverage",{}).get("minutes",0),-sum(b.get("estimatedMinutes",0) for b in bars))
+
 def main():
+    data=read(ROOT/"leaders.json")
+    market=read(ROOT/"latest.json")
+    now=dt.datetime.now(dt.timezone(dt.timedelta(hours=9)))
+    target=target_date(market,data,now,os.environ.get("KIS_AUTO")=="1")
+    if target is None:
+        print("Skip: no eligible confirmed trading date")
+        return
+    date=target.isoformat()
+    day=target.strftime("%Y%m%d")
+    if not data.get("leaders"):
+        print("Skip: no selected leaders")
+        return
     key=os.environ.get("KIS_APP_KEY","");secret=os.environ.get("KIS_APP_SECRET","")
     if not key or not secret: raise SystemExit("KIS credentials missing")
-    data=json.loads((ROOT/"leaders.json").read_text(encoding="utf-8"))
-    day=dt.date.fromisoformat(data["date"]).strftime("%Y%m%d")
-    token=request("/oauth2/tokenP",{"content-type":"application/json"},{"":""} if False else None,{"grant_type":"client_credentials","appkey":key,"appsecret":secret}).get("access_token")
+    market_rows={r["code"]:r for r in market.get("rows",[]) if r.get("date")==date and not r.get("warning") and isinstance(r.get("close"),int) and r["close"]>0}
+    token=request("/oauth2/tokenP",{"content-type":"application/json"},body={"grant_type":"client_credentials","appkey":key,"appsecret":secret}).get("access_token")
     if not token: raise SystemExit("KIS authentication failed")
     headers={"authorization":"Bearer "+token,"appkey":key,"appsecret":secret,"tr_id":"FHKST03010230","custtype":"P","content-type":"application/json"}
     results=[]
     for r in data["leaders"]:
         code=r["code"]
+        if not isinstance(code,str) or len(code)!=6 or not code.isascii() or not code.isalnum():
+            print("Skip: invalid stock code")
+            continue
+        path=ROOT/"intraday"/code/(date+".json")
+        old=read(path) if path.exists() else None
         try:
             rows=collect(headers,code,day);bars=aggregate(rows)
             if not bars: raise RuntimeError("empty response")
             coverage={"minutes":len(rows),"first":rows[0]["time"],"last":rows[-1]["time"]}
             status="complete_window" if minute(rows[0]["time"])<=541 and minute(rows[-1]["time"])>=929 and len(rows)>=385 else "partial"
-            obj={"code":code,"date":data["date"],"source":"KIS KRX 1-minute aggregated to 5-minute","status":status,"coverage":coverage,"bars":bars,"clusters":analyze(bars,r["close"])}
-            write(ROOT/"intraday"/code/(data["date"]+".json"),obj)
+            # Never reuse an old selection-day close for a new trading day.
+            close=market_rows.get(code,{}).get("close")
+            close_source="public KRX daily close" if close else None
+            if not close and rows[-1]["time"]=="153000":
+                close=rows[-1]["close"];close_source="KIS 15:30 minute close"
+            if not close and data["date"]==date:
+                close=r.get("close");close_source="selection-day close"
+            obj={"code":code,"date":date,"source":"KIS KRX 1-minute aggregated to 5-minute","status":status,"coverage":coverage,"close":close,"closeSource":close_source,"bars":bars,"clusters":analyze(bars,close) if close else []}
+            if old and quality(old)>quality(obj):
+                obj=old
+                print(code,"retained better existing coverage")
+            else:
+                write(path,obj)
             results.append({k:v for k,v in obj.items() if k!="bars"})
-            print(code,status,len(rows),"minutes")
+            print(code,obj["status"],obj["coverage"]["minutes"],"minutes")
         except Exception as exc:
-            results.append({"code":code,"date":data["date"],"status":"failed","clusters":[]})
-            print(code,"collection failed",type(exc).__name__)
-    write(ROOT/"price-clusters.json",{"date":data["date"],"results":results,"note":"5분봉 고저 범위는 가격별 실제 체결금액 분포가 아닌 후보 구간"})
-    if not any(r["status"]!="failed" for r in results): raise SystemExit("No minute data collected")
+            if old and old.get("bars"):
+                results.append({k:v for k,v in old.items() if k!="bars"})
+                print(code,"retained previous same-day data",type(exc).__name__)
+            else:
+                results.append({"code":code,"date":date,"status":"failed","clusters":[]})
+                print(code,"collection failed",type(exc).__name__)
+    if not any(r["status"]!="failed" for r in results): raise SystemExit("No minute data collected; previous data retained")
+    write(ROOT/"price-clusters.json",{"date":date,"selectionDate":data["date"],"results":results,"note":"5분봉 고저 범위는 가격별 실제 체결금액 분포가 아닌 후보 구간"})
 if __name__=="__main__":main()

@@ -8,6 +8,10 @@ on:
         description: '공개 시세를 새로 수집합니다'
         type: boolean
         default: true
+      collect_leader_minutes:
+        description: '등록 주도주 분봉을 수집합니다'
+        type: boolean
+        default: false
   schedule:
     - cron: '31 6 * * 1-5'
     - cron: '17 9 * * 1-5'
@@ -72,6 +76,46 @@ jobs:
         with:
           path: box-history
           key: box-history-v3-${{ github.run_id }}
+      - name: Check leader collection trigger
+        id: leader-trigger
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          MANUAL: ${{ inputs.collect_leader_minutes }}
+        run: |
+          collect=false
+          if [[ "$EVENT" == schedule && "$CRON" == '1 11 * * 1-5' ]]; then
+            collect=true
+          elif [[ "$EVENT" == workflow_dispatch && "$MANUAL" == true ]]; then
+            collect=true
+          elif [[ "$EVENT" == push ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null && ! git diff --quiet "$BEFORE" "$HEAD_SHA" -- leaders.json; then
+            collect=true
+          fi
+          echo "collect=$collect" >> "$GITHUB_OUTPUT"
+      - name: Collect selected leader minutes after close
+        id: leader-minutes
+        if: steps.leader-trigger.outputs.collect == 'true'
+        continue-on-error: true
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          KIS_AUTO: '1'
+        run: python collect_leader_minutes.py
+      - name: Preserve leader minute observations
+        if: steps.leader-minutes.outcome == 'success'
+        run: |
+          git config user.name 'Leader Scanner'
+          git config user.email 'action@github.com'
+          if [[ -d intraday && -f price-clusters.json ]]; then
+            git add intraday price-clusters.json
+            if ! git diff --cached --quiet; then
+              git commit -m 'data: collect leader minute observations'
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
       - name: Prepare public files
         run: |
           mkdir -p _site

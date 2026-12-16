@@ -4,7 +4,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: leader-minute-collection
+  group: scanner500-pages
   cancel-in-progress: false
 jobs:
   collect:

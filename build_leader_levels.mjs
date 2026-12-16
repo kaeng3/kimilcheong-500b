@@ -39,14 +39,15 @@ for(const r of leaders.leaders){
   const rank=(a,b)=>b.score-a.score||b.value-a.value;
   // Keep largest turnover zones independently of confluence ranking.
   const topTurnover=zones.slice().sort((a,b)=>b.value-a.value).slice(0,5);
+  const boxOverlaps=zones.filter(z=>z.box.length).sort((a,b)=>b.value-a.value);
   const ladderMap=new Map();
   function addLevel(price,label){if(!Number.isFinite(price)||price<=0)return;const v=ladderMap.get(price)||{price,labels:[]};v.labels.push(label);ladderMap.set(price,v);}
   box.forEach(x=>addLevel(x,'박스'));mas.forEach(x=>addLevel(x.price,x.period+'일선'));
   const base=[...ladderMap.values()];
   const ladder=[...base.filter(x=>x.price<r.close).sort((a,b)=>b.price-a.price).slice(0,3),...base.filter(x=>x.price>=r.close).sort((a,b)=>a.price-b.price).slice(0,3)];
-  for(const z of topTurnover)ladder.push({price:z.center,low:z.low,high:z.high,value:z.value,estimated:z.estimated,count:z.count,labels:['금일 거래집중',...(z.box.length?['박스 '+z.box.join(', ')]:[]),...z.ma.map(m=>m.period+'일선 '+m.price)]});
+  for(const z of [...new Set([...topTurnover,...boxOverlaps])])ladder.push({price:z.center,low:z.low,high:z.high,value:z.value,estimated:z.estimated,count:z.count,boxOverlap:z.box,maOverlap:z.ma,labels:['금일 거래집중',...(z.box.length?['박스 '+z.box.join(', ')]:[]),...z.ma.map(m=>m.period+'일선 '+m.price)]});
   ladder.sort((a,b)=>b.price-a.price);
-  results.push({code:r.code,status:d.status,coverage:d.coverage,close:r.close,topTurnover,ladder,boxDate:anchorValid?anchor[2]:null,boxAnchor:anchorValid?anchor[0]:null,dailyDate:last?.[0]||null,boxFresh:!!(anchorValid&&anchor[2]===leaders.date),mas,nearestBoxSupport:box.filter(x=>x<r.close).slice(-3).reverse(),nearestBoxResistance:box.filter(x=>x>r.close).slice(0,3),support:zones.filter(x=>x.side==='support').sort(rank).slice(0,3),resistance:zones.filter(x=>x.side==='resistance').sort(rank).slice(0,3),near:zones.filter(x=>x.side==='near').sort(rank).slice(0,2)});
+  results.push({code:r.code,status:d.status,coverage:d.coverage,close:r.close,topTurnover,boxOverlaps,ladder,boxDate:anchorValid?anchor[2]:null,boxAnchor:anchorValid?anchor[0]:null,dailyDate:last?.[0]||null,boxFresh:!!(anchorValid&&anchor[2]===leaders.date),mas,nearestBoxSupport:box.filter(x=>x<r.close).slice(-3).reverse(),nearestBoxResistance:box.filter(x=>x>r.close).slice(0,3),support:zones.filter(x=>x.side==='support').sort(rank).slice(0,3),resistance:zones.filter(x=>x.side==='resistance').sort(rank).slice(0,3),near:zones.filter(x=>x.side==='near').sort(rank).slice(0,2)});
 }
 writeFileSync(process.argv[2]||'leader-levels.json',JSON.stringify({date:leaders.date,method:'상위 25% 거래대금 5분봉의 거래대금/거래량 대표가를 0.3% 이내 묶고 중심 ±0.25% 호가 보정. 실제 가격별 거래량 분포 아님.',results},null,2)+'\n');
 console.log('Leader levels:',results.length);

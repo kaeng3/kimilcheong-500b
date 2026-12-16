@@ -146,7 +146,7 @@
       "code": "448900",
       "name": "한국피아이엠",
       "theme": "로봇",
-      "classification": "개별 재료 검증 필요",
+      "classification": "개별 이슈 · 검증",
       "state": "검증",
       "close": 102800,
       "changePct": 20.23,
@@ -156,7 +156,7 @@
         "dayHigh": 106200,
         "ma20": null
       },
-      "reason": "정밀부품 사업 연관성, 직접 촉매 및 테마 파급력 미확인.",
+      "reason": "12월 16일 주당 2주 무상증자 결정 공시 확인. 로봇 사업 연관성과 별개로 개별 이슈이며 테마 파급력은 미검증.",
       "selectedDate": "2026-12-16",
       "intradayVerified": false,
       "alertEnabled": false
@@ -194,6 +194,51 @@
         "448900",
         "053800"
       ]
+    }
+  ],
+  "newsDate": "2026-12-16",
+  "news": [
+    {
+      "theme": "반도체",
+      "title": "영광와이케이엠씨, 반도체 소부장 강세에 급등",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306528",
+      "source": "와이드경제",
+      "summary": "영광와이케이엠씨 증설 재부각·SFA반도체 후공정 수요 기대"
+    },
+    {
+      "theme": "알래스카 LNG",
+      "title": "트럼프 알래스카 LNG 재언급에 중소 철강주 강세",
+      "url": "https://www.yna.co.kr/view/AKR20261216062951008",
+      "source": "연합뉴스",
+      "summary": "KBI동양철관·하이스틸 등 동반 상승"
+    },
+    {
+      "theme": "자율주행",
+      "title": "테슬라 자율주행 EU 전역 허용 기대에 관련주 급등",
+      "url": "https://web3.newspim.com/news/view/20261216000300",
+      "source": "뉴스핌",
+      "summary": "퓨런티어·넥스트칩·텔레칩스 동반 강세"
+    },
+    {
+      "theme": "지역화폐",
+      "title": "웹케시, 지역화폐 예산 확대 기대감에 강세",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306487",
+      "source": "와이드경제",
+      "summary": "지역사랑상품권 확대 기대 지속"
+    },
+    {
+      "theme": "개별 이슈",
+      "title": "한국피아이엠, 주당 2주 무상증자 결정",
+      "url": "https://www.yna.co.kr/view/AKR20261216120100008",
+      "source": "연합뉴스",
+      "summary": "당일 공시 확인 · 로봇 테마 공통 재료와 구분"
+    },
+    {
+      "theme": "반도체",
+      "title": "세미파이브, 미국향 동형암호 가속기 칩 개발 소식",
+      "url": "https://www.infostockdaily.co.kr/news/articleView.html?idxno=219483",
+      "source": "인포스탁데일리",
+      "summary": "개별 개발 재료 보도"
     }
   ]
 }

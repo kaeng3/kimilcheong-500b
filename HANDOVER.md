@@ -142,3 +142,11 @@ node --test tests/engine.test.js
 > kaeng3/kimilcheong-500b main의 HANDOVER.md를 먼저 읽고 README.md, 관련 코드 및 최신 Actions 상태를 확인한 뒤 이어서 작업해. 로컬 AI와 OpenAI API 호출 및 자동 주문은 제외. 로컬 Python 개발은 가능하면 연결 권한 확인 후 수행. 기존 디자인과 데이터를 유지하고 검증 결과와 미완료 사항을 보고해.
 
 매 작업 후 이 문서의 상태·결정·다음 작업을 최신화한다. 사용자에게 같은 설명을 반복해서 요청하지 않는다.
+
+## 10. 2026-12-16 장후 분봉 분석 업데이트
+
+- 기존 KIS API 사용으로 변경. 김일청 repository secrets에 KIS_APP_KEY/KIS_APP_SECRET 등록, 수동 leader-minutes.yml 실행 49792144996 성공. 7종목 실제 수집(341~380분), 모두 부분 수집 상태. 실시간 체결·자동 주문 없음.
+- collect_leader_minutes.py는 leaders.json 선정일 및 등록 종목만 조회, 1분→5분 집계, intraday/{code}/{date}.json 및 price-clusters.json 저장. 누적 거래대금 차이를 검증하고 불가하면 추정. 자동 일별 실행은 아직 미설정.
+- build_leader_levels.mjs는 거래대금 상위 25% 5분봉 대표가(금액/수량)를 0.3% 이내 묶고 중심 ±0.25% 호가 보정 구간을 산출한다. 실제 가격별 체결금액 분포나 확정 지지선이 아니다. 기존 engine.js boxPrices와 rolling box-history 기준 고점 및 선정일 일봉 5/10/20/60/120일선을 대조. 겹침은 녹색 강조, 부분 수집 및 오래된 박스 기준일 표기. 허용 폭·순위는 초기 연구 설정으로 백테스트 미완료.
+- 배포 시 _site/leader-levels.json 생성, leaders.html 카드에 지지/저항/종가 인접 후보와 박스 비교 상세 표시. 원시 분봉은 저장소에 보존. 신규 커밋의 실제 배포 상태는 Actions에서 확인할 것.
+- 뉴스 전광판은 오늘의 주도 테마 제목 아래 한 건씩 5.5초 순환, 원문 링크 및 제어 버튼 제공. 출처 검증 후 leaders.json newsDate/news 갱신.

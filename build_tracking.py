@@ -8,16 +8,18 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 
 
-def build(filename, evaluator=None):
+def build(filename, evaluator=None, root=Path('.')):
+    filename = str(root / filename)
+    integrated = root != Path('.')
     latest = read(filename)
-    coverage = Path('box-history/index.json')
+    coverage = root / 'box-history/index.json'
     date = max(latest['date'], read(coverage)['date']) if coverage.exists() else latest['date']
-    benchmark = Path('box-history/005930.json')
+    benchmark = root / 'box-history/005930.json'
     trading_days = {bar[0] for row in latest['rows'] for bar in row.get('bars', []) if bar[0] <= date}
     if benchmark.exists():
         trading_days.update(bar[0] for bar in read(benchmark)['bars'] if bar[0] <= date)
     dates = sorted(trading_days | {date})[-4:]
-    if len(dates) < 4:
+    if len(dates) < 4 and not integrated:
         reference = read('latest.json')
         dates = sorted(set(dates) | {bar[0] for row in reference['rows']
                        for bar in row.get('bars', []) if bar[0] <= date})[-4:]
@@ -53,10 +55,10 @@ process.stdout.write(JSON.stringify(snapshots));"""
             if row['status'] != 'match':
                 continue
             code = row['code']
-            path = Path('box-history') / f'{code}.json'
-            bars = {bar[0]: bar[:6] for bar in row.get('bars', [])}
+            path = root / 'box-history' / f'{code}.json'
+            bars = {bar[0]: bar[:8] for bar in row.get('bars', []) if bar[0] <= origin}
             if path.exists():
-                bars.update((bar[0], bar[:8]) for bar in read(path)['bars'])
+                bars.update((bar[0], bar[:8]) for bar in read(path)['bars'] if bar[0] <= date)
             ordered = sorted(bars)
             for i, day_key in enumerate(ordered):
                 bar = bars[day_key]
@@ -69,11 +71,19 @@ process.stdout.write(JSON.stringify(snapshots));"""
             slots = before + dates[dates.index(origin):]
             stocks.append(dict(name=row['name'], code=code, slots=slots,
                                bars=[bars.get(d) for d in slots]))
-        groups.append(dict(day=day, origin=origin, recorded=snapshot is not None, stocks=stocks))
-    return dict(date=date, groups=groups)
+        groups.append(dict(day=day, origin=origin, recorded=snapshot is not None, complete=bool(snapshot and snapshot.get('complete')), stocks=stocks))
+    return dict(date=date, groups=groups, session='integrated' if integrated else 'regular')
 
 
-data = build('latest.json')
-data['amount150'] = build('150b.json', evaluator=True)
-Path('_site/tracking.json').write_text(json.dumps(data, ensure_ascii=False,
-    separators=(',', ':')), encoding='utf-8')
+def publish(root=Path('.')):
+    if not all((root / name).exists() for name in ('latest.json', '150b.json')):
+        return
+    data = build('latest.json', root=root)
+    data['amount150'] = build('150b.json', evaluator=True, root=root)
+    output = Path('_site') / root / 'tracking.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+
+if __name__ == '__main__':
+    publish()
+    publish(Path('integrated'))

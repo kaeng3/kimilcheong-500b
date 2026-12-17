@@ -13,7 +13,8 @@ on:
         type: string
         default: ''
   schedule:
-    - cron: '5 11 * * 1-5'
+    - cron: '1 11 * * 1-5'
+    - cron: '5 12 * * 1-5' # Retry if the 20:01 KST collection was missed
 permissions:
   contents: write
   actions: write
@@ -40,7 +41,17 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           args=()
-          if [[ "$EVENT" == push ]]; then TARGET=2026-12-16; BOOTSTRAP=true; fi
+          # Automatic collection always targets today's completed integrated session.
+          # Scheduled retries and workflow edits must not redo an already published day.
+          if [[ "$EVENT" != workflow_dispatch ]]; then
+            export TZ=Asia/Seoul
+            if [[ $(date +%H) < 20 || $(date +%u) > 5 ]]; then
+              echo 'Integrated session has not closed or today is a weekend.'; exit 0
+            fi
+            if python -c 'import json,datetime; from pathlib import Path; p=Path("integrated/coverage.json"); raise SystemExit(0 if p.exists() and json.loads(p.read_text()).get("date")==datetime.date.today().isoformat() else 1)'; then
+              echo 'Integrated daily snapshot already collected.'; exit 0
+            fi
+          fi
           if [[ -n "$TARGET" ]]; then args+=(--date "$TARGET"); fi
           if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
           python collect_integrated_daily.py "${args[@]}"

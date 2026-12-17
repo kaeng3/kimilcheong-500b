@@ -47,8 +47,17 @@ def main():
     if not a.date and (now.weekday()>=5 or not any((q.get("localTradedAt") or "")[:10]==target.isoformat() for q in universe.values())):
         print("No confirmed trading date");return
     key=os.environ["KIS_APP_KEY"];secret=os.environ["KIS_APP_SECRET"]
-    token=request("/oauth2/tokenP",{"content-type":"application/json"},body={"grant_type":"client_credentials","appkey":key,"appsecret":secret}).get("access_token")
-    if not token: raise RuntimeError("Authentication failed")
+    token=None
+    for attempt in range(4):
+        try:
+            token=request("/oauth2/tokenP",{"content-type":"application/json"},body={"grant_type":"client_credentials","appkey":key,"appsecret":secret}).get("access_token")
+            if not token: raise RuntimeError("Authentication failed")
+            break
+        except RuntimeError as exc:
+            if attempt==3: raise
+            delay=15*2**attempt
+            print(f"KIS authentication attempt {attempt+1} failed ({exc}); retry in {delay}s",flush=True)
+            time.sleep(delay)
     headers={"authorization":"Bearer "+token,"appkey":key,"appsecret":secret,"tr_id":"FHKST03010100","custtype":"P","content-type":"application/json"}
     root=Path("integrated");hist=root/"box-history";hist.mkdir(parents=True,exist_ok=True)
     rows=[];missing=[];dates={};day=target.isoformat();catalog=[]

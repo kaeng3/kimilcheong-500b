@@ -1,0 +1,30 @@
+{
+  "code": "0147B0",
+  "date": "2026-12-17",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0008983144064956289,
+    "valueRatio": 0.0008992170760976362,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 17620,
+      "high": 17640,
+      "low": 17620,
+      "close": 17620,
+      "volume": 3546,
+      "value": 62498250,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 17620,
+  "probe": false
+}

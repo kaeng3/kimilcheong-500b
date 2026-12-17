@@ -1,0 +1,30 @@
+{
+  "code": "042510",
+  "date": "2026-12-17",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0025581815430130886,
+    "valueRatio": 0.002616423855983948,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 27650,
+      "high": 27650,
+      "low": 27500,
+      "close": 27650,
+      "volume": 6812,
+      "value": 188096350,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 27650,
+  "probe": false
+}

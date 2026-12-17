@@ -1,0 +1,30 @@
+{
+  "code": "025770",
+  "date": "2026-12-17",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0016171122394661134,
+    "valueRatio": 0.0016135027898104518,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 11730,
+      "high": 11750,
+      "low": 11700,
+      "close": 11750,
+      "volume": 18218,
+      "value": 213742685,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 11750,
+  "probe": false
+}

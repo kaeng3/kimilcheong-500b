@@ -1,0 +1,30 @@
+{
+  "code": "033340",
+  "date": "2026-12-17",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.00022206958360442938,
+    "valueRatio": 0.0002157455495222969,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 2710,
+      "high": 2710,
+      "low": 2700,
+      "close": 2705,
+      "volume": 1397,
+      "value": 3780631,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 2705,
+  "probe": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "271160",
+  "date": "2026-12-17",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0015042035475720725,
+    "valueRatio": 0.001506532418881891,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 7430,
+      "high": 7450,
+      "low": 7420,
+      "close": 7440,
+      "volume": 18166,
+      "value": 135064210,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 7440,
+  "probe": false
+}

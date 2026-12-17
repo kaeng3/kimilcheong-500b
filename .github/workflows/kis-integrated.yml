@@ -28,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -41,14 +42,17 @@ jobs:
           EVENT: ${{ github.event_name }}
         run: |
           args=()
-          # Automatic collection always targets today's completed integrated session.
-          # Scheduled retries and workflow edits must not redo an already published day.
+          # Use the latest confirmed regular trading date to recover delayed schedules.
+          # Never treat an unfinished integrated session as a final close.
           if [[ "$EVENT" != workflow_dispatch ]]; then
             export TZ=Asia/Seoul
-            if [[ $(date +%H) < 20 || $(date +%u) > 5 ]]; then
-              echo 'Integrated session has not closed or today is a weekend.'; exit 0
+            TARGET=$(python -c 'import json; print(json.load(open("latest.json"))["date"])')
+            today=$(date +%F)
+            if [[ "$TARGET" > "$today" || ( "$TARGET" == "$today" && $(date +%H) < 20 ) ]]; then
+              echo 'Integrated session has not closed.'; exit 0
             fi
-            if python -c 'import json,datetime; from pathlib import Path; p=Path("integrated/coverage.json"); raise SystemExit(0 if p.exists() and json.loads(p.read_text()).get("date")==datetime.date.today().isoformat() else 1)'; then
+            current=$(python -c 'import json; print(json.load(open("integrated/coverage.json"))["date"])')
+            if [[ "$current" == "$TARGET" || "$current" > "$TARGET" ]]; then
               echo 'Integrated daily snapshot already collected.'; exit 0
             fi
           fi

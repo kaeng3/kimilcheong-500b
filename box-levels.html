@@ -22,6 +22,9 @@
     .box-peer{display:block;border:1px solid var(--border);border-radius:8px;padding:12px;color:var(--text);text-decoration:none}
     .box-peer small{display:block;color:var(--muted);margin-top:5px}.box-peer svg{display:block;width:100%;height:auto;margin-top:10px}
     .topbar #appearance{margin-inline-start:-16px}
+    .topbar .brand{flex-shrink:0}.topbar .brand>span{white-space:nowrap}.topbar .nav-leaders{color:var(--accent)}
+    @media(max-width:1000px){.topbar{gap:12px}.topbar .top-actions{gap:8px;flex-wrap:wrap}.topbar .brand-divider{margin:0 8px}.topbar .brand b{font-size:18px}}
+    @media(max-width:480px){.topbar .brand>span{white-space:normal}.topbar .brand-divider{margin:0 5px}.topbar .brand b{font-size:17px}}
     @media(max-width:850px){
       .box-layout,.box-peer-grid{grid-template-columns:minmax(0,1fr)}
     }
@@ -40,7 +43,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="./?tab=500b&v=2.7">김일구 / 500B</a><div class="top-actions"><a class="button secondary" href="./?tab=500b&v=2.7">500억봉 스캐너</a><a class="button secondary" href="box-levels.html" aria-current="page">박스 지지저항선</a><a class="button secondary" href="watchlist.html">내 관심종목</a></div><button id="appearance" class="icon-button" aria-label="화면 밝기 전환">◐</button></header>
+  <header class="topbar"><nav class="brand" aria-label="스캐너 선택"><span><a href="./?tab=500b&v=2.7">김일구</a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=500b&v=2.7"><b>500B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=150b&v=2.7"><b>150B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="leaders.html" class="nav-leaders"><b>주도주</b></a></span></nav><div class="top-actions"><a class="button secondary" href="./?tab=500b&v=2.7">500억봉 스캐너</a><a class="button secondary" href="box-levels.html" aria-current="page">박스 지지저항선</a><a class="button secondary" href="watchlist.html">내 관심종목</a></div><button id="appearance" class="icon-button" aria-label="화면 밝기 전환">◐</button></header>
   <main>
     <h1>박스 지지저항선</h1>
     <form class="box-search" id="boxSearch">

@@ -41,6 +41,19 @@ $('newsPrev').onclick=()=>{stepNews(-1);scheduleNews()};$('newsNext').onclick=()
 const integratedSession=new URLSearchParams(location.search).get('session')==='integrated';
 if(integratedSession)document.getElementById('regularMarketNote').hidden=true;
 const leaderPath=p=>integratedSession?'integrated/'+p:p;
+const leaderFetch=p=>fetch(leaderPath(p)+'?v='+Date.now(),{cache:'no-store'});
+async function showIntegratedFreshness(snapshot){
+ if(!integratedSession)return;
+ const status=$('status');
+ try{
+  const res=await fetch('latest.json?v='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error();
+  const regular=await res.json();if(data!==snapshot)return;
+  if(regular.date>snapshot.date){
+   $('date').textContent=snapshot.date+' · 마지막 통합시장 시세';
+   status.textContent='통합시장 최신 수집 대기 · '+regular.date+' 정규장 확인 / 통합시장 '+snapshot.date+' 기준 (20:00 마감 후 갱신). 표시 가격은 이전 통합시장 종가입니다.';
+  }
+ }catch{if(data===snapshot)status.textContent+=' · 최신 거래일 확인 불가';}
+}
 let levelData=null;
 function updateLeaderCharts(){window.leaderChartInputs=[data,levelData];window.leaderChartsUpdate?.(data,levelData);}
 function paintLevels(){for(const el of document.querySelectorAll('[data-level-code]')){
@@ -54,7 +67,7 @@ function paintLevels(){for(const el of document.querySelectorAll('[data-level-co
  const picks=groups.sort((a,b)=>b.rank-a.rank||b.price-a.price).filter((x,i,a)=>!a.slice(0,i).some(y=>Math.abs(y.price/x.price-1)<=.0025)).slice(0,3).sort((a,b)=>b.price-a.price);
  el.innerHTML='<div class="compact-support-title">주요 지지 후보 <small>'+esc(levelData.date.slice(5))+'</small></div>'+(picks.length?picks.map(x=>'<div class="compact-support-row"><strong>'+num(x.price)+'원</strong><span>'+esc([...x.labels].join(' · '))+(x.rank>=3?' ★★★':'')+'</span></div>').join(''):'<small>확인된 후보 없음</small>');
  }}
-async function loadLevels(){try{const res=await fetch(leaderPath('leader-levels.json'),{cache:'no-store'});if(!res.ok)throw Error();levelData=await res.json();}catch{levelData=null;}paintLevels();updateLeaderCharts();}
+async function loadLevels(){try{const res=await leaderFetch('leader-levels.json');if(!res.ok)throw Error();levelData=await res.json();}catch{levelData=null;}paintLevels();updateLeaderCharts();}
 let themeCatalogPromise,themePopupRequest=0;
 const themeDialog=$('leaderThemeDialog'),themeFrame=$('leaderThemeFrame');
 async function openLeaderTheme(t){
@@ -104,6 +117,6 @@ const states=['전체','신규','지속 관찰','휴식','돌파 준비','조정
 const shown=rows.filter(r=>filter==='전체'||r.state===filter);$('list').innerHTML=shown.map(r=>'<article class="leader-card"><header><div><small>'+esc(r.theme)+' · '+esc(r.code)+'</small><h3>'+esc(r.name)+'</h3></div><span class="leader-tag">'+esc(r.classification)+'</span></header><div class="leader-price">'+num(r.close)+'원 <span class="'+(r.changePct>=0?'up':'down')+'">'+pct(r.changePct)+'</span></div><div class="leader-mini-chart" data-leader-chart="'+esc(r.code)+'"><button type="button" disabled aria-label="'+esc(r.name)+' 일봉 차트 확대"><canvas role="img" aria-label="'+esc(r.name)+' 일봉"></canvas></button><small>일봉 조회 중</small></div><div class="leader-levels" data-level-code="'+esc(r.code)+'"><small>주요 지지 후보 조회 중</small></div><button type="button" class="button secondary leader-detail-open" data-open-leader="'+esc(r.code)+'">상세 분석 ↗</button></article>').join('')||'<p class="leader-note">해당 상태로 선정된 종목이 없습니다.</p>';
 $('history').textContent=data.history.map(x=>x.date+' · 주도주 후보 '+x.codes.length+'종목 선정').join(' / ');paintLevels();paintResearch();updateLeaderCharts();}
 $('filters').addEventListener('click',e=>{const b=e.target.closest('[data-state]');if(b){filter=b.dataset.state;render()}});
-async function load(){try{$('refresh').disabled=true;const res=await fetch(leaderPath('leaders.json'),{cache:'no-store'});if(!res.ok)throw Error();data=await res.json();if(!Array.isArray(data.leaders)||!Array.isArray(data.themes))throw Error();render();void loadLevels();void loadResearch();$('status').textContent=integratedSession?'통합시장 자동 관찰 후보 · 분봉 수집 상태는 상세 화면에서 확인 · 최종 선정 아님'+(data.complete===false?' · 일부 수집 누락':''):'';}catch{$('status').textContent=integratedSession?'통합시장 주도주 자료 미확보 · 정규장으로 대체하지 않습니다.':'주도주 자료를 불러오지 못했습니다. 새로고침해 주세요.';}finally{$('refresh').disabled=false;}}$('refresh').onclick=load;load();
+async function load(){try{$('refresh').disabled=true;const res=await leaderFetch('leaders.json');if(!res.ok)throw Error();data=await res.json();if(!Array.isArray(data.leaders)||!Array.isArray(data.themes))throw Error();render();void loadLevels();void loadResearch();$('status').textContent=integratedSession?'통합시장 자동 관찰 후보 · 분봉 수집 상태는 상세 화면에서 확인 · 최종 선정 아님'+(data.complete===false?' · 일부 수집 누락':''):'';await showIntegratedFreshness(data);}catch{$('status').textContent=integratedSession?'통합시장 주도주 자료 미확보 · 정규장으로 대체하지 않습니다.':'주도주 자료를 불러오지 못했습니다. 새로고침해 주세요.';}finally{$('refresh').disabled=false;}}$('refresh').onclick=load;load();
 </script><a class="th-report-fab" href="https://premier2124-stack.github.io/thci-report/" target="_blank" rel="noopener noreferrer" aria-label="TH리포트 뉴스 사이트 새 탭에서 열기">TH리포트</a>
 <script type="module" src="leader-charts.js?v=20261217-news"></script><script type="module" src="market-mode.js?v=4"></script></body></html>

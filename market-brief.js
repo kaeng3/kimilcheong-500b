@@ -4,6 +4,8 @@ const prefix=integrated?'./integrated/':'./';
 const market=integrated?'통합시장':'정규장';
 const dialog=document.getElementById('market-brief'), live=document.getElementById('marketBriefLive');
 const title=document.getElementById('market-brief-title');
+const button=document.getElementById('openMarketBrief');
+if(button)button.textContent='오늘의 시장 요약';
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
 async function json(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error(path+' '+r.status);return r.json();}
 const optional=path=>json(path).catch(()=>null);
@@ -63,5 +65,5 @@ async function render(){
   live.append(el('p','뉴스·공시와 주가의 인과관계가 확인되지 않은 경우 추정 또는 미확인으로 표시합니다. 장후 공시는 정규장 상승 원인과 구분합니다.','brief-method'));
  }catch(e){if(seq===revision)live.replaceChildren(el('p',market+' 시장 요약 불러오기 실패: '+e.message));}
 }
-document.getElementById('openMarketBrief')?.addEventListener('click',render);
+button?.addEventListener('click',()=>{button.textContent='오늘의 시장 요약';render();});
 if(dialog?.open)render();

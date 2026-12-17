@@ -1,5 +1,5 @@
 import {loadDailyNews} from './daily-news.js';
-import {integrated,marketPath} from './market-mode.js?v=4';
+import {integrated,marketPath} from './market-mode.js?v=5';
 import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory, mergeBars, resetChartData } from './chart-similarity.js?v=20261217-session';
 import {boxPrices, evaluate, evaluate150} from './engine.js?v=20261205-ticks';
 const $ = id => document.getElementById(id);

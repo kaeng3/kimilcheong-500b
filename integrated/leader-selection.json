@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "source": "KIS UN 통합시장 확정 일봉 및 일일 뉴스 검토",
+  "method": "정규장과 동일한 거래대금·등락률·테마 확산·개별 재료 기반 연구 후보 선정. 각 시장 자체 수치로 독립 검토. 분봉 선행성 및 백테스트 미검증.",
+  "themes": [
+    {
+      "name": "사이버보안",
+      "state": "통합시장 500B 4종목 동시 탐지 · 거래대금 21,427억",
+      "leaders": [
+        "0091L0",
+        "053800",
+        "136540",
+        "042510"
+      ]
+    },
+    {
+      "name": "반도체",
+      "state": "미국 반도체 강세 · 500B 미코, 150B 예스티",
+      "leaders": [
+        "059090",
+        "122640"
+      ]
+    },
+    {
+      "name": "로봇",
+      "state": "자화전자 통합 500B 승격 · 공급망 기대",
+      "leaders": [
+        "033240"
+      ]
+    },
+    {
+      "name": "AI인프라",
+      "state": "래블업 신제품 출시 · 개별 재료",
+      "leaders": [
+        "0147B0"
+      ]
+    },
+    {
+      "name": "보험",
+      "state": "제도 개선 기대 · 현대해상 통합 500B 충족",
+      "leaders": [
+        "001450"
+      ]
+    }
+  ],
+  "leaders": [
+    {
+      "code": "0091L0",
+      "name": "엔키화이트햇",
+      "theme": "사이버보안",
+      "classification": "거래대금 대장 후보",
+      "state": "신규",
+      "close": 81500,
+      "changePct": 23.11,
+      "turnoverEok": 10662,
+      "levels": {
+        "dayHigh": 84100,
+        "previous20High": null,
+        "ma20": null
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. 전일 급락 후 AI 해킹 우려에 보안주 반등. 급등일보에 15:46 해외 보안업체 취약점 연구 19억원 계약 공시 전달(장후이므로 정규장 상승 원인과 분리).",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "053800",
+      "name": "안랩",
+      "theme": "사이버보안",
+      "classification": "보안 주도 후보",
+      "state": "지속 관찰",
+      "close": 318500,
+      "changePct": 30,
+      "turnoverEok": 8374,
+      "levels": {
+        "dayHigh": 318500,
+        "previous20High": 297000,
+        "ma20": 191540
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. 전일 급락 낙폭 만회 및 AI 기반 해킹·정보보호 투자 확대 기대에 보안주 동반 반등.",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "136540",
+      "name": "윈스테크넷",
+      "theme": "사이버보안",
+      "classification": "개별 뉴스 주도 후보",
+      "state": "신규",
+      "close": 24300,
+      "changePct": 31.35,
+      "turnoverEok": 1672,
+      "levels": {
+        "dayHigh": 24300,
+        "previous20High": 22500,
+        "ma20": 15719
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. 앤트로픽 사이버보안 검증 프로그램(CVP) 통과 및 AI 모델 활용 권한 확보 보도(11시대), 보안주 동반 강세.",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "059090",
+      "name": "미코",
+      "theme": "반도체",
+      "classification": "반도체 주도 후보",
+      "state": "신규",
+      "close": 25400,
+      "changePct": 14.93,
+      "turnoverEok": 1239,
+      "levels": {
+        "dayHigh": 25850,
+        "previous20High": 22550,
+        "ma20": 19105
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. 미국 반도체지수 급등과 AI 인프라 투자 기대에 소부장 동반 상승; 장중 외국인·기관 순매수도 보도.",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "001450",
+      "name": "현대해상",
+      "theme": "보험",
+      "classification": "업종 주도 후보",
+      "state": "신규",
+      "reason": "해약환급금준비금 제도 개선 추진 보도와 보험업종 동반 강세. 통합 500B 조건 충족.",
+      "intradayVerified": false,
+      "alertEnabled": false,
+      "close": 44650,
+      "changePct": 14.78,
+      "turnoverEok": 830,
+      "selectedDate": "2026-12-17",
+      "levels": {
+        "dayHigh": 45550,
+        "previous20High": 39600,
+        "ma20": 36373
+      }
+    },
+    {
+      "code": "042510",
+      "name": "라온시큐어",
+      "theme": "사이버보안",
+      "classification": "보안 동반 강세",
+      "state": "검증",
+      "close": 27650,
+      "changePct": 14.49,
+      "turnoverEok": 719,
+      "levels": {
+        "dayHigh": 28900,
+        "previous20High": 30000,
+        "ma20": 21327
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. AI 해킹 위협에 보안주 동반 강세, 양자내성암호 전환 기대 지속. 당일 신규 개별 공시는 미확인.",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "0147B0",
+      "name": "래블업",
+      "theme": "AI인프라",
+      "classification": "개별 뉴스 후보",
+      "state": "신규",
+      "close": 17620,
+      "changePct": 17.23,
+      "turnoverEok": 695,
+      "levels": {
+        "dayHigh": 19150,
+        "previous20High": 17800,
+        "ma20": 12135
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. 기업 자체 AI 토큰 생산·공급용 GPU 관리 및 모델 운영 소프트웨어 토큰 팩토리 스위트 정식 출시(08:49 보도).",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "033240",
+      "name": "자화전자",
+      "theme": "로봇",
+      "classification": "상한가 주도 후보",
+      "state": "신규",
+      "close": 21500,
+      "changePct": 28.67,
+      "turnoverEok": 613,
+      "levels": {
+        "dayHigh": 21500,
+        "previous20High": 21250,
+        "ma20": 16032
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. 증권사 보고서의 글로벌 휴머노이드 3개사 공급망 진입 가능성에 상한가; 실제 신규 공급 계약 확정은 아님.",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "122640",
+      "name": "예스티",
+      "theme": "반도체",
+      "classification": "장비주 강세 후보",
+      "state": "신규",
+      "close": 30900,
+      "changePct": 18.16,
+      "turnoverEok": 332,
+      "levels": {
+        "dayHigh": 30950,
+        "previous20High": 30850,
+        "ma20": 24795
+      },
+      "reason": "통합시장 자체 조건·거래대금·등락률 확인. AI·HBM 및 첨단 공정 투자 기대에 반도체 열처리·증착 장비주 강세; 당일 별도 수주 공시 미확인.",
+      "selectedDate": "2026-12-17",
+      "intradayVerified": false,
+      "alertEnabled": false
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "event": "daily_selection",
+      "codes": [
+        "0091L0",
+        "053800",
+        "136540",
+        "059090",
+        "001450",
+        "042510",
+        "0147B0",
+        "033240",
+        "122640"
+      ]
+    }
+  ],
+  "newsDate": "2026-12-17",
+  "news": [
+    {
+      "theme": "사이버보안",
+      "title": "4대 시중은행 해킹 피해 보도",
+      "url": "https://www.dt.co.kr/article/12101200",
+      "source": "급등일보 · 디지털타임스",
+      "summary": "우리은행까지 개인정보 유출 피해 확인. 보안 수요 배경, 개별 상승 원인으로 단정하지 않음."
+    },
+    {
+      "theme": "사이버보안",
+      "title": "전일 낙폭 만회한 보안주",
+      "url": "https://www.etoday.co.kr/news/view/2662078",
+      "source": "이투데이",
+      "summary": "안랩·엔키화이트햇 급반등"
+    },
+    {
+      "theme": "사이버보안",
+      "title": "엔키화이트햇 장후 계약 공시",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217900477",
+      "source": "급등일보 · DART",
+      "summary": "15:46 보안 연구 계약, 19억원. 장중 재료와 구분"
+    },
+    {
+      "theme": "사이버보안",
+      "title": "윈스테크넷 앤트로픽 CVP 통과",
+      "url": "https://www.etoday.co.kr/news/view/2662154",
+      "source": "이투데이",
+      "summary": "고성능 AI 활용 권한 확보"
+    },
+    {
+      "theme": "반도체",
+      "title": "미국 필라델피아 반도체지수 6% 상승",
+      "url": "https://www.yna.co.kr/amp/view/AKR20261217011500009",
+      "source": "연합뉴스",
+      "summary": "마이크론-애플 메모리 계약·미중 반도체 협력 보도"
+    },
+    {
+      "theme": "로봇",
+      "title": "자화전자 휴머노이드 부품 공급 기대",
+      "url": "https://www.hankyung.com/article/2026121755136",
+      "source": "한국경제",
+      "summary": "증권사 전망에 상한가; 계약 확정 아님"
+    },
+    {
+      "theme": "AI인프라",
+      "title": "래블업 토큰 팩토리 출시",
+      "url": "https://ir.newspim.com/news/view/20261217000159",
+      "source": "뉴스핌",
+      "summary": "기업용 AI 토큰 생산·공급 SW"
+    },
+    {
+      "theme": "보험",
+      "title": "해약환급금준비금 제도 완화 기대에 보험주 강세",
+      "source": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261217048251008",
+      "summary": "현대해상 등 보험주 동반 상승; 제도 확정 아닌 검토·추진 단계"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { chartDateNote, compareBars, loadBars, loadChartIndex, mergeBars } from './chart-similarity.js?v=20261208';
+import { chartDateNote, compareBars, loadBars, loadChartIndex, loadRollingHistory, mergeBars } from './chart-similarity.js?v=20261208';
 import { boxPrices, evaluate } from './engine.js?v=20261205-ticks';
 
 const $ = id => document.getElementById(id);
@@ -227,6 +227,8 @@ function drawCandles(canvas, bars, code, selectedDay = -1) {
 }
 const chartParams = new URLSearchParams(location.search);
 const embedded = chartParams.get('embed') === '1';
+const integrated = chartParams.get('session') === 'integrated';
+const marketPath = name => integrated ? './integrated/'+name : './'+name;
 const referenceStock = $('referenceStock');
 const chartOrder = $('chartOrder');
 const similarityStatus = $('similarityStatus');
@@ -314,7 +316,7 @@ async function showCharts(theme) {
         $('zoomDay').replaceChildren(...bars.map((bar, index) => new Option(bar[0], index)));
         $('zoomDay').value = bars.length - 1;
         zoom.showModal();
-        if (!anchors) fetch('./box-anchors.json').then(response => {
+        if(integrated){loadRollingHistory(code).then(h=>{anchors??={};if(h?.anchor)anchors[code]=h.anchor;if(zoomCode===code)redrawZoom();});}else if (!anchors) fetch('./box-anchors.json').then(response => {
           if (!response.ok) throw Error('anchors unavailable');
           return response.json();
         }).then(data => { anchors = data; redrawZoom(); }).catch(() => {});
@@ -352,13 +354,13 @@ function storeScannerBars(rows) {
     if (day && day >= (currentBars.get(row.code)?.at(-1)?.[0] || '')) currentBars.set(row.code, row.bars);
   }
 }
-const scan = fetch('./latest.json', { cache: 'no-store' }).then(response => response.json())
+const scan = fetch(marketPath('latest.json'), { cache: 'no-store' }).then(response => response.json())
   .then(data => {
     scanDate = data.date;
     storeScannerBars(data.rows);
     matches = new Set(data.rows.filter(row => evaluate(row).status === 'match').map(row => row.code));
   }).catch(() => {});
-const scan150 = fetch('./150b.json', {cache: 'no-cache'}).then(response => response.json())
+const scan150 = fetch(marketPath('150b.json'), {cache: 'no-cache'}).then(response => response.json())
   .then(data => storeScannerBars(data.rows)).catch(() => {});
 try {
   try {

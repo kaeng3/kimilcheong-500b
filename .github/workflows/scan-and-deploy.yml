@@ -119,10 +119,11 @@ jobs:
           fi
       - name: Archive selected leader snapshot
         run: |
-          python -c "from build_leader_research import save_selection,read; save_selection(read('leaders.json'))"
+          python -c "from build_leader_research import save_selection,read; save_selection(read('leaders.json')); from pathlib import Path; s=read('integrated/leader-selection.json'); save_selection(s,Path('integrated/leader-history')) if s else None"
           git config user.name 'Leader Research'
           git config user.email 'action@github.com'
           git add leader-history
+          if [[ -d integrated/leader-history ]]; then git add integrated/leader-history; fi
           if ! git diff --cached --quiet; then
             git commit -m 'data: archive leader selection'
             git pull --rebase origin main
@@ -139,6 +140,7 @@ jobs:
           node build_leader_levels.mjs _site/leader-levels.json
           python build_leader_research.py
           node build_integrated_leaders.mjs
+          python build_leader_research.py --integrated
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

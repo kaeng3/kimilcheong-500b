@@ -15,8 +15,8 @@ def save_selection(selection,folder=Path("leader-history")):
     folder.mkdir(exist_ok=True,parents=True)
     write_json(folder/(selection["date"]+".json"),snapshot(selection))
 
-def daily_bars(code,date):
-    d=read(Path("box-history")/(code+".json"),{}) or {}
+def daily_bars(code,date,root=Path(".")):
+    d=read(root / "box-history"/(code+".json"),{}) or {}
     return sorted({b[0]:b[:6] for b in d.get("bars",[]) if len(b)>=6 and b[0]<=date and b[4]>0}.values())
 
 def returns(bars,n):
@@ -36,12 +36,16 @@ def pattern(bars,date):
     status="돌파 준비 관찰" if quiet and 0<=distance<=5 else "휴식 관찰" if quiet else "횡보 조건 미충족"
     return {"status":status,"volumeRatio":ratio,"rangePct":spread,"resistance":resistance,"distancePct":distance,"window":5}
 
-def cumulative(code,date,levels):
-    folder=Path("intraday")/code
+def cumulative(code,date,levels,root=Path(".")):
+    folder=root/"intraday"/code
     paths=sorted(p for p in folder.glob("*.json") if p.stem<=date)[-20:]
     groups=[]
+    valid_sessions=0
     for p in paths:
         obj=read(p,{})
+        if root != Path(".") and (obj.get("probe") or not obj.get("source","").startswith("KIS UN")):
+            continue
+        valid_sessions+=1
         bars=[b for b in obj.get("bars",[]) if b.get("volume",0)>0 and b.get("value",0)>0 and b["low"]<=b["value"]/b["volume"]<=b["high"]]
         ranked=sorted(bars,key=lambda b:b["value"],reverse=True)
         for b in ranked[:max(5,(len(ranked)+3)//4)]:
@@ -52,7 +56,7 @@ def cumulative(code,date,levels):
                 groups.append(near)
             near["value"]+=b["value"];near["volume"]+=b["volume"];near["dates"].add(p.stem)
             near["estimated"] |= bool(b.get("estimatedMinutes"))
-            near["partial"] |= obj.get("status")!="complete_window"
+            near["partial"] |= obj.get("status") not in ("complete_window","reconciled")
     out=[]
     box=levels.get("nearestBoxSupport",[])+levels.get("nearestBoxResistance",[])
     mas=levels.get("mas",[])
@@ -60,14 +64,16 @@ def cumulative(code,date,levels):
         price=g["value"]/g["volume"]
         low,high=price*.9975,price*1.0025
         out.append({"price":round(price),"low":round(low),"high":round(high),"value":g["value"],"dates":sorted(g["dates"]),"estimated":g["estimated"],"partial":g["partial"],"box":[p for p in box if low<=p<=high],"ma":[m for m in mas if low<=m["price"]<=high]})
-    return {"sessions":len(paths),"zones":sorted(out,key=lambda x:(len(x["dates"]),x["value"]),reverse=True)[:5]}
+    return {"sessions":valid_sessions,"zones":sorted(out,key=lambda x:(len(x["dates"]),x["value"]),reverse=True)[:5]}
 
-def build():
-    selection=read("leaders.json")
-    market=read("latest.json")
+def build(root=Path("."),output=Path("_site"),selection=None):
+    selection=selection if selection is not None else read(root/"leaders.json")
+    market=read(root/"latest.json")
     date=market["date"]
-    save_selection(selection)
-    history=[read(p) for p in sorted(Path("leader-history").glob("*.json")) if p.stem<=date]
+    folder=root/"leader-history"
+    if selection.get("selectionMode")!="automatic":
+        save_selection(selection,folder)
+    history=[read(p) for p in sorted(folder.glob("*.json")) if p.stem<=date]
     catalog=read("themes.json")["themes"]
     theme_map={t["name"]:t for t in catalog}
     names=sorted({t["name"] for h in history for t in h["themes"]})
@@ -75,16 +81,16 @@ def build():
     for name in names:
         marks=[next((t["state"] for t in h["themes"] if t["name"]==name),None) for h in history]
         calendar.append({"name":name,"marks":marks,"count":sum(m is not None for m in marks)})
-    levels=read("_site/leader-levels.json",{}) or {}
+    levels=read(output/"leader-levels.json",{}) or {}
     by_code={r["code"]:r for r in levels.get("results",[]) if r.get("status")!="missing"} if levels.get("date")==date else {}
     results=[]
     for r in selection["leaders"]:
         code=r["code"]
-        bars=daily_bars(code,date)
+        bars=daily_bars(code,date,root)
         current=bool(bars and bars[-1][0]==date)
         observed=[{"date":h["date"],"state":next((x["state"] for x in h["leaders"] if x["code"]==code),"목록 외")} for h in history]
         theme=theme_map.get(r["theme"],{})
-        peers=[daily_bars(c,date) for c,_ in theme.get("members",[]) if c!=code]
+        peers=[daily_bars(c,date,root) for c,_ in theme.get("members",[]) if c!=code]
         peers=[b for b in peers if b and b[-1][0]==date]
         strength=[]
         for n in (5,10,20,60,120):
@@ -93,7 +99,20 @@ def build():
             sample=[returns(b,n) for b in peers if len(b)>n and len(bars)>n and b[-n-1][0]==bars[-n-1][0]]
             sample=[v for v in sample if v is not None]
             strength.append({"period":n,"return":own,"peerMedian":median(sample) if sample else None,"peerCount":len(sample),"percentile":round(100*sum(v<=own for v in sample)/len(sample),1) if own is not None and sample else None})
-        results.append({"code":code,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":cumulative(code,date,by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
-    write_json(Path("_site/leader-research.json"),{"date":date,"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"results":results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
+        results.append({"code":code,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":cumulative(code,date,by_code.get(code,{}),root),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
+    history_results=[]
+    historical_codes={r["code"]:r.get("name",r["code"]) for h in history for r in h["leaders"]}
+    for code,name in historical_codes.items():
+        observed=[{"date":h["date"],"state":next((x["state"] for x in h["leaders"] if x["code"]==code),"목록 외")} for h in history]
+        history_results.append({"code":code,"name":name,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed)})
+    write_json(output/"leader-research.json",{"date":date,"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"results":results,"historyResults":history_results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
 
-if __name__=="__main__":build()
+if __name__=="__main__":
+    import sys
+    if "--integrated" in sys.argv:
+        root=Path("integrated")
+        output=Path("_site/integrated")
+        if (output/"leaders.json").exists():
+            build(root,output,read(output/"leaders.json"))
+    else:
+        build()

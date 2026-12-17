@@ -8,7 +8,7 @@ if(root&&!document.querySelector('.market-mode')&&!document.body.classList.conta
   const a=document.createElement('a'),u=new URL(location.href);u.searchParams.set('session',m);a.href=u.href;a.textContent=label;a.className='button '+(m===mode?'primary':'secondary');if(m===mode)a.setAttribute('aria-current','page');bar.append(a);
  }
  const note=document.createElement('small');note.textContent=integrated?'KRX·NXT 통합 일봉':'KRX 정규장 일봉';bar.append(note);root.prepend(bar);
- if(integrated){const brief=document.querySelector('#openMarketBrief');if(brief)brief.textContent='정규장 시장 요약';}
+
 }
 const style=document.createElement('style');style.textContent='.market-mode{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px;padding:10px;border:1px solid var(--border);border-radius:8px}.market-mode small{color:var(--muted)}';document.head.append(style);
 for(const a of document.querySelectorAll('a[href]')){

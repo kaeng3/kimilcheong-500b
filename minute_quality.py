@@ -17,7 +17,7 @@ def usable(obj, code, date, daily):
     c, bars = obj.get("coverage"), obj.get("bars")
     if not isinstance(c, dict) or not isinstance(bars,list) or not bars: return False
     if not (obj.get("code")==code and obj.get("date")==date
-        and isinstance(obj.get("source"),str) and obj["source"].startswith("KIS UN")
+        and isinstance(obj.get("source"),str) and (obj["source"].startswith("KIS UN") or (obj["source"]=="KIS J extended / UN daily reconciliation" and any(isinstance(b,dict) and (minute_index(b.get("time")) or 0)>=960 for b in bars)))
         and obj.get("probe") is False and obj.get("status")=="reconciled"
         and c.get("closeMatches") is True
         and all(integer(daily.get(k),1) for k in ("close","volume","value"))

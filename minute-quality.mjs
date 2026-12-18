@@ -8,7 +8,7 @@ const int=(v,min=0)=>Number.isSafeInteger(v)&&v>=min;
 export function minuteEligible(obj,code,date,daily){
   const c=obj?.coverage,bars=obj?.bars;
   if(!c||!Array.isArray(bars)||!bars.length||!daily||
-    obj.code!==code||obj.date!==date||typeof obj.source!=='string'||!obj.source.startsWith('KIS UN')||
+    obj.code!==code||obj.date!==date||typeof obj.source!=='string'||!(obj.source.startsWith('KIS UN')||(obj.source==='KIS J extended / UN daily reconciliation'&&bars.some(b=>minute(b?.time)>=960)))||
     obj.probe!==false||obj.status!=='reconciled'||c.closeMatches!==true||
     !['close','volume','value'].every(k=>int(daily[k],1))||obj.close!==daily.close)return false;
   const n=c.minutes,first=minute(c.first),last=minute(c.last);

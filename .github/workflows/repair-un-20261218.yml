@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: repair-un-minutes-20261218
   cancel-in-progress: false
@@ -28,23 +29,29 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
           node --test tests/*.test.js
-      - name: Check KRX extended hours and NX separately
-        env:
-          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
-          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-        run: python replay_3days.py
-      - name: Save separate audit report on repair branch
-        run: |
-          git diff --exit-code -- integrated intraday
-          git config user.name 'KIS Repair'
-          git config user.email 'action@github.com'
-          git add repair-results/dec16-18/report.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'audit: 29 partial session venue reports'
-            git push origin HEAD:repair/un-minutes-20261218
-          fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: venue-audit
           path: audit-rows
-          retention-days: 7
+          github-token: ${{ github.token }}
+          run-id: 50406451264
+      - name: Reconcile saved venue responses offline
+        run: |
+          python verify_replay.py
+          mkdir -p _site/integrated
+          node build_integrated_leaders.mjs
+          python build_leader_research.py --integrated
+          node --input-type=module <<'JS'
+          import {minuteEligible} from './minute-quality.mjs';
+          import {readFileSync} from 'node:fs';
+          const read=p=>JSON.parse(readFileSync(p));
+          for(const {code,date} of read('repair-results/dec16-18/verified.json')){
+            const d=read('integrated/intraday/'+code+'/'+date+'.json');
+            if(minuteEligible(d,code,date,read('integrated/box-history/'+code+'.json').raw[date])!==d.priceLevelsEligible || d.alertEnabled!==false)throw Error(code);
+          }
+          JS
+          git config user.name 'KIS Repair'
+          git config user.email 'action@github.com'
+          git add integrated/intraday integrated/minute-report.json repair-results/dec16-18/verified.json
+          git commit -m 'data: preserve extended KRX provenance, quarantine regular-only sample'
+          git push origin HEAD:repair/un-minutes-20261218

@@ -1,0 +1,30 @@
+{
+  "code": "471800",
+  "date": "2026-12-18",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "153000",
+    "last": "153000",
+    "volumeRatio": 0.005823455286821681,
+    "valueRatio": 0.005963128656992656,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "153000",
+      "open": 25000,
+      "high": 25000,
+      "low": 25000,
+      "close": 25000,
+      "volume": 22224,
+      "value": 555600000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 25000,
+  "probe": false
+}

@@ -1,0 +1,30 @@
+{
+  "code": "056360",
+  "date": "2026-12-18",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0024174139509371565,
+    "valueRatio": 0.002487591485131845,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 8790,
+      "high": 8870,
+      "low": 8770,
+      "close": 8850,
+      "volume": 9026,
+      "value": 79609320,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 8850,
+  "probe": false
+}

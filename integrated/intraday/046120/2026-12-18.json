@@ -1,0 +1,30 @@
+{
+  "code": "046120",
+  "date": "2026-12-18",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0018666091121872308,
+    "valueRatio": 0.0019160763344017683,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 4705,
+      "high": 4705,
+      "low": 4660,
+      "close": 4670,
+      "volume": 8908,
+      "value": 41733980,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 4670,
+  "probe": false
+}

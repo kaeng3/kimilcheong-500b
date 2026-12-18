@@ -1,0 +1,30 @@
+{
+  "code": "115440",
+  "date": "2026-12-18",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0017252108487127529,
+    "valueRatio": 0.0017971226744200955,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 13900,
+      "high": 13910,
+      "low": 13880,
+      "close": 13890,
+      "volume": 14297,
+      "value": 198656815,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 13890,
+  "probe": false
+}

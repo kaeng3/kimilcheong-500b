@@ -1,0 +1,30 @@
+{
+  "code": "049480",
+  "date": "2026-12-18",
+  "source": "KIS UN minute, requested 08:00–20:00",
+  "status": "partial",
+  "coverage": {
+    "minutes": 1,
+    "first": "195900",
+    "last": "195900",
+    "volumeRatio": 0.0015538325897396094,
+    "valueRatio": 0.001567129548549184,
+    "closeMatches": true,
+    "estimatedMinutes": 1
+  },
+  "bars": [
+    {
+      "time": "195500",
+      "open": 2890,
+      "high": 2890,
+      "low": 2885,
+      "close": 2885,
+      "volume": 16406,
+      "value": 47372325,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "close": 2885,
+  "probe": false
+}

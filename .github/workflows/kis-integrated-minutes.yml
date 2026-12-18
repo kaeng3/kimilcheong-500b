@@ -1,8 +1,5 @@
 name: KIS integrated minute verification
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/kis-integrated-minutes.yml']
   workflow_dispatch:
   workflow_run:
     workflows: ['KIS integrated daily collection']
@@ -43,3 +40,6 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
           gh workflow run scan-and-deploy.yml --ref main -f refresh_market=false -f collect_leader_minutes=false
+      - name: Flag incomplete minute collection after saving diagnostics
+        run: |
+          python -c 'import json,sys; r=json.load(open("integrated/minute-report.json")); print("UN minute coverage:", {k:r.get(k) for k in ("expected","reconciled","partial","failed","complete")}); sys.exit(0 if r.get("complete") is True else 1)'

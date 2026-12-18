@@ -1,6 +1,8 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {evaluate,evaluate150,boxPrices,roundToStockTick} from './engine.js';
+import {minuteEligible} from './minute-quality.mjs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const readMinute=p=>{try{return read(p);}catch{return null;}};
 const write=(p,x)=>writeFileSync(p,JSON.stringify(x));
 const root='integrated/',out='_site/integrated/';
 function minuteZones(d,box,mas,close){
@@ -37,10 +39,10 @@ if(existsSync(root+'latest.json')&&existsSync(root+'150b.json')){
  const prior=bars.slice(-21,-1),mas=[5,10,20,60,120].flatMap(n=>bars.length>=n-1?[{period:n,price:roundToStockTick((bars.slice(-(n-1)).reduce((s,x)=>s+x[4],0)+r.close)/n)}]:[]);
  const box=boxPrices(h.anchor?.[0]);const prev=r.previous_close;
  leaders.push({code:r.code,name:r.name,theme,classification:known?.classification||(r.value>=5e10?'500B 탐지 후보':'150B 탐지 후보'),state:known?.state||'검증',close:r.close,changePct:prev>0?(r.close/prev-1)*100:null,turnoverEok:Math.round(r.value/1e8),selectedDate:known?.selectedDate||null,levels:{dayHigh:r.high,previous20High:prior.length===20?Math.max(...prior.map(x=>x[2])):null,ma20:bars.at(-1)[7]},reason:known?.reason||'통합시장 네 조건 충족 · 테마 연관성만 표시; 직접 상승 재료 및 장중 선행성 미검증',intradayVerified:false,alertEnabled:false});
- const minutePath=root+'intraday/'+r.code+'/'+date+'.json';const d=existsSync(minutePath)?read(minutePath):null;
- const usable=d&&d.date===date&&d.close===r.close&&d.source?.startsWith('KIS UN')&&!d.probe;
+ const minutePath=root+'intraday/'+r.code+'/'+date+'.json';const d=existsSync(minutePath)?readMinute(minutePath):null;
+ const usable=minuteEligible(d,r.code,date,h.raw?.[date])&&h.raw[date].close===r.close;
  const zones=usable?minuteZones(d,box,mas,r.close):[];const rank=(a,b)=>b.score-a.score||b.value-a.value;
- results.push({code:r.code,status:usable?d.status:'daily_only',coverage:usable?d.coverage:null,close:r.close,boxPrices:box,boxDate:h.anchor?.[2]||null,mas,nearestBoxSupport:box.filter(x=>x<r.close).slice(-3).reverse(),nearestBoxResistance:box.filter(x=>x>r.close).slice(0,3),topTurnover:zones.slice().sort((a,b)=>b.value-a.value).slice(0,5),support:zones.filter(z=>z.side==='support').sort(rank).slice(0,3),near:zones.filter(z=>z.side==='near').sort(rank).slice(0,2),resistance:zones.filter(z=>z.side==='resistance').sort(rank).slice(0,3),ladder:[]});
+ results.push({code:r.code,status:usable?'reconciled':d?'partial':'daily_only',coverage:d?.coverage??null,priceLevelsEligible:usable,alertEnabled:false,close:r.close,boxPrices:box,boxDate:h.anchor?.[2]||null,mas,nearestBoxSupport:box.filter(x=>x<r.close).slice(-3).reverse(),nearestBoxResistance:box.filter(x=>x>r.close).slice(0,3),topTurnover:zones.slice().sort((a,b)=>b.value-a.value).slice(0,5),support:zones.filter(z=>z.side==='support').sort(rank).slice(0,3),near:zones.filter(z=>z.side==='near').sort(rank).slice(0,2),resistance:zones.filter(z=>z.side==='resistance').sort(rank).slice(0,3),ladder:[]});
  }
  if(curated&&leaders.length!==manual.leaders.length)throw Error('Integrated selection does not match current market rows/history');
  const selectedCodes=new Set(leaders.map(x=>x.code));

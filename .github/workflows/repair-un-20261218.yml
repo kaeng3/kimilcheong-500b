@@ -1,0 +1,84 @@
+name: Repair 2026-12-18 UN minutes (8 only)
+on:
+  push:
+    branches: [repair/un-minutes-20261218]
+    paths: ['.github/workflows/repair-un-20261218.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repair-un-minutes-20261218
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/repair/un-minutes-20261218'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline tests before any KIS calls
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/*.test.js
+      - name: Repair only the eight incomplete archives
+        id: repair
+        continue-on-error: true
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python repair_integrated_minutes_20261218.py
+      - name: Verify output and protected files
+        run: |
+          python - <<'PY'
+          import json
+          from repair_integrated_minutes_20261218 import *
+          report=read(ROOT/"minute-report.json")
+          assert "repair" in report, "No repair report produced"
+          assert set(report["repair"]["attempted"]) <= set(TARGETS)
+          assert report["repair"]["protected"] == {code:digest(code) for code in PROTECTED}
+          for code in TARGETS+PROTECTED:
+              assert report["repair"]["verified"][code]==usable(read(path(code)),code,DATE,daily(code))
+          PY
+          for code in 032190 456160 458870 397030; do
+            git diff --exit-code -- "integrated/intraday/$code/2026-12-18.json"
+          done
+          mkdir -p _site/integrated
+          node build_integrated_leaders.mjs
+          python build_leader_research.py --integrated
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.load(open("integrated/minute-report.json"))
+          levels=json.load(open("_site/integrated/leader-levels.json"))["results"]
+          research={r["code"]:r for r in json.load(open("_site/integrated/leader-research.json"))["results"]}
+          for r in levels:
+              good=report["repair"]["verified"].get(r["code"],False)
+              assert r["priceLevelsEligible"]==good and r["alertEnabled"] is False
+              if not good:
+                  assert not any(r[k] for k in ("topTurnover","support","near","resistance"))
+              print(r["code"],r["status"],len(r["topTurnover"]),research[r["code"]]["cumulative"]["sessions"])
+          assert all(not r["alertEnabled"] for r in json.load(open("_site/integrated/leaders.json"))["leaders"])
+          PY
+      - name: Save only repair branch data, never main
+        run: |
+          git config user.name 'KIS Repair'
+          git config user.email 'action@github.com'
+          git add integrated/minute-report.json
+          for code in 115440 471800 012210 493410 0015S0 056360 049480 046120; do
+            git add "integrated/intraday/$code/2026-12-18.json"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: selective 2026-12-18 UN repair'
+            git push origin HEAD:repair/un-minutes-20261218
+          fi
+      - name: Require all twelve validated before release
+        run: |
+          python -c 'import json,sys; r=json.load(open("integrated/minute-report.json")); print(r["repair"]["verified"]); sys.exit(0 if r["complete"] is True and r["reconciled"]==12 else 1)'

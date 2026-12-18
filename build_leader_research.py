@@ -4,6 +4,7 @@ from pathlib import Path
 from statistics import median
 from collections import defaultdict
 from build_box_history import write_json
+from minute_quality import usable
 
 def read(p,default=None):
     return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
@@ -42,9 +43,17 @@ def cumulative(code,date,levels,root=Path(".")):
     groups=[]
     valid_sessions=0
     for p in paths:
-        obj=read(p,{})
-        if root != Path(".") and (obj.get("probe") or not obj.get("source","").startswith("KIS UN")):
+        try:
+            obj=read(p,{})
+        except (OSError,ValueError):
             continue
+        if not isinstance(obj,dict):
+            continue
+        if root != Path("."):
+            history=read(root/"box-history"/(code+".json"),{}) or {}
+            daily=history.get("raw",{}).get(p.stem)
+            if not usable(obj,code,p.stem,daily):
+                continue
         valid_sessions+=1
         bars=[b for b in obj.get("bars",[]) if b.get("volume",0)>0 and b.get("value",0)>0 and b["low"]<=b["value"]/b["volume"]<=b["high"]]
         ranked=sorted(bars,key=lambda b:b["value"],reverse=True)

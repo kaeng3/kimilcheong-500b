@@ -15,7 +15,7 @@ def minute(t):
     return int(t[:2])*60+int(t[2:4])
 def clock(m):
     return f"{m//60:02d}{m%60:02d}00"
-def collect(headers,code,day,market="J",start=540,end=930):
+def _collect_regular(headers,code,day,market="J",start=540,end=930):
     rows={}; cursor=clock(end)
     for _ in range(65 if market=="UN" else 30):
         time.sleep(.55)
@@ -39,6 +39,50 @@ def collect(headers,code,day,market="J",start=540,end=930):
         next_cursor=clock(minute(oldest)-1)
         if next_cursor>=cursor: break
         cursor=next_cursor
+    return [rows[t] for t in sorted(rows)]
+def collect(headers,code,day,market="J",start=540,end=930,diagnostics=None):
+    # Do not change the regular-market collector as part of the UN-only fix.
+    if market!="UN":
+        return _collect_regular(headers,code,day,market,start,end)
+    from minute_quality import minute_index
+    rows={}; cursor=end
+    calls=0; trace=[]; stop="page_limit"; empty_steps=0
+    # Retry the same cursor before a bounded backward search. Never invent missing rows.
+    for _ in range(160 if market=="UN" else 30):
+        page={}
+        for attempt in range(3):
+            time.sleep(.55 if attempt==0 else 2**attempt)
+            calls+=1; raw=[]; error=None
+            try:
+                j=request("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",headers,{"FID_COND_MRKT_DIV_CODE":market,"FID_INPUT_ISCD":code,"FID_INPUT_HOUR_1":clock(cursor),"FID_INPUT_DATE_1":day,"FID_PW_DATA_INCU_YN":"N","FID_FAKE_TICK_INCU_YN":""})
+                if j.get("rt_cd")!="0": raise RuntimeError("minute API rejected request")
+                raw=j.get("output2",[])
+                if not isinstance(raw,list): raise ValueError("invalid page")
+                for r in raw:
+                    if not isinstance(r,dict): continue
+                    t=r.get("stck_cntg_hour"); m=minute_index(t)
+                    if r.get("stck_bsop_date")!=day or m is None or not start<=m<=cursor: continue
+                    try:
+                        o,h,l,c,v=(int(r[k]) for k in ("stck_oprc","stck_hgpr","stck_lwpr","stck_prpr","cntg_vol"))
+                        if not (0<l<=min(o,c)<=max(o,c)<=h and v>=0): continue
+                        a=r.get("acml_tr_pbmn")
+                        page[t]={"time":t,"open":o,"high":h,"low":l,"close":c,"volume":v,"cumulativeValue":int(a) if a and str(a).isdigit() else None}
+                    except (KeyError,ValueError,TypeError): continue
+            except (RuntimeError,ValueError,TypeError) as exc:
+                page={};error=type(exc).__name__
+            trace.append({"cursor":clock(cursor),"returned":len(raw),"accepted":len(page),"attempt":attempt+1,"error":error})
+            if page: break
+        if not page:
+            if market=="UN" and cursor>start and empty_steps<3:
+                empty_steps+=1; cursor=max(start,cursor-5); continue
+            stop="no_progress"; break
+        empty_steps=0; rows.update(page)
+        oldest=minute(min(page))
+        if oldest<=start:
+            stop="start_reached"; break
+        cursor=oldest-1
+    if diagnostics is not None:
+        diagnostics.update(stop=stop,calls=calls,pages=trace)
     return [rows[t] for t in sorted(rows)]
 def aggregate(rows,start=540):
     buckets={}; prev=None

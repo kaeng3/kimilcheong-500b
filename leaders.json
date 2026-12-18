@@ -1,202 +1,198 @@
 {
   "schema": 1,
-  "date": "2026-12-17",
-  "source": "김일구 정규장 15:41 확정 데이터 및 당일 공개 뉴스",
-  "method": "500B 8종목·150B 2종목 중 거래대금, 등락률, 테마 동반 강세 및 보도 근거로 연구 후보 선정. 분봉 선행성·시장 전체 순위·백테스트 미검증.",
+  "date": "2026-12-18",
+  "source": "KRX 정규장 16:01 수집 · 다비오 전일 종가 누락으로 부분 판정",
+  "method": "500B 5종목·150B 6종목 중 거래대금·등락률·동반 상승·재료를 종합해 8종목 선정. 전일 종가 없는 다비오 제외. 분봉 선행성 미검증.",
   "themes": [
     {
-      "name": "사이버보안",
-      "state": "500B 4종목 동반 상승 · 탐지 거래대금 약 1조 5,833억",
-      "leaders": [
-        "0091L0",
-        "053800",
-        "136540",
-        "042510"
-      ]
-    },
-    {
-      "name": "반도체",
-      "state": "미국 반도체 강세 · 500B 미코, 150B 예스티",
-      "leaders": [
-        "059090",
-        "122640"
-      ]
-    },
-    {
-      "name": "로봇",
-      "state": "자화전자 상한가 · 공급망 기대, 테마 확산 검증 필요",
-      "leaders": [
-        "033240"
-      ]
-    },
-    {
-      "name": "AI인프라",
-      "state": "래블업 신제품 출시 · 개별 재료",
-      "leaders": [
-        "0147B0"
-      ]
-    },
-    {
-      "name": "우주항공",
-      "state": "하나에어로 관찰 · 직접 촉매 미확인",
-      "leaders": []
-    },
-    {
       "name": "양자컴퓨터",
-      "state": "한국정보통신 관찰 · 당일 개별 촉매 미확인",
-      "leaders": []
+      "state": "양자보안 3종목 · 우리넷 거래대금 1위, 다우데이타 상한가, 코위버 동반 강세",
+      "leaders": [
+        "115440",
+        "032190",
+        "056360"
+      ]
+    },
+    {
+      "name": "사이버보안",
+      "state": "전일 보안주 강세가 이어지며 페스카로 상한가, 오픈베이스 동반 상승",
+      "leaders": [
+        "0015S0"
+      ]
+    },
+    {
+      "name": "원자력",
+      "state": "삼미금속 500B와 오르비텍 150B 동반 강세",
+      "leaders": [
+        "012210",
+        "046120"
+      ]
+    },
+    {
+      "name": "항암제·면역항암제",
+      "state": "넥스아이 연구과제 수상 후속 강세",
+      "leaders": [
+        "493410"
+      ]
+    },
+    {
+      "name": "알츠하이머",
+      "state": "지투지바이오 유럽 기술이전 계약 부각",
+      "leaders": [
+        "456160"
+      ]
     }
   ],
   "leaders": [
     {
-      "code": "0091L0",
-      "name": "엔키화이트햇",
+      "code": "115440",
+      "name": "우리넷",
+      "theme": "양자컴퓨터",
+      "classification": "탐지 거래대금 1위",
+      "state": "신규",
+      "close": 13880,
+      "changePct": 22.18,
+      "turnoverEok": 948,
+      "levels": {
+        "previous20High": 13190,
+        "dayHigh": 14250,
+        "ma20": 10013
+      },
+      "reason": "09:41 양자암호통신 수혜 전망 보도. 보안 투자 기대가 광통신 장비주로 확산. 신규 수주 확정은 아님.",
+      "selectedDate": "2026-12-18",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "032190",
+      "name": "다우데이타",
+      "theme": "양자컴퓨터",
+      "classification": "양자보안 상한가",
+      "state": "신규",
+      "close": 24750,
+      "changePct": 29.85,
+      "turnoverEok": 731,
+      "levels": {
+        "previous20High": 19920,
+        "dayHigh": 24750,
+        "ma20": 18033
+      },
+      "reason": "09:40 캐나다 기업과 금융권 양자내성암호 합작법인 설립 추진 보도. 상용 매출은 아직 미확정.",
+      "selectedDate": "2026-12-18",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "0015S0",
+      "name": "페스카로",
       "theme": "사이버보안",
-      "classification": "거래대금 대장 후보",
+      "classification": "정보보안 상한가",
       "state": "신규",
-      "close": 79800,
-      "changePct": 23.34,
-      "turnoverEok": 9825,
+      "close": 10550,
+      "changePct": 29.93,
+      "turnoverEok": 466,
       "levels": {
-        "previous20High": null,
-        "dayHigh": 84100,
-        "ma20": null
+        "previous20High": 9480,
+        "dayHigh": 10550,
+        "ma20": 7247.5
       },
-      "reason": "전일 급락 후 AI 해킹 우려에 보안주 반등. 급등일보에 15:46 해외 보안업체 취약점 연구 19억원 계약 공시 전달(장후이므로 정규장 상승 원인과 분리).",
-      "selectedDate": "2026-12-17",
+      "reason": "09:13 정보보안 업종 동반 상승 보도. 차량 보안 관련주로 상한가 마감했으나 개별 계약은 미확인.",
+      "selectedDate": "2026-12-18",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "053800",
-      "name": "안랩",
-      "theme": "사이버보안",
-      "classification": "보안 주도 후보",
-      "state": "지속 관찰",
-      "close": 308000,
-      "changePct": 25.71,
-      "turnoverEok": 3805,
-      "levels": {
-        "previous20High": 297000,
-        "dayHigh": 309500,
-        "ma20": 191245
-      },
-      "reason": "전일 급락 낙폭 만회 및 AI 기반 해킹·정보보호 투자 확대 기대에 보안주 동반 반등.",
-      "selectedDate": "2026-12-17",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "136540",
-      "name": "윈스테크넷",
-      "theme": "사이버보안",
-      "classification": "개별 뉴스 주도 후보",
+      "code": "056360",
+      "name": "코위버",
+      "theme": "양자컴퓨터",
+      "classification": "양자통신 동반 강세",
       "state": "신규",
-      "close": 23700,
-      "changePct": 26.6,
-      "turnoverEok": 1584,
+      "close": 9000,
+      "changePct": 20.97,
+      "turnoverEok": 274,
       "levels": {
-        "previous20High": 22500,
-        "dayHigh": 24300,
-        "ma20": 15693
+        "previous20High": 9590,
+        "dayHigh": 9400,
+        "ma20": 6660.75
       },
-      "reason": "앤트로픽 사이버보안 검증 프로그램(CVP) 통과 및 AI 모델 활용 권한 확보 보도(11시대), 보안주 동반 강세.",
-      "selectedDate": "2026-12-17",
+      "reason": "09:53 우리넷과 통신장비주 동반 상승. 급등일보에서 양자보안 실증 이력을 조명했으나 개별 수주 미확인.",
+      "selectedDate": "2026-12-18",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "042510",
-      "name": "라온시큐어",
-      "theme": "사이버보안",
-      "classification": "보안 동반 강세",
-      "state": "검증",
-      "close": 27300,
-      "changePct": 13.04,
-      "turnoverEok": 620,
-      "levels": {
-        "previous20High": 30000,
-        "dayHigh": 28450,
-        "ma20": 21338
-      },
-      "reason": "AI 해킹 위협에 보안주 동반 강세, 양자내성암호 전환 기대 지속. 당일 신규 개별 공시는 미확인.",
-      "selectedDate": "2026-12-17",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "033240",
-      "name": "자화전자",
-      "theme": "로봇",
-      "classification": "상한가 주도 후보",
+      "code": "012210",
+      "name": "삼미금속",
+      "theme": "원자력",
+      "classification": "원전 거래대금 후보",
       "state": "신규",
-      "close": 21500,
-      "changePct": 29.83,
-      "turnoverEok": 252,
+      "close": 8510,
+      "changePct": 17.38,
+      "turnoverEok": 581,
       "levels": {
-        "previous20High": 18610,
-        "dayHigh": 21500,
-        "ma20": 16011
+        "previous20High": 7750,
+        "dayHigh": 8940,
+        "ma20": 6781
       },
-      "reason": "증권사 보고서의 글로벌 휴머노이드 3개사 공급망 진입 가능성에 상한가; 실제 신규 공급 계약 확정은 아님.",
-      "selectedDate": "2026-12-17",
+      "reason": "13:12 원전주 동반 강세 속 발전설비 단조품 생산 역량 부각. 당일 개별 수주 미확인.",
+      "selectedDate": "2026-12-18",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "059090",
-      "name": "미코",
-      "theme": "반도체",
-      "classification": "반도체 주도 후보",
+      "code": "046120",
+      "name": "오르비텍",
+      "theme": "원자력",
+      "classification": "원전 상승률 후보",
       "state": "신규",
-      "close": 25400,
-      "changePct": 18.97,
-      "turnoverEok": 654,
+      "close": 4740,
+      "changePct": 28.46,
+      "turnoverEok": 200,
       "levels": {
-        "previous20High": 22550,
-        "dayHigh": 25850,
-        "ma20": 19095
+        "previous20High": 4235,
+        "dayHigh": 4795,
+        "ma20": 3391.75
       },
-      "reason": "미국 반도체지수 급등과 AI 인프라 투자 기대에 소부장 동반 상승; 장중 외국인·기관 순매수도 보도.",
-      "selectedDate": "2026-12-17",
+      "reason": "10:14 원전 해체 관련주 동반 상승 보도. 삼미금속과 원전주 강세를 보였으며 신규 계약은 미확인.",
+      "selectedDate": "2026-12-18",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "122640",
-      "name": "예스티",
-      "theme": "반도체",
-      "classification": "장비주 강세 후보",
+      "code": "493410",
+      "name": "넥스아이",
+      "theme": "항암제·면역항암제",
+      "classification": "면역항암 개별 재료",
       "state": "신규",
-      "close": 30650,
-      "changePct": 19.49,
-      "turnoverEok": 313,
+      "close": 5580,
+      "changePct": 16.74,
+      "turnoverEok": 726,
       "levels": {
-        "previous20High": 30850,
-        "dayHigh": 30950,
-        "ma20": 24808
+        "previous20High": 5020,
+        "dayHigh": 5890,
+        "ma20": 4009.25
       },
-      "reason": "AI·HBM 및 첨단 공정 투자 기대에 반도체 열처리·증착 장비주 강세; 당일 별도 수주 공시 미확인.",
-      "selectedDate": "2026-12-17",
+      "reason": "면역항암제 후보 NXI-201의 국가신약개발사업 우수과제 선정 소식이 전날 발표된 뒤 관련주 동반 강세. 임상 성공과 구분.",
+      "selectedDate": "2026-12-18",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "0147B0",
-      "name": "래블업",
-      "theme": "AI인프라",
-      "classification": "개별 뉴스 후보",
+      "code": "456160",
+      "name": "지투지바이오",
+      "theme": "알츠하이머",
+      "classification": "기술이전 개별 재료",
       "state": "신규",
-      "close": 17870,
-      "changePct": 17.88,
-      "turnoverEok": 666,
+      "close": 60600,
+      "changePct": 14.99,
+      "turnoverEok": 427,
       "levels": {
-        "previous20High": 17800,
-        "dayHigh": 19150,
-        "ma20": 12198
+        "previous20High": 59000,
+        "dayHigh": 62700,
+        "ma20": 49845
       },
-      "reason": "기업 자체 AI 토큰 생산·공급용 GPU 관리 및 모델 운영 소프트웨어 토큰 팩토리 스위트 정식 출시(08:49 보도).",
-      "selectedDate": "2026-12-17",
+      "reason": "전일 공시한 장기지속형 치매치료제 유럽 기술이전 계약 부각. 최대 약 1,326억원은 선급금과 단계별 조건부 대금 합계.",
+      "selectedDate": "2026-12-18",
       "intradayVerified": false,
       "alertEnabled": false
     }
@@ -228,58 +224,93 @@
         "122640",
         "0147B0"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "event": "daily_selection",
+      "codes": [
+        "115440",
+        "032190",
+        "0015S0",
+        "056360",
+        "012210",
+        "046120",
+        "493410",
+        "456160"
+      ]
     }
   ],
-  "newsDate": "2026-12-17",
+  "newsDate": "2026-12-18",
   "news": [
     {
-      "theme": "사이버보안",
-      "title": "4대 시중은행 해킹 피해 보도",
-      "url": "https://www.dt.co.kr/article/12101200",
-      "source": "급등일보 · 디지털타임스",
-      "summary": "우리은행까지 개인정보 유출 피해 확인. 보안 수요 배경, 개별 상승 원인으로 단정하지 않음."
+      "theme": "시장",
+      "title": "12월 18일 코스피 5,158.66 (+0.10%) · 코스닥 749.20 (+0.77%)",
+      "url": "https://alphapass.kr/today",
+      "source": "알파패스 마감 집계",
+      "summary": "코스피 외국인 순매도, 코스닥 외국인·기관 순매수. 스캐너에서는 양자·정보보안 5종목이 두드러짐."
     },
     {
-      "theme": "사이버보안",
-      "title": "전일 낙폭 만회한 보안주",
-      "url": "https://www.etoday.co.kr/news/view/2662078",
-      "source": "이투데이",
-      "summary": "안랩·엔키화이트햇 급반등"
+      "title": "양자암호통신 수혜 전망",
+      "source": "와이드데일리",
+      "summary": "09:41 양자암호통신 수혜 전망 보도. 보안 투자 기대가 광통신 장비주로 확산. 신규 수주 확정은 아님.",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306625",
+      "theme": "양자컴퓨터"
     },
     {
-      "theme": "사이버보안",
-      "title": "엔키화이트햇 장후 계약 공시",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217900477",
-      "source": "급등일보 · DART",
-      "summary": "15:46 보안 연구 계약, 19억원. 장중 재료와 구분"
+      "title": "다우데이타 금융 양자보안 합작 추진",
+      "source": "와이드데일리",
+      "summary": "09:40 캐나다 기업과 금융권 양자내성암호 합작법인 설립 추진 보도. 상용 매출은 아직 미확정.",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306624",
+      "theme": "양자컴퓨터"
     },
     {
-      "theme": "사이버보안",
-      "title": "윈스테크넷 앤트로픽 CVP 통과",
-      "url": "https://www.etoday.co.kr/news/view/2662154",
-      "source": "이투데이",
-      "summary": "고성능 AI 활용 권한 확보"
+      "title": "정보보안주 동반 상승",
+      "source": "매일경제",
+      "summary": "09:13 정보보안 업종 동반 상승 보도. 차량 보안 관련주로 상한가 마감했으나 개별 계약은 미확인.",
+      "url": "https://www.mk.co.kr/news/stock/12237472",
+      "theme": "사이버보안"
     },
     {
-      "theme": "반도체",
-      "title": "미국 필라델피아 반도체지수 6% 상승",
-      "url": "https://www.yna.co.kr/amp/view/AKR20261217011500009",
-      "source": "연합뉴스",
-      "summary": "마이크론-애플 메모리 계약·미중 반도체 협력 보도"
+      "title": "원전 설비 관련주 강세",
+      "source": "와이드데일리",
+      "summary": "13:12 원전주 동반 강세 속 발전설비 단조품 생산 역량 부각. 당일 개별 수주 미확인.",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306680",
+      "theme": "원자력"
     },
     {
-      "theme": "로봇",
-      "title": "자화전자 휴머노이드 부품 공급 기대",
-      "url": "https://www.hankyung.com/article/2026121755136",
-      "source": "한국경제",
-      "summary": "증권사 전망에 상한가; 계약 확정 아님"
+      "title": "치매치료제 유럽 기술이전",
+      "source": "와이드데일리",
+      "summary": "전일 공시한 장기지속형 치매치료제 유럽 기술이전 계약 부각. 최대 약 1,326억원은 선급금과 단계별 조건부 대금 합계.",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306673",
+      "theme": "알츠하이머"
     },
     {
-      "theme": "AI인프라",
-      "title": "래블업 토큰 팩토리 출시",
-      "url": "https://ir.newspim.com/news/view/20261217000159",
-      "source": "뉴스핌",
-      "summary": "기업용 AI 토큰 생산·공급 SW"
+      "title": "면역항암 후보 연구과제 수상",
+      "source": "와이드데일리",
+      "summary": "면역항암제 후보 NXI-201의 국가신약개발사업 우수과제 선정 소식이 전날 발표된 뒤 관련주 동반 강세. 임상 성공과 구분.",
+      "url": "https://www.widedaily.com/news/articleView.html?idxno=306681",
+      "theme": "항암제·면역항암제"
+    },
+    {
+      "theme": "3일 추적",
+      "title": "예스티 · 고압 어닐링 장비 공급 확대 전망",
+      "summary": "12/17 발생 종목. 신한투자증권의 내년 실적 전망으로 확정 수주와 구분.",
+      "url": "https://www.ksdaily.co.kr/news/articleView.html?idxno=111883&replyAll=&reply_sc_order_by=C",
+      "source": "한국증권신문"
+    },
+    {
+      "theme": "3일 추적",
+      "title": "엔키화이트햇 · 팔로알토와 보안 기술 연계 보도",
+      "summary": "전일 탐지 종목의 금융권 보안 관련 후속 보도. 신규 수주 여부 미확인.",
+      "url": "https://www.financialpost.co.kr/news/articleView.html?idxno=307662",
+      "source": "급등일보 · 파이낸셜포스트"
+    },
+    {
+      "theme": "신규상장",
+      "title": "다비오 상장 첫날",
+      "summary": "AI 위성영상 분석 기업의 코스닥 상장 첫날. 직전 거래 봉이 없어 전일 종가 조건 판정 보류.",
+      "source": "글로벌이코노믹",
+      "url": "https://www.g-enews.com/article/Economy/2026/12/20261218095128146744093b5d4e_1"
     }
   ]
 }

@@ -22,258 +22,61 @@
     {
       "code": "115440",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 0.0017252108487127529,
-        "valueRatio": 0.0017971226744200955,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 13890,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 0.0017252108487127529,
-          "valueRatio": 0.0017971226744200955,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 380,
+          "postClose": 0,
+          "after": 240,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 13890,
+      "coverage": {
+        "minutes": 620,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 1,
+        "closeMatches": true,
+        "volumeRatio": 0.9984608614132103,
+        "valueRatio": 0.9983989220100261
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     },
     {
       "code": "471800",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "153000",
-        "last": "153000",
-        "volumeRatio": 0.005823455286821681,
-        "valueRatio": 0.005963128656992656,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 25000,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "153000",
-          "last": "153000",
-          "volumeRatio": 0.005823455286821681,
-          "valueRatio": 0.005963128656992656,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 379,
+          "postClose": 0,
+          "after": 0,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "152900",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "152900",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "152900",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "152400",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "152400",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "152400",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "151900",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "151900",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "151900",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "151400",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "151400",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "151400",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
+      "probe": false,
+      "close": 25000,
+      "coverage": {
+        "minutes": 379,
+        "first": "090000",
+        "last": "153000",
+        "estimatedMinutes": 1,
+        "closeMatches": true,
+        "volumeRatio": 0.99879804763316,
+        "valueRatio": 0.9988708655969667
+      },
+      "alertEnabled": false,
+      "status": "partial",
       "priceLevelsEligible": false,
-      "alertEnabled": false
+      "reason": "No after-market rows; regular session only"
     },
     {
       "code": "456160",
@@ -295,514 +98,118 @@
     {
       "code": "012210",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 0.00564819026780584,
-        "valueRatio": 0.005691843173416114,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 8530,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 0.00564819026780584,
-          "valueRatio": 0.005691843173416114,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 379,
+          "postClose": 0,
+          "after": 240,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 8530,
+      "coverage": {
+        "minutes": 619,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 1,
+        "closeMatches": true,
+        "volumeRatio": 0.9996079708207914,
+        "valueRatio": 0.9996075039855472
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     },
     {
       "code": "493410",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 0.001484496984926289,
-        "valueRatio": 0.0014649387172606559,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 5410,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 0.001484496984926289,
-          "valueRatio": 0.0014649387172606559,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 379,
+          "postClose": 0,
+          "after": 235,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 5410,
+      "coverage": {
+        "minutes": 614,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 2,
+        "closeMatches": true,
+        "volumeRatio": 0.9997903390194481,
+        "valueRatio": 0.9997955794667226
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     },
     {
       "code": "0015S0",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 4.616257548253865e-05,
-        "valueRatio": 5.007478895291751e-05,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 10550,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 4.616257548253865e-05,
-          "valueRatio": 5.007478895291751e-05,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 374,
+          "postClose": 0,
+          "after": 160,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 10550,
+      "coverage": {
+        "minutes": 534,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 1,
+        "closeMatches": true,
+        "volumeRatio": 0.998510998181857,
+        "valueRatio": 0.9983848073679895
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     },
     {
       "code": "056360",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 0.0024174139509371565,
-        "valueRatio": 0.002487591485131845,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 8850,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 0.0024174139509371565,
-          "valueRatio": 0.002487591485131845,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 360,
+          "postClose": 0,
+          "after": 240,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 8850,
+      "coverage": {
+        "minutes": 600,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 2,
+        "closeMatches": true,
+        "volumeRatio": 0.9987329065586213,
+        "valueRatio": 0.9986920080064339
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     },
     {
       "code": "458870",
@@ -824,130 +231,31 @@
     {
       "code": "049480",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 0.0015538325897396094,
-        "valueRatio": 0.001567129548549184,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 2885,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 0.0015538325897396094,
-          "valueRatio": 0.001567129548549184,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 362,
+          "postClose": 0,
+          "after": 238,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 2885,
+      "coverage": {
+        "minutes": 600,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 1,
+        "closeMatches": true,
+        "volumeRatio": 0.9983053317976222,
+        "valueRatio": 0.9983054957356121
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     },
     {
       "code": "397030",
@@ -969,177 +277,36 @@
     {
       "code": "046120",
       "date": "2026-12-18",
-      "source": "KIS UN minute, requested 08:00–20:00",
-      "status": "partial",
-      "coverage": {
-        "minutes": 1,
-        "first": "195900",
-        "last": "195900",
-        "volumeRatio": 0.0018666091121872308,
-        "valueRatio": 0.0019160763344017683,
-        "closeMatches": true,
-        "estimatedMinutes": 1
-      },
-      "close": 4670,
-      "probe": false,
-      "repairAttempt": {
-        "coverage": {
-          "minutes": 1,
-          "first": "195900",
-          "last": "195900",
-          "volumeRatio": 0.0018666091121872308,
-          "valueRatio": 0.0019160763344017683,
-          "closeMatches": true,
-          "estimatedMinutes": 1
+      "source": "KIS J extended / UN daily reconciliation",
+      "venueMinutes": {
+        "J": {
+          "preClose": 0,
+          "regular": 379,
+          "postClose": 0,
+          "after": 240,
+          "other": 0
         },
-        "diagnostics": {
-          "stop": "no_progress",
-          "calls": 13,
-          "pages": [
-            {
-              "cursor": "200000",
-              "returned": 1,
-              "accepted": 1,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "195300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194800",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 1,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 2,
-              "error": null
-            },
-            {
-              "cursor": "194300",
-              "returned": 0,
-              "accepted": 0,
-              "attempt": 3,
-              "error": null
-            }
-          ],
-          "pastData": "Y"
-        }
+        "NX": 0
       },
-      "priceLevelsEligible": false,
-      "alertEnabled": false
+      "probe": false,
+      "close": 4670,
+      "coverage": {
+        "minutes": 619,
+        "first": "090000",
+        "last": "195900",
+        "estimatedMinutes": 1,
+        "closeMatches": true,
+        "volumeRatio": 0.9975269734236604,
+        "valueRatio": 0.9974461503229834
+      },
+      "alertEnabled": false,
+      "status": "reconciled",
+      "priceLevelsEligible": true
     }
   ],
   "expected": 12,
-  "reconciled": 4,
-  "partial": 8,
+  "reconciled": 11,
+  "partial": 1,
   "failed": 0,
-  "complete": false,
-  "repair": {
-    "requested": [
-      "115440",
-      "471800",
-      "012210",
-      "493410",
-      "0015S0",
-      "056360",
-      "049480",
-      "046120"
-    ],
-    "attempted": [
-      "115440",
-      "471800",
-      "012210",
-      "493410",
-      "0015S0",
-      "056360",
-      "049480",
-      "046120"
-    ],
-    "protected": {
-      "032190": "aa997074f8dbd7d798124dc17fadea33636ca7bf414f6887bc98d2966fdd78f7",
-      "456160": "592fdb4a9bc931ec91e4651d6e2b609e5c589455fbcc3c72785f6013471ee199",
-      "458870": "83280a4262cd8345d2979eacf330d808c6cf9a17e11f36d60c7ec86680d2e1a1",
-      "397030": "aca7bc5320a18dd694f7b134bb7f0e124cec8b6a22b92dda62af12af4f8d2d7d"
-    },
-    "verified": {
-      "115440": false,
-      "471800": false,
-      "012210": false,
-      "493410": false,
-      "0015S0": false,
-      "056360": false,
-      "049480": false,
-      "046120": false,
-      "032190": true,
-      "456160": true,
-      "458870": true,
-      "397030": true
-    }
-  }
+  "complete": false
 }

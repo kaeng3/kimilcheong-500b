@@ -1,4 +1,4 @@
-name: Repair 2026-12-18 UN minutes (8 only; NXT Y + daily)
+name: Verify 29 partial sessions by venue Dec 16-18
 on:
   push:
     branches: [repair/un-minutes-20261218]
@@ -28,18 +28,23 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
           node --test tests/*.test.js
-      - name: Query eight partial codes by venue
+      - name: Check KRX extended hours and NX separately
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-        run: python split_repair.py
-      - name: Save venue reconciliation separately
+        run: python replay_3days.py
+      - name: Save separate audit report on repair branch
         run: |
           git diff --exit-code -- integrated intraday
           git config user.name 'KIS Repair'
           git config user.email 'action@github.com'
-          git add repair-results/2026-12-18
+          git add repair-results/dec16-18/report.json
           if ! git diff --cached --quiet; then
-            git commit -m 'data: compare eight NXT Y + daily sessions with UN daily bars'
+            git commit -m 'audit: 29 partial session venue reports'
             git push origin HEAD:repair/un-minutes-20261218
           fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: venue-audit
+          path: audit-rows
+          retention-days: 7

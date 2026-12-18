@@ -34,7 +34,117 @@
         "estimatedMinutes": 1
       },
       "close": 13890,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 0.0017252108487127529,
+          "valueRatio": 0.0017971226744200955,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "471800",
@@ -51,7 +161,117 @@
         "estimatedMinutes": 1
       },
       "close": 25000,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "153000",
+          "last": "153000",
+          "volumeRatio": 0.005823455286821681,
+          "valueRatio": 0.005963128656992656,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "152900",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "152900",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "152900",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "152400",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "152400",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "152400",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "151900",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "151900",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "151900",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "151400",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "151400",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "151400",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "456160",
@@ -85,7 +305,117 @@
         "estimatedMinutes": 1
       },
       "close": 8530,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 0.00564819026780584,
+          "valueRatio": 0.005691843173416114,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "493410",
@@ -102,7 +432,117 @@
         "estimatedMinutes": 1
       },
       "close": 5410,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 0.001484496984926289,
+          "valueRatio": 0.0014649387172606559,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "0015S0",
@@ -119,7 +559,117 @@
         "estimatedMinutes": 1
       },
       "close": 10550,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 4.616257548253865e-05,
+          "valueRatio": 5.007478895291751e-05,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "056360",
@@ -136,7 +686,117 @@
         "estimatedMinutes": 1
       },
       "close": 8850,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 0.0024174139509371565,
+          "valueRatio": 0.002487591485131845,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "458870",
@@ -170,7 +830,117 @@
         "estimatedMinutes": 1
       },
       "close": 2885,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 0.0015538325897396094,
+          "valueRatio": 0.001567129548549184,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     },
     {
       "code": "397030",
@@ -204,7 +974,164 @@
         "estimatedMinutes": 1
       },
       "close": 4670,
-      "probe": false
+      "probe": false,
+      "repairAttempt": {
+        "coverage": {
+          "minutes": 1,
+          "first": "195900",
+          "last": "195900",
+          "volumeRatio": 0.0018666091121872308,
+          "valueRatio": 0.0019160763344017683,
+          "closeMatches": true,
+          "estimatedMinutes": 1
+        },
+        "diagnostics": {
+          "stop": "no_progress",
+          "calls": 13,
+          "pages": [
+            {
+              "cursor": "200000",
+              "returned": 1,
+              "accepted": 1,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "195300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194800",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 1,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 2,
+              "error": null
+            },
+            {
+              "cursor": "194300",
+              "returned": 0,
+              "accepted": 0,
+              "attempt": 3,
+              "error": null
+            }
+          ]
+        }
+      },
+      "priceLevelsEligible": false,
+      "alertEnabled": false
     }
-  ]
+  ],
+  "expected": 12,
+  "reconciled": 4,
+  "partial": 8,
+  "failed": 0,
+  "complete": false,
+  "repair": {
+    "requested": [
+      "115440",
+      "471800",
+      "012210",
+      "493410",
+      "0015S0",
+      "056360",
+      "049480",
+      "046120"
+    ],
+    "attempted": [
+      "115440",
+      "471800",
+      "012210",
+      "493410",
+      "0015S0",
+      "056360",
+      "049480",
+      "046120"
+    ],
+    "protected": {
+      "032190": "aa997074f8dbd7d798124dc17fadea33636ca7bf414f6887bc98d2966fdd78f7",
+      "456160": "592fdb4a9bc931ec91e4651d6e2b609e5c589455fbcc3c72785f6013471ee199",
+      "458870": "83280a4262cd8345d2979eacf330d808c6cf9a17e11f36d60c7ec86680d2e1a1",
+      "397030": "aca7bc5320a18dd694f7b134bb7f0e124cec8b6a22b92dda62af12af4f8d2d7d"
+    },
+    "verified": {
+      "115440": false,
+      "471800": false,
+      "012210": false,
+      "493410": false,
+      "0015S0": false,
+      "056360": false,
+      "049480": false,
+      "046120": false,
+      "032190": true,
+      "456160": true,
+      "458870": true,
+      "397030": true
+    }
+  }
 }

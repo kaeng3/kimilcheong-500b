@@ -84,10 +84,52 @@ def build(root=Path("."),output=Path("_site"),selection=None):
     levels=read(output/"leader-levels.json",{}) or {}
     by_code={r["code"]:r for r in levels.get("results",[]) if r.get("status")!="missing"} if levels.get("date")==date else {}
     results=[]
-    for r in selection["leaders"]:
+    # Keep daily selections immutable. Tracking is a separate, market-local view.
+    recent={}
+    first={}
+    for h in history:
+        for item in h["leaders"]:
+            first.setdefault(item["code"],h["date"])
+            recent[item["code"]]={**item,"selectedDate":h["date"]}
+    today={r["code"]:r for r in selection["leaders"]} if selection["date"]==date else {}
+    tracking=[]
+    for code in dict.fromkeys([*today,*reversed(recent)]):
+        r=today.get(code) or recent[code]
         code=r["code"]
         bars=daily_bars(code,date,root)
         current=bool(bars and bars[-1][0]==date)
+        last=recent.get(code)
+        original=last.get("close") if last else None
+        close=bars[-1][4] if current else None
+        change=returns(bars,1) if current else None
+        since=round((close/original-1)*100,2) if original and close else None
+        signal=pattern(bars,date)["status"]
+        state="지속 관찰"
+        basis="이전 선정 이후 추적 중"
+        if not current or change is None:
+            state,basis="검증","당일 일봉 또는 전일 종가 미확보"
+        elif signal=="돌파 준비 관찰":
+            state,basis="돌파 준비","거래량 감소·횡보, 직전 20일 고점까지 5% 이내"
+        elif signal=="휴식 관찰":
+            state,basis="휴식","최근 5일 거래량 감소 및 가격 횡보"
+        elif since is not None and since<0:
+            state,basis="조정","최근 선정일 종가 아래"
+        if code in today:
+            if selection.get("selectionMode")=="automatic":
+                state,basis="검증","자동 탐지 · 수동 선정 대기"
+            elif first.get(code)==date:
+                state,basis="신규","오늘 처음 선정"
+            else:
+                state,basis="지속 관찰","오늘 재선정"
+            close,change=r.get("close"),r.get("changePct")
+        tracking.append({**r,"state":state,"trackingBasis":basis,"firstDate":first.get(code),
+            "selectedDate":last["selectedDate"] if last else None,"selectionClose":original,
+            "todayPick":code in today and selection.get("selectionMode")!="automatic",
+            "close":close,"changePct":change,"sincePct":since if code not in today else (0 if original and last["selectedDate"]==date else since),
+            "classification":r.get("classification") if code in today else state,
+            "dailyAnchor":read(root/"box-history"/(code+".json"),{}).get("anchor") if current else None,
+            "projected":[{"period":n,"price":round((sum(b[4] for b in bars[-(n-1):])+close)/n)} for n in (5,10,20,60,120) if current and len(bars)>=n-1],
+            "dailyMas":[{"period":n,"price":round(sum(b[4] for b in bars[-n:])/n)} for n in (5,10,20,60,120) if current and len(bars)>=n]})
         observed=[{"date":h["date"],"state":next((x["state"] for x in h["leaders"] if x["code"]==code),"목록 외")} for h in history]
         theme=theme_map.get(r["theme"],{})
         peers=[daily_bars(c,date,root) for c,_ in theme.get("members",[]) if c!=code]
@@ -105,7 +147,7 @@ def build(root=Path("."),output=Path("_site"),selection=None):
     for code,name in historical_codes.items():
         observed=[{"date":h["date"],"state":next((x["state"] for x in h["leaders"] if x["code"]==code),"목록 외")} for h in history]
         history_results.append({"code":code,"name":name,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed)})
-    write_json(output/"leader-research.json",{"date":date,"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"results":results,"historyResults":history_results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
+    write_json(output/"leader-research.json",{"date":date,"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"tracking":tracking,"results":results,"historyResults":history_results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
 
 if __name__=="__main__":
     import sys

@@ -10,11 +10,11 @@ OUT=Path("repair-results")/DATE
 def fetch(headers,code,venue):
     assert code in TARGETS and venue in ("J","NX")
     start,end=(540,930) if venue=="J" else (480,1200)
-    cursor=end; rows={}; trace=[]; errors=0
+    cursor=end-1; rows={}; trace=[]; errors=0
     for _ in range(80):
         time.sleep(.55)
         params=dict(FID_COND_MRKT_DIV_CODE=venue,FID_INPUT_ISCD=code,FID_INPUT_HOUR_1=clock(cursor),
-                    FID_INPUT_DATE_1=DATE.replace("-",""),FID_PW_DATA_INCU_YN="N",FID_FAKE_TICK_INCU_YN="")
+                    FID_INPUT_DATE_1=DATE.replace("-",""),FID_PW_DATA_INCU_YN="Y",FID_FAKE_TICK_INCU_YN="")
         try:
             resp=request("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",headers,params)
             if resp.get("rt_cd")!="0":raise RuntimeError("rejected")
@@ -75,12 +75,24 @@ def run():
     results={}
     for code in TARGETS:
         venues={};trace={};errors={}
-        for venue in ("J","NX"):
+        old=read(OUT/(code+".json"))
+        venues["J"]=old["venueRows"]["J"]
+        trace["J"]=read(OUT/"report.json")["results"][code]["trace"]["J"]
+        nxday=None
+        try:
+            time.sleep(.6)
+            q=request("/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice",
+              {**headers,"tr_id":"FHKST03010100"},dict(FID_COND_MRKT_DIV_CODE="NX",FID_INPUT_ISCD=code,
+              FID_INPUT_DATE_1="20261218",FID_INPUT_DATE_2="20261218",FID_PERIOD_DIV_CODE="D",FID_ORG_ADJ_PRC="1"))
+            if q.get("rt_cd")=="0":
+                nxday=next(({k:int(r[k]) for k in ("acml_vol","acml_tr_pbmn")} for r in q.get("output2",[]) if r.get("stck_bsop_date")=="20261218"),None)
+        except Exception: pass
+        for venue in ("NX",):
             try:venues[venue],trace[venue]=fetch(headers,code,venue)
             except Exception as e:errors[venue]=type(e).__name__
         bars,s=combine(venues,daily(code))
         if errors:s["dailyMatched"]=False
-        results[code]=dict(**s,errors=errors,trace=trace)
+        results[code]=dict(**s,errors=errors,trace=trace,nxDaily=nxday,historyOption="Y",bothVenues=bool(venues.get("NX") and venues.get("J")))
         print(code,s,errors,flush=True)
         write(OUT/(code+".json"),dict(code=code,date=DATE,source="KIS J + NX",venueRows=venues,bars=bars,summary=s,errors=errors))
     assert before=={c:digest(c) for c in PROTECTED}

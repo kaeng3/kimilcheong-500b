@@ -40,7 +40,7 @@ def _collect_regular(headers,code,day,market="J",start=540,end=930):
         if next_cursor>=cursor: break
         cursor=next_cursor
     return [rows[t] for t in sorted(rows)]
-def collect(headers,code,day,market="J",start=540,end=930,diagnostics=None):
+def collect(headers,code,day,market="J",start=540,end=930,diagnostics=None,past_data="N"):
     # Do not change the regular-market collector as part of the UN-only fix.
     if market!="UN":
         return _collect_regular(headers,code,day,market,start,end)
@@ -54,7 +54,7 @@ def collect(headers,code,day,market="J",start=540,end=930,diagnostics=None):
             time.sleep(.55 if attempt==0 else 2**attempt)
             calls+=1; raw=[]; error=None
             try:
-                j=request("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",headers,{"FID_COND_MRKT_DIV_CODE":market,"FID_INPUT_ISCD":code,"FID_INPUT_HOUR_1":clock(cursor),"FID_INPUT_DATE_1":day,"FID_PW_DATA_INCU_YN":"N","FID_FAKE_TICK_INCU_YN":""})
+                j=request("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice",headers,{"FID_COND_MRKT_DIV_CODE":market,"FID_INPUT_ISCD":code,"FID_INPUT_HOUR_1":clock(cursor),"FID_INPUT_DATE_1":day,"FID_PW_DATA_INCU_YN":past_data,"FID_FAKE_TICK_INCU_YN":""})
                 if j.get("rt_cd")!="0": raise RuntimeError("minute API rejected request")
                 raw=j.get("output2",[])
                 if not isinstance(raw,list): raise ValueError("invalid page")
@@ -82,7 +82,7 @@ def collect(headers,code,day,market="J",start=540,end=930,diagnostics=None):
             stop="start_reached"; break
         cursor=oldest-1
     if diagnostics is not None:
-        diagnostics.update(stop=stop,calls=calls,pages=trace)
+        diagnostics.update(stop=stop,calls=calls,pages=trace,pastData=past_data)
     return [rows[t] for t in sorted(rows)]
 def aggregate(rows,start=540):
     buckets={}; prev=None

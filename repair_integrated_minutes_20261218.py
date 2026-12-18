@@ -39,7 +39,7 @@ def run():
         for code in pending:
             diag={}
             try:
-                minutes=collect(headers,code,DATE.replace("-",""),market="UN",start=480,end=1200,diagnostics=diag)
+                minutes=collect(headers,code,DATE.replace("-",""),market="UN",start=480,end=1200,diagnostics=diag,past_data="Y")
                 if not minutes: raise RuntimeError("No minute rows")
                 bars=aggregate(minutes,start=480); d=days[code]
                 coverage={"minutes":len(minutes),"first":minutes[0]["time"],"last":minutes[-1]["time"],

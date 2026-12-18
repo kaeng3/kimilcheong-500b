@@ -93,3 +93,12 @@ class MinuteQualityTests(unittest.TestCase):
                 report=json.loads((root/'minute-report.json').read_text())
                 self.assertTrue(report['complete']);self.assertTrue(report['results'][0]['retained']);self.assertEqual(p.read_bytes(),original)
             finally: os.chdir(old_cwd)
+
+    @patch('collect_leader_minutes.time.sleep')
+    @patch('collect_leader_minutes.request')
+    def test_history_option_still_rejects_wrong_date(self,request,sleep):
+        data=response('080000','195900');data['output2'][1]['stck_bsop_date']='20261217'
+        request.return_value=data
+        rows=collect({},'115440','20261218','UN',480,1200,past_data="Y")
+        self.assertEqual([r['time'] for r in rows],['080000'])
+        self.assertEqual(request.call_args.args[2]['FID_PW_DATA_INCU_YN'],'Y')

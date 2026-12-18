@@ -153,6 +153,156 @@
       ]
     },
     {
+      "code": "493410",
+      "date": "2026-12-18",
+      "source": "KIS KRX 1-minute aggregated to 5-minute",
+      "status": "partial",
+      "coverage": {
+        "minutes": 379,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 5580,
+      "closeSource": "public KRX daily close",
+      "clusters": [
+        {
+          "time": "103500",
+          "open": 5330,
+          "high": 5500,
+          "low": 5270,
+          "close": 5460,
+          "volume": 770610,
+          "value": 4157843625,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 지지"
+        },
+        {
+          "time": "120000",
+          "open": 5700,
+          "high": 5780,
+          "low": 5640,
+          "close": 5750,
+          "volume": 602053,
+          "value": 3443845725,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "120500",
+          "open": 5750,
+          "high": 5850,
+          "low": 5720,
+          "close": 5730,
+          "volume": 544302,
+          "value": 3157382245,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "103000",
+          "open": 5110,
+          "high": 5380,
+          "low": 5080,
+          "close": 5340,
+          "volume": 587867,
+          "value": 3102998790,
+          "estimatedMinutes": 1,
+          "minutes": 4,
+          "classification": "잠재 지지"
+        },
+        {
+          "time": "111500",
+          "open": 5410,
+          "high": 5690,
+          "low": 5360,
+          "close": 5660,
+          "volume": 451138,
+          "value": 2512036685,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        }
+      ]
+    },
+    {
+      "code": "012210",
+      "date": "2026-12-18",
+      "source": "KIS KRX 1-minute aggregated to 5-minute",
+      "status": "partial",
+      "coverage": {
+        "minutes": 379,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 8510,
+      "closeSource": "public KRX daily close",
+      "clusters": [
+        {
+          "time": "110500",
+          "open": 7990,
+          "high": 8540,
+          "low": 7930,
+          "close": 8460,
+          "volume": 582258,
+          "value": 4817724295,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "111000",
+          "open": 8460,
+          "high": 8660,
+          "low": 8330,
+          "close": 8420,
+          "volume": 415828,
+          "value": 3534000545,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "125500",
+          "open": 8700,
+          "high": 8940,
+          "low": 8690,
+          "close": 8880,
+          "volume": 348143,
+          "value": 3084266705,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "121500",
+          "open": 8470,
+          "high": 8650,
+          "low": 8460,
+          "close": 8620,
+          "volume": 323754,
+          "value": 2776654460,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "130000",
+          "open": 8880,
+          "high": 8900,
+          "low": 8710,
+          "close": 8890,
+          "volume": 226276,
+          "value": 1992943040,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        }
+      ]
+    },
+    {
       "code": "0015S0",
       "date": "2026-12-18",
       "source": "KIS KRX 1-minute aggregated to 5-minute",
@@ -223,6 +373,81 @@
           "value": 2601133695,
           "estimatedMinutes": 0,
           "minutes": 3,
+          "classification": "잠재 지지"
+        }
+      ]
+    },
+    {
+      "code": "456160",
+      "date": "2026-12-18",
+      "source": "KIS KRX 1-minute aggregated to 5-minute",
+      "status": "partial",
+      "coverage": {
+        "minutes": 380,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 60600,
+      "closeSource": "KIS 15:30 minute close",
+      "clusters": [
+        {
+          "time": "143000",
+          "open": 60500,
+          "high": 62700,
+          "low": 60400,
+          "close": 62600,
+          "volume": 49408,
+          "value": 3037132800,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "131500",
+          "open": 59000,
+          "high": 60800,
+          "low": 59000,
+          "close": 60600,
+          "volume": 32010,
+          "value": 1927069450,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "143500",
+          "open": 62600,
+          "high": 62600,
+          "low": 61100,
+          "close": 61800,
+          "volume": 25802,
+          "value": 1594733050,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "132000",
+          "open": 60600,
+          "high": 61000,
+          "low": 59700,
+          "close": 60100,
+          "volume": 20384,
+          "value": 1233928900,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "112500",
+          "open": 58900,
+          "high": 59500,
+          "low": 58800,
+          "close": 59300,
+          "volume": 18677,
+          "value": 1104748000,
+          "estimatedMinutes": 0,
+          "minutes": 5,
           "classification": "잠재 지지"
         }
       ]
@@ -303,81 +528,6 @@
       ]
     },
     {
-      "code": "012210",
-      "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
-      "coverage": {
-        "minutes": 379,
-        "first": "090000",
-        "last": "153000"
-      },
-      "close": 8510,
-      "closeSource": "public KRX daily close",
-      "clusters": [
-        {
-          "time": "110500",
-          "open": 7990,
-          "high": 8540,
-          "low": 7930,
-          "close": 8460,
-          "volume": 582258,
-          "value": 4817724295,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        },
-        {
-          "time": "111000",
-          "open": 8460,
-          "high": 8660,
-          "low": 8330,
-          "close": 8420,
-          "volume": 415828,
-          "value": 3534000545,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        },
-        {
-          "time": "125500",
-          "open": 8700,
-          "high": 8940,
-          "low": 8690,
-          "close": 8880,
-          "volume": 348143,
-          "value": 3084266705,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "잠재 저항"
-        },
-        {
-          "time": "121500",
-          "open": 8470,
-          "high": 8650,
-          "low": 8460,
-          "close": 8620,
-          "volume": 323754,
-          "value": 2776654460,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        },
-        {
-          "time": "130000",
-          "open": 8880,
-          "high": 8900,
-          "low": 8710,
-          "close": 8890,
-          "volume": 226276,
-          "value": 1992943040,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "잠재 저항"
-        }
-      ]
-    },
-    {
       "code": "046120",
       "date": "2026-12-18",
       "source": "KIS KRX 1-minute aggregated to 5-minute",
@@ -447,156 +597,6 @@
           "volume": 166286,
           "value": 687985407,
           "estimatedMinutes": 1,
-          "minutes": 5,
-          "classification": "잠재 지지"
-        }
-      ]
-    },
-    {
-      "code": "493410",
-      "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
-      "coverage": {
-        "minutes": 379,
-        "first": "090000",
-        "last": "153000"
-      },
-      "close": 5580,
-      "closeSource": "public KRX daily close",
-      "clusters": [
-        {
-          "time": "103500",
-          "open": 5330,
-          "high": 5500,
-          "low": 5270,
-          "close": 5460,
-          "volume": 770610,
-          "value": 4157843625,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "잠재 지지"
-        },
-        {
-          "time": "120000",
-          "open": 5700,
-          "high": 5780,
-          "low": 5640,
-          "close": 5750,
-          "volume": 602053,
-          "value": 3443845725,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "잠재 저항"
-        },
-        {
-          "time": "120500",
-          "open": 5750,
-          "high": 5850,
-          "low": 5720,
-          "close": 5730,
-          "volume": 544302,
-          "value": 3157382245,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "잠재 저항"
-        },
-        {
-          "time": "103000",
-          "open": 5110,
-          "high": 5380,
-          "low": 5080,
-          "close": 5340,
-          "volume": 587867,
-          "value": 3102998790,
-          "estimatedMinutes": 1,
-          "minutes": 4,
-          "classification": "잠재 지지"
-        },
-        {
-          "time": "111500",
-          "open": 5410,
-          "high": 5690,
-          "low": 5360,
-          "close": 5660,
-          "volume": 451138,
-          "value": 2512036685,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        }
-      ]
-    },
-    {
-      "code": "456160",
-      "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
-      "coverage": {
-        "minutes": 380,
-        "first": "090000",
-        "last": "153000"
-      },
-      "close": 60600,
-      "closeSource": "KIS 15:30 minute close",
-      "clusters": [
-        {
-          "time": "143000",
-          "open": 60500,
-          "high": 62700,
-          "low": 60400,
-          "close": 62600,
-          "volume": 49408,
-          "value": 3037132800,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        },
-        {
-          "time": "131500",
-          "open": 59000,
-          "high": 60800,
-          "low": 59000,
-          "close": 60600,
-          "volume": 32010,
-          "value": 1927069450,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        },
-        {
-          "time": "143500",
-          "open": 62600,
-          "high": 62600,
-          "low": 61100,
-          "close": 61800,
-          "volume": 25802,
-          "value": 1594733050,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "잠재 저항"
-        },
-        {
-          "time": "132000",
-          "open": 60600,
-          "high": 61000,
-          "low": 59700,
-          "close": 60100,
-          "volume": 20384,
-          "value": 1233928900,
-          "estimatedMinutes": 0,
-          "minutes": 5,
-          "classification": "현재가 포함 거래 집중"
-        },
-        {
-          "time": "112500",
-          "open": 58900,
-          "high": 59500,
-          "low": 58800,
-          "close": 59300,
-          "volume": 18677,
-          "value": 1104748000,
-          "estimatedMinutes": 0,
           "minutes": 5,
           "classification": "잠재 지지"
         }

@@ -16,5 +16,5 @@ jobs:
           git config user.name 'Leader Scanner'
           git config user.email 'action@github.com'
           git add regular-reference.json
-          git commit -m 'data: verify regular daily references'
+          git commit -m 'data: verify selection-day daily references'
           git push origin HEAD:repair/leaders-dec16-follow

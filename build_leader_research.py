@@ -7,6 +7,7 @@ from build_box_history import write_json
 from minute_quality import usable
 from leader_targets import regular_ok
 from follow_analysis import analyze_selection
+from zone_reactions import replay
 
 def read(p,default=None):
     return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
@@ -39,27 +40,35 @@ def pattern(bars,date):
     status="돌파 준비 관찰" if quiet and 0<=distance<=5 else "휴식 관찰" if quiet else "횡보 조건 미충족"
     return {"status":status,"volumeRatio":ratio,"rangePct":spread,"resistance":resistance,"distancePct":distance,"window":5}
 
-def cumulative(code,date,levels,root=Path(".")):
+def verified_sessions(code,date,root):
     folder=root/"intraday"/code
-    paths=sorted(p for p in folder.glob("*.json") if p.stem<=date)[-20:]
-    groups=[]
-    valid_sessions=0
+    paths=sorted(p for p in folder.glob("*.json") if p.stem<=date)[-40:]
+    integrated=root!=Path(".")
+    history=read(root/"box-history"/(code+".json"),{}) if integrated else {}
+    sessions=[]
     for p in paths:
         try:
             obj=read(p,{})
-        except (OSError,ValueError):
+            if integrated:
+                valid=usable(obj,code,p.stem,history.get("raw",{}).get(p.stem))
+            else:
+                valid=regular_ok(obj,code,p.stem,read(root/"regular-daily"/p.name,{}).get(code))
+        except (OSError,ValueError,TypeError,AttributeError,KeyError):
+            valid=False
+        sessions.append((p.stem,obj if valid else None))
+    return sessions
+
+
+def cumulative(code,date,levels,root=Path(".")):
+    return zone_snapshot(verified_sessions(code,date,root)[-20:],levels)
+
+
+def zone_snapshot(sessions,levels):
+    groups=[]
+    valid_sessions=0
+    for day,obj in sessions:
+        if not obj:
             continue
-        if not isinstance(obj,dict):
-            continue
-        if root != Path("."):
-            history=read(root/"box-history"/(code+".json"),{}) or {}
-            daily=history.get("raw",{}).get(p.stem)
-            if not usable(obj,code,p.stem,daily):
-                continue
-        else:
-            ref=read(root/"regular-daily"/p.name,{})
-            if not regular_ok(obj,code,p.stem,ref.get(code)):
-                continue
         valid_sessions+=1
         bars=[b for b in obj.get("bars",[]) if b.get("volume",0)>0 and b.get("value",0)>0 and b["low"]<=b["value"]/b["volume"]<=b["high"]]
         ranked=sorted(bars,key=lambda b:b["value"],reverse=True)
@@ -69,7 +78,7 @@ def cumulative(code,date,levels,root=Path(".")):
             if near is None:
                 near={"seed":point,"value":0,"volume":0,"dates":set(),"estimated":False,"partial":False}
                 groups.append(near)
-            near["value"]+=b["value"];near["volume"]+=b["volume"];near["dates"].add(p.stem)
+            near["value"]+=b["value"];near["volume"]+=b["volume"];near["dates"].add(day)
             near["estimated"] |= bool(b.get("estimatedMinutes"))
 
     out=[]
@@ -188,7 +197,9 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             sample=[returns(b,n) for b in peers if len(b)>n and len(bars)>n and b[-n-1][0]==bars[-n-1][0]]
             sample=[v for v in sample if v is not None]
             strength.append({"period":n,"return":own,"peerMedian":median(sample) if sample else None,"peerCount":len(sample),"percentile":round(100*sum(v<=own for v in sample)/len(sample),1) if own is not None and sample else None})
-        results.append({"code":code,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":cumulative(code,date,by_code.get(code,{}),root),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
+        sessions=verified_sessions(code,date,root)
+        reactions=replay(sessions,first.get(code),date,zone_snapshot)
+        results.append({"code":code,"reactions":reactions,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":zone_snapshot(sessions[-20:],by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
     history_results=[]
     historical_codes={r["code"]:r.get("name",r["code"]) for h in history for r in h["leaders"]}
     for code,name in historical_codes.items():

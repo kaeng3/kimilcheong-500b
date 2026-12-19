@@ -6,6 +6,7 @@ from collections import defaultdict
 from build_box_history import write_json
 from minute_quality import usable
 from leader_targets import regular_ok
+from follow_analysis import analyze_selection
 
 def read(p,default=None):
     return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
@@ -107,15 +108,34 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             recent[item["code"]]={**item,"selectedDate":h["date"]}
     today={r["code"]:r for r in selection["leaders"]} if selection["date"]==date else {}
     regular_refs=read(root/"regular-daily"/(date+".json"),{}) if root==Path(".") else {}
+    regular_days={p.stem:p for p in (root/"regular-daily").glob("????-??-??.json") if p.stem<=date}
+    reference_cache={date:regular_refs}
     tracking=[]
     for code in dict.fromkeys([*today,*reversed(recent)]):
         r=today.get(code) or recent[code]
         code=r["code"]
         bars=daily_bars(code,date,root)
-        if code in regular_refs and bars and bars[-1][0]==date:
-            ref=regular_refs[code]
-            if ref.get("date")==date and ref.get("code")==code and not ref.get("warning"):
-                bars[-1]=[date]+[ref[k] for k in ("open","high","low","close","volume")]
+        selected=recent.get(code,{}).get("selectedDate")
+        follow=None
+        if root==Path("."):
+            days=set(regular_days) | {b[0] for b in bars} | {date}
+            refs={}
+            bar_map={b[0]:b for b in bars}
+            for day in (set(sorted(days)[-6:]) | {selected}) & regular_days.keys():
+                if day not in reference_cache:
+                    reference_cache[day]=read(regular_days[day],{})
+                ref=reference_cache[day].get(code)
+                if not ref or ref.get("date")!=day or ref.get("code")!=code or ref.get("warning"):
+                    continue
+                try:
+                    archive=read(root/"intraday"/code/(day+".json"))
+                except (OSError,ValueError):
+                    continue
+                if regular_ok(archive,code,day,ref):
+                    refs[day]=ref
+                    bar_map[day]=[day]+[ref[k] for k in ("open","high","low","close","volume")]
+            bars=[bar_map[d] for d in sorted(bar_map)]
+            follow=analyze_selection(selected,date,days,refs)
         current=bool(bars and bars[-1][0]==date)
         last=recent.get(code)
         original=last.get("close") if last else None
@@ -127,6 +147,14 @@ def build(root=Path("."),output=Path("_site"),selection=None):
         basis="이전 선정 이후 추적 중"
         if not current or change is None:
             state,basis="검증","당일 일봉 또는 전일 종가 미확보"
+        elif follow and "volumeChangePct" not in follow:
+            state,basis="검증","선정 이후 정규장 대사 미완료"
+        elif follow and since is not None and since<0:
+            state,basis="조정","최근 선정일 종가 아래"
+        elif follow and follow["status"]!="거래량 감소·횡보":
+            state,basis="지속 관찰",follow["status"]
+        elif follow and signal!="돌파 준비 관찰":
+            state,basis="휴식","선정 이후 5일 변동폭 10% 이내, 거래량 중앙값이 선정일의 60% 이하"
         elif signal=="돌파 준비 관찰":
             state,basis="돌파 준비","거래량 감소·횡보, 직전 20일 고점까지 5% 이내"
         elif signal=="휴식 관찰":
@@ -141,7 +169,7 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             else:
                 state,basis="지속 관찰","오늘 재선정"
             close,change=r.get("close"),r.get("changePct")
-        tracking.append({**r,"state":state,"trackingBasis":basis,"firstDate":first.get(code),
+        tracking.append({**r,"follow":follow,"state":state,"trackingBasis":basis,"firstDate":first.get(code),
             "selectedDate":last["selectedDate"] if last else None,"selectionClose":original,
             "todayPick":code in today and selection.get("selectionMode")!="automatic",
             "close":close,"changePct":change,"sincePct":since if code not in today else (0 if original and last["selectedDate"]==date else since),
@@ -160,7 +188,7 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             sample=[returns(b,n) for b in peers if len(b)>n and len(bars)>n and b[-n-1][0]==bars[-n-1][0]]
             sample=[v for v in sample if v is not None]
             strength.append({"period":n,"return":own,"peerMedian":median(sample) if sample else None,"peerCount":len(sample),"percentile":round(100*sum(v<=own for v in sample)/len(sample),1) if own is not None and sample else None})
-        results.append({"code":code,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":cumulative(code,date,by_code.get(code,{}),root),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
+        results.append({"code":code,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":cumulative(code,date,by_code.get(code,{}),root),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
     history_results=[]
     historical_codes={r["code"]:r.get("name",r["code"]) for h in history for r in h["leaders"]}
     for code,name in historical_codes.items():

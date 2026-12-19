@@ -1,0 +1,23 @@
+name: Recover Dec 17 new leaders
+on:
+  push:
+    branches: [repair/dec17-new-seven]
+    paths: ['.github/workflows/follow-repair.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python recover_follow.py
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+      - run: |
+          git config user.name 'Leader Scanner'
+          git config user.email 'action@github.com'
+          git add intraday regular-daily
+          git commit -m 'data: recover seven follow-up sessions'
+          git push origin HEAD:repair/dec17-new-seven

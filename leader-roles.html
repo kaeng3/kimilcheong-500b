@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테마별 대장주·후발주 | 김일구</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f7f6;--paper:white;--ink:#172b2a;--sub:#526865;--line:#d6e2de;--green:#00684e;--tint:#dff5eb;--blue:#3059aa}
+@media(prefers-color-scheme:dark){:root{--bg:#101a1b;--paper:#172528;--ink:#eff9f7;--sub:#b2c7c4;--line:#344c4b;--green:#7ae8bc;--tint:#183d35;--blue:#a3c4ff}}
+*{box-sizing:border-box}body{margin:auto;padding:18px 14px 60px;max-width:1110px;font:15px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--bg);word-break:keep-all;overflow-wrap:anywhere}
+nav,header,.filter,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav{border-bottom:1px solid var(--line);margin:14px 0 22px}nav a{text-decoration:none;padding:9px 0;margin-right:8px;font-weight:700}nav b{border-bottom:3px solid var(--green);padding:9px 0}
+a,h2{color:var(--green)}header{justify-content:space-between}header a{font-size:18px;font-weight:900;text-decoration:none}small,summary,.muted{color:var(--sub);font-size:13px}
+select,input{background:var(--paper);border:1px solid var(--line);color:inherit;padding:11px;border-radius:9px;font:inherit;max-width:100%;flex:1 1 200px;min-width:0}
+h1{font-size:25px;letter-spacing:-1px;margin:0 0 14px}h2,h3,p{margin:5px 0}h2{font-size:20px}h3{font-size:17px}section{margin-top:26px}
+article{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:15px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin-top:10px}
+.tag{color:var(--blue);font-weight:750;font-size:13px}.lead{color:var(--green);background:var(--tint);padding:3px 8px;border-radius:6px}
+.chart{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+svg{width:43%;max-width:180px;color:var(--green)}summary{cursor:pointer}details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+table{width:100%;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}td,th{padding:3px 0}#status{font-weight:750;color:var(--green);margin:12px 0 4px}
+</style>
+<header><a href="./">김일구</a><small>KRX + NXT 통합 일봉</small></header>
+<nav><a id="back" href="leaders.html">주도주 목록</a><b aria-current="page">테마별 대장주·후발주</b></nav>
+<h1>테마별 주도주 기록</h1>
+<div class="filter"><select id="dates" aria-label="평가 기록"></select><input id="q" type="search" placeholder="종목명·코드·테마 검색" aria-label="종목명·코드·테마 검색"></div>
+<p id="status" role="status">기록을 불러오는 중…</p>
+<p class="muted">대장주는 후보군 안에서 상승을 이끈 종목, 동반주는 함께 움직인 종목, 후발주는 뒤늦게 강해진 종목입니다. 단독 관찰은 비교 대상이 없을 때 표시합니다. 역할은 AAA 등급 및 매수 매력과 별개입니다.</p>
+<p class="muted">검색하면 같은 테마 전체가 표시됩니다. 선은 종가, 막대는 거래량이며 종목별 축이 다릅니다. 첫 500억봉은 보관 구간 기준입니다.</p>
+<main></main>
+<script type="module">
+const $=s=>document.querySelector(s), dates=$('#dates'),q=$('#q'),main=$('main'),status=$('#status');
+const session=new URLSearchParams(location.search).get('session');
+if(['regular','integrated'].includes(session))$('#back').href+='?session='+session;
+function add(p,tag,t='',cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=t;p.append(e);return e}
+function link(p,url){if(!url?.startsWith('https://'))return;const a=add(p,'a',' 근거 ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer'}
+const num=n=>n.toLocaleString('ko-KR'),money=n=>num(Math.round(n/1e8)),md=d=>d.slice(5).replace('-','/');
+function chart(el,series){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 150 72');svg.setAttribute('aria-hidden','true');el.append(svg);
+ const bars=series.filter(Boolean),lo=Math.min(...bars.map(b=>b[0])),hi=Math.max(...bars.map(b=>b[0])),v=Math.max(...bars.map(b=>b[1]));
+ function draw(tag,data){const e=document.createElementNS(svg.namespaceURI,tag);for(const [k,val] of Object.entries(data))e.setAttribute(k,val);svg.append(e)}
+ let prev;
+ series.forEach((b,i)=>{if(!b){prev=null;return}
+ const x=i*26+10,y=hi===lo?20:38-34*(b[0]-lo)/(hi-lo),h=b[1]*26/v;
+ draw('rect',{x:x-8,y:71-h,width:16,height:h,fill:'currentColor',opacity:.35});
+ if(prev)draw('line',{x1:prev.x,y1:prev.y,x2:x,y2:y,stroke:'currentColor','stroke-width':2});
+ draw('circle',{cx:x,cy:y,r:2.7,fill:'currentColor'});prev={x,y}
+ })
+}
+let index,doc,old,version=0;
+function card(grid,x){
+ const el=add(grid,'article'),r=add(el,'div','','row'),s=x.series,last=s.at(-1);
+ add(r,'span',x.role,'tag'+(x.role==='대장주'?' lead':''));add(r,'h3',x.name);add(r,'small',x.code);
+ if(old.has(x.code)&&old.get(x.code)!==x.role)add(el,'small','직전 기록 '+old.get(x.code)+' → '+x.role);
+ const box=add(el,'div','','chart'),data=add(box,'div');
+ add(data,'strong',last?num(last[0])+'원':'종가 미확인');
+ if(last&&s[0])add(data,'div','5거래일 '+((last[0]/s[0][0]-1)*100).toFixed(1)+'%');
+ if(s.slice(1).every(Boolean))add(data,'div','5일 합계 '+money(s.slice(1).reduce((a,b)=>a+b[2],0))+'억');
+ chart(box,s);const p=add(el,'p',x.issue);link(p,x.url);add(el,'p',x.reason,'muted');
+ const d=add(el,'details');add(d,'summary','일별 거래량·대금  /  첫 500억봉 '+(x.first||'미확인'));
+ const table=add(d,'table'),row=add(table,'tr');for(const t of ['일자','종가(원)','거래량(주)','대금(억)'])add(row,'th',t);
+ s.forEach((b,i)=>{const tr=add(table,'tr');for(const t of [md(doc.days[i]),...(b?[num(b[0]),num(b[1]),num(+(b[2]/1e8).toFixed(1))]:['—','—','—'])])add(tr,'td',t)})
+}
+function render(){
+ if(!doc)return;
+ main.replaceChildren();const needle=q.value.trim().toLowerCase();
+ const groups=doc.groups.filter(g=>[g.theme,...g.rows.flatMap(x=>[x.name,x.code])].some(v=>v.toLowerCase().includes(needle)));
+ const rows=groups.flatMap(g=>g.rows);
+ status.textContent=doc.days.at(-1)+' 종가 기준 · '+groups.length+'개 테마 · '+rows.length+'종목 · '+Object.entries(rows.reduce((a,x)=>{a[x.role]=(a[x.role]||0)+1;return a},{})).map(([k,v])=>k+' '+v).join(' · ');
+ if(!groups.length)add(main,'p','검색 결과가 없습니다.');
+ for(const g of groups){const section=add(main,'section');add(section,'h2',g.theme);const p=add(section,'p',g.market);link(p,g.url);const grid=add(section,'div','','grid');for(const x of g.rows)card(grid,x)}
+}
+async function read(key){const r=await fetch('role-history/'+key+'.json',{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+async function show(){
+ const i=dates.selectedIndex,n=++version;doc=null;main.replaceChildren();status.textContent='기록을 불러오는 중…';
+ try{const [d,prev]=await Promise.all([read(index[i].key),index[i+1]?read(index[i+1].key).catch(()=>null):null]);
+ if(n!==version)return;doc=d;old=new Map(prev?.groups.flatMap(g=>g.rows.map(x=>[x.code,x.role]))||[]);render()
+ }catch{if(n===version)status.textContent='기록을 읽지 못했습니다. 새로고침해 주세요.'}
+}
+dates.onchange=show;q.oninput=render;
+try{index=await read('index');for(const x of index)add(dates,'option',x.date+' '+({am:'아침',init:'최초',pm:'저녁'})[x.session]+' · '+x.count+'종목');await show()}catch{status.textContent='목록을 읽지 못했습니다.'}
+</script></html>

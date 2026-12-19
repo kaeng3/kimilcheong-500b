@@ -63,3 +63,8 @@ if(existsSync('issue-history')&&existsSync(root+'latest.json')){
   const {build}=await import('./leader_issues.mjs');
   write('_site/leader-issues.json',build());
 }
+
+if(existsSync('role-history')){
+  const {publishRoles}=await import('./leader_roles.mjs');
+  publishRoles();
+}

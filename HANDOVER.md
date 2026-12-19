@@ -255,3 +255,8 @@ node --test tests/engine.test.js
 - 전일까지 계산한 상위 거래집중 구간 중 현재 종가 위로 상단이 가장 가까운 구간을 사용한다. 상단까지 5% 이내이고 최근 5거래일 중 이틀 이상 아래에서 접근해야 한다. 구간이 겹치고 대표가가 기준의 ±0.3% 이내여야 같은 저항으로 간주한다. 돌파 시 이전 접촉 기록은 판정에서 제외한다.
 - 매물 소화 추정은 최근 두 접촉일의 첫 접촉 봉 직후 연속 3개 5분봉에서 구간 상단 대비 최대 낙폭이 감소하고 접촉일 종가가 높아졌는지로 판단한다. 관측 간격이 끊기거나 장 마감으로 3개 봉을 확보하지 못하면 보류한다. 호가 잔량과 체결 주체는 추론하지 않는다.
 - 12월 18일 기준 두 시장 모두 해당 종목 없음. 실제 선별 성과는 미검증이며 장중 알림과 주문은 비활성이다.
+
+## 테마별 대장주·후발주 기록 (2026-12-19)
+leaders.html → leader-roles.html. KRX+NXT 완료 일봉을 사용하며 평가일(KST)과 가격일을 구분한다. 최초 기록은 init, 이후 am/pm 각각 한 번만 저장한다. 기존 파일을 덮어쓰지 않는다.
+저장소 루트에서 node leader_roles.mjs /tmp/roles-input.json 실행. 입력 형식은 {date,session,groups:[{theme,market,url?,rows:[{code,role,issue,reason,url}]}]}. url은 https 근거, market은 시황, issue는 재료, reason은 같은 테마 상대 차트와 거래량·대금, 반증 및 역할 변경 근거. 각 종목은 주 테마 한 곳에만 넣는다. 대장주 최대 1개, 동반주·후발주에는 같은 테마 대장 필요. 단독 관찰 또는 판단 보류 허용.
+leader_issues.mjs의 전체 후보 합집합과 대조한다. role-history/YYYY-MM-DD-{am,pm}.json만 추가하고 node --test tests/leader-roles.test.js 및 node build_integrated_leaders.mjs로 확인한다. _site/role-history/index.json은 빌드 산출물이다. 데이터 미완성 시 재수집하지 않고 기존 기록 유지. 등급 및 매수 매력과 독립 평가.

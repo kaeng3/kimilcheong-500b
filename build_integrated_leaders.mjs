@@ -57,3 +57,9 @@ if(existsSync(root+'latest.json')&&existsSync(root+'150b.json')){
  write(out+'leaders.json',{date,leaders,themes:selectedThemes,history:curated?manual.history:[],selectionMode:curated?'manual':'automatic',candidateCount:all.length,method:curated?manual.method:'통합 일봉 조건 충족 자동 관찰 후보 · 아직 당일 수동 선정 미완료. 선정 이력에는 포함하지 않음.',newsDate:curated&&manual.newsDate===date?date:null,news:curated&&manual.newsDate===date?manual.news:[],complete:a.complete&&b.complete});
  write(out+'leader-levels.json',{date,selectionDate:date,results});
 }
+
+// Combine dated research independently of today's chart filters.
+if(existsSync('issue-history')&&existsSync(root+'latest.json')){
+  const {build}=await import('./leader_issues.mjs');
+  write('_site/leader-issues.json',build());
+}

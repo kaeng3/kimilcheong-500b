@@ -1,9 +1,17 @@
-"""Read-only UN minute probe and independent archive. Never substitutes KRX bars."""
+"""Read-only UN minute probe and independent archive. Venue recovery requires daily reconciliation."""
 import datetime as dt
 import os
 from pathlib import Path
 from collect_leader_minutes import request,collect,aggregate,read,write
 from scan import KST,evaluate,THRESHOLD_150,THRESHOLD
+from minute_quality import usable
+from venue_minutes import fallback
+
+def read_existing(path):
+    try:
+        return read(path) if path.exists() else None
+    except (OSError,ValueError):
+        return None
 
 def main():
     root=Path("integrated")
@@ -30,23 +38,42 @@ def main():
     reports=[]
     for r in selected:
         code=r["code"];path=root/"intraday"/code/(date+".json")
+        diagnostics={}
+        old=read_existing(path)
+        if usable(old,code,date,r) and not probe:
+            reports.append({**{k:v for k,v in old.items() if k!="bars"},"retained":True,"alertEnabled":False})
+            continue
+        obj=None
         try:
-            minutes=collect(headers,code,target.strftime("%Y%m%d"),market="UN",start=480,end=1200)
-            if not minutes:raise ValueError("No dated UN minutes")
-            bars=aggregate(minutes,start=480)
-            vol=sum(b["volume"] for b in bars);val=sum(b["value"] for b in bars)
-            coverage={"minutes":len(minutes),"first":minutes[0]["time"],"last":minutes[-1]["time"],"volumeRatio":vol/r["volume"] if r["volume"] else None,"valueRatio":val/r["value"] if r["value"] else None,"closeMatches":minutes[-1]["close"]==r["close"],"estimatedMinutes":sum(b["estimatedMinutes"] for b in bars)}
-            # No completeness claim based on clock alone; inactive intervals may have no executions.
-            reconciled=coverage["closeMatches"] and coverage["volumeRatio"] is not None and abs(coverage["volumeRatio"]-1)<=.005 and coverage["valueRatio"] is not None and abs(coverage["valueRatio"]-1)<=.01
-            obj={"code":code,"date":date,"source":"KIS UN minute, requested 08:00–20:00","status":"reconciled" if reconciled else "partial","coverage":coverage,"bars":bars,"close":r["close"],"probe":probe}
-            old=read(path) if path.exists() else None
-            if old and (old["status"]=="reconciled",old["coverage"]["minutes"])>(reconciled,len(minutes)):obj=old
-            else:write(path,obj)
-            reports.append({k:v for k,v in obj.items() if k!="bars"})
-            print(code,obj["status"],obj["coverage"],flush=True)
+            minutes=collect(headers,code,target.strftime("%Y%m%d"),market="UN",start=480,end=1200,diagnostics=diagnostics)
+            if minutes:
+                bars=aggregate(minutes,start=480)
+                coverage=dict(minutes=len(minutes),first=minutes[0]["time"],last=minutes[-1]["time"],
+                    volumeRatio=sum(b["volume"] for b in bars)/r["volume"],valueRatio=sum(b["value"] for b in bars)/r["value"],
+                    closeMatches=minutes[-1]["close"]==r["close"],estimatedMinutes=sum(b["estimatedMinutes"] for b in bars))
+                obj=dict(code=code,date=date,source="KIS UN minute, requested 08:00–20:00",status="reconciled",
+                         coverage=coverage,bars=bars,close=r["close"],probe=probe,diagnostics=diagnostics,alertEnabled=False)
+                obj["priceLevelsEligible"]=usable(obj,code,date,r)
+                if not obj["priceLevelsEligible"]:obj["status"]="partial"
         except Exception as exc:
-            reports.append({"code":code,"status":"failed","error":type(exc).__name__})
-            print(code,"failed",type(exc).__name__,flush=True)
-    write(root/"minute-report.json",{"date":date,"probe":probe,"results":reports})
-    if not any(r["status"]!="failed" for r in reports):raise RuntimeError("No UN minute data")
+            diagnostics["unError"]=type(exc).__name__
+        if not probe and not usable(obj,code,date,r):
+            try:
+                candidate=fallback(headers,date,code,r)
+                if usable(candidate,code,date,r) or not obj or candidate["coverage"]["minutes"]>obj["coverage"]["minutes"]:
+                    candidate["diagnostics"]["UN"]=diagnostics
+                    obj=candidate
+            except Exception as exc:
+                diagnostics["venueError"]=type(exc).__name__
+        if not usable(obj,code,date,r) and old and old.get("status")=="partial" and old.get("date")==date and old.get("code")==code and old.get("coverage",{}).get("minutes",0)>=(obj or {}).get("coverage",{}).get("minutes",0):
+            reports.append({**{k:v for k,v in old.items() if k!="bars"},"retained":True,"latestAttempt":diagnostics,"priceLevelsEligible":False,"alertEnabled":False})
+        elif obj:
+            write(path,obj)
+            reports.append({k:v for k,v in obj.items() if k!="bars"})
+        else:
+            reports.append(dict(code=code,date=date,status="failed",diagnostics=diagnostics,priceLevelsEligible=False,alertEnabled=False))
+        print(code,reports[-1]["status"],flush=True)
+    counts={k:sum(r["status"]==k for r in reports) for k in ("reconciled","partial","failed")}
+    write(root/"minute-report.json",{"date":date,"probe":probe,"expected":len(selected),**counts,"complete":bool(selected) and counts["reconciled"]==len(selected),"results":reports})
+    # Persist even an all-failed report so stale success cannot mask an outage.
 if __name__=="__main__":main()

@@ -3,17 +3,627 @@
   "selectionDate": "2026-12-18",
   "results": [
     {
+      "code": "008970",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-16",
+      "coverage": {
+        "minutes": 380,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 1464,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "111000",
+          "open": 1526,
+          "high": 1593,
+          "low": 1517,
+          "close": 1590,
+          "volume": 2725996,
+          "value": 4279469346,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "110500",
+          "open": 1519,
+          "high": 1559,
+          "low": 1500,
+          "close": 1527,
+          "volume": 2552903,
+          "value": 3917897046,
+          "estimatedMinutes": 1,
+          "minutes": 4,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "111500",
+          "open": 1589,
+          "high": 1600,
+          "low": 1538,
+          "close": 1547,
+          "volume": 2341227,
+          "value": 3691042009,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "110000",
+          "open": 1444,
+          "high": 1544,
+          "low": 1425,
+          "close": 1542,
+          "volume": 2371652,
+          "value": 3572933387,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "100000",
+          "open": 1437,
+          "high": 1495,
+          "low": 1437,
+          "close": 1487,
+          "volume": 2127557,
+          "value": 3153463564,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        }
+      ]
+    },
+    {
+      "code": "036540",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-16",
+      "coverage": {
+        "minutes": 381,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 9570,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "090000",
+          "open": 9860,
+          "high": 9870,
+          "low": 9460,
+          "close": 9490,
+          "volume": 416767,
+          "value": 4041724400,
+          "estimatedMinutes": 1,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "092500",
+          "open": 9930,
+          "high": 10050,
+          "low": 9890,
+          "close": 10020,
+          "volume": 261130,
+          "value": 2608312795,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "093000",
+          "open": 10020,
+          "high": 10040,
+          "low": 9900,
+          "close": 9900,
+          "volume": 186280,
+          "value": 1860055460,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "090500",
+          "open": 9480,
+          "high": 9730,
+          "low": 9450,
+          "close": 9710,
+          "volume": 177074,
+          "value": 1701126040,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "092000",
+          "open": 9840,
+          "high": 9950,
+          "low": 9810,
+          "close": 9940,
+          "volume": 130409,
+          "value": 1288382070,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        }
+      ]
+    },
+    {
+      "code": "345290",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-16",
+      "coverage": {
+        "minutes": 381,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 9740,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "124500",
+          "open": 10310,
+          "high": 10400,
+          "low": 10220,
+          "close": 10350,
+          "volume": 390304,
+          "value": 4033458920,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "095000",
+          "open": 9970,
+          "high": 10040,
+          "low": 9820,
+          "close": 9980,
+          "volume": 385695,
+          "value": 3844893740,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "091000",
+          "open": 9650,
+          "high": 9920,
+          "low": 9600,
+          "close": 9920,
+          "volume": 381970,
+          "value": 3751436580,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "125000",
+          "open": 10360,
+          "high": 10450,
+          "low": 10230,
+          "close": 10260,
+          "volume": 307672,
+          "value": 3187415560,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "091500",
+          "open": 9910,
+          "high": 9980,
+          "low": 9780,
+          "close": 9820,
+          "volume": 319537,
+          "value": 3164315095,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        }
+      ]
+    },
+    {
+      "code": "490470",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-16",
+      "coverage": {
+        "minutes": 381,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 18430,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "090500",
+          "open": 18070,
+          "high": 18950,
+          "low": 18040,
+          "close": 18850,
+          "volume": 136700,
+          "value": 2553675210,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "090000",
+          "open": 18240,
+          "high": 18540,
+          "low": 18060,
+          "close": 18070,
+          "volume": 109024,
+          "value": 1989617575,
+          "estimatedMinutes": 1,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "091500",
+          "open": 18750,
+          "high": 18750,
+          "low": 18500,
+          "close": 18650,
+          "volume": 49804,
+          "value": 927196395,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "091000",
+          "open": 18850,
+          "high": 18870,
+          "low": 18640,
+          "close": 18750,
+          "volume": 45936,
+          "value": 860669610,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "095000",
+          "open": 18620,
+          "high": 18760,
+          "low": 18500,
+          "close": 18730,
+          "volume": 36076,
+          "value": 673409385,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        }
+      ]
+    },
+    {
+      "code": "053580",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-16",
+      "coverage": {
+        "minutes": 378,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 9210,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "091500",
+          "open": 9430,
+          "high": 9730,
+          "low": 9430,
+          "close": 9580,
+          "volume": 81680,
+          "value": 786982600,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "090000",
+          "open": 9360,
+          "high": 9530,
+          "low": 9280,
+          "close": 9320,
+          "volume": 73135,
+          "value": 686136550,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "094500",
+          "open": 9660,
+          "high": 9660,
+          "low": 9460,
+          "close": 9520,
+          "volume": 39235,
+          "value": 375682390,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "094000",
+          "open": 9460,
+          "high": 9680,
+          "low": 9450,
+          "close": 9650,
+          "volume": 30905,
+          "value": 295270300,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "090500",
+          "open": 9310,
+          "high": 9540,
+          "low": 9240,
+          "close": 9480,
+          "volume": 30062,
+          "value": 281623700,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        }
+      ]
+    },
+    {
+      "code": "448900",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-16",
+      "coverage": {
+        "minutes": 381,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 88900,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "090000",
+          "open": 93500,
+          "high": 93500,
+          "low": 87900,
+          "close": 88900,
+          "volume": 37110,
+          "value": 3355151225,
+          "estimatedMinutes": 1,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "090500",
+          "open": 89000,
+          "high": 89900,
+          "low": 87900,
+          "close": 88400,
+          "volume": 29331,
+          "value": 2596460550,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "095000",
+          "open": 94100,
+          "high": 94900,
+          "low": 92900,
+          "close": 94900,
+          "volume": 22959,
+          "value": 2157609650,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "094500",
+          "open": 92000,
+          "high": 94100,
+          "low": 92000,
+          "close": 94100,
+          "volume": 20864,
+          "value": 1943443800,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 저항"
+        },
+        {
+          "time": "091500",
+          "open": 89500,
+          "high": 91900,
+          "low": 88600,
+          "close": 91500,
+          "volume": 19050,
+          "value": 1710717500,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        }
+      ]
+    },
+    {
+      "code": "053800",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": {
+        "minutes": 380,
+        "first": "090000",
+        "last": "153000"
+      },
+      "close": 325000,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "clusters": [
+        {
+          "time": "153000",
+          "open": 325000,
+          "high": 325000,
+          "low": 325000,
+          "close": 325000,
+          "volume": 90961,
+          "value": 29562325000,
+          "estimatedMinutes": 1,
+          "minutes": 1,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "090000",
+          "open": 306500,
+          "high": 315500,
+          "low": 301500,
+          "close": 312000,
+          "volume": 67948,
+          "value": 21136936500,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 지지"
+        },
+        {
+          "time": "142000",
+          "open": 328000,
+          "high": 333000,
+          "low": 325000,
+          "close": 328000,
+          "volume": 54784,
+          "value": 18063864500,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "현재가 포함 거래 집중"
+        },
+        {
+          "time": "090500",
+          "open": 312000,
+          "high": 320000,
+          "low": 311000,
+          "close": 315500,
+          "volume": 54290,
+          "value": 17216873250,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 지지"
+        },
+        {
+          "time": "091000",
+          "open": 316500,
+          "high": 321000,
+          "low": 310500,
+          "close": 316000,
+          "volume": 39390,
+          "value": 12473243250,
+          "estimatedMinutes": 0,
+          "minutes": 5,
+          "classification": "잠재 지지"
+        }
+      ]
+    },
+    {
+      "code": "0091L0",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
+      "code": "136540",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
+      "code": "042510",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
+      "code": "033240",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
+      "code": "059090",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
+      "code": "122640",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
+      "code": "0147B0",
+      "date": "2026-12-18",
+      "selectedDate": "2026-12-17",
+      "coverage": null,
+      "close": null,
+      "status": "missing",
+      "priceLevelsEligible": false,
+      "alertEnabled": false,
+      "clusters": []
+    },
+    {
       "code": "115440",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 380,
         "first": "090000",
         "last": "153000"
       },
       "close": 13880,
-      "closeSource": "public KRX daily close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "095000",
@@ -80,15 +690,16 @@
     {
       "code": "032190",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 359,
         "first": "090200",
         "last": "153000"
       },
       "close": 24750,
-      "closeSource": "public KRX daily close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "102000",
@@ -155,15 +766,16 @@
     {
       "code": "493410",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 379,
         "first": "090000",
         "last": "153000"
       },
       "close": 5580,
-      "closeSource": "public KRX daily close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "103500",
@@ -230,15 +842,16 @@
     {
       "code": "012210",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 379,
         "first": "090000",
         "last": "153000"
       },
       "close": 8510,
-      "closeSource": "public KRX daily close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "110500",
@@ -305,15 +918,16 @@
     {
       "code": "0015S0",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 374,
         "first": "090000",
         "last": "153000"
       },
       "close": 10550,
-      "closeSource": "KIS 15:30 minute close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "131500",
@@ -380,15 +994,16 @@
     {
       "code": "456160",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 380,
         "first": "090000",
         "last": "153000"
       },
       "close": 60600,
-      "closeSource": "KIS 15:30 minute close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "143000",
@@ -455,15 +1070,16 @@
     {
       "code": "056360",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 360,
         "first": "090000",
         "last": "153000"
       },
       "close": 9000,
-      "closeSource": "KIS 15:30 minute close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "150000",
@@ -530,15 +1146,16 @@
     {
       "code": "046120",
       "date": "2026-12-18",
-      "source": "KIS KRX 1-minute aggregated to 5-minute",
-      "status": "partial",
+      "selectedDate": "2026-12-18",
       "coverage": {
         "minutes": 379,
         "first": "090000",
         "last": "153000"
       },
       "close": 4740,
-      "closeSource": "KIS 15:30 minute close",
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
       "clusters": [
         {
           "time": "122500",
@@ -603,5 +1220,8 @@
       ]
     }
   ],
-  "note": "5분봉 고저 범위는 가격별 실제 체결금액 분포가 아닌 후보 구간"
+  "note": "5분봉 고저 범위는 가격별 실제 체결금액 분포가 아닌 후보 구간",
+  "expected": 22,
+  "reconciled": 15,
+  "complete": false
 }

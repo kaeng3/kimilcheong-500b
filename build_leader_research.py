@@ -5,6 +5,7 @@ from statistics import median
 from collections import defaultdict
 from build_box_history import write_json
 from minute_quality import usable
+from leader_targets import regular_ok
 
 def read(p,default=None):
     return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
@@ -54,6 +55,10 @@ def cumulative(code,date,levels,root=Path(".")):
             daily=history.get("raw",{}).get(p.stem)
             if not usable(obj,code,p.stem,daily):
                 continue
+        else:
+            ref=read(root/"regular-daily"/p.name,{})
+            if not regular_ok(obj,code,p.stem,ref.get(code)):
+                continue
         valid_sessions+=1
         bars=[b for b in obj.get("bars",[]) if b.get("volume",0)>0 and b.get("value",0)>0 and b["low"]<=b["value"]/b["volume"]<=b["high"]]
         ranked=sorted(bars,key=lambda b:b["value"],reverse=True)
@@ -65,7 +70,7 @@ def cumulative(code,date,levels,root=Path(".")):
                 groups.append(near)
             near["value"]+=b["value"];near["volume"]+=b["volume"];near["dates"].add(p.stem)
             near["estimated"] |= bool(b.get("estimatedMinutes"))
-            near["partial"] |= obj.get("status") not in ("complete_window","reconciled")
+
     out=[]
     box=levels.get("nearestBoxSupport",[])+levels.get("nearestBoxResistance",[])
     mas=levels.get("mas",[])
@@ -101,11 +106,16 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             first.setdefault(item["code"],h["date"])
             recent[item["code"]]={**item,"selectedDate":h["date"]}
     today={r["code"]:r for r in selection["leaders"]} if selection["date"]==date else {}
+    regular_refs=read(root/"regular-daily"/(date+".json"),{}) if root==Path(".") else {}
     tracking=[]
     for code in dict.fromkeys([*today,*reversed(recent)]):
         r=today.get(code) or recent[code]
         code=r["code"]
         bars=daily_bars(code,date,root)
+        if code in regular_refs and bars and bars[-1][0]==date:
+            ref=regular_refs[code]
+            if ref.get("date")==date and ref.get("code")==code and not ref.get("warning"):
+                bars[-1]=[date]+[ref[k] for k in ("open","high","low","close","volume")]
         current=bool(bars and bars[-1][0]==date)
         last=recent.get(code)
         original=last.get("close") if last else None

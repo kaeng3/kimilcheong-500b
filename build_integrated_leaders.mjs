@@ -1,3 +1,4 @@
+import {previousLeaders} from './tracked-leaders.mjs';
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {evaluate,evaluate150,boxPrices,roundToStockTick} from './engine.js';
 import {minuteEligible} from './minute-quality.mjs';
@@ -29,16 +30,22 @@ if(existsSync(root+'latest.json')&&existsSync(root+'150b.json')){
  const groups=catalog.map(t=>{const rows=t.members.map(([c])=>matches.get(c)).filter(Boolean);return {name:t.name,rows,value:rows.reduce((s,r)=>s+r.value,0)};}).filter(t=>t.rows.length).sort((a,b)=>b.rows.length-a.rows.length||b.value-a.value);
  const themes=groups.filter(t=>t.rows.length>=2).slice(0,12).map(t=>({name:t.name,state:t.rows.length+'종목 동시 탐지 · '+Math.round(t.value/1e8).toLocaleString('ko-KR')+'억 (테마 중복 가능)',leaders:t.rows.slice().sort((a,b)=>b.value-a.value).slice(0,2).map(r=>r.code)}));
  const results=[],leaders=[];
- for(const r of all){
+ const current=new Set(curated?manual.leaders.map(x=>x.code):matches.keys());
+ const follow=previousLeaders(root,date,current).map(x=>{
+   const path=root+'box-history/'+x.code+'.json';
+   const daily=existsSync(path)?read(path).raw?.[date]:null;
+   return daily?{...daily,code:x.code,followUp:true}:null;
+ }).filter(Boolean);
+ for(const r of [...all,...follow]){
  const path=root+'box-history/'+r.code+'.json';if(!existsSync(path))continue;
  const h=read(path),bars=h.bars.filter(x=>x[0]<=date);if(bars.at(-1)?.[0]!==date||bars.at(-1)[4]!==r.close)continue;
  const known=curated?manual.leaders.find(x=>x.code===r.code):null;
- if(curated&&!known)continue;
+ if(!r.followUp&&curated&&!known)continue;
  const group=groups.find(t=>t.rows.length>=2&&t.rows.some(x=>x.code===r.code));
  const theme=known?.theme||group?.name||groups.find(t=>t.rows.some(x=>x.code===r.code))?.name||'개별·미분류';
  const prior=bars.slice(-21,-1),mas=[5,10,20,60,120].flatMap(n=>bars.length>=n-1?[{period:n,price:roundToStockTick((bars.slice(-(n-1)).reduce((s,x)=>s+x[4],0)+r.close)/n)}]:[]);
  const box=boxPrices(h.anchor?.[0]);const prev=r.previous_close;
- leaders.push({code:r.code,name:r.name,theme,classification:known?.classification||(r.value>=5e10?'500B 탐지 후보':'150B 탐지 후보'),state:known?.state||'검증',close:r.close,changePct:prev>0?(r.close/prev-1)*100:null,turnoverEok:Math.round(r.value/1e8),selectedDate:known?.selectedDate||null,levels:{dayHigh:r.high,previous20High:prior.length===20?Math.max(...prior.map(x=>x[2])):null,ma20:bars.at(-1)[7]},reason:known?.reason||'통합시장 네 조건 충족 · 테마 연관성만 표시; 직접 상승 재료 및 장중 선행성 미검증',intradayVerified:false,alertEnabled:false});
+ if(!r.followUp)leaders.push({code:r.code,name:r.name,theme,classification:known?.classification||(r.value>=5e10?'500B 탐지 후보':'150B 탐지 후보'),state:known?.state||'검증',close:r.close,changePct:prev>0?(r.close/prev-1)*100:null,turnoverEok:Math.round(r.value/1e8),selectedDate:known?.selectedDate||null,levels:{dayHigh:r.high,previous20High:prior.length===20?Math.max(...prior.map(x=>x[2])):null,ma20:bars.at(-1)[7]},reason:known?.reason||'통합시장 네 조건 충족 · 테마 연관성만 표시; 직접 상승 재료 및 장중 선행성 미검증',intradayVerified:false,alertEnabled:false});
  const minutePath=root+'intraday/'+r.code+'/'+date+'.json';const d=existsSync(minutePath)?readMinute(minutePath):null;
  const usable=minuteEligible(d,r.code,date,h.raw?.[date])&&h.raw[date].close===r.close;
  const zones=usable?minuteZones(d,box,mas,r.close):[];const rank=(a,b)=>b.score-a.score||b.value-a.value;

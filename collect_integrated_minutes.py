@@ -6,6 +6,7 @@ from collect_leader_minutes import request,collect,aggregate,read,write
 from scan import KST,evaluate,THRESHOLD_150,THRESHOLD
 from minute_quality import usable
 from venue_minutes import fallback
+from leader_targets import integrated_targets
 
 def read_existing(path):
     try:
@@ -29,6 +30,7 @@ def main():
         for r in a["rows"]+b["rows"]:
             x=evaluate(r);g=x.get("gates")
             if r.get("date")==date and not x.get("warning") and g and all(g[1:]) and x["value"]>=THRESHOLD_150: selected.append(x)
+        selected=integrated_targets(root,date,selected)
     now=dt.datetime.now(KST);target=dt.date.fromisoformat(date)
     if target>now.date() or (target==now.date() and now.hour<20):raise RuntimeError("After close only")
     key=os.environ["KIS_APP_KEY"];secret=os.environ["KIS_APP_SECRET"]
@@ -39,6 +41,9 @@ def main():
     for r in selected:
         code=r["code"];path=root/"intraday"/code/(date+".json")
         diagnostics={}
+        if r.get("followUp") and not all(isinstance(r.get(k),int) and r[k]>0 for k in ("open","high","low","close","volume","value")):
+            reports.append(dict(code=code,date=date,status="failed",reason="missing UN daily",priceLevelsEligible=False,alertEnabled=False))
+            continue
         old=read_existing(path)
         if usable(old,code,date,r) and not probe:
             reports.append({**{k:v for k,v in old.items() if k!="bars"},"retained":True,"alertEnabled":False})
@@ -73,6 +78,8 @@ def main():
         else:
             reports.append(dict(code=code,date=date,status="failed",diagnostics=diagnostics,priceLevelsEligible=False,alertEnabled=False))
         print(code,reports[-1]["status"],flush=True)
+    for result,row in zip(reports,selected):
+        result["followUp"]=bool(row.get("followUp"))
     counts={k:sum(r["status"]==k for r in reports) for k in ("reconciled","partial","failed")}
     write(root/"minute-report.json",{"date":date,"probe":probe,"expected":len(selected),**counts,"complete":bool(selected) and counts["reconciled"]==len(selected),"results":reports})
     # Persist even an all-failed report so stale success cannot mask an outage.

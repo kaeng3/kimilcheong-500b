@@ -1,6 +1,7 @@
-"""Read-only KIS end-of-day minute collection for leaders.json only."""
+"""Read-only KIS end-of-day minute collection for current and archived leaders."""
 import os,json,time,urllib.request,urllib.parse,datetime as dt
 from pathlib import Path
+from leader_targets import tracked, regular_ok
 BASE="https://openapi.koreainvestment.com:9443"
 ROOT=Path(__file__).resolve().parent
 def request(path,headers=None,params=None,body=None):
@@ -133,7 +134,8 @@ def main():
         return
     date=target.isoformat()
     day=target.strftime("%Y%m%d")
-    if not data.get("leaders"):
+    targets=tracked(ROOT,date)
+    if not targets:
         print("Skip: no selected leaders")
         return
     key=os.environ.get("KIS_APP_KEY","");secret=os.environ.get("KIS_APP_SECRET","")
@@ -142,28 +144,46 @@ def main():
     token=request("/oauth2/tokenP",{"content-type":"application/json"},body={"grant_type":"client_credentials","appkey":key,"appsecret":secret}).get("access_token")
     if not token: raise SystemExit("KIS authentication failed")
     headers={"authorization":"Bearer "+token,"appkey":key,"appsecret":secret,"tr_id":"FHKST03010230","custtype":"P","content-type":"application/json"}
+    from scan import inspect_stock
+    ref_path=ROOT/"regular-daily"/(date+".json")
+    references=read(ref_path) if ref_path.exists() else {}
     results=[]
-    for r in data["leaders"]:
+    for r in targets.values():
         code=r["code"]
         if not isinstance(code,str) or len(code)!=6 or not code.isascii() or not code.isalnum():
             print("Skip: invalid stock code")
             continue
         path=ROOT/"intraday"/code/(date+".json")
-        old=read(path) if path.exists() else None
+        try:
+            old=read(path) if path.exists() else None
+        except (ValueError,OSError):
+            old=None
+        daily=references.get(code) or market_rows.get(code)
+        if not daily:
+            daily=inspect_stock(dict(itemCode=code,stockName=r.get("name",code),market="KRX"),date)
+        if daily.get("warning") or daily.get("date")!=date:
+            daily=None
+        else:
+            references[code]={k:daily.get(k) for k in ("code","date","open","high","low","close","volume","value")}
+        if regular_ok(old,code,date,daily):
+            results.append({**{k:v for k,v in old.items() if k!="bars"},"retained":True})
+            continue
         try:
             rows=collect(headers,code,day);bars=aggregate(rows)
             if not bars: raise RuntimeError("empty response")
             coverage={"minutes":len(rows),"first":rows[0]["time"],"last":rows[-1]["time"]}
-            status="complete_window" if minute(rows[0]["time"])<=541 and minute(rows[-1]["time"])>=929 and len(rows)>=385 else "partial"
-            # Never reuse an old selection-day close for a new trading day.
-            close=market_rows.get(code,{}).get("close")
-            close_source="public KRX daily close" if close else None
-            if not close and rows[-1]["time"]=="153000":
-                close=rows[-1]["close"];close_source="KIS 15:30 minute close"
-            if not close and data["date"]==date:
-                close=r.get("close");close_source="selection-day close"
+            status="partial"
+            close=rows[-1]["close"]
+            close_source="KIS last regular minute"
             obj={"code":code,"date":date,"source":"KIS KRX 1-minute aggregated to 5-minute","status":status,"coverage":coverage,"close":close,"closeSource":close_source,"bars":bars,"clusters":analyze(bars,close) if close else []}
-            if old and quality(old)>quality(obj):
+            obj["alertEnabled"]=False
+            obj["priceLevelsEligible"]=regular_ok(obj,code,date,daily)
+            if obj["priceLevelsEligible"]:
+                obj["status"]="reconciled"
+            else:
+                obj["status"]="partial"
+                obj["clusters"]=[]
+            if old and not obj["priceLevelsEligible"] and quality(old)>quality(obj):
                 obj=old
                 print(code,"retained better existing coverage")
             else:
@@ -177,6 +197,28 @@ def main():
             else:
                 results.append({"code":code,"date":date,"status":"failed","clusters":[]})
                 print(code,"collection failed",type(exc).__name__)
-    if not any(r["status"]!="failed" for r in results): raise SystemExit("No minute data collected; previous data retained")
-    write(ROOT/"price-clusters.json",{"date":date,"selectionDate":data["date"],"results":results,"note":"5분봉 고저 범위는 가격별 실제 체결금액 분포가 아닌 후보 구간"})
+    write(ref_path,references)
+    for result in results:
+        code=result["code"]
+        saved=ROOT/"intraday"/code/(date+".json")
+        try:
+            archive=read(saved) if saved.exists() else None
+        except (ValueError,OSError):
+            archive=None
+        ok=regular_ok(archive,code,date,references.get(code))
+        result["priceLevelsEligible"]=ok
+        result["status"]="reconciled" if ok else "partial" if archive else "failed"
+        result["clusters"]=analyze(archive["bars"],archive["close"]) if ok else []
+        if not ok:
+            print(f"Regular minute validation failed for {code} {date}")
+        result["selectedDate"]=targets[code]["selectedDate"]
+        result["alertEnabled"]=False
+    if len(results)!=len(targets):
+        raise RuntimeError("Incomplete target list")
+    passed=sum(r["priceLevelsEligible"] for r in results)
+    print("Regular leader coverage",date,passed,"/",len(targets))
+    if passed!=len(targets) and os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as log:
+            print("KRX",date,passed,"/",len(targets),"미검증",*[r["code"] for r in results if not r["priceLevelsEligible"]],file=log)
+    write(ROOT/"price-clusters.json",{"date":date,"expected":len(targets),"reconciled":passed,"complete":passed==len(targets),"selectionDate":data["date"],"results":results,"note":"5분봉 고저 범위는 가격별 실제 체결금액 분포가 아닌 후보 구간"})
 if __name__=="__main__":main()

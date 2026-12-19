@@ -8,6 +8,7 @@ from minute_quality import usable
 from leader_targets import regular_ok
 from follow_analysis import analyze_selection
 from zone_reactions import replay
+from breakout_watch import screen
 
 def read(p,default=None):
     return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
@@ -37,7 +38,7 @@ def pattern(bars,date):
     distance=(resistance/bars[-1][4]-1)*100
     # Research flags, not an automatic change to the manually selected state.
     quiet=ratio is not None and ratio<=.6 and spread<=10
-    status="돌파 준비 관찰" if quiet and 0<=distance<=5 else "휴식 관찰" if quiet else "횡보 조건 미충족"
+    status="고점 근접" if quiet and 0<=distance<=5 else "휴식 관찰" if quiet else "횡보 조건 미충족"
     return {"status":status,"volumeRatio":ratio,"rangePct":spread,"resistance":resistance,"distancePct":distance,"window":5}
 
 def verified_sessions(code,date,root):
@@ -125,6 +126,8 @@ def build(root=Path("."),output=Path("_site"),selection=None):
         code=r["code"]
         bars=daily_bars(code,date,root)
         selected=recent.get(code,{}).get("selectedDate")
+        sessions=verified_sessions(code,date,root)
+        reactions=replay(sessions,first.get(code),date,zone_snapshot)
         follow=None
         if root==Path("."):
             days=set(regular_days) | {b[0] for b in bars} | {date}
@@ -145,31 +148,34 @@ def build(root=Path("."),output=Path("_site"),selection=None):
                     bar_map[day]=[day]+[ref[k] for k in ("open","high","low","close","volume")]
             bars=[bar_map[d] for d in sorted(bar_map)]
             follow=analyze_selection(selected,date,days,refs)
+        else:
+            raw=read(root/"box-history"/(code+".json"),{}).get("raw",{})
+            days={b[0] for b in bars} | set(raw) | {date}
+            refs={day:raw[day] for day,obj in sessions if obj and day in raw}
+            if selected in raw and selected not in refs:
+                try:
+                    obj=read(root/"intraday"/code/(selected+".json"))
+                    if usable(obj,code,selected,raw[selected]):
+                        refs[selected]=raw[selected]
+                except (OSError,ValueError,TypeError,AttributeError):
+                    pass
+            follow=analyze_selection(selected,date,days,refs)
+        watch=screen(selected,date,days,refs,sessions,reactions)
         current=bool(bars and bars[-1][0]==date)
         last=recent.get(code)
         original=last.get("close") if last else None
         close=bars[-1][4] if current else None
         change=returns(bars,1) if current else None
         since=round((close/original-1)*100,2) if original and close else None
-        signal=pattern(bars,date)["status"]
-        state="지속 관찰"
-        basis="이전 선정 이후 추적 중"
-        if not current or change is None:
-            state,basis="검증","당일 일봉 또는 전일 종가 미확보"
-        elif follow and "volumeChangePct" not in follow:
-            state,basis="검증","선정 이후 정규장 대사 미완료"
-        elif follow and since is not None and since<0:
-            state,basis="조정","최근 선정일 종가 아래"
-        elif follow and follow["status"]!="거래량 감소·횡보":
-            state,basis="지속 관찰",follow["status"]
-        elif follow and signal!="돌파 준비 관찰":
-            state,basis="휴식","선정 이후 5일 변동폭 10% 이내, 거래량 중앙값이 선정일의 60% 이하"
-        elif signal=="돌파 준비 관찰":
-            state,basis="돌파 준비","거래량 감소·횡보, 직전 20일 고점까지 5% 이내"
-        elif signal=="휴식 관찰":
-            state,basis="휴식","최근 5일 거래량 감소 및 가격 횡보"
+        state,basis="지속 관찰",watch["status"]
+        if not current or change is None or watch["status"]=="대사 자료 부족":
+            state,basis="검증","당일 일봉 또는 분봉 대사 자료 미확보"
+        elif watch["ready"]:
+            state,basis="돌파 준비","거래량 감소·횡보·반복 저항·매물 소화 추정 충족"
         elif since is not None and since<0:
             state,basis="조정","최근 선정일 종가 아래"
+        elif watch["checks"]["volume"] and watch["checks"]["range"]:
+            state,basis="휴식","선정 이후 5일 변동폭 10% 이내, 거래량 중앙값이 선정일의 60% 이하"
         if code in today:
             if selection.get("selectionMode")=="automatic":
                 state,basis="검증","자동 탐지 · 수동 선정 대기"
@@ -178,7 +184,9 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             else:
                 state,basis="지속 관찰","오늘 재선정"
             close,change=r.get("close"),r.get("changePct")
-        tracking.append({**r,"follow":follow,"state":state,"trackingBasis":basis,"firstDate":first.get(code),
+        if watch["ready"] and state!="돌파 준비":
+            watch.update(ready=False,status=basis)
+        tracking.append({**r,"watch":watch,"follow":follow,"state":state,"trackingBasis":basis,"firstDate":first.get(code),
             "selectedDate":last["selectedDate"] if last else None,"selectionClose":original,
             "todayPick":code in today and selection.get("selectionMode")!="automatic",
             "close":close,"changePct":change,"sincePct":since if code not in today else (0 if original and last["selectedDate"]==date else since),
@@ -197,15 +205,14 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             sample=[returns(b,n) for b in peers if len(b)>n and len(bars)>n and b[-n-1][0]==bars[-n-1][0]]
             sample=[v for v in sample if v is not None]
             strength.append({"period":n,"return":own,"peerMedian":median(sample) if sample else None,"peerCount":len(sample),"percentile":round(100*sum(v<=own for v in sample)/len(sample),1) if own is not None and sample else None})
-        sessions=verified_sessions(code,date,root)
-        reactions=replay(sessions,first.get(code),date,zone_snapshot)
-        results.append({"code":code,"reactions":reactions,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":zone_snapshot(sessions[-20:],by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
+        results.append({"code":code,"watch":watch,"reactions":reactions,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":zone_snapshot(sessions[-20:],by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
     history_results=[]
     historical_codes={r["code"]:r.get("name",r["code"]) for h in history for r in h["leaders"]}
     for code,name in historical_codes.items():
         observed=[{"date":h["date"],"state":next((x["state"] for x in h["leaders"] if x["code"]==code),"목록 외")} for h in history]
         history_results.append({"code":code,"name":name,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed)})
-    write_json(output/"leader-research.json",{"date":date,"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"tracking":tracking,"results":results,"historyResults":history_results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
+    shortlist=sorted((r for r in tracking if r["watch"]["ready"]),key=lambda r:r["watch"]["distancePct"])
+    write_json(output/"leader-research.json",{"date":date,"breakoutCandidates":[r["code"] for r in shortlist],"selectionDate":selection["date"],"dates":[h["date"] for h in history],"calendar":calendar,"tracking":tracking,"results":results,"historyResults":history_results,"note":"선정 스냅샷 기록만 사용. 미기록 날짜는 비주도 판정 아님. 상대강도는 동일 기간 테마 동료 대비 수익률, 시장지수 대비 아님. 패턴은 초기 연구 조건."})
 
 if __name__=="__main__":
     import sys

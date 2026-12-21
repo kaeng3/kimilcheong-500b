@@ -260,3 +260,13 @@ node --test tests/engine.test.js
 leaders.html → leader-roles.html. KRX+NXT 완료 일봉을 사용하며 평가일(KST)과 가격일을 구분한다. 최초 기록은 init, 이후 am/pm 각각 한 번만 저장한다. 기존 파일을 덮어쓰지 않는다.
 저장소 루트에서 node leader_roles.mjs /tmp/roles-input.json 실행. 입력 형식은 {date,session,groups:[{theme,market,url?,rows:[{code,role,issue,reason,url}]}]}. url은 https 근거, market은 시황, issue는 재료, reason은 같은 테마 상대 차트와 거래량·대금, 반증 및 역할 변경 근거. 각 종목은 주 테마 한 곳에만 넣는다. 대장주 최대 1개, 동반주·후발주에는 같은 테마 대장 필요. 단독 관찰 또는 판단 보류 허용.
 leader_issues.mjs의 전체 후보 합집합과 대조한다. role-history/YYYY-MM-DD-{am,pm}.json만 추가하고 node --test tests/leader-roles.test.js 및 node build_integrated_leaders.mjs로 확인한다. _site/role-history/index.json은 빌드 산출물이다. 데이터 미완성 시 재수집하지 않고 기존 기록 유지. 등급 및 매수 매력과 독립 평가.
+
+
+## 2026-12-21 15:31 회차 정규장
+
+- 빈 트리 커밋 `2577fb9a4eeefd561ce267671b068d7b54fd4bf7`로 500B Scan and Pages run 224를 실행했고 성공했다. 데이터 커밋은 `5f38f1dbb08f903cc8d29cdb04e04582993dc473`다.
+- KRX 정규장 15:35 KST 잠정치: 검색 2,707종목, 실제 evaluate 500B 4종목, evaluate150 150B 8종목, 미확인 1종목(신규상장 인터엑스·직전봉 없음). 공개 차트의 12/21 일봉을 확인했다.
+- 바이오·헬스케어 9종목이 3,971억원 규모로 동반 강세. 아이엠바이오로직스를 기존 항암제·면역항암제, 큐리오시스를 기존 바이오 테마에 추가했다. 새 테마는 만들지 않았다.
+- 3거래일 추적 13종목을 확인했다. 직접 재료·테마 동반·기존 재료·미확인을 daily-news.json에 구분했다. 정규장 선정 10종목을 leaders.json에 기록했다.
+- 통합시장은 2026-12-18 21:15 KST 최종치(2705/2705)를 유지한다. 12/21 통합시장 갱신은 20:00 이후 별도 회차다. 정규장 가격을 통합 종가로 대체하지 않았다.
+- 장중 잠정 결과이므로 complete=false 경고를 유지한다. 자동 주문·매매 지시·알림은 생성하지 않았다.

@@ -27,7 +27,9 @@
       "양자보안",
       "post-quantum cryptography",
       "hybrid cryptography",
-      "양자보안 간담회"
+      "양자보안 간담회",
+      "xFWeb",
+      "세션키 교환"
     ]
   },
   {
@@ -43,7 +45,10 @@
       "메모리 테스트",
       "FC-BGA",
       "반도체 기판",
-      "세라믹 히터"
+      "세라믹 히터",
+      "스파터",
+      "한국알박",
+      "OVERWATCH"
     ]
   },
   {
@@ -59,7 +64,9 @@
       "로봇 물류",
       "HMGMA",
       "Boston Dynamics",
-      "부품 시퀀싱"
+      "부품 시퀀싱",
+      "소결 네오디뮴",
+      "NdFeB"
     ]
   },
   {
@@ -69,7 +76,9 @@
       "터빈 블레이드",
       "방사선 관리",
       "한수원",
-      "원자력"
+      "원자력",
+      "Beaver Valley",
+      "X-energy"
     ]
   },
   {
@@ -83,7 +92,12 @@
       "CoreWeave",
       "HMG AI 팩토리",
       "GPU 서버",
-      "클라우드 빌링"
+      "클라우드 빌링",
+      "Raylan Finance",
+      "Nscale",
+      "TeraWulf",
+      "GPUaaS",
+      "AI 테스트베드"
     ]
   },
   {
@@ -210,7 +224,9 @@
       "mgdb",
       "Anthropic genomics",
       "앤트로픽 유전체",
-      "클로드 유전체"
+      "클로드 유전체",
+      "Galleri",
+      "GRAIL"
     ]
   },
   {
@@ -223,7 +239,8 @@
       "바이오파운드리",
       "Claude Conjectures",
       "Twist Bioscience",
-      "IMB-101"
+      "IMB-101",
+      "AI 바이오파운드리"
     ]
   },
   {
@@ -309,6 +326,59 @@
       "공급망관리",
       "Caidentia",
       "AI procurement"
+    ]
+  },
+  {
+    "theme": "바이오시밀러",
+    "aliases": [
+      "biosimilar",
+      "상호교환성",
+      "H.R.2290",
+      "comparative efficacy",
+      "SB27",
+      "SB36",
+      "오퓨비즈",
+      "pembrolizumab"
+    ]
+  },
+  {
+    "theme": "플랜트 열교환기",
+    "aliases": [
+      "열교환기",
+      "heat exchanger",
+      "JGC Fluor",
+      "BC LNG II"
+    ]
+  },
+  {
+    "theme": "벤처투자",
+    "aliases": [
+      "VC",
+      "투자조합",
+      "회수",
+      "성과보수",
+      "슈미트"
+    ]
+  },
+  {
+    "theme": "우주항공·위성",
+    "aliases": [
+      "위성통신",
+      "Direct-to-Device",
+      "AST SpaceMobile",
+      "광학위성",
+      "IDHU",
+      "SAR",
+      "LumirX-1",
+      "Transporter-19",
+      "AVTS",
+      "항공기 기체",
+      "KPS",
+      "위성 탑재체",
+      "D2D",
+      "THURAYA",
+      "팰컨9",
+      "7대 시드"
     ]
   }
 ]

@@ -300,3 +300,10 @@ leader_issues.mjs의 전체 후보 합집합과 대조한다. role-history/YYYY-
 - 3거래일 추적: 12/17·12/18·12/21 실제 조건 통과 합집합을 점검해 12/22 daily-news에 후속 또는 미확인을 기록. 메타바이오메드의 5,500원 자사주 공개매수와 지투지바이오 기존 공개매수 마감도 별도 기록했다.
 - 통합시장: 15:31 회차에는 갱신하지 않음. `integrated/coverage.json` 2026-12-21, 2,705/2,705; `integrated/latest.json`·`150b.json` as_of 21:02:29 KST가 전 거래일 최종본이다.
 
+
+## 2026-12-22 유전체 진단 테마 신설
+- 사용자 요청에 따라 `themes.json`의 바이오/제약 그룹에 유전체 진단(ID 31015)을 추가했다. 기존 199개 테마 및 그 구성종목·선정 이력·시세·조건식은 수정하지 않았다. 종목코드와 명칭은 stocks.json 대조, 15개 코드 중복 없음.
+- 직접 임상·정밀진단 11종목: 지씨지놈(암·산전·희귀유전질환), 쓰리빌리언(AI 희귀유전질환), 마크로젠(NGS·암유전체·의료재단 임상 협력), 랩지노믹스(산전·암 유전자 검사), 엔젠바이오(NGS 정밀진단 패널), 아이엠비디엑스(ctDNA 액체생검), 지니너스(CancerSCAN·LiquidSCAN), 지노믹트리(DNA 메틸화 암 보조진단), 젠큐릭스(암 유전자·분자진단), DXVX(배아·산전·신생아 유전체 검사), 싸이토젠(CTC 기반 암 유전정보 분석 및 지놈케어 생식유전체 진단).
+- 연관 사업·공급망 4종목: 소마젠(주로 B2B 시퀀싱·유전체 분석), 테라젠이텍스(테라젠바이오 유전체 분석 연결 자회사, 의약품 사업도 영위), 제이에스링크(구 디엔에이링크, 유전체 데이터 생산·분석과 별도 사업 병행), 셀레믹스(NGS 표적 패널·시약, 임상진단 공급망). 이 구분은 사업 연관성 기준이며 주도주 순위나 매수 신호가 아니다.
+- 거래정지 EDGC는 신규 테마에서 제외; 일반 감염병 PCR·유전자치료제 등 진단과 직접 연관되지 않는 사업은 무리하게 편입하지 않았다. 기존 테마의 복수 분류는 유지한다.
+- 근거: 지씨지놈 및 비교 기업 KRX 공시 https://kind.krx.co.kr/external/2026/07/02/000675/20260702001663/10001.htm ; 쓰리빌리언 KRX IR https://kind.krx.co.kr/external/dst/irReference/19816/3billion_IR_book_3Q26_261201_vF.pdf ; 마크로젠 https://new.macrogen.com/ko/business/diagnosis/cancer-genome ; 아이엠비디엑스 https://www.imbdx.com/company/intro.php ; 지니너스 https://kind.krx.co.kr/external/2026/05/15/002182/20260515004853/11013.htm ; 지노믹트리 https://www.earlytect.co.kr/회사소개 ; 젠큐릭스 반기보고서 https://samara.kr/disclosure/20260813000504 ; DXVX https://kind.krx.co.kr/external/2026/03/24/000001/20260324000009/11011.htm ; 싸이토젠 https://kind.krx.co.kr/external/2026/07/29/000525/20260729001176/11344.htm ; 소마젠 반기보고서 https://samara.kr/disclosure/20260814003582 ; 테라젠이텍스 https://kind.krx.co.kr/external/2026/05/15/002055/20260515004551/11013.htm ; 제이에스링크 반기보고서 https://samara.kr/disclosure/20260814002018 ; 셀레믹스 https://www.celemics.com/ko/products/ready-to-use-ngs-panel/oncorisk/ ; EDGC 거래정지 https://kind.krx.co.kr/investwarn/tradinghaltissue.do?method=searchTradingHaltIssueMain&paxreq=y .

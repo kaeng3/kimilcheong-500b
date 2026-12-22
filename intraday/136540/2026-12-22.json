@@ -1,0 +1,233 @@
+{
+  "code": "136540",
+  "date": "2026-12-22",
+  "source": "KIS KRX 1-minute aggregated to 5-minute",
+  "status": "reconciled",
+  "coverage": {
+    "minutes": 14,
+    "first": "090000",
+    "last": "153000"
+  },
+  "close": 26000,
+  "closeSource": "KIS last regular minute",
+  "bars": [
+    {
+      "time": "090000",
+      "open": 26200,
+      "high": 26200,
+      "low": 26200,
+      "close": 26200,
+      "volume": 12945,
+      "value": 339159000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "093000",
+      "open": 26000,
+      "high": 26000,
+      "low": 26000,
+      "close": 26000,
+      "volume": 42212,
+      "value": 1097512000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "100000",
+      "open": 26000,
+      "high": 26000,
+      "low": 26000,
+      "close": 26000,
+      "volume": 48665,
+      "value": 1265290000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "103000",
+      "open": 26900,
+      "high": 26900,
+      "low": 26900,
+      "close": 26900,
+      "volume": 24856,
+      "value": 668626400,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "110000",
+      "open": 26950,
+      "high": 26950,
+      "low": 26950,
+      "close": 26950,
+      "volume": 33189,
+      "value": 894443550,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "113000",
+      "open": 26900,
+      "high": 26900,
+      "low": 26900,
+      "close": 26900,
+      "volume": 15191,
+      "value": 408637900,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "120000",
+      "open": 26900,
+      "high": 26900,
+      "low": 26900,
+      "close": 26900,
+      "volume": 13230,
+      "value": 355887000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "123000",
+      "open": 26750,
+      "high": 26750,
+      "low": 26750,
+      "close": 26750,
+      "volume": 14145,
+      "value": 378378750,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "130000",
+      "open": 27000,
+      "high": 27000,
+      "low": 27000,
+      "close": 27000,
+      "volume": 21237,
+      "value": 573399000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "133000",
+      "open": 26900,
+      "high": 26900,
+      "low": 26900,
+      "close": 26900,
+      "volume": 26896,
+      "value": 723502400,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "140000",
+      "open": 26650,
+      "high": 26650,
+      "low": 26650,
+      "close": 26650,
+      "volume": 18265,
+      "value": 486762250,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "143000",
+      "open": 26200,
+      "high": 26200,
+      "low": 26200,
+      "close": 26200,
+      "volume": 25628,
+      "value": 671453600,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "150000",
+      "open": 26000,
+      "high": 26000,
+      "low": 26000,
+      "close": 26000,
+      "volume": 24446,
+      "value": 635596000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    },
+    {
+      "time": "153000",
+      "open": 26000,
+      "high": 26000,
+      "low": 26000,
+      "close": 26000,
+      "volume": 21673,
+      "value": 563498000,
+      "estimatedMinutes": 1,
+      "minutes": 1
+    }
+  ],
+  "clusters": [
+    {
+      "time": "100000",
+      "open": 26000,
+      "high": 26000,
+      "low": 26000,
+      "close": 26000,
+      "volume": 48665,
+      "value": 1265290000,
+      "estimatedMinutes": 1,
+      "minutes": 1,
+      "classification": "현재가 포함 거래 집중"
+    },
+    {
+      "time": "093000",
+      "open": 26000,
+      "high": 26000,
+      "low": 26000,
+      "close": 26000,
+      "volume": 42212,
+      "value": 1097512000,
+      "estimatedMinutes": 1,
+      "minutes": 1,
+      "classification": "현재가 포함 거래 집중"
+    },
+    {
+      "time": "110000",
+      "open": 26950,
+      "high": 26950,
+      "low": 26950,
+      "close": 26950,
+      "volume": 33189,
+      "value": 894443550,
+      "estimatedMinutes": 1,
+      "minutes": 1,
+      "classification": "잠재 저항"
+    },
+    {
+      "time": "133000",
+      "open": 26900,
+      "high": 26900,
+      "low": 26900,
+      "close": 26900,
+      "volume": 26896,
+      "value": 723502400,
+      "estimatedMinutes": 1,
+      "minutes": 1,
+      "classification": "잠재 저항"
+    },
+    {
+      "time": "143000",
+      "open": 26200,
+      "high": 26200,
+      "low": 26200,
+      "close": 26200,
+      "volume": 25628,
+      "value": 671453600,
+      "estimatedMinutes": 1,
+      "minutes": 1,
+      "classification": "잠재 저항"
+    }
+  ],
+  "alertEnabled": false,
+  "priceLevelsEligible": true
+}

@@ -307,3 +307,11 @@ leader_issues.mjs의 전체 후보 합집합과 대조한다. role-history/YYYY-
 - 연관 사업·공급망 4종목: 소마젠(주로 B2B 시퀀싱·유전체 분석), 테라젠이텍스(테라젠바이오 유전체 분석 연결 자회사, 의약품 사업도 영위), 제이에스링크(구 디엔에이링크, 유전체 데이터 생산·분석과 별도 사업 병행), 셀레믹스(NGS 표적 패널·시약, 임상진단 공급망). 이 구분은 사업 연관성 기준이며 주도주 순위나 매수 신호가 아니다.
 - 거래정지 EDGC는 신규 테마에서 제외; 일반 감염병 PCR·유전자치료제 등 진단과 직접 연관되지 않는 사업은 무리하게 편입하지 않았다. 기존 테마의 복수 분류는 유지한다.
 - 근거: 지씨지놈 및 비교 기업 KRX 공시 https://kind.krx.co.kr/external/2026/07/02/000675/20260702001663/10001.htm ; 쓰리빌리언 KRX IR https://kind.krx.co.kr/external/dst/irReference/19816/3billion_IR_book_3Q26_261201_vF.pdf ; 마크로젠 https://new.macrogen.com/ko/business/diagnosis/cancer-genome ; 아이엠비디엑스 https://www.imbdx.com/company/intro.php ; 지니너스 https://kind.krx.co.kr/external/2026/05/15/002182/20260515004853/11013.htm ; 지노믹트리 https://www.earlytect.co.kr/회사소개 ; 젠큐릭스 반기보고서 https://samara.kr/disclosure/20260813000504 ; DXVX https://kind.krx.co.kr/external/2026/03/24/000001/20260324000009/11011.htm ; 싸이토젠 https://kind.krx.co.kr/external/2026/07/29/000525/20260729001176/11344.htm ; 소마젠 반기보고서 https://samara.kr/disclosure/20260814003582 ; 테라젠이텍스 https://kind.krx.co.kr/external/2026/05/15/002055/20260515004551/11013.htm ; 제이에스링크 반기보고서 https://samara.kr/disclosure/20260814002018 ; 셀레믹스 https://www.celemics.com/ko/products/ready-to-use-ngs-panel/oncorisk/ ; EDGC 거래정지 https://kind.krx.co.kr/investwarn/tradinghaltissue.do?method=searchTradingHaltIssueMain&paxreq=y .
+
+## 2026-12-22 저녁 정규장 확정 검토
+
+- KRX 정규장 일봉 · 2026-12-22T20:06:52.917192+09:00 / KRX 정규장 일봉의 네 조건 통과 500B 5종목·150B 1종목. 직전 3거래일 32종목을 종목코드로 대조했다. 판정 보류 데스틴파워. 선정은 거래대금·등락률·동반 강세·이전 선정·공시와 기사 기준이며 분봉 선행성은 미검증이다.
+- 정규장 갱신 Actions 51041425316. 공식 장마감 지수 코스피 5,173.41(-2.21%), 코스닥 744.27(-1.97%). https://www.yna.co.kr/view/AKR20261222137300008
+- 통합시장 분석은 당일 KIS 데이터 수집 후 적용.
+- 38개 코드에 당일·추적 뉴스를 기록했다. 급등일보, AWAKE, 허혜민, 바이오스펙테이터, 원리버, 신한, 미래에셋 김승민 채널과 원문을 검토했다. 마크로젠의 유전체 진단 재료에 FDA·앤트로픽 발표와 국내 직접 계약 확인 여부를 명시했다.
+- 기존 테마 편입 데스틴파워 → ESS (KRX 상장공시의 ESS용 전력변환장치); 데스틴파워 → IPO (KRX 12/22 신규상장 공시). 신규 테마 없음.

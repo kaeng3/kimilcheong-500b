@@ -1,337 +1,230 @@
 {
   "schema": 1,
-  "date": "2026-12-21",
-  "source": "KIS UN 통합시장 일봉 · 2026-12-21T21:02:29.525892+09:00",
-  "method": "KRX·NXT 통합시장 실제 500B 10종목 · 150B 7종목. 바이오 12종목 7,537억원, 로봇 2종목 14,890억원, 원자력 1종목 1,382억원, AI 1종목 324억원, 5G 1종목 155억원. 거래대금·등락률·동반 강세·재료·이전 선정 기록을 비교했다. 시세 판정과 분봉 선행성은 별개다. 정규장 150B 중 쓰리빌리언·메타바이오메드·큐리옥스는 통합 500B로 이동했다. 직전 3거래일 통합 추적 41건(40종목) 및 통합 박스 17종목을 대조했다. 인터엑스는 직전 봉이 없어 판정 보류다.",
+  "date": "2026-12-22",
+  "source": "KIS UN · KRX·NXT 통합시장 일봉 · 2026-12-22T21:11:47.986025+09:00",
+  "method": "KIS UN · KRX·NXT 통합시장 일봉의 네 조건 통과 500B 6종목·150B 3종목. 직전 3거래일 41종목을 종목코드로 대조했다. 판정 보류 데스틴파워. 선정은 거래대금·등락률·동반 강세·이전 선정·공시와 기사 기준이며 분봉 선행성은 미검증이다.",
   "themes": [
     {
-      "name": "바이오",
-      "state": "12종목 · 7,537억원 · 동반 강세",
+      "name": "우주항공",
+      "state": "3종목 · 3,633억원 · 동반 강세",
       "leaders": [
-        "468530",
-        "340450",
-        "394800",
-        "445680",
-        "475960",
-        "059210",
-        "376900",
-        "458870",
-        "261780",
-        "494120",
+        "211270",
+        "271160",
+        "474170"
+      ]
+    },
+    {
+      "name": "사이버보안",
+      "state": "1종목 · 2,775억원",
+      "leaders": [
+        "054920"
+      ]
+    },
+    {
+      "name": "바이오시밀러",
+      "state": "1종목 · 1,844억원",
+      "leaders": [
+        "0126Z0"
+      ]
+    },
+    {
+      "name": "항암제·면역항암제",
+      "state": "1종목 · 859억원",
+      "leaders": [
+        "493410"
+      ]
+    },
+    {
+      "name": "유전체 진단",
+      "state": "1종목 · 659억원",
+      "leaders": [
         "038290"
       ]
     },
     {
-      "name": "로봇",
-      "state": "2종목 · 14,890억원 · 동반 강세",
+      "name": "천연가스",
+      "state": "1종목 · 318억원",
       "leaders": [
-        "005380",
-        "307950"
+        "098070"
       ]
     },
     {
-      "name": "원자력",
-      "state": "1종목 · 1,382억원 · 관찰 후보",
+      "name": "바이오",
+      "state": "1종목 · 290억원",
       "leaders": [
-        "012210"
+        "241520"
       ]
-    },
-    {
-      "name": "AI",
-      "state": "1종목 · 324억원 · 관찰 후보",
-      "leaders": [
-        "058970"
-      ]
-    },
-    {
-      "name": "5G",
-      "state": "1종목 · 155억원 · 직접 재료 검증 중",
-      "leaders": []
     }
   ],
   "leaders": [
     {
-      "code": "005380",
-      "name": "현대차",
-      "theme": "로봇",
-      "classification": "500B · 동반 강세",
+      "code": "211270",
+      "name": "AP위성",
+      "theme": "우주항공",
+      "classification": "500B · 테마 주도 후보",
       "state": "신규",
-      "close": 320000,
-      "changePct": 16.36,
-      "turnoverEok": 11904,
+      "close": 13530,
+      "changePct": 28.73,
+      "turnoverEok": 1420.4,
       "levels": {
-        "dayHigh": 320500,
-        "previous20High": 298500,
-        "ma20": 273600
+        "dayHigh": 13530,
+        "previous20High": 11480,
+        "ma20": 10062
       },
-      "reason": "현대차 미국 조지아 공장의 아틀라스 물류 적용 공식 영상과 CES 2027 기대가 21일 그룹주 강세의 배경으로 보도됐다. 당일 신규 공급계약은 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "09:35 이미 +14.89%로 업종과 동반 상승했고, 10:31 회사의 항우연 초고해상도 광학위성 데이터 인터페이스 장치 개발계약 발표가 보도됐다. 12/17 기존 위성 탑재컴퓨터 변경 공시와 별개로 이번 계약 금액은 확인되지 않았다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "307950",
-      "name": "현대오토에버",
-      "theme": "로봇",
-      "classification": "500B · 동반 강세",
+      "code": "271160",
+      "name": "하나에어로",
+      "theme": "우주항공",
+      "classification": "500B · 당일 테마",
       "state": "신규",
-      "close": 480500,
-      "changePct": 14.95,
-      "turnoverEok": 2985.9,
+      "close": 8620,
+      "changePct": 22.97,
+      "turnoverEok": 1986.6,
       "levels": {
-        "dayHigh": 495000,
-        "previous20High": 470500,
-        "ma20": 402925
+        "dayHigh": 9070,
+        "previous20High": 9790,
+        "ma20": 6849.5
       },
-      "reason": "CES 2027 기대와 보스턴다이내믹스가 12/16 현지 공개한 현대차 미국 공장 아틀라스 물류 실증이 계열주 상승과 함께 재부각됐다. 현대오토에버 신규 공급계약은 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "미국 위성통신 투자 확대와 정부 우주항공 육성 기대에 동반 급등했다. 스페이스X 공급망 진입 기대는 회사의 발사체 부품 역량에 대한 시장 기대이며 확정 공급계약과 구분했다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "468530",
-      "name": "프로티나",
-      "theme": "AI신약개발",
-      "classification": "500B · 동반 강세",
+      "code": "474170",
+      "name": "루미르",
+      "theme": "우주항공",
+      "classification": "150B · 장중 회사 발표",
       "state": "신규",
-      "close": 99200,
-      "changePct": 19.95,
-      "turnoverEok": 1959.6,
+      "close": 6660,
+      "changePct": 16.03,
+      "turnoverEok": 226.1,
       "levels": {
-        "dayHigh": 107800,
-        "previous20High": 84000,
-        "ma20": 70705
+        "dayHigh": 7300,
+        "previous20High": 5860,
+        "ma20": 5254.25
       },
-      "reason": "트위스트와 AET에서 항체 분석 공동 개념검증 결과 일부를 공개했다. 21일 원리버가 후속 해설을 게시했다. 프로티나와 릴리 간 직접 계약은 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "10:20 회사 발표 인용 보도에서 루미르X-1 제작·우주환경시험 완료와 2027년 2월 팰컨9 발사 일정을 확인했다. 예정된 발사와 발사 성공을 구분했다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "012210",
-      "name": "삼미금속",
-      "theme": "원자력",
-      "classification": "500B · 관찰 후보",
-      "state": "지속 관찰",
-      "close": 9880,
-      "changePct": 15.83,
-      "turnoverEok": 1381.9,
-      "levels": {
-        "dayHigh": 10770,
-        "previous20High": 9180,
-        "ma20": 6998
-      },
-      "reason": "12/18 이후 원전·발전설비 관심이 이어졌다. 한화파워(옛 PSM) 가스터빈 블레이드 납품 개시는 10/7 발표이며 12/21 신규 수주는 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "340450",
-      "name": "지씨지놈",
-      "theme": "희귀질환",
-      "classification": "500B · 동반 강세",
+      "code": "054920",
+      "name": "한컴위드",
+      "theme": "사이버보안",
+      "classification": "500B · 장전 회사 발표",
       "state": "신규",
-      "close": 15140,
-      "changePct": 29.4,
-      "turnoverEok": 843.8,
+      "close": 8210,
+      "changePct": 26.31,
+      "turnoverEok": 2775.2,
       "levels": {
-        "dayHigh": 15140,
-        "previous20High": 13000,
-        "ma20": 10685
+        "dayHigh": 8280,
+        "previous20High": 8040,
+        "ma20": 5765
       },
-      "reason": "개장 전 하나증권이 일본 산전검사와 미국 췌장암 조기선별 검사 진출 계획을 제시했다. 허가와 현지 본계약은 향후 일정이다.",
-      "selectedDate": "2026-12-21",
+      "reason": "08:33 보도에서 한컴 xFWeb의 양자내성암호 기반 세션키 교환 특허 등록을 확인했다. 공공·금융 실증은 진행 단계이며 당일 납품 공시는 확인되지 않았다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "394800",
-      "name": "쓰리빌리언",
-      "theme": "희귀질환",
-      "classification": "500B · 동반 강세",
+      "code": "0126Z0",
+      "name": "삼성에피스홀딩스",
+      "theme": "바이오시밀러",
+      "classification": "500B · 정책 기대",
       "state": "신규",
-      "close": 13260,
-      "changePct": 21.21,
-      "turnoverEok": 794.7,
+      "close": 406000,
+      "changePct": 14.21,
+      "turnoverEok": 1844.1,
       "levels": {
-        "dayHigh": 13970,
-        "previous20High": 11560,
-        "ma20": 8834.5
+        "dayHigh": 411000,
+        "previous20High": 400000,
+        "ma20": 373400
       },
-      "reason": "미국 주요 의료기관 유전체 진단 공급 기대, AI 변이해석 소프트웨어와 신생아 선별검사 확장, NeurIPS 연구 발표가 재부각됐다. 당일 신규 공급계약 공시는 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "미 상원이 현지 12/20 H.R.2290의 하원 수정안에 동의했다. 바이오시밀러 상호교환성·비교임상 요건 완화 기대가 삼성바이오에피스의 지주회사에 반영됐다. 당일 회사의 신규 승인·수주와 법안 시행은 확인되지 않았다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "445680",
-      "name": "큐리옥스바이오시스템즈",
-      "theme": "세포치료제",
-      "classification": "500B · 동반 강세",
-      "state": "신규",
-      "close": 55800,
-      "changePct": 31.29,
-      "turnoverEok": 513,
-      "levels": {
-        "dayHigh": 55800,
-        "previous20High": 50800,
-        "ma20": 44397.5
-      },
-      "reason": "12/8 회사가 AI·ML 공동연구 서명 절차와 새 글로벌 제약사의 장비 주문을 주주서한에서 알렸다. 공동연구는 당시 최종 서명 전이었으며 주문 규모는 공개되지 않았다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "475960",
-      "name": "토모큐브",
-      "theme": "오가노이드",
-      "classification": "150B · 동반 강세",
-      "state": "신규",
-      "close": 41600,
-      "changePct": 30.82,
-      "turnoverEok": 389.1,
-      "levels": {
-        "dayHigh": 41600,
-        "previous20High": 32550,
-        "ma20": 26762
-      },
-      "reason": "장전 바이오 연구장비·소프트웨어·산업용 모듈 성장 전망이 보도됐다. 장중 실험실 장비주 동반 강세가 확인됐으며 실적은 추정치다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "059210",
-      "name": "메타바이오메드",
-      "theme": "바이오",
-      "classification": "500B · 동반 강세",
-      "state": "신규",
-      "close": 4975,
-      "changePct": 17.47,
-      "turnoverEok": 553.4,
-      "levels": {
-        "dayHigh": 5330,
-        "previous20High": 4650,
-        "ma20": 4147
-      },
-      "reason": "지투지바이오가 주당 4,500원에 12/22까지 공개매수 중이다. 대상 회사 이사회 반대와 최소 응모수량 요건이 있어 성사는 미확정이다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "376900",
-      "name": "로킷헬스케어",
-      "theme": "헬스케어",
-      "classification": "500B · 동반 강세",
-      "state": "신규",
-      "close": 26850,
-      "changePct": 18.28,
-      "turnoverEok": 539.8,
-      "levels": {
-        "dayHigh": 26900,
-        "previous20High": 27200,
-        "ma20": 22270
-      },
-      "reason": "12/16 회사가 당뇨발 재생 플랫폼의 해외 공급 기반 확대를 밝혔다. 브라질 평가용 제품은 주문서 확보 후 선적 계획이었다. 국내 급여 여부와 21일 신규 계약은 미확인이다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "458870",
-      "name": "씨어스",
-      "theme": "헬스케어",
-      "classification": "500B · 동반 강세",
-      "state": "신규",
-      "close": 23100,
-      "changePct": 12.96,
-      "turnoverEok": 509.2,
-      "levels": {
-        "dayHigh": 24100,
-        "previous20High": 21050,
-        "ma20": 17096.5
-      },
-      "reason": "15:00 부산 거점 신설 보도. 기존 동남권 씽크 운영 병상을 지원하는 거점이며 4,000병상 신규 계약으로 보지 않았다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "261780",
-      "name": "아리바이오랩",
+      "code": "493410",
+      "name": "넥스아이",
       "theme": "항암제·면역항암제",
-      "classification": "150B · 동반 강세",
-      "state": "신규",
-      "close": 5960,
-      "changePct": 25.61,
-      "turnoverEok": 402.7,
+      "classification": "500B · 후속 상승",
+      "state": "지속 관찰",
+      "close": 6050,
+      "changePct": 11.62,
+      "turnoverEok": 859,
       "levels": {
-        "dayHigh": 6040,
-        "previous20High": 5490,
-        "ma20": 4241.5
+        "dayHigh": 6800,
+        "previous20High": 5890,
+        "ma20": 4214.25
       },
-      "reason": "17:49 KST 푸싱제약이 비상장 아리바이오에 AR1001 글로벌 권리 옵션 행사 통지를 발표했다. 추가 지역 권리 효력은 첫 2,000만달러 지급 조건이다. 상장 아리바이오랩(옛 차백신연구소)은 계약 당사자와 구분하며 애프터마켓 동반 반응이 보도됐다.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "494120",
-      "name": "큐리오시스",
-      "theme": "바이오",
-      "classification": "150B · 동반 강세",
-      "state": "신규",
-      "close": 26250,
-      "changePct": 28.99,
-      "turnoverEok": 461.3,
-      "levels": {
-        "dayHigh": 26250,
-        "previous20High": 20700,
-        "ma20": 15364
-      },
-      "reason": "12/7 회사가 7월 글로벌 ODM 공급계약과 오가노이드 영상·세포치료제 품질관리 협업의 진행 상황을 밝혔다. 21일 실험실 자동화주 동반 강세 속 당일 신규 수주는 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "NXI-201 국가신약개발 우수과제와 2027년 1월 JP모건 헬스케어 콘퍼런스 참가·빅파마 미팅 기대가 재부각됐다. 12/22 신규 임상 결과·기술이전 공시는 확인되지 않았다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
       "code": "038290",
       "name": "마크로젠",
-      "theme": "바이오",
-      "classification": "150B · 동반 강세",
-      "state": "신규",
-      "close": 18990,
-      "changePct": 28.14,
-      "turnoverEok": 279.8,
+      "theme": "유전체 진단",
+      "classification": "500B · 테마 동반",
+      "state": "지속 관찰",
+      "close": 21550,
+      "changePct": 13.48,
+      "turnoverEok": 659.1,
       "levels": {
-        "dayHigh": 18990,
-        "previous20High": 15400,
-        "ma20": 12513.5
+        "dayHigh": 23400,
+        "previous20High": 18990,
+        "ma20": 13023
       },
-      "reason": "12/24 비대면진료 제도 시행 소식에 관련주로 보도됐다. 유전체 분석·정밀의료 사업은 기존 사업이며 정책이 해당 회사에 직접 매출을 준다는 근거는 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "미 FDA의 12/15 GRAIL Galleri 승인과 12/17 앤트로픽의 공개 유전체 분석 연구가 업종 기대의 배경이다. 소마젠·아이엠비디엑스 동반 강세를 대조했다. 국내 직접 공급계약은 미확인이고 12/24 비대면진료 시행 및 기존 젠톡 제휴도 별도 배경이다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "058970",
-      "name": "엠로",
-      "theme": "AI",
+      "code": "098070",
+      "name": "한텍",
+      "theme": "천연가스",
       "classification": "150B · 관찰 후보",
       "state": "신규",
-      "close": 17990,
-      "changePct": 29.42,
-      "turnoverEok": 323.7,
+      "close": 17080,
+      "changePct": 10.48,
+      "turnoverEok": 318.4,
       "levels": {
-        "dayHigh": 17990,
-        "previous20High": 15600,
-        "ma20": 13348
+        "dayHigh": 19820,
+        "previous20High": 16490,
+        "ma20": 14873
       },
-      "reason": "08:34 프리마켓 강세 보도. GS칼텍스 구매 자동화 에이전트 구축 수주는 10/29 회사 발표이며 당일 신규 수주는 확인되지 않았다.",
-      "selectedDate": "2026-12-21",
+      "reason": "12/7 북미 열교환기 공급계약 정정과 기존 플랜트 사업을 확인했다. 당일 신규 계약이나 한텍에 귀속된 LNG 발주는 미확인이다. 통합 150B 관찰 후보로 분류했다.",
+      "selectedDate": "2026-12-22",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "241520",
+      "name": "DSC인베스트먼트",
+      "theme": "바이오",
+      "classification": "150B · 관찰 후보",
+      "state": "신규",
+      "close": 7870,
+      "changePct": 11.47,
+      "turnoverEok": 289.9,
+      "levels": {
+        "dayHigh": 8440,
+        "previous20High": 7550,
+        "ma20": 6663.5
+      },
+      "reason": "넥스아이 초기 재무적 투자자였으며 11월 상장일 일부 회수 보도가 있다. 넥스아이 동반 강세는 가능한 연결 고리이나, 당일 신규 투자·회수·잔여 보유량 변동은 확인되지 않았다.",
+      "selectedDate": "2026-12-22",
       "intradayVerified": false,
       "alertEnabled": false
     }
@@ -386,86 +279,129 @@
         "038290",
         "058970"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "event": "daily_selection",
+      "codes": [
+        "211270",
+        "271160",
+        "474170",
+        "054920",
+        "0126Z0",
+        "493410",
+        "038290",
+        "098070",
+        "241520"
+      ]
     }
   ],
-  "newsDate": "2026-12-21",
+  "newsDate": "2026-12-22",
   "news": [
     {
       "theme": "시장",
-      "title": "12월 21일 KRX·NXT 통합시장 마감",
+      "title": "12월 22일 KRX·NXT 통합시장 마감",
       "url": "https://kaeng3.github.io/kimilcheong-500b/integrated/coverage.json",
-      "source": "KIS UN 일봉",
-      "summary": "KRX·NXT 통합시장 실제 500B 10종목 · 150B 7종목. 바이오 12종목 7,537억원, 로봇 2종목 14,890억원, 원자력 1종목 1,382억원, AI 1종목 324억원, 5G 1종목 155억원. 거래대금·등락률·동반 강세·재료·이전 선정 기록을 비교했다. 시세 판정과 분봉 선행성은 별개다. 정규장 150B 중 쓰리빌리언·메타바이오메드·큐리옥스는 통합 500B로 이동했다. 직전 3거래일 통합 추적 41건(40종목) 및 통합 박스 17종목을 대조했다. 인터엑스는 직전 봉이 없어 판정 보류다."
+      "source": "한국투자증권 UN 일봉",
+      "summary": "KIS UN · KRX·NXT 통합시장 일봉의 네 조건 통과 500B 6종목·150B 3종목. 직전 3거래일 41종목을 종목코드로 대조했다. 판정 보류 데스틴파워. 선정은 거래대금·등락률·동반 강세·이전 선정·공시와 기사 기준이며 분봉 선행성은 미검증이다. 우주항공 3종목 · 3,633억원 · 동반 강세 / 사이버보안 1종목 · 2,775억원 / 바이오시밀러 1종목 · 1,844억원 / 항암제·면역항암제 1종목 · 859억원"
+    },
+    {
+      "theme": "우주항공",
+      "title": "AP위성 · 장중 개발계약·우주항공",
+      "url": "https://ir.newspim.com/news/view/20261222000512",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "09:35 이미 +14.89%로 업종과 동반 상승했고, 10:31 회사의 항우연 초고해상도 광학위성 데이터 인터페이스 장치 개발계약 발표가 보도됐다. 12/17 기존 위성 탑재컴퓨터 변경 공시와 별개로 이번 계약 금액은 확인되지 않았다."
+    },
+    {
+      "theme": "우주항공",
+      "title": "하나에어로 · 당일 테마·기존 사업",
+      "url": "https://www.newspim.com/news/view/20261222000457",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "미국 위성통신 투자 확대와 정부 우주항공 육성 기대에 동반 급등했다. 스페이스X 공급망 진입 기대는 회사의 발사체 부품 역량에 대한 시장 기대이며 확정 공급계약과 구분했다."
+    },
+    {
+      "theme": "우주항공",
+      "title": "루미르 · 장중 회사 발표·위성 발사 일정",
+      "url": "https://www.newsprime.co.kr/news/article/?no=760252&sec_no=67",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "10:20 회사 발표 인용 보도에서 루미르X-1 제작·우주환경시험 완료와 2027년 2월 팰컨9 발사 일정을 확인했다. 예정된 발사와 발사 성공을 구분했다."
+    },
+    {
+      "theme": "사이버보안",
+      "title": "한컴위드 · 장전 회사 발표·특허",
+      "url": "https://www3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02699446645681144",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "08:33 보도에서 한컴 xFWeb의 양자내성암호 기반 세션키 교환 특허 등록을 확인했다. 공공·금융 실증은 진행 단계이며 당일 납품 공시는 확인되지 않았다."
+    },
+    {
+      "theme": "바이오시밀러",
+      "title": "삼성에피스홀딩스 · 정책 기대·미 상원 가결",
+      "url": "https://www.senate.gov/legislative/LIS/floor_activity/12_19_2026_Senate_Floor.htm",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "미 상원이 현지 12/20 H.R.2290의 하원 수정안에 동의했다. 바이오시밀러 상호교환성·비교임상 요건 완화 기대가 삼성바이오에피스의 지주회사에 반영됐다. 당일 회사의 신규 승인·수주와 법안 시행은 확인되지 않았다."
+    },
+    {
+      "theme": "항암제·면역항암제",
+      "title": "넥스아이 · 후속 상승·기존 연구",
+      "url": "https://markets.hankyung.com/stock/493410",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "NXI-201 국가신약개발 우수과제와 2027년 1월 JP모건 헬스케어 콘퍼런스 참가·빅파마 미팅 기대가 재부각됐다. 12/22 신규 임상 결과·기술이전 공시는 확인되지 않았다."
+    },
+    {
+      "theme": "유전체 진단",
+      "title": "마크로젠 · 테마 동반·유전체 진단",
+      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "미 FDA의 12/15 GRAIL Galleri 승인과 12/17 앤트로픽의 공개 유전체 분석 연구가 업종 기대의 배경이다. 소마젠·아이엠비디엑스 동반 강세를 대조했다. 국내 직접 공급계약은 미확인이고 12/24 비대면진료 시행 및 기존 젠톡 제휴도 별도 배경이다."
+    },
+    {
+      "theme": "천연가스",
+      "title": "한텍 · 기존 수주·당일 촉매 미확인",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207900312",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "12/7 북미 열교환기 공급계약 정정과 기존 플랜트 사업을 확인했다. 당일 신규 계약이나 한텍에 귀속된 LNG 발주는 미확인이다. 통합 150B 관찰 후보로 분류했다."
     },
     {
       "theme": "바이오",
-      "title": "17:49 · 푸싱제약, 아리바이오 AR1001 글로벌 옵션 행사 통지",
-      "url": "https://www.streetinsider.com/Business%2BWire/Fosun%2BPharma%2BDelivers%2BNotice%2Bto%2BExercise%2BExclusive%2BGlobal%2BOption%2Bfor%2BAR1001%2C%2Ban%2BInvestigational%2BOral%2BTherapy%2Bfor%2BAlzheimers%2BDisease/27498125.html",
-      "source": "푸싱제약 발표 · Business Wire",
-      "summary": "17:49 KST 푸싱제약이 비상장 아리바이오에 AR1001 글로벌 권리 옵션 행사 통지를 발표했다. 추가 지역 권리 효력은 첫 2,000만달러 지급 조건이다. 상장 아리바이오랩(옛 차백신연구소)은 계약 당사자와 구분하며 애프터마켓 동반 반응이 보도됐다."
+      "title": "DSC인베스트먼트 · 기존 투자·당일 촉매 미확인",
+      "url": "https://www3.newstomato.com/ReadNews.aspx?no=1321517",
+      "source": "공시·회사 발표·원문 대조",
+      "summary": "넥스아이 초기 재무적 투자자였으며 11월 상장일 일부 회수 보도가 있다. 넥스아이 동반 강세는 가능한 연결 고리이나, 당일 신규 투자·회수·잔여 보유량 변동은 확인되지 않았다."
     },
     {
-      "theme": "로봇",
-      "title": "현대차·현대오토에버, 피지컬 AI 동반 강세",
-      "url": "https://www.hyundaimotorgroup.com/en/tv/atlas-robot-hmgma-end-to-end-task-evolution",
-      "source": "현대차그룹 공식 영상",
-      "summary": "현대차 미국 조지아 공장의 아틀라스 물류 적용 공식 영상과 CES 2027 기대가 21일 그룹주 강세의 배경으로 보도됐다. 당일 신규 공급계약은 확인되지 않았다."
+      "theme": "유전체 진단",
+      "title": "미 다중암 검사 승인·AI 유전체 연구",
+      "url": "https://www.anthropic.com/conjectures",
+      "source": "앤트로픽 12/17 공식 발표",
+      "summary": "공개 유전체 데이터에서 연구 가설을 도출한 발표다. 미 FDA의 12/15 GRAIL 승인과 함께 산업 기대의 배경으로 보며, 국내 기업 직접 발주·매출은 확인되지 않았다."
     },
     {
-      "theme": "AI",
-      "title": "엠로, 구매·공급망 관리 AI 에이전트 부각",
-      "url": "https://www.emro.co.kr/en/newsroom?board_code=2&code=622&tpf=board%2Fview",
-      "source": "회사 발표·장전 보도",
-      "summary": "08:34 프리마켓 강세 보도. GS칼텍스 구매 자동화 에이전트 구축 수주는 10/29 회사 발표이며 당일 신규 수주는 확인되지 않았다."
+      "theme": "헬스케어",
+      "title": "12월 24일 비대면진료 제도 시행",
+      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794583",
+      "source": "보건복지부",
+      "summary": "마크로젠의 기존 젠톡 제휴와 함께 거론되는 별도 정책 재료다."
     },
     {
-      "theme": "반도체",
-      "title": "15:44 정규장 후 · 코미코 1,500억원 전환사채",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221900437",
-      "source": "DART",
-      "summary": "미코가 자회사 코미코의 제6회차 1,500억원 전환사채 발행 결정을 공시했다. 코미코가 발행 주체이며 정규장 주가 움직임과는 시점을 구분한다."
-    },
-    {
-      "theme": "AI신약개발",
-      "title": "아이엠바이오로직스 · 당일 계약·AI 연구 플랫폼",
-      "url": "https://m.biospectator.com/view/news_view.php?varAtcId=30776",
-      "source": "공개 원문",
-      "summary": "08:42 보도. 회사가 Lilly TuneLab 참여 계약을 발표했다. 릴리의 AI 모델을 자가면역 항체 후보 평가에 활용하며 기술수출이나 임상 결과 발표와 구분한다."
-    },
-    {
-      "theme": "희귀질환",
-      "title": "지씨지놈 · 당일 증권사 전망",
-      "url": "https://www.newspim.com/news/view/20261221000098",
-      "source": "공개 원문",
-      "summary": "개장 전 하나증권이 일본 산전검사와 미국 췌장암 조기선별 검사 진출 계획을 제시했다. 허가와 현지 본계약은 향후 일정이다."
-    },
-    {
-      "theme": "AI신약개발",
-      "title": "프로티나 · 기존 공동 발표·당일 재조명",
-      "url": "https://www.mk.co.kr/news/stock/12234342",
-      "source": "공개 원문",
-      "summary": "트위스트와 AET에서 항체 분석 공동 개념검증 결과 일부를 공개했다. 21일 원리버가 후속 해설을 게시했다. 프로티나와 릴리 간 직접 계약은 확인되지 않았다."
+      "theme": "유전체 진단",
+      "title": "지씨지놈 · 정규장 후 지분공시·유전체 진단",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000579",
+      "source": "공시·원문",
+      "summary": "녹십자 측 대량보유보고에서 특별관계자 매매 등으로 합산 지분율이 42.56%에서 38.65%로 낮아졌다. 장후 지분공시이며 장중 유전체 동반 흐름과 시간대를 구분했다."
     },
     {
       "theme": "바이오",
-      "title": "메타바이오메드 · 공개매수·마감 임박",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203000002",
-      "source": "공개 원문",
-      "summary": "지투지바이오가 주당 4,500원에 12/22까지 공개매수 중이다. 대상 회사 이사회 반대와 최소 응모수량 요건이 있어 성사는 미확정이다."
+      "title": "메타바이오메드 · 당일 공시·대항 공개매수",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000003",
+      "source": "공시·원문",
+      "summary": "메타바이오메드가 주당 5,500원, 최대 320만주 자기주식 공개매수를 12/22~2027/1/11 실시하고 취득분 소각 계획을 공시했다. 지투지바이오의 주당 4,500원 공개매수 결과는 아직 확정 공시 전이다."
     },
     {
       "theme": "로봇",
-      "title": "현대오토에버 · 당일 테마·기존 로봇 실증",
-      "url": "https://www.etoday.co.kr/news/view/2663419?trc=main_list_news",
-      "source": "공개 원문",
-      "summary": "CES 2027 기대와 보스턴다이내믹스가 12/16 현지 공개한 현대차 미국 공장 아틀라스 물류 실증이 계열주 상승과 함께 재부각됐다. 현대오토에버 신규 공급계약은 확인되지 않았다."
-    },
-    {
-      "theme": "원자력",
-      "title": "삼미금속 · 테마·이전 납품",
-      "url": "https://www.newspim.com/news/view/20261007000322",
-      "source": "공개 원문",
-      "summary": "12/18 이후 원전·발전설비 관심이 이어졌다. 한화파워(옛 PSM) 가스터빈 블레이드 납품 개시는 10/7 발표이며 12/21 신규 수주는 확인되지 않았다."
+      "title": "제이에스링크 · 정규장 후 보도·로봇 공급계약",
+      "url": "https://www.mt.co.kr/stock/2026/12/22/2026122215269611509",
+      "source": "공시·원문",
+      "summary": "15:32 보도에서 북미 고객사와 약 100억원 규모 휴머노이드 로봇 모터·액추에이터용 영구자석 계약을 확인했다. 2027년 말까지 25톤 발주 약정이며 고객사는 비공개다. 기존 유전체 진단 사업과 별개다."
     }
   ]
 }

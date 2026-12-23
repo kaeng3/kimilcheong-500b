@@ -116,7 +116,7 @@
         ],
         [
           "396300",
-          "세아메카닉스"
+          "HT로보틱스"
         ],
         [
           "049180",
@@ -296,7 +296,7 @@
         ],
         [
           "222080",
-          "씨아이에스"
+          "SFA넥셀"
         ],
         [
           "083930",
@@ -352,7 +352,7 @@
         ],
         [
           "320000",
-          "윈텍"
+          "한울반도체"
         ],
         [
           "340930",
@@ -400,7 +400,7 @@
         ],
         [
           "282880",
-          "코윈테크"
+          "코윈로보틱스"
         ],
         [
           "323280",
@@ -568,7 +568,7 @@
         ],
         [
           "018500",
-          "동원금속"
+          "동원모빌리티"
         ],
         [
           "069540",
@@ -868,7 +868,778 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A2%EC%B0%A8%EC%A0%84%EC%A7%80",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "2차전지 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다. 이슈 분류에는 과거 동반 반응도 포함하며, 현재 수주나 수혜를 뜻하지 않습니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10000-01",
+          "stage": "원료·소재",
+          "name": "리튬 확보·가공",
+          "items": [
+            {
+              "code": "005490"
+            },
+            {
+              "code": "114190"
+            },
+            {
+              "code": "095500"
+            },
+            {
+              "code": "101670"
+            },
+            {
+              "code": "290670"
+            }
+          ]
+        },
+        {
+          "id": "p10000-02",
+          "stage": "원료·소재",
+          "name": "니켈·전구체",
+          "items": [
+            {
+              "code": "010130"
+            },
+            {
+              "code": "101360"
+            },
+            {
+              "code": "450080",
+              "role": "전구체"
+            },
+            {
+              "code": "033790"
+            }
+          ]
+        },
+        {
+          "id": "p10000-03",
+          "stage": "원료·소재",
+          "name": "양극재·그룹 공급망",
+          "items": [
+            {
+              "code": "051910"
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            },
+            {
+              "code": "247540"
+            },
+            {
+              "code": "066970"
+            },
+            {
+              "code": "005070"
+            },
+            {
+              "code": "003670",
+              "role": "양극재",
+              "sources": [
+                "https://www.poscofuturem.com/business/energy.do"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10000-04",
+          "stage": "원료·소재",
+          "name": "음극재·실리콘 소재",
+          "items": [
+            {
+              "code": "003670",
+              "role": "흑연 음극재",
+              "sources": [
+                "https://www.poscofuturem.com/business/energy.do"
+              ]
+            },
+            {
+              "code": "078600"
+            },
+            {
+              "code": "161000"
+            },
+            {
+              "code": "033160"
+            }
+          ]
+        },
+        {
+          "id": "p10000-05",
+          "stage": "원료·소재",
+          "name": "도전재·분산액",
+          "items": [
+            {
+              "code": "051910",
+              "role": "탄소나노튜브",
+              "sources": [
+                "https://www.lgchem.com/product-detail/cnt?lang=ko_KR"
+              ]
+            },
+            {
+              "code": "121600"
+            },
+            {
+              "code": "418550"
+            },
+            {
+              "code": "393970"
+            }
+          ]
+        },
+        {
+          "id": "p10000-06",
+          "stage": "원료·소재",
+          "name": "전해액·리튬염·첨가제",
+          "items": [
+            {
+              "code": "317330"
+            },
+            {
+              "code": "025900",
+              "role": "전해액 계열사 연결"
+            },
+            {
+              "code": "036830",
+              "role": "전해액 계열 연결"
+            },
+            {
+              "code": "348370"
+            },
+            {
+              "code": "278280"
+            },
+            {
+              "code": "220260"
+            },
+            {
+              "code": "093370"
+            }
+          ]
+        },
+        {
+          "id": "p10000-07",
+          "stage": "원료·소재",
+          "name": "분리막·파우치 필름",
+          "items": [
+            {
+              "code": "361610"
+            },
+            {
+              "code": "393890"
+            },
+            {
+              "code": "008730"
+            }
+          ]
+        },
+        {
+          "id": "p10000-08",
+          "stage": "원료·소재",
+          "name": "집전체·동박·알루미늄박",
+          "items": [
+            {
+              "code": "020150"
+            },
+            {
+              "code": "336370"
+            },
+            {
+              "code": "006110"
+            },
+            {
+              "code": "001530"
+            },
+            {
+              "code": "018470"
+            },
+            {
+              "code": "014820",
+              "role": "원통형 배터리 캔 및 코팅 양극박",
+              "sources": [
+                "https://www.dongwon.com/kr/media/2386"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10000-09",
+          "stage": "생산 장비",
+          "name": "원료 이송·탈철·열처리",
+          "items": [
+            {
+              "code": "104460"
+            },
+            {
+              "code": "290670"
+            },
+            {
+              "code": "382840"
+            }
+          ]
+        },
+        {
+          "id": "p10000-10",
+          "stage": "생산 장비",
+          "name": "슬러리 혼합·공급",
+          "items": [
+            {
+              "code": "372170"
+            },
+            {
+              "code": "277880"
+            },
+            {
+              "code": "412540"
+            },
+            {
+              "code": "364950"
+            }
+          ]
+        },
+        {
+          "id": "p10000-11",
+          "stage": "생산 장비",
+          "name": "전극 코팅·압연·절단",
+          "items": [
+            {
+              "code": "137400"
+            },
+            {
+              "code": "222080",
+              "role": "옛 씨아이에스 · 전극 코팅 장비",
+              "sources": [
+                "https://www.sfanexel.co.kr/business/%EB%93%9C%EB%9D%BC%EC%9D%B4-%EC%BD%94%ED%84%B0/",
+                "https://kind.krx.co.kr/external/2026/06/22/000520/20260622001255/70765.htm"
+              ]
+            },
+            {
+              "code": "382480"
+            },
+            {
+              "code": "455180"
+            },
+            {
+              "code": "083930"
+            }
+          ]
+        },
+        {
+          "id": "p10000-12",
+          "stage": "생산 장비",
+          "name": "노칭·적층·금형",
+          "items": [
+            {
+              "code": "378340"
+            },
+            {
+              "code": "161580"
+            },
+            {
+              "code": "148930",
+              "role": "노칭 금형 등 배터리 장비용 초정밀 부품",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/18838/HYTC%20IR%20Presentation_R1.50_20260619_FINAL.pdf#page=5"
+              ]
+            },
+            {
+              "code": "240600"
+            }
+          ]
+        },
+        {
+          "id": "p10000-13",
+          "stage": "생산 장비",
+          "name": "셀 조립·레이저 용접",
+          "items": [
+            {
+              "code": "259630"
+            },
+            {
+              "code": "299030"
+            },
+            {
+              "code": "413390"
+            },
+            {
+              "code": "267320"
+            },
+            {
+              "code": "452190"
+            },
+            {
+              "code": "432470"
+            }
+          ]
+        },
+        {
+          "id": "p10000-14",
+          "stage": "생산 장비",
+          "name": "활성화·충방전",
+          "items": [
+            {
+              "code": "262260"
+            },
+            {
+              "code": "217820"
+            },
+            {
+              "code": "299030"
+            }
+          ]
+        },
+        {
+          "id": "p10000-15",
+          "stage": "생산 장비",
+          "name": "검사·진단",
+          "items": [
+            {
+              "code": "302430"
+            },
+            {
+              "code": "254120"
+            },
+            {
+              "code": "333620"
+            },
+            {
+              "code": "251630"
+            },
+            {
+              "code": "452200"
+            },
+            {
+              "code": "446540"
+            },
+            {
+              "code": "452450"
+            },
+            {
+              "code": "320000",
+              "role": "옛 윈텍 · 동박 필름 검사기",
+              "sources": [
+                "https://samara.kr/disclosure/20260612000620",
+                "https://kind.krx.co.kr/external/2024/07/15/000535/20240715001109/70765.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10000-16",
+          "stage": "생산 장비",
+          "name": "공장 자동화·물류·환경",
+          "items": [
+            {
+              "code": "282880",
+              "role": "옛 코윈테크",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/09/10/000595/20260910001567/70765.htm"
+              ]
+            },
+            {
+              "code": "117730"
+            },
+            {
+              "code": "317830"
+            },
+            {
+              "code": "022100"
+            },
+            {
+              "code": "053080"
+            },
+            {
+              "code": "391710"
+            }
+          ]
+        },
+        {
+          "id": "p10000-17",
+          "stage": "셀·부품",
+          "name": "셀 생산·그룹사",
+          "items": [
+            {
+              "code": "373220"
+            },
+            {
+              "code": "006400"
+            },
+            {
+              "code": "096770",
+              "role": "SK온 계열 연결"
+            },
+            {
+              "code": "001570"
+            }
+          ]
+        },
+        {
+          "id": "p10000-18",
+          "stage": "셀·부품",
+          "name": "캔·뚜껑·안전부품",
+          "items": [
+            {
+              "code": "002710"
+            },
+            {
+              "code": "005160"
+            },
+            {
+              "code": "054090"
+            },
+            {
+              "code": "091580"
+            },
+            {
+              "code": "458650"
+            },
+            {
+              "code": "243840"
+            },
+            {
+              "code": "014820",
+              "role": "원통형 배터리 캔 및 코팅 양극박",
+              "sources": [
+                "https://www.dongwon.com/kr/media/2386"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10000-19",
+          "stage": "셀·부품",
+          "name": "팩·케이스·모듈",
+          "items": [
+            {
+              "code": "047310"
+            },
+            {
+              "code": "054210"
+            },
+            {
+              "code": "051490"
+            },
+            {
+              "code": "001780"
+            },
+            {
+              "code": "354320"
+            },
+            {
+              "code": "396300",
+              "role": "옛 세아메카닉스",
+              "sources": [
+                "https://spn.stockplus.com/news/api/v1/disclosure_views/koscom/502498"
+              ]
+            },
+            {
+              "code": "419050"
+            },
+            {
+              "code": "017370"
+            },
+            {
+              "code": "067570"
+            }
+          ]
+        },
+        {
+          "id": "p10000-20",
+          "stage": "셀·부품",
+          "name": "단자·보호회로·배선",
+          "items": [
+            {
+              "code": "312610"
+            },
+            {
+              "code": "416180",
+              "role": "배터리 전류 연결 부품"
+            },
+            {
+              "code": "023810"
+            },
+            {
+              "code": "273640"
+            },
+            {
+              "code": "047310"
+            }
+          ]
+        },
+        {
+          "id": "p10000-21",
+          "stage": "셀·부품",
+          "name": "열관리·절연·안전",
+          "items": [
+            {
+              "code": "417010",
+              "role": "전기차 배터리 방열 소재",
+              "sources": [
+                "https://www.samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&fileName=2020%2F2024060612350219K_02_22.pdf&inlineYn=Y&saveKey=research.pdf#page=64"
+              ]
+            },
+            {
+              "code": "452400"
+            },
+            {
+              "code": "107640"
+            },
+            {
+              "code": "055490"
+            }
+          ]
+        },
+        {
+          "id": "p10000-22",
+          "stage": "차세대 전지",
+          "name": "전고체 소재·연구",
+          "items": [
+            {
+              "code": "457190"
+            },
+            {
+              "code": "281740"
+            },
+            {
+              "code": "357550"
+            },
+            {
+              "code": "011500"
+            }
+          ]
+        },
+        {
+          "id": "p10000-23",
+          "stage": "차세대 전지",
+          "name": "전고체 셀·제조 장비",
+          "items": [
+            {
+              "code": "006400"
+            },
+            {
+              "code": "373220"
+            },
+            {
+              "code": "378340"
+            },
+            {
+              "code": "049950"
+            },
+            {
+              "code": "222080",
+              "role": "옛 씨아이에스 · 전극 코팅 장비",
+              "sources": [
+                "https://www.sfanexel.co.kr/business/%EB%93%9C%EB%9D%BC%EC%9D%B4-%EC%BD%94%ED%84%B0/",
+                "https://kind.krx.co.kr/external/2026/06/22/000520/20260622001255/70765.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10000-24",
+          "stage": "차세대 전지",
+          "name": "리튬인산철 소재·장비",
+          "items": [
+            {
+              "code": "360070"
+            },
+            {
+              "code": "003670"
+            }
+          ]
+        },
+        {
+          "id": "p10000-25",
+          "stage": "수요·재활용",
+          "name": "전기차·모듈 통합",
+          "items": [
+            {
+              "code": "000270"
+            },
+            {
+              "code": "005380"
+            },
+            {
+              "code": "003620"
+            },
+            {
+              "code": "012330",
+              "role": "전동화 모듈"
+            }
+          ]
+        },
+        {
+          "id": "p10000-26",
+          "stage": "수요·재활용",
+          "name": "ESS·전력변환",
+          "items": [
+            {
+              "code": "178320"
+            },
+            {
+              "code": "010120"
+            },
+            {
+              "code": "377330"
+            }
+          ]
+        },
+        {
+          "id": "p10000-27",
+          "stage": "수요·재활용",
+          "name": "회수·재사용·금속 추출",
+          "items": [
+            {
+              "code": "107600"
+            },
+            {
+              "code": "365340"
+            },
+            {
+              "code": "005420"
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            },
+            {
+              "code": "004250"
+            },
+            {
+              "code": "047310"
+            }
+          ]
+        },
+        {
+          "id": "p10000-28",
+          "stage": "시장 이슈",
+          "name": "리튬 투자·과거 동반 반응",
+          "items": [
+            {
+              "code": "131400"
+            },
+            {
+              "code": "073570"
+            },
+            {
+              "code": "051980"
+            },
+            {
+              "code": "029480"
+            },
+            {
+              "code": "272290"
+            }
+          ]
+        },
+        {
+          "id": "p10000-29",
+          "stage": "시장 이슈",
+          "name": "리튬 개발·투자 보도 이력",
+          "items": [
+            {
+              "code": "073640"
+            },
+            {
+              "code": "025560"
+            },
+            {
+              "code": "012320"
+            }
+          ]
+        },
+        {
+          "id": "p10000-30",
+          "stage": "시장 이슈",
+          "name": "니켈 가격·광산 개발 이슈",
+          "items": [
+            {
+              "code": "011810"
+            },
+            {
+              "code": "145210"
+            },
+            {
+              "code": "023440"
+            },
+            {
+              "code": "081150"
+            }
+          ]
+        },
+        {
+          "id": "p10000-31",
+          "stage": "시장 이슈",
+          "name": "실리콘·흑연 음극재 이슈",
+          "items": [
+            {
+              "code": "318000"
+            },
+            {
+              "code": "088390"
+            },
+            {
+              "code": "027580"
+            },
+            {
+              "code": "014580"
+            }
+          ]
+        },
+        {
+          "id": "p10000-32",
+          "stage": "시장 이슈",
+          "name": "LFP 관련 이슈",
+          "items": [
+            {
+              "code": "234920"
+            },
+            {
+              "code": "037030"
+            },
+            {
+              "code": "037370"
+            }
+          ]
+        },
+        {
+          "id": "p10000-33",
+          "stage": "시장 이슈",
+          "name": "전고체 개발 관련 이슈",
+          "items": [
+            {
+              "code": "126730"
+            },
+            {
+              "code": "059090"
+            },
+            {
+              "code": "137080"
+            }
+          ]
+        },
+        {
+          "id": "p10000-34",
+          "stage": "시장 이슈",
+          "name": "전지 소재·팩 관련 이슈",
+          "items": [
+            {
+              "code": "074610"
+            },
+            {
+              "code": "250930"
+            },
+            {
+              "code": "001390"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10001",
@@ -1513,7 +2284,7 @@
         ],
         [
           "036570",
-          "엔씨소프트"
+          "NC"
         ],
         [
           "058630",
@@ -1602,10 +2373,222 @@
         [
           "047080",
           "한빛소프트"
+        ],
+        [
+          "201490",
+          "미투온"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EA%B2%8C%EC%9E%84",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "게임 · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p176-01",
+          "stage": "개발·서비스",
+          "name": "PC·모바일 대형 게임",
+          "items": [
+            {
+              "code": "259960",
+              "role": "배틀그라운드 시리즈",
+              "sources": [
+                "https://blog.krafton.com/6324/"
+              ]
+            },
+            {
+              "code": "225570"
+            },
+            {
+              "code": "251270"
+            },
+            {
+              "code": "036570",
+              "role": "옛 엔씨소프트",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/04/10/001123/20260410002549/68155.htm"
+              ]
+            },
+            {
+              "code": "263750"
+            },
+            {
+              "code": "462870"
+            },
+            {
+              "code": "293490"
+            }
+          ]
+        },
+        {
+          "id": "p176-02",
+          "stage": "개발·서비스",
+          "name": "온라인·모바일 게임",
+          "items": [
+            {
+              "code": "095660"
+            },
+            {
+              "code": "069080"
+            },
+            {
+              "code": "058630"
+            },
+            {
+              "code": "112040"
+            },
+            {
+              "code": "101730"
+            },
+            {
+              "code": "052790"
+            },
+            {
+              "code": "067000"
+            },
+            {
+              "code": "078340"
+            },
+            {
+              "code": "063080"
+            },
+            {
+              "code": "047080"
+            },
+            {
+              "code": "023770"
+            }
+          ]
+        },
+        {
+          "id": "p176-03",
+          "stage": "개발·서비스",
+          "name": "캐주얼·스포츠·리듬",
+          "items": [
+            {
+              "code": "181710"
+            },
+            {
+              "code": "194480"
+            },
+            {
+              "code": "123420"
+            },
+            {
+              "code": "204610"
+            },
+            {
+              "code": "217270"
+            }
+          ]
+        },
+        {
+          "id": "p176-04",
+          "stage": "개발·서비스",
+          "name": "소셜 카지노",
+          "items": [
+            {
+              "code": "192080"
+            },
+            {
+              "code": "201490",
+              "role": "소셜 카지노 게임 개발·서비스",
+              "sources": [
+                "https://me2on.com/company"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p176-05",
+          "stage": "개발·서비스",
+          "name": "VR·체험형 콘텐츠",
+          "items": [
+            {
+              "code": "276040",
+              "role": "VR 콘텐츠·XR 훈련 시스템",
+              "sources": [
+                "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?bizProcNo=20210114000002&method=searchListInvstgCorpDetail"
+              ]
+            },
+            {
+              "code": "030350"
+            }
+          ]
+        },
+        {
+          "id": "p176-06",
+          "stage": "유통·운영",
+          "name": "퍼블리싱·서비스 이관",
+          "items": [
+            {
+              "code": "094860"
+            },
+            {
+              "code": "331520"
+            },
+            {
+              "code": "208640"
+            }
+          ]
+        },
+        {
+          "id": "p176-07",
+          "stage": "유통·운영",
+          "name": "콘솔 유통",
+          "items": [
+            {
+              "code": "048910"
+            }
+          ]
+        },
+        {
+          "id": "p176-08",
+          "stage": "유통·운영",
+          "name": "계열사·게임 IP 연계",
+          "items": [
+            {
+              "code": "042420"
+            },
+            {
+              "code": "207760",
+              "role": "게임 계열사 연결"
+            },
+            {
+              "code": "352820",
+              "role": "게임 자회사 연계"
+            }
+          ]
+        },
+        {
+          "id": "p176-09",
+          "stage": "제작 지원",
+          "name": "시각효과·영상 제작",
+          "items": [
+            {
+              "code": "289220"
+            },
+            {
+              "code": "389140"
+            }
+          ]
+        },
+        {
+          "id": "p176-10",
+          "stage": "결제·유통",
+          "name": "디지털 결제·상품권",
+          "items": [
+            {
+              "code": "064260"
+            },
+            {
+              "code": "094480"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10004",
@@ -1732,7 +2715,82 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EA%B3%B5%EA%B0%84%EC%BB%B4%ED%93%A8%ED%8C%85",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "공간컴퓨팅 · 제품과 서비스",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10006-01",
+          "stage": "기기",
+          "name": "헤드셋·기기 생태계",
+          "items": [
+            {
+              "code": "005930"
+            }
+          ]
+        },
+        {
+          "id": "p10006-02",
+          "stage": "부품",
+          "name": "마이크로디스플레이",
+          "items": [
+            {
+              "code": "034220"
+            },
+            {
+              "code": "418420"
+            }
+          ]
+        },
+        {
+          "id": "p10006-03",
+          "stage": "부품",
+          "name": "카메라·센서·회로기판",
+          "items": [
+            {
+              "code": "011070"
+            },
+            {
+              "code": "190510"
+            },
+            {
+              "code": "085670"
+            }
+          ]
+        },
+        {
+          "id": "p10006-04",
+          "stage": "제조 장비",
+          "name": "증착·레이저·검사",
+          "items": [
+            {
+              "code": "171090"
+            },
+            {
+              "code": "089890"
+            },
+            {
+              "code": "126700"
+            }
+          ]
+        },
+        {
+          "id": "p10006-05",
+          "stage": "콘텐츠",
+          "name": "실감형 영상·플랫폼",
+          "items": [
+            {
+              "code": "289220"
+            },
+            {
+              "code": "035420",
+              "role": "계열 플랫폼 연결"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10007",
@@ -2449,7 +3507,65 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%8F%84%EC%8B%9C%EA%B4%91%EC%82%B0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "도시광산 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10014-01",
+          "stage": "폐자원 수거",
+          "name": "폐차·회수",
+          "items": [
+            {
+              "code": "060150"
+            },
+            {
+              "code": "010780"
+            }
+          ]
+        },
+        {
+          "id": "p10014-02",
+          "stage": "선별·전처리",
+          "name": "폐배터리 해체·선별",
+          "items": [
+            {
+              "code": "099440"
+            },
+            {
+              "code": "365340"
+            }
+          ]
+        },
+        {
+          "id": "p10014-03",
+          "stage": "유가금속 회수",
+          "name": "정련·재활용",
+          "items": [
+            {
+              "code": "010130"
+            },
+            {
+              "code": "017860"
+            },
+            {
+              "code": "107600"
+            },
+            {
+              "code": "365340"
+            },
+            {
+              "code": "005420"
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10015",
@@ -2523,7 +3639,51 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%8F%99%EB%B0%95",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "동박 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10016-01",
+          "stage": "소재 생산",
+          "name": "전지용 동박",
+          "items": [
+            {
+              "code": "020150"
+            },
+            {
+              "code": "336370"
+            }
+          ]
+        },
+        {
+          "id": "p10016-02",
+          "stage": "소재 생산",
+          "name": "계열사 연결",
+          "items": [
+            {
+              "code": "011790",
+              "role": "SK넥실리스 계열 연결"
+            },
+            {
+              "code": "011170",
+              "role": "롯데에너지머티리얼즈 계열 연결"
+            }
+          ]
+        },
+        {
+          "id": "p10016-03",
+          "stage": "제조 설비",
+          "name": "롤투롤 장비",
+          "items": [
+            {
+              "code": "137400"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10017",
@@ -3411,7 +4571,95 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%A6%AC%ED%8A%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "리튬 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다. 이슈 분류에는 과거 동반 반응도 포함하며, 현재 수주나 수혜를 뜻하지 않습니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p202-01",
+          "stage": "원료·가공",
+          "name": "자원 개발·염호",
+          "items": [
+            {
+              "code": "005490"
+            }
+          ]
+        },
+        {
+          "id": "p202-02",
+          "stage": "원료·가공",
+          "name": "수산화리튬·분쇄·탈철",
+          "items": [
+            {
+              "code": "095500"
+            },
+            {
+              "code": "114190"
+            },
+            {
+              "code": "290670"
+            },
+            {
+              "code": "101670"
+            }
+          ]
+        },
+        {
+          "id": "p202-03",
+          "stage": "소재·회수",
+          "name": "폐전지에서 리튬 회수",
+          "items": [
+            {
+              "code": "365340"
+            },
+            {
+              "code": "107600"
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            }
+          ]
+        },
+        {
+          "id": "p202-04",
+          "stage": "소재·회수",
+          "name": "전고체용 황화리튬 개발",
+          "items": [
+            {
+              "code": "281740"
+            }
+          ]
+        },
+        {
+          "id": "p202-05",
+          "stage": "시장 이슈",
+          "name": "투자·사업 추진 이력",
+          "items": [
+            {
+              "code": "131400",
+              "role": "리튬플러스 공장 투자 참여가 부각된 과거 동조 사례",
+              "sources": [
+                "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02361606632462088"
+              ]
+            },
+            {
+              "code": "073570"
+            },
+            {
+              "code": "051980"
+            },
+            {
+              "code": "272290"
+            },
+            {
+              "code": "001570"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10020",
@@ -3612,10 +4860,98 @@
         [
           "126700",
           "하이비젼시스템"
+        ],
+        [
+          "276040",
+          "스코넥"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%A9%94%ED%83%80%EB%B2%84%EC%8A%A4",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "메타버스 · 제품과 서비스",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p347-01",
+          "stage": "플랫폼",
+          "name": "가상공간 운영·개발 이력",
+          "items": [
+            {
+              "code": "035420",
+              "role": "계열 플랫폼 연결"
+            },
+            {
+              "code": "286940"
+            },
+            {
+              "code": "032640",
+              "role": "메타버스 서비스 운영 이력"
+            }
+          ]
+        },
+        {
+          "id": "p347-02",
+          "stage": "콘텐츠",
+          "name": "실감형 콘텐츠·XR 훈련",
+          "items": [
+            {
+              "code": "289220"
+            },
+            {
+              "code": "276040",
+              "role": "가상현실 게임·XR 교육 훈련 시스템",
+              "sources": [
+                "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?bizProcNo=20210114000002&method=searchListInvstgCorpDetail",
+                "https://www.youtube.com/channel/UCJ77YdYVH_erXbpwgCTRmGw"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p347-03",
+          "stage": "기기·부품",
+          "name": "XR 기기·디스플레이",
+          "items": [
+            {
+              "code": "005930"
+            },
+            {
+              "code": "034220"
+            },
+            {
+              "code": "452430"
+            }
+          ]
+        },
+        {
+          "id": "p347-04",
+          "stage": "기기·부품",
+          "name": "카메라·광학",
+          "items": [
+            {
+              "code": "011070"
+            },
+            {
+              "code": "190510"
+            }
+          ]
+        },
+        {
+          "id": "p347-05",
+          "stage": "제조 장비",
+          "name": "증착·카메라 검사",
+          "items": [
+            {
+              "code": "171090"
+            },
+            {
+              "code": "126700"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "182",
@@ -5565,7 +6901,82 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%A6%AC%EC%82%AC%EC%9D%B4%ED%81%B4%EB%A7%81",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "배터리리사이클링 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10033-01",
+          "stage": "회수·전처리",
+          "name": "수거 용기·폐차 회수",
+          "items": [
+            {
+              "code": "004250"
+            },
+            {
+              "code": "060150"
+            },
+            {
+              "code": "010780"
+            }
+          ]
+        },
+        {
+          "id": "p10033-02",
+          "stage": "회수·전처리",
+          "name": "해체·파쇄·선별",
+          "items": [
+            {
+              "code": "099440"
+            },
+            {
+              "code": "365340"
+            },
+            {
+              "code": "017860"
+            }
+          ]
+        },
+        {
+          "id": "p10033-03",
+          "stage": "재사용",
+          "name": "잔존 배터리·ESS 기술 개발",
+          "items": [
+            {
+              "code": "265560",
+              "role": "폐배터리 재사용 기술 개발 주관 이력",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20201223109600063"
+              ]
+            },
+            {
+              "code": "047310"
+            }
+          ]
+        },
+        {
+          "id": "p10033-04",
+          "stage": "재활용",
+          "name": "금속 추출·원료화",
+          "items": [
+            {
+              "code": "365340"
+            },
+            {
+              "code": "107600"
+            },
+            {
+              "code": "005420"
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10034",
@@ -5778,7 +7189,51 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B6%84%EB%A6%AC%EB%A7%89",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "분리막 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10037-01",
+          "stage": "원재료",
+          "name": "분리막용 폴리에틸렌",
+          "items": [
+            {
+              "code": "006650",
+              "role": "분리막용 폴리에틸렌",
+              "sources": [
+                "https://files-scs.pstatic.net/2023/12/26/9WGVZKAvEN/%EC%9C%A0%EC%95%88%ED%83%80%EC%A6%9D%EA%B6%8C_%EB%8C%80%ED%95%9C%EC%9C%A0%ED%99%94_20231121084709.pdf#page=4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10037-02",
+          "stage": "필름 제조",
+          "name": "습식 분리막",
+          "items": [
+            {
+              "code": "361610"
+            },
+            {
+              "code": "393890"
+            }
+          ]
+        },
+        {
+          "id": "p10037-03",
+          "stage": "필름 제조",
+          "name": "계열사 연결",
+          "items": [
+            {
+              "code": "096770",
+              "role": "SK온 계열 연결"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "350",
@@ -7483,7 +8938,82 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%88%98%EC%86%8C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "수소 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10050-01",
+          "stage": "생산·공급",
+          "name": "생산 플랜트·수전해",
+          "items": [
+            {
+              "code": "009830"
+            },
+            {
+              "code": "064350"
+            }
+          ]
+        },
+        {
+          "id": "p10050-02",
+          "stage": "저장·충전",
+          "name": "고압 용기·충전 설비",
+          "items": [
+            {
+              "code": "085310"
+            },
+            {
+              "code": "298040"
+            }
+          ]
+        },
+        {
+          "id": "p10050-03",
+          "stage": "활용",
+          "name": "연료전지·분리막",
+          "items": [
+            {
+              "code": "059090"
+            },
+            {
+              "code": "089980"
+            }
+          ]
+        },
+        {
+          "id": "p10050-04",
+          "stage": "활용",
+          "name": "수소차·밸브·호스",
+          "items": [
+            {
+              "code": "005380"
+            },
+            {
+              "code": "011320"
+            },
+            {
+              "code": "090080"
+            }
+          ]
+        },
+        {
+          "id": "p10050-05",
+          "stage": "활용",
+          "name": "발전용 수소 터빈",
+          "items": [
+            {
+              "code": "034020",
+              "role": "수소 혼소·전소 터빈 개발",
+              "sources": [
+                "https://www.doosanenerbility.com/kr/business/gas_turbine_product"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "74",
@@ -8153,7 +9683,71 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%96%91%EA%B7%B9%EC%9E%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "양극재 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10058-01",
+          "stage": "전구체",
+          "name": "중간 원료",
+          "items": [
+            {
+              "code": "450080",
+              "role": "전구체"
+            }
+          ]
+        },
+        {
+          "id": "p10058-02",
+          "stage": "활물질",
+          "name": "양극재 제조",
+          "items": [
+            {
+              "code": "051910"
+            },
+            {
+              "code": "003670",
+              "role": "양극재",
+              "sources": [
+                "https://www.poscofuturem.com/business/energy.do"
+              ]
+            },
+            {
+              "code": "247540"
+            },
+            {
+              "code": "066970"
+            },
+            {
+              "code": "005070"
+            }
+          ]
+        },
+        {
+          "id": "p10058-03",
+          "stage": "활물질",
+          "name": "그룹사 연결",
+          "items": [
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            }
+          ]
+        },
+        {
+          "id": "p10058-04",
+          "stage": "집전체",
+          "name": "양극용 알루미늄박",
+          "items": [
+            {
+              "code": "006110"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10059",
@@ -8421,7 +10015,7 @@
         ],
         [
           "457600",
-          "벡트"
+          "벡트로보틱스"
         ],
         [
           "100220",
@@ -8449,7 +10043,124 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%97%90%EB%93%80%ED%85%8C%ED%81%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "에듀테크 · 제품과 서비스",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10062-01",
+          "stage": "학습 콘텐츠",
+          "name": "교과서·교실 수업 자료",
+          "items": [
+            {
+              "code": "100220"
+            },
+            {
+              "code": "461300",
+              "role": "AI 디지털교과서 개발",
+              "sources": [
+                "https://home-learn.kr/newsroom/news/A/2708"
+              ]
+            },
+            {
+              "code": "053290"
+            }
+          ]
+        },
+        {
+          "id": "p10062-02",
+          "stage": "학습 콘텐츠",
+          "name": "외국어 교육",
+          "items": [
+            {
+              "code": "040420"
+            },
+            {
+              "code": "096240"
+            },
+            {
+              "code": "053290"
+            }
+          ]
+        },
+        {
+          "id": "p10062-03",
+          "stage": "교육 서비스",
+          "name": "입시 강의·온라인 학습",
+          "items": [
+            {
+              "code": "068930"
+            },
+            {
+              "code": "215200"
+            }
+          ]
+        },
+        {
+          "id": "p10062-04",
+          "stage": "교육 서비스",
+          "name": "교육 출판·계열사",
+          "items": [
+            {
+              "code": "072870"
+            }
+          ]
+        },
+        {
+          "id": "p10062-05",
+          "stage": "교육 서비스",
+          "name": "스마트 홈러닝",
+          "items": [
+            {
+              "code": "289010",
+              "role": "홈러닝·교과서 AI 기술 공급",
+              "sources": [
+                "https://home-learn.kr/newsroom/news/A/2708"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10062-06",
+          "stage": "교육 서비스",
+          "name": "기업·직무 교육",
+          "items": [
+            {
+              "code": "067280"
+            }
+          ]
+        },
+        {
+          "id": "p10062-07",
+          "stage": "교실 장비",
+          "name": "전자칠판·영상 장비",
+          "items": [
+            {
+              "code": "457600",
+              "role": "옛 벡트 · 자회사 이솔정보통신 전자칠판",
+              "sources": [
+                "https://vectrobotics.co.kr/media/press.php?boardid=press&category=&idx=125&mode=view&offset=10&sk=&sw=",
+                "https://samara.kr/disclosure/20260928900797"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10062-08",
+          "stage": "교실 장비",
+          "name": "코딩 로봇·드론 교육",
+          "items": [
+            {
+              "code": "215100"
+            },
+            {
+              "code": "475580"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10063",
@@ -8572,7 +10283,91 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%97%94%ED%84%B0%ED%85%8C%EC%9D%B8%EB%A8%BC%ED%8A%B8",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "엔터테인먼트 · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10065-01",
+          "stage": "기획·제작",
+          "name": "아티스트 기획·음악 제작",
+          "items": [
+            {
+              "code": "352820"
+            },
+            {
+              "code": "041510"
+            },
+            {
+              "code": "122870",
+              "role": "음악·아티스트 기획"
+            },
+            {
+              "code": "035900"
+            },
+            {
+              "code": "182360"
+            }
+          ]
+        },
+        {
+          "id": "p10065-02",
+          "stage": "기획·제작",
+          "name": "방송·영상·애니메이션",
+          "items": [
+            {
+              "code": "035760"
+            },
+            {
+              "code": "068050"
+            },
+            {
+              "code": "048910"
+            }
+          ]
+        },
+        {
+          "id": "p10065-03",
+          "stage": "유통·상영",
+          "name": "음원·음반·상품 제작",
+          "items": [
+            {
+              "code": "035720"
+            },
+            {
+              "code": "037270"
+            },
+            {
+              "code": "063440"
+            }
+          ]
+        },
+        {
+          "id": "p10065-04",
+          "stage": "유통·상영",
+          "name": "극장 상영",
+          "items": [
+            {
+              "code": "079160"
+            }
+          ]
+        },
+        {
+          "id": "p10065-05",
+          "stage": "팬 서비스",
+          "name": "팬 소통 플랫폼",
+          "items": [
+            {
+              "code": "376300"
+            },
+            {
+              "code": "352820"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "605",
@@ -9818,10 +11613,73 @@
         [
           "020120",
           "키다리스튜디오"
+        ],
+        [
+          "417180",
+          "핑거스토리"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9B%B9%EC%86%8C%EC%84%A4",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "웹소설 · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10071-01",
+          "stage": "원작 제작",
+          "name": "작가 발굴·기획·출판",
+          "items": [
+            {
+              "code": "263720"
+            },
+            {
+              "code": "207760"
+            },
+            {
+              "code": "020120"
+            }
+          ]
+        },
+        {
+          "id": "p10071-02",
+          "stage": "유통",
+          "name": "연재·유료 콘텐츠 플랫폼",
+          "items": [
+            {
+              "code": "035420",
+              "role": "계열 플랫폼 연결"
+            },
+            {
+              "code": "035720"
+            },
+            {
+              "code": "207760"
+            },
+            {
+              "code": "417180",
+              "role": "웹소설 콘텐츠 제작·유통",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/newListReport/20250630000560500/%ED%95%91%EA%B1%B0%EC%8A%A4%ED%86%A0%EB%A6%AC_20250630.pdf#page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10071-03",
+          "stage": "유통",
+          "name": "전자책·구독",
+          "items": [
+            {
+              "code": "418470"
+            },
+            {
+              "code": "053280"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10072",
@@ -9875,10 +11733,82 @@
         [
           "134580",
           "탑코미디어"
+        ],
+        [
+          "417180",
+          "핑거스토리"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9B%B9%ED%88%B0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "웹툰 · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10072-01",
+          "stage": "제작",
+          "name": "웹툰 스튜디오·IP 제작",
+          "items": [
+            {
+              "code": "432430"
+            },
+            {
+              "code": "020120"
+            },
+            {
+              "code": "263720"
+            },
+            {
+              "code": "207760"
+            },
+            {
+              "code": "048910"
+            }
+          ]
+        },
+        {
+          "id": "p10072-02",
+          "stage": "플랫폼",
+          "name": "연재·유통",
+          "items": [
+            {
+              "code": "035420",
+              "role": "계열 플랫폼 연결"
+            },
+            {
+              "code": "035720"
+            },
+            {
+              "code": "181710"
+            },
+            {
+              "code": "207760"
+            },
+            {
+              "code": "020120"
+            },
+            {
+              "code": "417180",
+              "role": "무툰 등 웹툰 플랫폼 제작·유통",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/newListReport/20250630000560500/%ED%95%91%EA%B1%B0%EC%8A%A4%ED%86%A0%EB%A6%AC_20250630.pdf#page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10072-03",
+          "stage": "플랫폼",
+          "name": "전자책·만화 유통",
+          "items": [
+            {
+              "code": "053280"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10073",
@@ -10069,7 +11999,83 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9D%8C%EA%B7%B9%EC%9E%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "음극재 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10074-01",
+          "stage": "탄소계",
+          "name": "흑연 음극재",
+          "items": [
+            {
+              "code": "003670",
+              "role": "흑연 음극재",
+              "sources": [
+                "https://www.poscofuturem.com/business/energy.do"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10074-02",
+          "stage": "탄소계",
+          "name": "하드카본 개발",
+          "items": [
+            {
+              "code": "161000"
+            }
+          ]
+        },
+        {
+          "id": "p10074-03",
+          "stage": "실리콘계",
+          "name": "실리콘 소재·개발",
+          "items": [
+            {
+              "code": "078600"
+            },
+            {
+              "code": "033160"
+            },
+            {
+              "code": "014680"
+            },
+            {
+              "code": "020150"
+            }
+          ]
+        },
+        {
+          "id": "p10074-04",
+          "stage": "공정·보조재",
+          "name": "열처리·코팅 장비",
+          "items": [
+            {
+              "code": "382840"
+            },
+            {
+              "code": "382480"
+            }
+          ]
+        },
+        {
+          "id": "p10074-05",
+          "stage": "공정·보조재",
+          "name": "도전재·집전체 공급망",
+          "items": [
+            {
+              "code": "418550"
+            },
+            {
+              "code": "011790",
+              "role": "SK넥실리스 계열 연결"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10075",
@@ -10204,7 +12210,27 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9D%B8%EB%8F%84%EC%8B%9C%EC%9E%A5",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "인도시장 · 현지 사업과 이슈",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10076-01",
+          "stage": "게임 서비스",
+          "name": "현지 전용 모바일 게임",
+          "items": [
+            {
+              "code": "259960",
+              "role": "배틀그라운드 모바일 인도(BGMI) 현지 서비스",
+              "sources": [
+                "https://blog.krafton.com/6324/"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10077",
@@ -11169,7 +13195,7 @@
         ],
         [
           "222080",
-          "씨아이에스"
+          "SFA넥셀"
         ],
         [
           "259630",
@@ -11197,7 +13223,91 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A0%84%EA%B3%A0%EC%B2%B4%EB%B0%B0%ED%84%B0%EB%A6%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "전고체배터리 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p168-01",
+          "stage": "소재 개발",
+          "name": "황화리튬 원료",
+          "items": [
+            {
+              "code": "457190"
+            },
+            {
+              "code": "281740"
+            }
+          ]
+        },
+        {
+          "id": "p168-02",
+          "stage": "소재 개발",
+          "name": "고체전해질·고분자 연구",
+          "items": [
+            {
+              "code": "357550"
+            },
+            {
+              "code": "011500"
+            }
+          ]
+        },
+        {
+          "id": "p168-03",
+          "stage": "공정 개발",
+          "name": "전극·조립·적층 장비",
+          "items": [
+            {
+              "code": "222080",
+              "role": "옛 씨아이에스 · 전고체용 건식 코팅 장비",
+              "sources": [
+                "https://www.sfanexel.co.kr/business/%EB%93%9C%EB%9D%BC%EC%9D%B4-%EC%BD%94%ED%84%B0/",
+                "https://kind.krx.co.kr/external/2026/06/22/000520/20260622001255/70765.htm"
+              ]
+            },
+            {
+              "code": "259630"
+            },
+            {
+              "code": "299030"
+            },
+            {
+              "code": "049950",
+              "role": "전고체전지 제조 장치 연구·특허",
+              "sources": [
+                "https://meerecompany.com/ko/pages/our-business/rd-status.php"
+              ]
+            },
+            {
+              "code": "378340",
+              "role": "전고체전지 파일럿용 스태킹 장비 공급 이력",
+              "sources": [
+                "https://consensus.hankyung.com/analysis/downpdf?report_idx=654867#page=5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p168-04",
+          "stage": "셀 개발",
+          "name": "시제품·파일럿",
+          "items": [
+            {
+              "code": "373220"
+            },
+            {
+              "code": "006400",
+              "role": "전고체 개발·파일럿 라인",
+              "sources": [
+                "https://samsungsdi.co.kr/upload/download/sustainable-management/Samsung%20SDI_Sustainability%20Report_2026_Korean.pdf#page=8"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10082",
@@ -11278,7 +13388,79 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A0%84%EA%B5%AC%EC%B2%B4",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "전구체 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10082-01",
+          "stage": "원료",
+          "name": "니켈·코발트·재활용 원료",
+          "items": [
+            {
+              "code": "010130"
+            },
+            {
+              "code": "365340"
+            },
+            {
+              "code": "005420"
+            },
+            {
+              "code": "033790"
+            }
+          ]
+        },
+        {
+          "id": "p10082-02",
+          "stage": "중간재",
+          "name": "전구체 제조",
+          "items": [
+            {
+              "code": "101360"
+            },
+            {
+              "code": "450080",
+              "role": "전구체"
+            }
+          ]
+        },
+        {
+          "id": "p10082-03",
+          "stage": "중간재",
+          "name": "그룹사·합작 사업 이력",
+          "items": [
+            {
+              "code": "006260"
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            }
+          ]
+        },
+        {
+          "id": "p10082-04",
+          "stage": "양극재 연계",
+          "name": "후속 가공·수요처",
+          "items": [
+            {
+              "code": "247540"
+            },
+            {
+              "code": "003670"
+            },
+            {
+              "code": "005070"
+            },
+            {
+              "code": "066970"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10083",
@@ -11367,7 +13549,7 @@
         ],
         [
           "222080",
-          "씨아이에스"
+          "SFA넥셀"
         ],
         [
           "083930",
@@ -11575,11 +13757,11 @@
         ],
         [
           "018500",
-          "동원금속"
+          "동원모빌리티"
         ],
         [
           "419050",
-          "삼기이브이"
+          "삼기에너지솔루션즈"
         ],
         [
           "006400",
@@ -11595,7 +13777,7 @@
         ],
         [
           "396300",
-          "세아메카닉스"
+          "HT로보틱스"
         ],
         [
           "354320",
@@ -11815,7 +13997,479 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A0%84%EA%B8%B0%EC%B0%A8",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "전기차 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다. 이슈 분류에는 과거 동반 반응도 포함하며, 현재 수주나 수혜를 뜻하지 않습니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10083-01",
+          "stage": "완성차·구동",
+          "name": "완성차",
+          "items": [
+            {
+              "code": "000270"
+            },
+            {
+              "code": "005380"
+            },
+            {
+              "code": "003620",
+              "role": "토레스 EVX 전기차 제조",
+              "sources": [
+                "https://www.kg-mobility.com/attached/contents/display/file/2000001000100090002/20260930160723090_Vl8a92.pdf#page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10083-02",
+          "stage": "완성차·구동",
+          "name": "구동 모듈·모터",
+          "items": [
+            {
+              "code": "012330",
+              "role": "전동화 모듈"
+            },
+            {
+              "code": "047050"
+            },
+            {
+              "code": "012200"
+            }
+          ]
+        },
+        {
+          "id": "p10083-03",
+          "stage": "완성차·구동",
+          "name": "감속·변속·동력 전달",
+          "items": [
+            {
+              "code": "024910"
+            },
+            {
+              "code": "212560"
+            },
+            {
+              "code": "092200"
+            },
+            {
+              "code": "122350"
+            },
+            {
+              "code": "053700"
+            },
+            {
+              "code": "122690"
+            },
+            {
+              "code": "010100"
+            }
+          ]
+        },
+        {
+          "id": "p10083-04",
+          "stage": "배터리",
+          "name": "셀·팩·그룹사",
+          "items": [
+            {
+              "code": "006400"
+            },
+            {
+              "code": "373220"
+            },
+            {
+              "code": "096770",
+              "role": "SK온 계열 연결"
+            },
+            {
+              "code": "054210"
+            },
+            {
+              "code": "047310"
+            }
+          ]
+        },
+        {
+          "id": "p10083-05",
+          "stage": "배터리",
+          "name": "양극재·전구체",
+          "items": [
+            {
+              "code": "003670",
+              "role": "전기차 배터리용 하이니켈 양극재 공급",
+              "sources": [
+                "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%93%A8%EC%B2%98%EC%97%A0-%EA%B3%B5%EA%B8%89%EB%A7%9D-%EB%8F%85%EB%A6%BD-%EC%96%91%EA%B7%B9%EC%9E%AC-%EB%AF%B8%EA%B5%AD%E5%90%91-%EC%B2%AB-%EC%B6%9C%ED%95%98/"
+              ]
+            },
+            {
+              "code": "247540",
+              "role": "전기차 배터리용 하이니켈 양극소재",
+              "sources": [
+                "https://www.ecopro.co.kr/sub0802"
+              ]
+            },
+            {
+              "code": "086520",
+              "role": "계열사 연결"
+            },
+            {
+              "code": "450080",
+              "role": "전구체"
+            },
+            {
+              "code": "066970"
+            },
+            {
+              "code": "005070"
+            }
+          ]
+        },
+        {
+          "id": "p10083-06",
+          "stage": "배터리",
+          "name": "동박·양극박·전해액",
+          "items": [
+            {
+              "code": "020150"
+            },
+            {
+              "code": "006110"
+            },
+            {
+              "code": "278280"
+            },
+            {
+              "code": "220260"
+            }
+          ]
+        },
+        {
+          "id": "p10083-07",
+          "stage": "배터리",
+          "name": "전극·조립·검사 장비",
+          "items": [
+            {
+              "code": "222080",
+              "role": "옛 씨아이에스 · 전극 코팅 장비",
+              "sources": [
+                "https://www.sfanexel.co.kr/business/%EB%93%9C%EB%9D%BC%EC%9D%B4-%EC%BD%94%ED%84%B0/",
+                "https://kind.krx.co.kr/external/2026/06/22/000520/20260622001255/70765.htm"
+              ]
+            },
+            {
+              "code": "333620"
+            },
+            {
+              "code": "412540"
+            },
+            {
+              "code": "382480"
+            },
+            {
+              "code": "378340"
+            },
+            {
+              "code": "452190"
+            }
+          ]
+        },
+        {
+          "id": "p10083-08",
+          "stage": "배터리",
+          "name": "패키징·접속·보호",
+          "items": [
+            {
+              "code": "054090"
+            },
+            {
+              "code": "416180",
+              "role": "배터리 전류 연결 부품"
+            },
+            {
+              "code": "051490"
+            },
+            {
+              "code": "419050",
+              "role": "옛 삼기이브이",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/03/26/002669/20250326004955/70659.htm"
+              ]
+            },
+            {
+              "code": "396300",
+              "role": "옛 세아메카닉스",
+              "sources": [
+                "https://spn.stockplus.com/news/api/v1/disclosure_views/koscom/502498"
+              ]
+            },
+            {
+              "code": "452400"
+            },
+            {
+              "code": "241690"
+            }
+          ]
+        },
+        {
+          "id": "p10083-09",
+          "stage": "배터리",
+          "name": "사용 후 배터리 회수",
+          "items": [
+            {
+              "code": "365340"
+            }
+          ]
+        },
+        {
+          "id": "p10083-10",
+          "stage": "차체·열관리",
+          "name": "차체·경량화",
+          "items": [
+            {
+              "code": "053270"
+            },
+            {
+              "code": "018500",
+              "role": "옛 동원금속",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/16/000761/20260716001822/68155.htm"
+              ]
+            },
+            {
+              "code": "015750"
+            },
+            {
+              "code": "354320"
+            },
+            {
+              "code": "009900"
+            },
+            {
+              "code": "043370"
+            },
+            {
+              "code": "198940"
+            }
+          ]
+        },
+        {
+          "id": "p10083-11",
+          "stage": "차체·열관리",
+          "name": "내장재·시트·방진",
+          "items": [
+            {
+              "code": "200880"
+            },
+            {
+              "code": "024890"
+            },
+            {
+              "code": "090150"
+            },
+            {
+              "code": "067570"
+            },
+            {
+              "code": "378850"
+            }
+          ]
+        },
+        {
+          "id": "p10083-12",
+          "stage": "차체·열관리",
+          "name": "타이어·제동",
+          "items": [
+            {
+              "code": "161390"
+            },
+            {
+              "code": "024120"
+            }
+          ]
+        },
+        {
+          "id": "p10083-13",
+          "stage": "차체·열관리",
+          "name": "냉각·난방·방열",
+          "items": [
+            {
+              "code": "417010",
+              "role": "전기차 배터리 방열 소재",
+              "sources": [
+                "https://www.samsungpop.com/common.do?cmd=down&contentType=application%2Fpdf&fileName=2020%2F2024060612350219K_02_22.pdf&inlineYn=Y&saveKey=research.pdf#page=64"
+              ]
+            },
+            {
+              "code": "107640"
+            },
+            {
+              "code": "072470"
+            },
+            {
+              "code": "234100"
+            },
+            {
+              "code": "013870"
+            },
+            {
+              "code": "123700"
+            }
+          ]
+        },
+        {
+          "id": "p10083-14",
+          "stage": "전장",
+          "name": "배선·스위치·릴레이",
+          "items": [
+            {
+              "code": "023810"
+            },
+            {
+              "code": "128540"
+            },
+            {
+              "code": "012860"
+            },
+            {
+              "code": "273640"
+            }
+          ]
+        },
+        {
+          "id": "p10083-15",
+          "stage": "전장",
+          "name": "전력변환·수동 부품",
+          "items": [
+            {
+              "code": "377330"
+            },
+            {
+              "code": "012340"
+            },
+            {
+              "code": "463480"
+            },
+            {
+              "code": "011230"
+            },
+            {
+              "code": "263810",
+              "role": "페라이트 코어 관련 반응"
+            },
+            {
+              "code": "125210"
+            },
+            {
+              "code": "355690"
+            },
+            {
+              "code": "043260"
+            }
+          ]
+        },
+        {
+          "id": "p10083-16",
+          "stage": "충전",
+          "name": "충전소 운영·그룹사 연결",
+          "items": [
+            {
+              "code": "001740",
+              "role": "충전 사업 계열 연결"
+            },
+            {
+              "code": "234300",
+              "role": "충전망 구축·사업 이력"
+            },
+            {
+              "code": "037560",
+              "role": "충전 사업 이력"
+            },
+            {
+              "code": "115160"
+            }
+          ]
+        },
+        {
+          "id": "p10083-17",
+          "stage": "충전",
+          "name": "충전기·전력기기 및 개발 이력",
+          "items": [
+            {
+              "code": "066570",
+              "role": "충전기 개발 이력"
+            },
+            {
+              "code": "010120"
+            },
+            {
+              "code": "217820"
+            },
+            {
+              "code": "011690"
+            }
+          ]
+        },
+        {
+          "id": "p10083-18",
+          "stage": "충전",
+          "name": "무선충전 기술",
+          "items": [
+            {
+              "code": "357580"
+            },
+            {
+              "code": "459100"
+            }
+          ]
+        },
+        {
+          "id": "p10083-19",
+          "stage": "시장 이슈",
+          "name": "배터리 화재 대응",
+          "items": [
+            {
+              "code": "033540"
+            },
+            {
+              "code": "074610"
+            },
+            {
+              "code": "131400"
+            }
+          ]
+        },
+        {
+          "id": "p10083-20",
+          "stage": "시장 이슈",
+          "name": "충전 인프라 관련 이슈",
+          "items": [
+            {
+              "code": "085810"
+            },
+            {
+              "code": "048430"
+            },
+            {
+              "code": "199820"
+            }
+          ]
+        },
+        {
+          "id": "p10083-21",
+          "stage": "시장 이슈",
+          "name": "차세대 배터리 이슈",
+          "items": [
+            {
+              "code": "294140"
+            },
+            {
+              "code": "234920"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "20109",
@@ -13232,7 +15886,60 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A0%84%ED%95%B4%EC%95%A1",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "전해액 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10086-01",
+          "stage": "전해액",
+          "name": "제조·그룹사",
+          "items": [
+            {
+              "code": "348370"
+            },
+            {
+              "code": "357780"
+            },
+            {
+              "code": "036830",
+              "role": "전해액 계열 연결"
+            },
+            {
+              "code": "025900",
+              "role": "전해액 계열사 연결"
+            }
+          ]
+        },
+        {
+          "id": "p10086-02",
+          "stage": "원료",
+          "name": "전해질·리튬염",
+          "items": [
+            {
+              "code": "278280"
+            },
+            {
+              "code": "093370"
+            }
+          ]
+        },
+        {
+          "id": "p10086-03",
+          "stage": "원료",
+          "name": "첨가제·용매",
+          "items": [
+            {
+              "code": "317330"
+            },
+            {
+              "code": "220260"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "205",
@@ -13603,7 +16310,148 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A4%91%EA%B5%AD",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "중국 · 현지 사업과 이슈",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다. 이슈 분류에는 과거 동반 반응도 포함하며, 현재 수주나 수혜를 뜻하지 않습니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10087-01",
+          "stage": "수출 통제",
+          "name": "페라이트·대체재 이슈",
+          "items": [
+            {
+              "code": "047400",
+              "role": "페라이트 자석 생산",
+              "sources": [
+                "https://biz.chosun.com/stock/stock_general/2025/10/10/ROKSWI747ZH6JIXFQ63ROULNTQ/"
+              ]
+            },
+            {
+              "code": "000910",
+              "role": "유니온머티리얼 모회사 · 지분 연결",
+              "sources": [
+                "https://biz.chosun.com/stock/stock_general/2025/10/10/ROKSWI747ZH6JIXFQ63ROULNTQ/"
+              ]
+            },
+            {
+              "code": "263810",
+              "role": "페라이트 코어 관련 반응"
+            }
+          ]
+        },
+        {
+          "id": "p10087-02",
+          "stage": "수출 통제",
+          "name": "자석 조달·광물 분쇄",
+          "items": [
+            {
+              "code": "285490",
+              "role": "영구자석 응용 제품 · 중국 공급망 노출",
+              "sources": [
+                "https://samara.kr/disclosure/20260814002575"
+              ]
+            },
+            {
+              "code": "222420",
+              "role": "분쇄용 세라믹 비드 관련 반응"
+            }
+          ]
+        },
+        {
+          "id": "p10087-03",
+          "stage": "반도체 이슈",
+          "name": "메모리·비메모리 설계",
+          "items": [
+            {
+              "code": "032580"
+            },
+            {
+              "code": "038880"
+            }
+          ]
+        },
+        {
+          "id": "p10087-04",
+          "stage": "반도체 이슈",
+          "name": "중고 장비·재유통",
+          "items": [
+            {
+              "code": "140070"
+            }
+          ]
+        },
+        {
+          "id": "p10087-05",
+          "stage": "반도체 이슈",
+          "name": "마스크 소재·후공정 장비",
+          "items": [
+            {
+              "code": "101490"
+            },
+            {
+              "code": "042700"
+            }
+          ]
+        },
+        {
+          "id": "p10087-06",
+          "stage": "의료·소비",
+          "name": "임플란트·조달 정책",
+          "items": [
+            {
+              "code": "145720",
+              "role": "중국 임플란트 물량기반조달 이슈",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=306884"
+              ]
+            },
+            {
+              "code": "039840"
+            },
+            {
+              "code": "261200"
+            }
+          ]
+        },
+        {
+          "id": "p10087-07",
+          "stage": "의료·소비",
+          "name": "화장품 원료·생산·브랜드",
+          "items": [
+            {
+              "code": "086710"
+            },
+            {
+              "code": "352480"
+            },
+            {
+              "code": "214420"
+            }
+          ]
+        },
+        {
+          "id": "p10087-08",
+          "stage": "의료·소비",
+          "name": "건강기능식품",
+          "items": [
+            {
+              "code": "200130"
+            }
+          ]
+        },
+        {
+          "id": "p10087-09",
+          "stage": "현지 기업",
+          "name": "중국계 완구·콘텐츠",
+          "items": [
+            {
+              "code": "900270"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10088",
@@ -14592,7 +17440,65 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%BA%90%EB%A6%AD%ED%84%B0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "캐릭터 · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10097-01",
+          "stage": "원천 IP",
+          "name": "유아·가족 애니메이션",
+          "items": [
+            {
+              "code": "419530"
+            },
+            {
+              "code": "403850"
+            }
+          ]
+        },
+        {
+          "id": "p10097-02",
+          "stage": "원천 IP",
+          "name": "게임 캐릭터",
+          "items": [
+            {
+              "code": "194480"
+            }
+          ]
+        },
+        {
+          "id": "p10097-03",
+          "stage": "라이선스",
+          "name": "애니메이션 유통·굿즈",
+          "items": [
+            {
+              "code": "048910"
+            },
+            {
+              "code": "310200"
+            }
+          ]
+        },
+        {
+          "id": "p10097-04",
+          "stage": "완구",
+          "name": "인형·완구 제조 및 유통",
+          "items": [
+            {
+              "code": "039830"
+            },
+            {
+              "code": "066910"
+            },
+            {
+              "code": "900270"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "334",
@@ -17682,7 +20588,40 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Acnt%EB%B0%B0%ED%84%B0%EB%A6%AC%EB%8F%84%EC%A0%84%EC%9E%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "CNT 배터리 도전재 · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10123-01",
+          "stage": "소재",
+          "name": "탄소나노튜브 제조",
+          "items": [
+            {
+              "code": "051910",
+              "role": "배터리용 탄소나노튜브",
+              "sources": [
+                "https://www.lgchem.com/product-detail/cnt?lang=ko_KR"
+              ]
+            },
+            {
+              "code": "418550"
+            }
+          ]
+        },
+        {
+          "id": "p10123-02",
+          "stage": "분산·배합",
+          "name": "도전재 분산액·소재 개발",
+          "items": [
+            {
+              "code": "121600"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10124",
@@ -17985,7 +20924,98 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Aess",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "ESS · 공정과 제품",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10130-01",
+          "stage": "저장장치",
+          "name": "셀·배터리 그룹사",
+          "items": [
+            {
+              "code": "006400"
+            },
+            {
+              "code": "373220"
+            },
+            {
+              "code": "096770",
+              "role": "SK온 계열 연결"
+            }
+          ]
+        },
+        {
+          "id": "p10130-02",
+          "stage": "저장장치",
+          "name": "양극재·동박",
+          "items": [
+            {
+              "code": "003670",
+              "role": "북미 ESS 배터리용 LFP 양극재 출하",
+              "sources": [
+                "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%ED%93%A8%EC%B2%98%EC%97%A0-%EA%B5%AD%EB%82%B4-%EC%B2%AB-lfp-%EC%96%91%EA%B7%B9%EC%9E%AC-%EC%96%91%EC%82%B0-%EC%B6%9C%ED%95%98-ess-%EC%8B%9C%EC%9E%A5-%EA%B3%B5%EB%9E%B5/"
+              ]
+            },
+            {
+              "code": "020150"
+            }
+          ]
+        },
+        {
+          "id": "p10130-03",
+          "stage": "부품·조립",
+          "name": "인클로저·열관리",
+          "items": [
+            {
+              "code": "178320"
+            },
+            {
+              "code": "416180",
+              "role": "ESS 수냉식 열관리 부품 생산설비 투자",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/08/14/001493/20260814004983/11012.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10130-04",
+          "stage": "부품·조립",
+          "name": "전력변환·시스템 통합",
+          "items": [
+            {
+              "code": "298040"
+            }
+          ]
+        },
+        {
+          "id": "p10130-05",
+          "stage": "운영·재사용",
+          "name": "ESS 사업 운영",
+          "items": [
+            {
+              "code": "475150"
+            }
+          ]
+        },
+        {
+          "id": "p10130-06",
+          "stage": "운영·재사용",
+          "name": "폐배터리 재사용 연구",
+          "items": [
+            {
+              "code": "265560",
+              "role": "사용 후 배터리 활용 ESS 제작 기술 개발 이력",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20201223109600063"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10131",
@@ -18495,7 +21525,68 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Akpop",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "K-POP · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10137-01",
+          "stage": "기획·제작",
+          "name": "아티스트·음악 제작",
+          "items": [
+            {
+              "code": "352820"
+            },
+            {
+              "code": "041510"
+            },
+            {
+              "code": "122870",
+              "role": "음악·아티스트 기획"
+            },
+            {
+              "code": "035900"
+            },
+            {
+              "code": "182360"
+            }
+          ]
+        },
+        {
+          "id": "p10137-02",
+          "stage": "유통·공연",
+          "name": "음원·음반·공연",
+          "items": [
+            {
+              "code": "035760"
+            },
+            {
+              "code": "037270"
+            },
+            {
+              "code": "473980"
+            }
+          ]
+        },
+        {
+          "id": "p10137-03",
+          "stage": "팬 서비스",
+          "name": "구독·팬 커뮤니티",
+          "items": [
+            {
+              "code": "376300"
+            },
+            {
+              "code": "352820"
+            },
+            {
+              "code": "473980"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10138",
@@ -18995,7 +22086,100 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Aott",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "OTT · 제작과 유통",
+      "processIntro": "세부 항목을 누르면 해당 종목 차트가 열립니다. 여러 항목에 속한 종목은 전체에서 한 번만 셉니다.",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processes": [
+        {
+          "id": "p10145-01",
+          "stage": "원작·기획",
+          "name": "웹툰·소설 영상화",
+          "items": [
+            {
+              "code": "263720"
+            },
+            {
+              "code": "020120"
+            }
+          ]
+        },
+        {
+          "id": "p10145-02",
+          "stage": "콘텐츠 제작",
+          "name": "드라마·영화",
+          "items": [
+            {
+              "code": "253450"
+            },
+            {
+              "code": "046390"
+            },
+            {
+              "code": "086980"
+            },
+            {
+              "code": "036420"
+            },
+            {
+              "code": "054780"
+            },
+            {
+              "code": "068050"
+            }
+          ]
+        },
+        {
+          "id": "p10145-03",
+          "stage": "콘텐츠 제작",
+          "name": "애니메이션",
+          "items": [
+            {
+              "code": "419530"
+            },
+            {
+              "code": "310200"
+            }
+          ]
+        },
+        {
+          "id": "p10145-04",
+          "stage": "후반 제작",
+          "name": "시각효과",
+          "items": [
+            {
+              "code": "206560"
+            }
+          ]
+        },
+        {
+          "id": "p10145-05",
+          "stage": "유통·시청",
+          "name": "플랫폼·판권 유통",
+          "items": [
+            {
+              "code": "035760"
+            },
+            {
+              "code": "322780"
+            },
+            {
+              "code": "310200"
+            }
+          ]
+        },
+        {
+          "id": "p10145-06",
+          "stage": "유통·시청",
+          "name": "셋톱박스",
+          "items": [
+            {
+              "code": "078890"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10146",

@@ -33,19 +33,20 @@
 <p id="themeStatus" role="status">테마 분류를 불러오는 중입니다.</p>
 <div class="theme-grid">
 <section class="theme-pane" aria-label="테마 목록">
-<label for="query">테마·종목 검색</label><input id="query" type="search" placeholder="테마명, 종목명 또는 종목코드">
+<label for="query">테마·종목 검색</label><input id="query" type="search" placeholder="테마, 공정, 종목명 또는 코드">
 <label for="category">대분류</label><select id="category"></select>
 <div id="themeList"></div>
 </section>
 <section class="theme-pane" aria-label="선택 테마">
 <h2 id="themeName">테마를 선택해 주세요</h2>
 <p id="themeSummary" class="theme-meta"></p>
+<div id="processFilter" hidden><label for="processSelect">사업 단계·제작 공정</label> · <a id="processDetails" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">종목별 근거 ↗</a><select id="processSelect"></select></div>
 <p class="theme-meta">최근 최대 30거래일 · 이동평균선은 필요한 일봉이 있는 구간부터 표시합니다.</p><p class="ma-legend"><span>5일</span> <span>20일</span> <span>60일</span> <span>120일</span> <span>하단 거래량</span></p><div class="controls"><label>기준 종목 <select id="referenceStock"></select></label><label>정렬 <select id="chartOrder"><option value="similarity">유사도순</option><option value="original">500억봉 우선</option></select></label></div><p id="similarityStatus" class="theme-meta" role="status"></p><div id="chartGrid" class="chart-grid" aria-label="테마 전체 종목 차트"></div></section>
 </div>
 </main>
 
 <dialog id="chartZoom" aria-labelledby="zoomTitle"><form method="dialog"><button class="dialog-close" aria-label="확대 차트 닫기">×</button></form><h2 id="zoomTitle"></h2><p class="ma-legend"><span>5일</span> <span>20일</span> <span>60일</span> <span>120일</span> <span>하단 거래량</span></p><div class="zoom-layout"><canvas id="zoomCanvas" role="img" aria-label="확대 일봉 차트"></canvas><aside class="zoom-prices" aria-label="종가와 박스레벨"><strong id="latestClose"></strong><p id="latestCloseDate"></p><div id="levelPrices"></div></aside></div><label for="zoomDay">거래일</label> <select id="zoomDay"></select><p id="zoomDetails"></p><label><input type="checkbox" id="showLevels" checked> 지지·저항선 (파랑: 지지, 빨강: 저항)</label><p id="levelInfo"></p></dialog>
-<script type="module" src="theme-charts.js?v=20261216-popup"></script>
+<script type="module" src="theme-charts.js?v=nuclear-20261223"></script>
 <a class="th-report-fab" href="https://premier2124-stack.github.io/thci-report/" target="_blank" rel="noopener noreferrer" aria-label="TH리포트 뉴스 사이트 새 탭에서 열기">TH리포트</a>
 </body>
 </html>

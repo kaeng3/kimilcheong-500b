@@ -66,7 +66,8 @@ function renderList() {
   const group = $('category').value;
   const items = source.themes.filter(theme => {
     if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
-    return !query || [theme.name, theme.group, ...theme.members.flat()]
+    return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat(),
+      ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role)])]
       .some(text => text.toLowerCase().includes(query));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
@@ -78,6 +79,7 @@ function renderList() {
     button.setAttribute('aria-current', String(theme.id === selected));
     button.disabled = Boolean(draft);
     button.addEventListener('click', () => {
+      if (selected !== theme.id) processId = '';
       selected = theme.id;
       render();
     });
@@ -282,6 +284,10 @@ async function showCharts(theme) {
     link.rel = 'noopener noreferrer';
     const info = element('p', '일봉 불러오는 중');
     card.append(title, link);
+    if (theme.processes && processId) {
+      const item = theme.processes.find(p => p.id === processId)?.items.find(x => x.code === code);
+      card.append(element('p', item?.role || '원전 사업 연관 확인 중'));
+    }
     if (matches.has(code)) card.append(element('strong', '500억봉'));
     const label = element('p', '');
     label.hidden = true;
@@ -334,10 +340,55 @@ async function showCharts(theme) {
   if (request === chartRequest) rankCharts();
 }
 
+let processId = chartParams.get('process') || '';
+function processView(theme) {
+  const select = $('processSelect');
+  $('processFilter').hidden = !theme.processes?.length;
+  if (!theme.processes?.length) return theme;
+  const available = new Set(theme.members.map(([code]) => code));
+  const filters = new Map();
+  select.replaceChildren(new Option('전체 · ' + available.size + '종목', ''));
+  const sections = new Map();
+  for (const p of theme.processes) {
+    const codes = new Set(p.items.map(x => x.code).filter(c => available.has(c)));
+    if (!codes.size) continue;
+    if (!sections.has(p.stage)) {
+      const group = document.createElement('optgroup');
+      group.label = p.stage;
+      select.append(group);
+      sections.set(p.stage, group);
+    }
+    filters.set(p.id, codes);
+    sections.get(p.stage).append(new Option(p.name + ' · ' + codes.size + '종목', p.id));
+  }
+  const other = new Set(available);
+  for (const codes of filters.values()) for (const c of codes) other.delete(c);
+  if (other.size) {
+    filters.set('review', other);
+    select.append(new Option('연관 확인 중 · ' + other.size + '종목', 'review'));
+  }
+  if (!filters.has(processId)) processId = '';
+  select.value = processId;
+  const codes = filters.get(processId);
+  const link = $('processDetails');
+  link.href = './themes.html?theme=' + encodeURIComponent(theme.id);
+  return codes ? {...theme, id: theme.id + '/' + processId, members: theme.members.filter(([c]) => codes.has(c))} : theme;
+}
+$('processSelect').addEventListener('change', e => {
+  processId = e.target.value;
+  const url = new URL(location.href);
+  url.searchParams.set('theme', selected);
+  if (processId) url.searchParams.set('process', processId);
+  else url.searchParams.delete('process');
+  history.replaceState(null, '', url);
+  render();
+});
+
 function render() {
   renderList();
-  const theme = source.themes.find(item => item.id === selected);
-  if (!theme) return;
+  const base = source.themes.find(item => item.id === selected);
+  if (!base) return;
+  const theme = processView(base);
   $('themeName').textContent = theme.name;
   $('themeSummary').textContent = theme.membershipPending
     ? theme.group + ' · 확인 ' + theme.members.length + ' / 원본 ' + theme.sourceCount + '종목 · 검토 중'

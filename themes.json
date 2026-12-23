@@ -9056,7 +9056,464 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9B%90%EC%9E%90%EB%A0%A5",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "aliases": [
+        "원전",
+        "원자력발전",
+        "원전 수출",
+        "원전 해체",
+        "한수원",
+        "체코",
+        "두코바니",
+        "베트남",
+        "닌투언",
+        "Ninh Thuan",
+        "Dukovany",
+        "SMR",
+        "MMIS"
+      ],
+      "categories": [
+        "원전"
+      ],
+      "processes": [
+        {
+          "stage": "사업·설계",
+          "id": "project",
+          "name": "해외 사업 총괄·부지 평가",
+          "items": [
+            {
+              "code": "015760",
+              "role": "UAE 바라카 원전 주계약자",
+              "sources": [
+                "https://www.kepco.co.kr/home/business/overseasbus.do"
+              ]
+            },
+            {
+              "code": "002150",
+              "role": "우간다 원전 부지 평가 참여 계획 보도",
+              "sources": [
+                "https://search.newspim.com/news/view/20250528000249"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "사업·설계",
+          "id": "design",
+          "name": "종합설계·원자로 계통설계",
+          "items": [
+            {
+              "code": "052690",
+              "role": "발전소 종합설계와 원자로 계통설계",
+              "sources": [
+                "https://www.kepco-enc.com/boardDownload.es?bid=0024&list_no=31752&seq=1#page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "소재·성형",
+          "id": "forge",
+          "name": "대형 단조·자유단조",
+          "items": [
+            {
+              "code": "034020",
+              "role": "원자로·증기발생기용 대형 단조품",
+              "sources": [
+                "https://www.doosanenerbility.com/kr/business/gasting_forging"
+              ]
+            },
+            {
+              "code": "044490",
+              "role": "발전설비용 링·셸 자유단조",
+              "sources": [
+                "https://www.imfnsec.com/upload/R_E08/2025/12/%5B08073116%5D_044490.pdf#page=3"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "소재·성형",
+          "id": "die",
+          "name": "형단조·터빈 부품",
+          "items": [
+            {
+              "code": "012210",
+              "role": "금속 형단조 전문 · 원전 터빈 블레이드 단조품 납품 이력",
+              "sources": [
+                "https://samara.kr/disclosure/20250929000525",
+                "https://samara.kr/disclosure/20260813001147"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "소재·성형",
+          "id": "cast",
+          "name": "주강 주조",
+          "items": [
+            {
+              "code": "096350",
+              "role": "주강품 제작 · 원전 폐기물 이송·보관 용기",
+              "sources": [
+                "https://k-next.kr/corporation-promotion/509",
+                "https://www.dsol.co.kr/ko/pages/resource_mining.php"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "기기 제작",
+          "id": "heavy",
+          "name": "주기기 가공·용접·조립",
+          "items": [
+            {
+              "code": "034020",
+              "role": "원자로 용기·증기발생기 제작 및 용접",
+              "sources": [
+                "https://www.ekn.kr/web/view.php?key=20260728029346750",
+                "https://www.mcee.go.kr/home/web/newsRead.do%3Bjsessionid%3D7u09wdSk7OUnzAuadpvBGHDsfPFgxytImaJQVNP_.mehome2?boardId=1860610&condition.boardId=1860620&condition.code=null&condition.createDeptName=null&condition.deleteYn=N&condition.fromDate=null&condition.inactiveYn=N&condition.pageIndex=null&condition.rnSeq=150&condition.toDate=null&maxIndexPages=10&maxPageItems=10&menuId=10607&orgCd=&pagerOffset=140&searchKey=&searchValue="
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "기기 제작",
+          "id": "aux",
+          "name": "보조기기·열교환",
+          "items": [
+            {
+              "code": "083650",
+              "role": "신한울 3·4호기 보조기기 공급계약",
+              "sources": [
+                "https://www.etoday.co.kr/news/view/2444312"
+              ]
+            },
+            {
+              "code": "100840",
+              "role": "원자력발전소용 복수기 설계·생산",
+              "sources": [
+                "https://www.gongsifactory.com/disclosures/3726/"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "기기 제작",
+          "id": "drive",
+          "name": "밸브 구동·공기 압축",
+          "items": [
+            {
+              "code": "019990",
+              "role": "원전용 밸브 전동 액추에이터",
+              "sources": [
+                "https://www.leadeconomy.co.kr/news/articleView.html?idxno=9410"
+              ]
+            },
+            {
+              "code": "011700",
+              "role": "원전 무급유 공기압축기 공급 이력",
+              "sources": [
+                "https://stock.pstatic.net/stock-research/company/69/20251205_company_774910000.pdf#page=4"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "전기·제어",
+          "id": "control",
+          "name": "센서·계측제어·SW 검증",
+          "items": [
+            {
+              "code": "105840",
+              "role": "원전 노내핵계측기 공급계약",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=675936"
+              ]
+            },
+            {
+              "code": "032820",
+              "role": "원전 감시·경보·제어시스템 개발 및 공급",
+              "sources": [
+                "https://www.wooritg.com/ko/business/system/?content=overview"
+              ]
+            },
+            {
+              "code": "298830",
+              "role": "원전 계측제어 소프트웨어 검증",
+              "sources": [
+                "https://www.suresofttech.com/promotion/news.php?code=news&idx=205&page=&ptype=view&total_searchkey=IT"
+              ]
+            },
+            {
+              "code": "448710",
+              "role": "발전기 여자제어기 개발 · 원전별 공급 확인 필요",
+              "sources": [
+                "https://www.hankyung.com/article/202401247111i"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "전기·제어",
+          "id": "switch",
+          "name": "수배전반·전동기 제어반",
+          "items": [
+            {
+              "code": "189860",
+              "role": "원전용 배전반·전동기 제어반 인증 이력",
+              "sources": [
+                "https://biz.heraldcorp.com/article/2658814"
+              ]
+            },
+            {
+              "code": "388050",
+              "role": "원자력 전기부문 KEPIC 인증 이력",
+              "sources": [
+                "https://www.g2p.co.kr/invest/irView.html?page=1&s_word=&txtIdx=13"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "전기·제어",
+          "id": "cable",
+          "name": "케이블 제작·설치",
+          "items": [
+            {
+              "code": "217590",
+              "role": "원전용 전력·계장·통신 케이블 생산",
+              "sources": [
+                "https://www.tmc-cable.com/plant/2"
+              ]
+            },
+            {
+              "code": "103590",
+              "role": "신한울 1호기 전원 공급용 초고압 케이블 납품·설치",
+              "sources": [
+                "https://economychosun.com/site/data/html_dir/2024/03/04/2024030400019.html"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "건설·시공",
+          "id": "build",
+          "name": "토목·건축·설비 공사",
+          "items": [
+            {
+              "code": "000720",
+              "role": "UAE 바라카 원전 건설 참여",
+              "sources": [
+                "https://www.hdec.kr/KR/tech/project.aspx?bizIntro=246&searchType=PLANT"
+              ]
+            },
+            {
+              "code": "028260",
+              "role": "UAE 바라카 원전 건설 참여",
+              "sources": [
+                "https://news.samsungcnt.com/ko/%EC%A0%84%EC%B2%B4%EA%B8%B0%EC%82%AC/%EA%B1%B4%EC%84%A4%EB%B6%80%EB%AC%B8/2025-07-%EC%82%BC%EC%84%B1%EB%AC%BC%EC%82%B0-uae%EC%9B%90%EC%9E%90%EB%A0%A5%EA%B3%B5%EC%82%AC%EC%99%80-%EA%B8%80%EB%A1%9C%EB%B2%8C-%EC%9B%90%EC%9E%90%EB%A0%A5-%EC%82%AC%EC%97%85-%EA%B0%9C%EB%B0%9C%EC%9D%84/"
+              ]
+            },
+            {
+              "code": "047040",
+              "role": "신월성 1·2호기 등 원전 시공",
+              "sources": [
+                "https://daewooenc.com/business/plant"
+              ]
+            },
+            {
+              "code": "282720",
+              "role": "신한울 3·4호기 주설비 공사계약",
+              "sources": [
+                "https://www.fntoday.co.kr/news/articleView.html?idxno=396165"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "건설·시공",
+          "id": "structure",
+          "name": "철골·데크·바닥재",
+          "items": [
+            {
+              "code": "006910",
+              "role": "신한울 3·4호기 철골 공급계약",
+              "sources": [
+                "https://samara.kr/disclosure/20261203900550"
+              ]
+            },
+            {
+              "code": "038010",
+              "role": "원전용 데크플레이트 제작",
+              "sources": [
+                "https://www.snmnews.com/news/articleView.html?idxno=385148"
+              ]
+            },
+            {
+              "code": "140520",
+              "role": "원전용 이중바닥재 공급 이력",
+              "sources": [
+                "https://www.etoday.co.kr/news/view/1064444"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "운영·정비",
+          "id": "maintain",
+          "name": "설비 정비·비파괴검사",
+          "items": [
+            {
+              "code": "051600",
+              "role": "원자로·연료 정비와 기기·배관 비파괴검사",
+              "sources": [
+                "https://www.kps.co.kr/web/company/business/techservice/nuclear.do"
+              ]
+            },
+            {
+              "code": "094820",
+              "role": "원전 경상정비·계획예방정비",
+              "sources": [
+                "https://samara.kr/disclosure/20260630000845"
+              ]
+            },
+            {
+              "code": "457550",
+              "role": "원전 계측시스템 정밀점검·예방정비",
+              "sources": [
+                "https://www.woojinntec.com/research/research01.php"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "운영·정비",
+          "id": "safety",
+          "name": "수처리·방사선 관리",
+          "items": [
+            {
+              "code": "130660",
+              "role": "신월성·한빛·고리 수처리 설비 운전 및 정비",
+              "sources": [
+                "https://samara.kr/disclosure/20260319000705"
+              ]
+            },
+            {
+              "code": "046120",
+              "role": "방사선 안전관리·피폭선량 판독·비파괴검사",
+              "sources": [
+                "https://www.orbitech.co.kr/business/view01_01.php"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "해체·폐기물",
+          "id": "survey",
+          "name": "해체 사업·방사선 측정",
+          "items": [
+            {
+              "code": "000720",
+              "role": "미국 원전 해체 사업 참여",
+              "sources": [
+                "https://newsroom.hdec.kr/kr/company/press_view.aspx?CompanyPressSeq=529"
+              ]
+            },
+            {
+              "code": "457550",
+              "role": "해체 현장용 방사선 영상장치 개발",
+              "sources": [
+                "https://news.mtn.co.kr/article/2026122111483210021"
+              ]
+            },
+            {
+              "code": "046120",
+              "role": "해체·방사능 측정 기술 연구",
+              "sources": [
+                "https://www.orbitech.co.kr/rd/view01.php"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "해체·폐기물",
+          "id": "cut",
+          "name": "제염·절단",
+          "items": [
+            {
+              "code": "051600",
+              "role": "오염 제거와 구조물 절단 기술 개발",
+              "sources": [
+                "https://www.kps.co.kr/web/tech/special/decommissioning.do"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "해체·폐기물",
+          "id": "waste",
+          "name": "폐기물 감용·보관·처분",
+          "items": [
+            {
+              "code": "046120",
+              "role": "폐콘크리트 부피 감축·안정화 기술 연구",
+              "sources": [
+                "https://www.orbitech.co.kr/rd/view01.php"
+              ]
+            },
+            {
+              "code": "096350",
+              "role": "원전 폐기물 이송·보관 용기 제작",
+              "sources": [
+                "https://www.dsol.co.kr/ko/pages/resource_mining.php"
+              ]
+            },
+            {
+              "code": "047040",
+              "role": "중저준위 방사성폐기물 처분시설 시공",
+              "sources": [
+                "https://daewooenc.com/business/plant"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "SMR",
+          "id": "modular",
+          "name": "모듈 제작·해상 플랫폼",
+          "items": [
+            {
+              "code": "034020",
+              "role": "뉴스케일파워 상부 원자로 모듈 제작 계약",
+              "sources": [
+                "https://www.doosanenerbility.com/kr/about/news_board_view?id=21000832"
+              ]
+            },
+            {
+              "code": "010140",
+              "role": "부유식 SMR 플랫폼 개념설계 인증",
+              "sources": [
+                "https://www.yna.co.kr/amp/view/AKR20251215105700003"
+              ]
+            }
+          ]
+        },
+        {
+          "stage": "간접 연관",
+          "id": "holding",
+          "name": "지분 관계",
+          "items": [
+            {
+              "code": "000150",
+              "role": "두산에너빌리티 최대주주 · 개별 원전 발주와 구분",
+              "sources": [
+                "https://dartbrief.com/disclosures/20261001000182"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10070",

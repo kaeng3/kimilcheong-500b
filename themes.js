@@ -125,7 +125,8 @@ function renderList() {
   }));
   const items = source.themes.filter(theme => {
     if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
-    return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat()]
+    return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat(),
+      ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role)])]
       .some(text => text.toLowerCase().includes(query));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
@@ -144,6 +145,90 @@ function renderList() {
     return button;
   }));
   if (!items.length) $('themeList').append(element('p', '검색 결과가 없습니다.'));
+}
+
+function renderProcesses(theme) {
+  const pane = $('processMap');
+  pane.replaceChildren();
+  if (!theme?.processes?.length || draft) return;
+  const names = new Map(theme.members);
+  const stages = new Map();
+  const covered = new Set();
+  for (const p of theme.processes) {
+    const items = p.items.filter(item => names.has(item.code));
+    if (!items.length) continue;
+    if (!stages.has(p.stage)) stages.set(p.stage, []);
+    stages.get(p.stage).push({...p, items});
+    items.forEach(item => covered.add(item.code));
+  }
+  const waiting = theme.members.filter(([c]) => !covered.has(c));
+  const header = element('div', '');
+  header.className = 'process-head';
+  const all = element('a', '전체 차트 ↗');
+  all.href = './theme-charts.html?theme=' + encodeURIComponent(theme.id);
+  header.append(element('h3', '원전 사업 단계와 제작 공정'), all);
+  pane.append(header, element('p', '종목별 사업과 기술을 기준으로 분류했어요. 사업 참여, 인증, 연구 이력은 개별 프로젝트 수주와 구분해 보세요.'));
+  const nav = element('nav', '');
+  nav.setAttribute('aria-label', '원전 사업 단계');
+  const groups = [];
+  function addStage(stage, content) {
+    const button = element('button', stage);
+    button.type = 'button';
+    button.onclick = () => {
+      for (const [b, section] of groups) {
+        b.setAttribute('aria-pressed', String(b === button));
+        if (section) section.hidden = Boolean(content && content !== section);
+      }
+    };
+    button.setAttribute('aria-pressed', String(!content));
+    groups.push([button, content]);
+    nav.append(button);
+  }
+  addStage('전체', null);
+  pane.append(nav);
+  const q = $('query').value.trim().toLowerCase();
+  for (const [stage, parts] of stages) {
+    const section = element('section', '');
+    section.append(element('h4', stage));
+    addStage(stage, section);
+    for (const p of parts) {
+      const row = element('div', '');
+      row.className = 'process-line';
+      const label = element('a', p.name + ' ↗');
+      label.href = all.href + '&process=' + encodeURIComponent(p.id);
+      label.title = p.name + ' 차트 보기';
+      const details = element('div', '');
+      for (const {code, role, sources} of p.items) {
+        const item = element('div', '');
+        const stock = element('a', names.get(code));
+        stock.href = label.href + '&stock=' + encodeURIComponent(code);
+        if (q && [names.get(code), code, role, p.name, stage].some(x => x.toLowerCase().includes(q))) item.className = 'process-hit';
+        item.append(stock, ' · ' + role);
+        sources.forEach((url, i) => {
+          if (!/^https:\/\//.test(url)) return;
+          const source = element('a', sources.length > 1 ? '근거 ' + (i + 1) : '근거');
+          source.href = url;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          source.className = 'process-source';
+          source.setAttribute('aria-label', names.get(code) + ' ' + source.textContent + ' 새 탭');
+          item.append(' ', source);
+        });
+        details.append(item);
+      }
+      row.append(label, details);
+      section.append(row);
+    }
+    pane.append(section);
+  }
+  if (waiting.length) {
+    const section = element('section', '');
+    const label = element('a', '연관 확인 중 · ' + waiting.length + '종목 ↗');
+    label.href = all.href + '&process=review';
+    section.append(label, element('p', '기존 테마에 포함된 종목 중 원전 사업의 구체적인 역할을 추가 확인하고 있어요.'), element('div', waiting.map(m => m[1]).join(' · ')));
+    addStage('연관 확인 중', section);
+    pane.append(section);
+  }
 }
 
 function renderMembers(theme) {
@@ -209,6 +294,7 @@ function render() {
   renderPending();
   renderList();
   const theme = draft || pending.get(selected)?.after || source.themes.find(item => item.id === selected);
+  renderProcesses(theme);
   $('edit').disabled = !theme;
   $('edit').hidden = Boolean(draft);
   for (const id of ['editor', 'save', 'cancel', 'editHeading']) $(id).hidden = !draft;
@@ -339,7 +425,7 @@ try {
     source = await response.json();
   }
   await scan;
-  selected = source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
+  selected = source.themes.find(theme => theme.id === new URLSearchParams(location.search).get('theme'))?.id || source.themes.find(theme => theme.members.some(([code]) => matches.has(code)))?.id || source.themes[0]?.id;
   categories();
   render();
   $('themeStatus').textContent = sha ? '' : '배포된 테마 자료를 표시 중입니다. 수정 내용은 임시 저장할 수 있습니다.';

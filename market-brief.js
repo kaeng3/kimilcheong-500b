@@ -12,6 +12,40 @@ const optional=path=>json(path).catch(()=>null);
 function link(url,label='기사·공시 열기 ↗'){try{const u=new URL(url);if(u.protocol!=='https:')return null;const a=el('a',label);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
 const eok=v=>Math.round(v/1e8).toLocaleString('ko-KR')+'억';
 const pct=r=>{const p=(r.close/r.previous_close-1)*100;return (p>=0?'+':'')+p.toFixed(2)+'%';};
+async function showIssues(seq,priceDay){
+ const archive=await optional('./leader-issues.json');
+ if(seq!==revision||!Array.isArray(archive?.rows))return;
+ const day=archive.rows.flatMap(r=>(r.checks||[]).map(c=>c[0])).sort().at(-1);
+ if(!day||day<priceDay)return;
+ const section=el('section','','brief-theme');
+ section.append(el('h3',day+' · 주도주 후속 이슈'));
+ if(day>priceDay){
+  title.textContent='통합시장 · 이슈 '+day+' / 일봉 '+priceDay;
+  section.append(el('p','통합 시세 갱신 대기 중입니다. 아래 시세와 종목 선정은 '+priceDay+' 기준입니다.','brief-method'));
+ }
+ const list=el('ul'), groups=new Map();
+ for(const row of archive.rows)for(const event of row.events||[]){
+  if(event.day!==day||event.checked!==day)continue;
+  const key=event.url;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push([row.name,event]);
+ }
+ for(const [url,items] of groups){
+  const item=el('li');
+  item.append(el('strong',items.map(x=>x[0]).join(' · ')+' ｜ '+items[0][1].kind));
+  item.append(el('p',items[0][1].summary));
+  if(items.length>1){
+   const details=el('details');details.append(el('summary','종목별 영향'));
+   for(const [name,event] of items.slice(1))details.append(el('p',name+' · '+event.summary));
+   item.append(details);
+  }
+  const a=link(url);if(a)item.append(a);list.append(item);
+ }
+ if(groups.size)section.append(list);
+ else section.append(el('p','해당 날짜에 공개된 새 사건은 아직 등록되지 않았습니다.'));
+ const more=el('a','이슈 연대기 전체 보기 ↗');more.href='./leaders.html?session=integrated#issues';section.append(more);
+ live.prepend(section);
+}
 let revision=0;
 async function render(){
  const seq=++revision;
@@ -36,6 +70,7 @@ async function render(){
   const count=all.filter(r=>Array.isArray(news[r.code])&&news[r.code][1]).length;
   live.replaceChildren();
   live.append(el('p',market+' · '+(big.provisional||small.provisional||big.complete===false||small.complete===false?'잠정·미완료 시세':'수집 데이터')+' · 500B '+b.length+'종목 / 150B '+s.length+'종목 · 뉴스 정리 '+count+'/'+all.length+'종목','brief-method'));
+  if(integrated)void showIssues(seq,date);
   const current=new Map(all.map(r=>[r.code,r]));
   live.append(el('h3','오늘의 주도주 후보'));
   if(chosen?.leaders?.length){

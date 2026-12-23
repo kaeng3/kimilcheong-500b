@@ -1704,6 +1704,14 @@
             },
             {
               "code": "029530"
+            },
+            {
+              "code": "048770",
+              "role": "FINEBOT 3D프린터 제품군. 공압·모션 사업도 운영",
+              "sources": [
+                "https://en.tpcrobotics.com/upload/product/TPC%203D%20printer%20brochure.pdf#page=1",
+                "https://www.tpcrobotics.com/board/content.asp?board=notice&board_group=0&params=page%3D1&pidx=3905"
+              ]
             }
           ]
         },
@@ -1733,6 +1741,20 @@
             },
             {
               "code": "246710"
+            }
+          ]
+        },
+        {
+          "id": "p10001-04",
+          "name": "3D프린터 사업 이력",
+          "stage": "계열사",
+          "items": [
+            {
+              "code": "126700",
+              "role": "자회사 큐비콘을 통한 3D프린터 사업 이력",
+              "sources": [
+                "https://hyvision.co.kr/ir-news/?bmode=view&idx=15185149"
+              ]
             }
           ]
         }
@@ -3640,7 +3662,7 @@
       "processHeading": "데이터센터 · 건설과 운영 인프라",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "시공·전력·서버·통신은 관련 제품군 기준입니다. 개별 센터 납품 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "운영사, 입주 기업과 전력·통신·서버 설비를 구분했습니다. 협약과 진출 검토는 수주 이전 단계입니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10013-01",
@@ -3705,6 +3727,13 @@
             },
             {
               "code": "035420"
+            },
+            {
+              "code": "023590",
+              "role": "다우IDC 운영·회선 연결·시설 관리",
+              "sources": [
+                "https://www.daou.co.kr/ko/service/idc"
+              ]
             }
           ]
         },
@@ -3731,6 +3760,21 @@
               "role": "센터 설비 기획·운영",
               "sources": [
                 "https://career.rememberapp.co.kr/job/posting/324477?channel=jdpage_related_list&jdViewSource=jdpage_related_list&postQuerySessionId=03529649-db77-472a-a5ce-503ae6e7cd41"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-16",
+          "name": "AI 연산센터·외부 서버 유치",
+          "stage": "운영",
+          "items": [
+            {
+              "code": "226330",
+              "role": "신약 개발용 연산센터 ABSC 운영 및 외부 입주계약 이력",
+              "sources": [
+                "https://www.syntekabio.com/api/bff/download?name=Syntekabio_IR_2026_v1.pdf&url=https%3A%2F%2Fstorage.googleapis.com%2Fgs-prod-homepage%2Fassets%2Ffiles%2F502119a6-f9eb-4560-9dbd-0dafc3b513a3-Syntekabio_IR_2026_v1.pdf#page=13",
+                "https://file.alphasquare.co.kr/media/pdfs/company-ir/20250121%EC%8B%A0%ED%85%8C%EC%B9%B4%EB%B0%94%EC%9D%B4%EC%98%A4_%EA%B7%B8%EB%A6%B0%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0_%E2%80%9C%EC%BD%94%EB%A1%9C%EC%BC%80%EC%9D%B4%EC%85%98_%EC%84%9C%EB%B9%84%EC%8A%A4_1%ED%98%B8_%EA%B3%84%EC%95%BD%E2%80%9D_%EC%95%88%EC%A0%95%EC%A0%81_%EB%A7%A4%EC%B6%9C_%EC%8B%A0%ED%98%B8%ED%83%84.pdf#page=1"
               ]
             }
           ]
@@ -3917,6 +3961,76 @@
               "role": "데이터센터 기반 인프라·네트워크 서비스",
               "sources": [
                 "https://www.openbase.co.kr/html/62"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-18",
+          "name": "GPU 자원 관리",
+          "stage": "서버·저장",
+          "items": [
+            {
+              "code": "189330",
+              "role": "AstraGo로 GPU 작업과 자원 배분을 관리",
+              "sources": [
+                "https://xiilab.com/press/86"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-19",
+          "name": "서버 랙·금속 부품",
+          "stage": "서버·저장",
+          "items": [
+            {
+              "code": "178320",
+              "role": "데이터센터 서버 랙 관련 금속 부품",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17797/%EC%84%9C%EC%A7%84%EC%8B%9C%EC%8A%A4%ED%85%9CIR_20251030_F.pdf#page=28"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-17",
+          "name": "외부 센터 입주",
+          "stage": "수요처",
+          "items": [
+            {
+              "code": "288980",
+              "role": "신테카바이오 연산센터 입주계약 이력",
+              "sources": [
+                "https://file.alphasquare.co.kr/media/pdfs/company-ir/20250121%EC%8B%A0%ED%85%8C%EC%B9%B4%EB%B0%94%EC%9D%B4%EC%98%A4_%EA%B7%B8%EB%A6%B0%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0_%E2%80%9C%EC%BD%94%EB%A1%9C%EC%BC%80%EC%9D%B4%EC%85%98_%EC%84%9C%EB%B9%84%EC%8A%A4_1%ED%98%B8_%EA%B3%84%EC%95%BD%E2%80%9D_%EC%95%88%EC%A0%95%EC%A0%81_%EB%A7%A4%EC%B6%9C_%EC%8B%A0%ED%98%B8%ED%83%84.pdf#page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-20",
+          "name": "발전 인프라 협약",
+          "stage": "사업 추진",
+          "items": [
+            {
+              "code": "077970",
+              "role": "방산 AI 데이터센터 전력 공급 협력 MOU. 수주 미확인",
+              "sources": [
+                "https://m.stxengine.co.kr/mkor/html/pr/news/news_view.aspx?lang=mkor&listurl=%2Fmkor%2Fhtml%2Fpr%2Fnews%2Fnews_list.aspx&seq=1642&startIndex=0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-21",
+          "name": "발전 엔진 진출 검토",
+          "stage": "사업 추진",
+          "items": [
+            {
+              "code": "071970",
+              "role": "그룹 차원에서 검토할 사안으로 보도. 개별 수주 미확인",
+              "sources": [
+                "https://www.finance-scope.com/article/print/scp202606260018"
               ]
             }
           ]
@@ -4949,7 +5063,7 @@
       "processHeading": "로봇 · 핵심 부품과 응용 분야",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "부품 공급 기대와 그룹 연계 이슈에는 계약이 확인되지 않은 종목도 포함됩니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "직접 제조, 계열사, 도입 기업과 개발·시장 기대를 구분했습니다. 공급계약과 납품 실적은 따로 확인하세요. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p340-01",
@@ -4964,25 +5078,23 @@
               "role": "정밀 감속기"
             },
             {
-              "code": "059270"
-            },
-            {
               "code": "101170"
             },
             {
               "code": "264850"
             },
             {
-              "code": "008830"
-            },
-            {
-              "code": "092200"
-            },
-            {
               "code": "024880",
               "role": "감속기 업체 에스비비테크 지분 연결",
               "sources": [
                 "https://www.yna.co.kr/amp/view/AKR20260210122600008"
+              ]
+            },
+            {
+              "code": "059270",
+              "role": "로봇용 감속기와 승강기용 감속기 구분",
+              "sources": [
+                "https://m.greened.kr/news/articleView.html?idxno=348146"
               ]
             }
           ]
@@ -5003,9 +5115,6 @@
               "code": "160190"
             },
             {
-              "code": "437730"
-            },
-            {
               "code": "012200"
             },
             {
@@ -5019,10 +5128,10 @@
               ]
             },
             {
-              "code": "127120",
-              "role": "로봇 모터·액추에이터용 영구자석",
+              "code": "437730",
+              "role": "휴머노이드용 액추에이터 초도 출하 보도",
               "sources": [
-                "https://www.mt.co.kr/stock/2026/12/22/2026122215269611509"
+                "https://www.thebell.co.kr/front/newsview.asp?code=0203&key=202612091015036960106759"
               ]
             }
           ]
@@ -5063,6 +5172,20 @@
               "sources": [
                 "https://htrobotics.kr/contents/greeting.php?lang=ko",
                 "https://spn.stockplus.com/news/api/v1/disclosure_views/koscom/502498"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-38",
+          "name": "감속기 부품",
+          "stage": "구동 부품",
+          "items": [
+            {
+              "code": "119500",
+              "role": "산업용 로봇 감속기 공급망 관련 보도. 완성 감속기와 구분",
+              "sources": [
+                "https://www.apnews.kr/news/articleViewAmp.html?idxno=3048600"
               ]
             }
           ]
@@ -5134,6 +5257,13 @@
               "sources": [
                 "https://twim21.com/kor/business04/sub0301.php"
               ]
+            },
+            {
+              "code": "340810",
+              "role": "비전 AI 기반 피킹·적재 및 농산물 물류 자동화",
+              "sources": [
+                "https://secern.ai/%EC%86%94%EB%A3%A8%EC%85%98/physical-ai/"
+              ]
             }
           ]
         },
@@ -5159,8 +5289,22 @@
           ]
         },
         {
+          "id": "p340-37",
+          "name": "힘·토크 센서",
+          "stage": "센서·제어",
+          "items": [
+            {
+              "code": "471800",
+              "role": "힘·토크 센서와 로봇 제어 기술",
+              "sources": [
+                "https://file.alphasquare.co.kr/media/pdfs/market-report/Korea20261202%EC%9C%A0%EC%A7%84%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf#page=46"
+              ]
+            }
+          ]
+        },
+        {
           "id": "p340-10",
-          "name": "다관절·공장 자동화",
+          "name": "다관절·직교·공장 자동화",
           "stage": "산업용 로봇",
           "items": [
             {
@@ -5168,9 +5312,6 @@
             },
             {
               "code": "388720"
-            },
-            {
-              "code": "459510"
             },
             {
               "code": "317830"
@@ -5186,6 +5327,20 @@
               "role": "산업용 로봇",
               "sources": [
                 "https://www.globalzeus.com/kr/sub/products/robot.asp"
+              ]
+            },
+            {
+              "code": "048770",
+              "role": "클린형 직교로봇 제조",
+              "sources": [
+                "https://www.tpcrobotics.com/goods/detail.asp?cate=636&gno=431"
+              ]
+            },
+            {
+              "code": "459510",
+              "role": "다관절·스카라·취출 로봇",
+              "sources": [
+                "https://naurobot.com/%EC%82%B0%EC%97%85%EC%9A%A9-%EB%A1%9C%EB%B4%87/"
               ]
             }
           ]
@@ -5274,10 +5429,10 @@
               "code": "011210"
             },
             {
-              "code": "217500",
-              "role": "러셀로보틱스 무인운반 시스템",
+              "code": "090710",
+              "role": "이동로봇 플랫폼 TETRA-DSV",
               "sources": [
-                "https://kind.krx.co.kr/external/2026/05/15/002146/20260515004770/11013.htm"
+                "https://samara.kr/disclosure/20260814003795"
               ]
             }
           ]
@@ -5309,13 +5464,6 @@
             },
             {
               "code": "022100"
-            },
-            {
-              "code": "086280",
-              "role": "물류센터 자율주행·피킹 로봇 적용",
-              "sources": [
-                "https://www.hyundaimotorgroup.com/ko/story/hyundai-glovis-physical-ai-logistics"
-              ]
             }
           ]
         },
@@ -5440,6 +5588,21 @@
           ]
         },
         {
+          "id": "p340-31",
+          "name": "서빙·스마트 이송",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "143540",
+              "role": "서빙로봇 출하 이력과 스마트 이송 시스템 사업",
+              "sources": [
+                "https://www.epnc.co.kr/news/articleView.html?idxno=220879",
+                "https://samara.kr/disclosure/20261103000066"
+              ]
+            }
+          ]
+        },
+        {
           "id": "p340-24",
           "name": "로봇 제어·서비스 플랫폼",
           "stage": "플랫폼·AI",
@@ -5484,13 +5647,6 @@
               ]
             },
             {
-              "code": "448900",
-              "role": "금속사출성형·로봇 부품 기대 이슈",
-              "sources": [
-                "https://www.hankyung.com/koreamarket/consensus/pdf/2026-03-79b3166b366a13cdba44a50a9e585501#page=12"
-              ]
-            },
-            {
               "code": "090460",
               "role": "로봇 부품 사업 참여 추진 보도",
               "sources": [
@@ -5532,10 +5688,152 @@
               "code": "267250"
             },
             {
-              "code": "030530"
+              "code": "003550"
+            }
+          ]
+        },
+        {
+          "id": "p340-29",
+          "name": "모터·액추에이터용 희토류 영구자석",
+          "stage": "구동 소재",
+          "items": [
+            {
+              "code": "127120",
+              "role": "북미 고객사와 약 100억원 공급계약 발표. 납품 완료·매출 인식 미확인",
+              "sources": [
+                "https://www.mt.co.kr/stock/2026/12/23/2026122217305015559",
+                "https://www.mt.co.kr/stock/2026/12/22/2026122215269611509"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-30",
+          "name": "물류로봇·공정 자동화",
+          "stage": "계열사",
+          "items": [
+            {
+              "code": "251630",
+              "role": "자회사 시스콘로보틱스의 자율주행 물류로봇",
+              "sources": [
+                "https://ibtomato.com/ExternalView.aspx?no=20132&type=1",
+                "https://file.alphasquare.co.kr/media/pdfs/company-ir/20260619%EB%B8%8C%EC%9D%B4%EC%9B%90%ED%85%8D_%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C_%EB%B0%8F_%EC%A3%BC%EC%9A%94%EC%82%AC%EC%97%85%ED%98%84%ED%99%A9.pdf#page=22"
+              ]
             },
             {
-              "code": "003550"
+              "code": "217500",
+              "role": "러셀로보틱스를 통한 무인자동화 시스템 사업",
+              "sources": [
+                "https://samara.kr/disclosure/20260814002921",
+                "https://kind.krx.co.kr/external/2026/05/15/002146/20260515004770/11013.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-32",
+          "name": "의료로봇 개발",
+          "stage": "계열사",
+          "items": [
+            {
+              "code": "299170",
+              "role": "이지메디봇의 산부인과 수술 보조로봇 유봇 시제품. 허가·판매 미확인",
+              "sources": [
+                "https://nwww.newsis.com/view/NISX20261103_0003851946"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-33",
+          "name": "로봇 손·이동로봇",
+          "stage": "계열사",
+          "items": [
+            {
+              "code": "030530",
+              "role": "원익로보틱스의 다관절 로봇 손·자율주행로봇",
+              "sources": [
+                "https://file.myasset.com/sitemanager/upload/2026/0111/221443/20260111221443410_0_ko.pdf#page=68"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-34",
+          "name": "물류센터 로봇 도입",
+          "stage": "수요처",
+          "items": [
+            {
+              "code": "086280",
+              "role": "자율이동·피킹 로봇을 물류 공정에 적용",
+              "sources": [
+                "https://www.hyundaimotorgroup.com/ko/story/hyundai-glovis-physical-ai-logistics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-35",
+          "name": "관절 모듈·구동부 개발",
+          "stage": "기술 개발",
+          "items": [
+            {
+              "code": "008830",
+              "role": "EYOU와 합작법인 및 액추에이터 공동개발 추진",
+              "sources": [
+                "https://investor.daedong-kioti.com/news/daedongnews/2383?tab=0"
+              ]
+            },
+            {
+              "code": "092200",
+              "role": "정밀감속기 기술과 로봇 사업 추진. 양산 계약은 별도 확인",
+              "sources": [
+                "https://www.hankyung.com/article/2025081743751",
+                "https://www.newsprime.co.kr/news/article/?no=676464"
+              ]
+            },
+            {
+              "code": "066430",
+              "role": "질화규소 베어링을 적용한 감속기 개발",
+              "sources": [
+                "https://www.edaily.co.kr/News/Read?OutLnkChk=Y&mediaCodeNo=257&newsId=03125846645478768"
+              ]
+            },
+            {
+              "code": "448900",
+              "role": "금속사출성형으로 초소형 감속기 시제품 개발. 양산 여부 미확인",
+              "sources": [
+                "https://www.irobotnews.com/news/articleView.html?idxno=45799",
+                "https://www.hankyung.com/koreamarket/consensus/pdf/2026-03-79b3166b366a13cdba44a50a9e585501#page=12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-36",
+          "name": "산업용 로봇·제어 솔루션",
+          "stage": "기술 개발",
+          "items": [
+            {
+              "code": "138360",
+              "role": "로봇사업부의 공정 자동화 연구개발과 서비스로봇 사업",
+              "sources": [
+                "https://samara.kr/disclosure/20260814001624"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-39",
+          "name": "자율주행 로봇 통신·연산 실증",
+          "stage": "기술 개발",
+          "items": [
+            {
+              "code": "017670",
+              "role": "통신망 에지 AI 기반 실내 배송로봇 기술 실증",
+              "sources": [
+                "https://news.sktelecom.com/206132"
+              ]
             }
           ]
         }
@@ -5846,7 +6144,25 @@
           "stage": "구동",
           "items": [
             {
-              "code": "452430"
+              "code": "452430",
+              "role": "CMOS 기반 마이크로LED 구동 백플레인 설계",
+              "sources": [
+                "https://www.sapien-semicon.com/kor/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10021-04",
+          "name": "마이크로LED 백플레인",
+          "stage": "구동",
+          "items": [
+            {
+              "code": "418420",
+              "role": "컬러 마이크로LED 구동용 백플레인 개발",
+              "sources": [
+                "https://www.kipost.net/news/articleView.html?idxno=326419"
+              ]
             }
           ]
         },
@@ -6201,7 +6517,7 @@
       "processHeading": "미니LED · 제조 공정과 제품",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "백라이트 광원과 구동칩 설계를 구분했습니다. 각 기업의 매출 비중은 반영하지 않았습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10024-01",
@@ -6226,7 +6542,11 @@
           "stage": "구동",
           "items": [
             {
-              "code": "452430"
+              "code": "452430",
+              "role": "미니LED 백라이트 구동칩 설계 · MPD 제품군",
+              "sources": [
+                "https://www.sapien-semicon.com/kor/"
+              ]
             }
           ]
         }
@@ -8020,6 +8340,13 @@
             },
             {
               "code": "005010"
+            },
+            {
+              "code": "100090",
+              "role": "후육강관 제조. 해상풍력 구조물 사업과 구분",
+              "sources": [
+                "https://www.skoceanplant.com/?lang=kr"
+              ]
             }
           ]
         },
@@ -8066,6 +8393,13 @@
           "items": [
             {
               "code": "039610"
+            },
+            {
+              "code": "036560",
+              "role": "산업용 볼밸브 생산·밸브 자동화",
+              "sources": [
+                "https://www.kzpc.co.kr/ko/sub/business/valve.asp"
+              ]
             }
           ]
         }
@@ -8307,7 +8641,7 @@
       "processHeading": "밸류업 · 주주환원 이슈",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "기업가치 제고와 관련해 시장에서 함께 거론된 업종 기준입니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "주주환원 정책과 관련된 시장 이슈입니다. 제조업과 금융업을 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10035-01",
@@ -10880,7 +11214,7 @@
       "processHeading": "신용카드 · 업종과 서비스",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "카드 발급사, 가맹점 승인망, 결제대행과 ATM 운영사를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10054-01",
@@ -10917,6 +11251,20 @@
             {
               "code": "377300",
               "role": "간편결제"
+            }
+          ]
+        },
+        {
+          "id": "p10054-04",
+          "name": "ATM 현금서비스",
+          "stage": "연계 서비스",
+          "items": [
+            {
+              "code": "063570",
+              "role": "ATM 공동망 운영·현금서비스 중계. 카드 발급사와 구분",
+              "sources": [
+                "https://niceinfra.co.kr/pages/business/atm.jsp"
+              ]
             }
           ]
         }
@@ -11540,7 +11888,11 @@
               "code": "052600"
             },
             {
-              "code": "063570"
+              "code": "063570",
+              "role": "금융 자동화기기 운영",
+              "sources": [
+                "https://niceinfra.co.kr/pages/business/atm.jsp"
+              ]
             }
           ]
         }
@@ -11788,7 +12140,7 @@
       "processHeading": "엔데믹 · 대면 활동 재개 이슈",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "대면 활동 재개 당시의 시장 반응을 추적하는 과거 이슈입니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10064-01",
@@ -13897,6 +14249,20 @@
               "code": "026960"
             }
           ]
+        },
+        {
+          "id": "p10075-06",
+          "name": "홍삼·건강기능식품 계열사",
+          "stage": "건강식품",
+          "items": [
+            {
+              "code": "033780",
+              "role": "한국인삼공사의 홍삼·건강기능식품 사업",
+              "sources": [
+                "https://www.ktng.com/attach/download/69f1f108-4da3-4a5a-ab90-7531b81359f9#page=10"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -14253,6 +14619,22 @@
         [
           "319400",
           "현대무벡스"
+        ],
+        [
+          "048770",
+          "TPC로보틱스"
+        ],
+        [
+          "251630",
+          "브이원텍"
+        ],
+        [
+          "340810",
+          "시선AI"
+        ],
+        [
+          "138360",
+          "앤로보틱스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9E%90%EB%8F%99%ED%99%94",
@@ -14260,7 +14642,7 @@
       "processHeading": "자동화 · 생산과 물류 공정",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "자동화 설비를 공급하는 기업과 공장에 도입하는 기업을 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10079-01",
@@ -14309,10 +14691,21 @@
               "code": "160190"
             },
             {
-              "code": "092200"
-            },
-            {
               "code": "413630"
+            }
+          ]
+        },
+        {
+          "id": "p10079-08",
+          "name": "직교로봇·모션 제어",
+          "stage": "구동·부품",
+          "items": [
+            {
+              "code": "048770",
+              "role": "직교로봇과 모션 제어 기반 자동화",
+              "sources": [
+                "https://www.tpcrobotics.com/goods/detail.asp?cate=636&gno=431"
+              ]
             }
           ]
         },
@@ -14325,9 +14718,6 @@
               "code": "459510"
             },
             {
-              "code": "348340"
-            },
-            {
               "code": "454910"
             },
             {
@@ -14338,6 +14728,13 @@
             },
             {
               "code": "388720"
+            },
+            {
+              "code": "348340",
+              "role": "디아이씨 기어 가공 자동화 공급 파트너로 선정",
+              "sources": [
+                "https://www.industrynews.co.kr/news/articleView.html?idxno=83530"
+              ]
             }
           ]
         },
@@ -14358,6 +14755,13 @@
             },
             {
               "code": "271830"
+            },
+            {
+              "code": "340810",
+              "role": "농산물 물류 자동화 로봇 시스템 공급계약",
+              "sources": [
+                "https://secern.ai/%EC%86%94%EB%A3%A8%EC%85%98/physical-ai/"
+              ]
             }
           ]
         },
@@ -14411,6 +14815,48 @@
             },
             {
               "code": "391710"
+            }
+          ]
+        },
+        {
+          "id": "p10079-09",
+          "name": "공작기계 소재 투입·회수",
+          "stage": "계열사",
+          "items": [
+            {
+              "code": "251630",
+              "role": "시스콘로보틱스의 머신텐딩 로봇 시스템 공급계약",
+              "sources": [
+                "https://www.the-stock.kr/news/articleView.html?idxno=33711"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10079-10",
+          "name": "가공라인 자동화 도입",
+          "stage": "수요처",
+          "items": [
+            {
+              "code": "092200",
+              "role": "자동차 기어 가공 자동화 설비를 도입하는 기업",
+              "sources": [
+                "https://www.industrynews.co.kr/news/articleView.html?idxno=83530"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10079-11",
+          "name": "식품 생산설비 자동화",
+          "stage": "생산 설비",
+          "items": [
+            {
+              "code": "138360",
+              "role": "육가공 식품설비와 식품 자동화 설비 개발·생산",
+              "sources": [
+                "https://samara.kr/disclosure/20260814001624"
+              ]
             }
           ]
         }
@@ -19317,7 +19763,7 @@
       "processHeading": "철도 · 제품과 서비스",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "완성차와 신호·부품을 나눴습니다. 사업 이관 및 개발 이력은 현재 공급 여부를 뜻하지 않습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p77-01",
@@ -19356,13 +19802,6 @@
           "items": [
             {
               "code": "064350"
-            },
-            {
-              "code": "069460",
-              "role": "철도차량 차체 구조물",
-              "sources": [
-                "https://daeho-al.com/theme/ins/html/sub02/business02.php"
-              ]
             }
           ]
         },
@@ -19392,6 +19831,35 @@
               "role": "철도 신호 솔루션",
               "sources": [
                 "https://straffic.co.kr/user/movePage/22/view"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p77-06",
+          "name": "철도차량 구조물 사업 이관",
+          "stage": "사업 이력",
+          "items": [
+            {
+              "code": "069460",
+              "role": "진머티리얼즈로 구조물 사업 이관. 현재 직접 제조·매매 가능 여부는 별도 확인",
+              "sources": [
+                "https://daeho-al.com/theme/ins/images/sub/pdf/2025sustainabilityreport%28kor%29.pdf#page=10",
+                "https://www.creditnews.kr/news/articleView.html?idxno=34025"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p77-07",
+          "name": "전철용 변압기 연구 이력",
+          "stage": "기술 개발",
+          "items": [
+            {
+              "code": "033100",
+              "role": "전철용 주변압기 개발 과제 이력. 상용 공급 미확인",
+              "sources": [
+                "https://thevc.kr/rnd/15056c50e1e2dbc97920e423"
               ]
             }
           ]
@@ -19902,6 +20370,14 @@
             },
             {
               "code": "010280"
+            },
+            {
+              "code": "034730",
+              "role": "SK㈜ AX의 기업 시스템 클라우드 전환 서비스",
+              "sources": [
+                "https://www.skax.co.kr/cloud/Cloud-Migration",
+                "https://www.sk-inc.com/_UPLOAD/SUST/7f1c992e-5c34-44ca-9849-47c0e56bf536.pdf#page=6"
+              ]
             }
           ]
         },
@@ -20454,6 +20930,20 @@
             },
             {
               "code": "441270"
+            }
+          ]
+        },
+        {
+          "id": "p10104-06",
+          "name": "차폐자석·일반자석",
+          "stage": "기구",
+          "items": [
+            {
+              "code": "285490",
+              "role": "폴더블 기기용 자석 공급 이력. 힌지와 구분",
+              "sources": [
+                "https://www.paxnet.co.kr/WWW/data/researchCenter/attach/20230926105140559.pdf#page=11"
+              ]
             }
           ]
         },
@@ -23877,7 +24367,7 @@
       "processHeading": "IPO · 상장 이력과 투자 회수",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "기존 상장 이력과 투자 회수 이슈를 구분했습니다. 공모 일정은 별도로 확인하세요. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "상장 이력과 투자 회수 이슈를 구분했습니다. 표기된 날짜는 거래 개시일입니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10135-01",
@@ -23886,7 +24376,10 @@
           "items": [
             {
               "code": "246690",
-              "role": "투자기업 상장에 따른 회수 이슈"
+              "role": "벤처투자사의 투자금 회수 이슈. 신규 상장사 목록과 구분",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/16/000239/20260316000946/11011.htm"
+              ]
             }
           ]
         },
@@ -23925,6 +24418,13 @@
             },
             {
               "code": "439960"
+            },
+            {
+              "code": "480200",
+              "role": "2026.12.21 코스닥 신규상장 · 제조 AI",
+              "sources": [
+                "https://www.yna.co.kr/amp/view/AKR20261221033151008"
+              ]
             }
           ]
         },
@@ -23941,6 +24441,14 @@
             },
             {
               "code": "0155E0"
+            },
+            {
+              "code": "486510",
+              "role": "2026.09.29 코스닥 신규상장 · LED 구동칩 설계",
+              "sources": [
+                "https://kind.krx.co.kr/corpgeneral/stockissuelist.do?bzProcsNo=20260915000522&contnId=20260915000522&forward=searchStockIssueDetail&method=searchStockIssueDetail",
+                "https://www.yna.co.kr/view/AKR20260929036251008"
+              ]
             }
           ]
         },
@@ -23951,6 +24459,42 @@
           "items": [
             {
               "code": "0039P0"
+            }
+          ]
+        },
+        {
+          "id": "p10135-06",
+          "name": "정보보안·소프트웨어",
+          "stage": "상장 이력",
+          "items": [
+            {
+              "code": "0091L0",
+              "role": "2026.12.11 코스닥 신규상장 · 정보보안",
+              "sources": [
+                "https://kind.krx.co.kr/common/companysummary.do?method=searchCompanySummary&strIsurCd=0091L"
+              ]
+            },
+            {
+              "code": "0012G0",
+              "role": "2026.12.18 코스닥 신규상장 · 공간정보 소프트웨어",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/12/16/001061/20261216001898/70760.htm",
+                "https://www.yna.co.kr/view/AKR20261218038651008"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10135-07",
+          "name": "전력변환장치",
+          "stage": "상장 이력",
+          "items": [
+            {
+              "code": "273940",
+              "role": "2026.12.22 코스닥 신규상장 · 전력변환장치",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20261222045751008?section=market-plus%2Fall"
+              ]
             }
           ]
         }
@@ -24248,7 +24792,25 @@
               "code": "005290"
             },
             {
-              "code": "445180"
+              "code": "445180",
+              "role": "디스플레이 공정 공용 유기용제. LCD 전용 매출 미확인",
+              "sources": [
+                "https://www.purit.co.kr/%EC%82%AC%EC%97%85%EB%B6%84%EC%95%BC/%EC%82%AC%EC%97%85%EC%86%8C%EA%B0%9C/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10138-07",
+          "name": "노광 마스크 보호막",
+          "stage": "소재",
+          "items": [
+            {
+              "code": "036810",
+              "role": "LCD용 펠리클 개발 이력",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/19813/FST_IR%EC%9E%90%EB%A3%8C%282026%EB%85%84%29_261202.pdf#page=6"
+              ]
             }
           ]
         },
@@ -24313,6 +24875,20 @@
               "code": "321260"
             }
           ]
+        },
+        {
+          "id": "p10138-06",
+          "name": "유해가스 처리·온도 제어",
+          "stage": "공정 지원",
+          "items": [
+            {
+              "code": "036200",
+              "role": "LCD·OLED 공용 스크러버와 칠러",
+              "sources": [
+                "https://bbn.kiwoom.com/bbs/jsp/upload/newres/CorpAnal/201903/1552515711479.pdf#page=1"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -24323,7 +24899,7 @@
       "members": [
         [
           "000040",
-          "KR모터스"
+          "다이나맥"
         ],
         [
           "299170",
@@ -24379,7 +24955,7 @@
       "processHeading": "M&A · 기업결합 이력",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "과거 기업결합 사례입니다. 현재 인수 추진 여부와 구분해 보세요. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "과거 인수·합병 이력입니다. 현재 진행 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10139-01",
@@ -24398,6 +24974,20 @@
               "role": "LG전자 경영권 인수 이력",
               "sources": [
                 "https://www.yna.co.kr/view/AKR20180717105900003"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10139-02",
+          "name": "흡수합병 완료 이력",
+          "stage": "기업 재편",
+          "items": [
+            {
+              "code": "000040",
+              "role": "옛 KR모터스의 다이나맥·케이알트레이딩 흡수합병 완료 공고",
+              "sources": [
+                "https://www.krmotors.com/board/board.php?bo_table=notice&sfl=wr_content&sop=and&stx=25EB258B25A825EC25A3&wr_id=145"
               ]
             }
           ]
@@ -24484,7 +25074,7 @@
         ],
         [
           "009810",
-          "플레이그램"
+          "MDS스피어"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Amro",
@@ -24492,7 +25082,7 @@
       "processHeading": "MRO · 제품과 서비스",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "기업 소모성 자재의 구매대행 및 유통을 다룹니다. 항공·선박 정비는 포함하지 않습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10141-01",
@@ -24501,6 +25091,20 @@
           "items": [
             {
               "code": "122900"
+            },
+            {
+              "code": "007720",
+              "role": "기업 소모성 자재·연구설비 구매대행",
+              "sources": [
+                "https://www.sonomro.com/"
+              ]
+            },
+            {
+              "code": "009810",
+              "role": "옛 플레이그램 · 포장물류·유지보수 자재 구매대행",
+              "sources": [
+                "https://samara.kr/disclosure/20260814003045"
+              ]
             }
           ]
         }
@@ -24674,7 +25278,7 @@
       "processHeading": "OLED · 제조 공정과 제품",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "발광 재료와 공용 화학 소재, 퀀텀닷, 공정 보조 설비를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10143-01",
@@ -24708,6 +25312,34 @@
             },
             {
               "code": "272290"
+            }
+          ]
+        },
+        {
+          "id": "p10143-11",
+          "name": "퀀텀닷 발광 소재",
+          "stage": "소재",
+          "items": [
+            {
+              "code": "014680",
+              "role": "여러 디스플레이 방식에 쓰이는 QD 소재. OLED 유기 발광층과 구분",
+              "sources": [
+                "https://hansolchemical.com/elec-mat/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10143-12",
+          "name": "OLED 전자소재",
+          "stage": "소재",
+          "items": [
+            {
+              "code": "051910",
+              "role": "OLED 고객사 대상 전자소재 사업",
+              "sources": [
+                "https://img.securities.miraeasset.com/ezrlink/report/155/20261105084600073_ko.pdf#page=3"
+              ]
             }
           ]
         },
@@ -24771,7 +25403,7 @@
         },
         {
           "id": "p10143-06",
-          "name": "패널 제조·계열사",
+          "name": "패널 제조·계열사 연결",
           "stage": "패널",
           "items": [
             {
@@ -24828,6 +25460,20 @@
               "role": "OLED 검사 장비",
               "sources": [
                 "https://kind.krx.co.kr/external/2026/05/15/003287/20260515007539/11013.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10143-10",
+          "name": "유해가스 처리·온도 제어",
+          "stage": "공정 지원",
+          "items": [
+            {
+              "code": "036200",
+              "role": "LCD·OLED 공용 스크러버와 칠러",
+              "sources": [
+                "https://bbn.kiwoom.com/bbs/jsp/upload/newres/CorpAnal/201903/1552515711479.pdf#page=1"
               ]
             }
           ]
@@ -25162,7 +25808,7 @@
       "processHeading": "RPA · 업무 자동화 단계",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "RPA 솔루션과 문서 인식·규칙 엔진 등 연관 기술, 실제 활용 기업을 나눴습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p10148-01",
@@ -25195,6 +25841,20 @@
           "items": [
             {
               "code": "022100"
+            }
+          ]
+        },
+        {
+          "id": "p10148-04",
+          "name": "부동산 권리조사",
+          "stage": "업무 적용",
+          "items": [
+            {
+              "code": "377450",
+              "role": "대출·보증 관련 권리조사 과정에 RPA 활용",
+              "sources": [
+                "https://samara.kr/disclosure/20261102000185"
+              ]
             }
           ]
         }
@@ -25282,6 +25942,18 @@
         [
           "330730",
           "스톤브릿지벤처스"
+        ],
+        [
+          "246690",
+          "TS인베스트먼트"
+        ],
+        [
+          "452300",
+          "캡스톤파트너스"
+        ],
+        [
+          "307930",
+          "컴퍼니케이"
         ]
       ],
       "processHeading": "창업투자 · 업종과 서비스",
@@ -25296,6 +25968,27 @@
           "items": [
             {
               "code": "330730"
+            },
+            {
+              "code": "246690",
+              "role": "벤처투자조합 결성·운용과 투자 회수",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/16/000239/20260316000946/11011.htm"
+              ]
+            },
+            {
+              "code": "452300",
+              "role": "초기 스타트업 투자·육성",
+              "sources": [
+                "https://www.cspartners.co.kr/company/overview"
+              ]
+            },
+            {
+              "code": "307930",
+              "role": "창업기업 투자와 회수",
+              "sources": [
+                "https://kpartners.co.kr/company"
+              ]
             }
           ]
         }
@@ -25330,7 +26023,7 @@
       "processHeading": "지역화폐 · 운영과 결제",
       "collapseCodes": true,
       "filterTitle": "세부 분류",
-      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processIntro": "운영사 외에 결제와 금융 데이터 관련 이슈가 포함됩니다. 세부 항목을 누르면 종목 차트가 열립니다.",
       "processes": [
         {
           "id": "p31001-01",
@@ -25380,6 +26073,18 @@
         [
           "234340",
           "헥토파이낸셜"
+        ],
+        [
+          "060250",
+          "NHN KCP"
+        ],
+        [
+          "035600",
+          "KG이니시스"
+        ],
+        [
+          "064260",
+          "다날"
         ]
       ],
       "processHeading": "전자결제 · 업종과 서비스",
@@ -25394,6 +26099,13 @@
           "items": [
             {
               "code": "094480"
+            },
+            {
+              "code": "064260",
+              "role": "통신요금 합산 청구 방식 휴대폰 결제",
+              "sources": [
+                "https://danalpay.com/service_introduction/mobile_payment"
+              ]
             }
           ]
         },
@@ -25404,6 +26116,27 @@
           "items": [
             {
               "code": "234340"
+            }
+          ]
+        },
+        {
+          "id": "p31006-03",
+          "name": "온라인 결제대행",
+          "stage": "결제 대행",
+          "items": [
+            {
+              "code": "060250",
+              "role": "가맹점 온라인 결제 서비스",
+              "sources": [
+                "https://www.kcp.co.kr/service/"
+              ]
+            },
+            {
+              "code": "035600",
+              "role": "전자지급결제대행(PG)",
+              "sources": [
+                "https://www.inicis.com/intro-inicis"
+              ]
             }
           ]
         }

@@ -16258,60 +16258,376 @@
       "name": "희토류",
       "members": [
         [
-          "229640",
-          "LS에코에너지"
-        ],
-        [
-          "011810",
-          "STX"
-        ],
-        [
-          "402490",
-          "그린리소스"
-        ],
-        [
-          "285490",
-          "노바텍"
-        ],
-        [
-          "075970",
-          "동국알앤에스"
-        ],
-        [
-          "011300",
-          "성안머티리얼스"
-        ],
-        [
-          "222420",
-          "쎄노텍"
+          "047400",
+          "유니온머티리얼"
         ],
         [
           "000910",
           "유니온"
         ],
         [
-          "047400",
-          "유니온머티리얼"
+          "011230",
+          "삼화전자"
+        ],
+        [
+          "263810",
+          "상신전자"
+        ],
+        [
+          "037370",
+          "EG"
+        ],
+        [
+          "009470",
+          "삼화전기"
+        ],
+        [
+          "222420",
+          "쎄노텍"
+        ],
+        [
+          "075970",
+          "동국알앤에스"
+        ],
+        [
+          "047050",
+          "포스코인터내셔널"
+        ],
+        [
+          "419080",
+          "엔젯"
+        ],
+        [
+          "010130",
+          "고려아연"
+        ],
+        [
+          "229640",
+          "LS에코에너지"
+        ],
+        [
+          "011300",
+          "우성머티리얼스"
+        ],
+        [
+          "081150",
+          "티플랙스"
         ],
         [
           "127120",
           "제이에스링크"
         ],
         [
-          "190650",
-          "코리아에셋투자증권"
-        ],
-        [
-          "010820",
-          "퍼스텍"
+          "285490",
+          "노바텍"
         ],
         [
           "004560",
           "현대비앤지스틸"
+        ],
+        [
+          "190650",
+          "코리아에셋투자증권"
+        ],
+        [
+          "402490",
+          "그린리소스"
+        ],
+        [
+          "011810",
+          "STX"
+        ],
+        [
+          "010820",
+          "퍼스텍"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%9D%AC%ED%86%A0%EB%A5%98",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "aliases": [
+        "희토류",
+        "희토류 수출통제",
+        "희토류 수출 제한",
+        "희토류 자석",
+        "희토류 영구자석",
+        "페라이트",
+        "네오디뮴",
+        "사마륨",
+        "디스프로슘",
+        "테르븀",
+        "산화이트륨",
+        "NdFeB",
+        "rare earth",
+        "稀土",
+        "MP Materials",
+        "MP머티리얼즈",
+        "라이너스 희토류",
+        "성림첨단산업",
+        "MATCH Act",
+        "매치법",
+        "수출통제현대화법",
+        "Export Controls Modernization Act",
+        "대중 반도체 수출통제",
+        "대중 반도체 수출 규제",
+        "중국의 반도체 보복",
+        "성안머티리얼스"
+      ],
+      "collapseCodes": true,
+      "processHeading": "희토류 · 대체재와 공급망",
+      "processIntro": "수출 규제 소식에는 페라이트 대체재와 비중국 공급망을 함께 살펴보세요. 자석과 부품 제조사는 원료 조달 비용이 오를 수도 있어요.",
+      "filterTitle": "분야·공정",
+      "processes": [
+        {
+          "id": "ferrite",
+          "stage": "페라이트",
+          "name": "대체 자석·모회사",
+          "items": [
+            {
+              "code": "047400",
+              "role": "자동차·가전용 페라이트 자석",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1027095",
+                "https://kind.krx.co.kr/external/2026/05/15/001738/20260515003850/11013.htm"
+              ]
+            },
+            {
+              "code": "000910",
+              "role": "유니온머티리얼 최대주주",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=695728",
+                "https://www.newspim.com/news/view/20261222000386"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "core",
+          "stage": "페라이트",
+          "name": "원료·코어·부품",
+          "items": [
+            {
+              "code": "011230",
+              "role": "페라이트 코어 제조",
+              "sources": [
+                "https://www.yeongnam.com/web/view.php?key=20231018001019114",
+                "https://www.cbci.co.kr/news/articleView.html?idxno=638567"
+              ]
+            },
+            {
+              "code": "263810",
+              "role": "페라이트 코어를 쓰는 리액터",
+              "sources": [
+                "https://www.asiatime.co.kr/article/20230526500096",
+                "https://www.mt.co.kr/stock/2024/01/23/2024012309051025755"
+              ]
+            },
+            {
+              "code": "037370",
+              "role": "페라이트용 산화철·복합재",
+              "sources": [
+                "https://robonews.stockplus.com/articles/898789",
+                "https://www.mt.co.kr/stock/2024/01/23/2024012309051025755"
+              ]
+            },
+            {
+              "code": "009470",
+              "role": "삼화전자 계열사로 동반 상승 이력",
+              "sources": [
+                "https://www.mt.co.kr/stock/2024/01/23/2024012309051025755"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "refine",
+          "stage": "원료·정제",
+          "name": "분쇄·분리정제",
+          "items": [
+            {
+              "code": "222420",
+              "role": "광물 분쇄용 세라믹 비드",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1027095"
+              ]
+            },
+            {
+              "code": "075970",
+              "role": "호주 ASM과 정제 설비 협력 이력",
+              "sources": [
+                "https://www.etoday.co.kr/news/view/2137801"
+              ]
+            },
+            {
+              "code": "047050",
+              "role": "미국 리엘리먼트와 분리정제 공장 추진",
+              "sources": [
+                "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%84%90-%E7%BE%8E-%EB%82%B4-%EC%B5%9C%EC%B4%88-%ED%9D%AC%ED%86%A0%EB%A5%98%C2%B7%EC%98%81%EA%B5%AC%EC%9E%90%EC%84%9D-%ED%86%B5/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recycle",
+          "stage": "원료·정제",
+          "name": "재활용·회수",
+          "items": [
+            {
+              "code": "419080",
+              "role": "재활용 사업 인수 후 희토류주로 동반 상승",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1027095",
+                "https://www.newspim.com/news/view/20261222000386"
+              ]
+            },
+            {
+              "code": "010130",
+              "role": "미국 알타와 희토류 회수 사업 추진",
+              "sources": [
+                "https://www.thelec.kr/news/articleView.html?idxno=50833",
+                "https://www.newspim.com/news/view/20261222000386"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "metal",
+          "stage": "원료·정제",
+          "name": "금속화·유통",
+          "items": [
+            {
+              "code": "229640",
+              "role": "베트남 사마륨 금속 생산 추진",
+              "sources": [
+                "https://www.lsholdings.com/ko/media/news/6d637444623958614b3531314f32736e5a46706f4f2b7962584d467837343759706276644472526d4d596b3d"
+              ]
+            },
+            {
+              "code": "011300",
+              "role": "경희토류 금속바 사업 이력 · 옛 성안머티리얼스",
+              "sources": [
+                "https://samara.kr/disclosure/20260911000556",
+                "https://kind.krx.co.kr/external/2026/04/15/000240/20260415000696/68155.htm"
+              ]
+            },
+            {
+              "code": "081150",
+              "role": "특수금속 유통 · 미중 갈등 때 동반 상승",
+              "sources": [
+                "https://www.yna.co.kr/amp/view/AKR20200504056251008",
+                "https://robonews.stockplus.com/articles/1027095"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "magnet",
+          "stage": "영구자석·소재",
+          "name": "자석 제조·응용",
+          "items": [
+            {
+              "code": "127120",
+              "role": "로봇 모터용 소결 네오디뮴 자석",
+              "sources": [
+                "https://m.thebell.co.kr/m/newsview.asp?newskey=202612221521437840105556&svccode=00",
+                "https://www.g-enews.com/article/Economy/2026/12/20261223095204775944093b5d4e_1"
+              ]
+            },
+            {
+              "code": "285490",
+              "role": "네오디뮴 응용 자석·차폐자석",
+              "sources": [
+                "https://robonews.stockplus.com/articles/895974"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "equity",
+          "stage": "영구자석·소재",
+          "name": "자석업체 투자",
+          "items": [
+            {
+              "code": "004560",
+              "role": "성림첨단산업 지분 투자",
+              "sources": [
+                "https://www.hankyung.com/article/202610138685r"
+              ]
+            },
+            {
+              "code": "190650",
+              "role": "성림첨단산업 지분 보도에 반응한 이력",
+              "sources": [
+                "https://www.etoday.co.kr/news/view/2238011"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "coating",
+          "stage": "영구자석·소재",
+          "name": "반도체 코팅",
+          "items": [
+            {
+              "code": "402490",
+              "role": "산화이트륨 분말을 활용한 코팅 소재",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1027095",
+                "https://chemknock.co.kr/chem/greenresource"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "review",
+          "stage": "기존 분류 보류",
+          "name": "연결 근거 재확인",
+          "items": [
+            {
+              "code": "011810",
+              "role": "니켈 관련 동조 이력 · 희토류 연결 미확인",
+              "sources": [
+                "https://www.sidae.com/article/2022101113222778447",
+                "https://samara.kr/disclosure/20261015800819"
+              ]
+            },
+            {
+              "code": "010820",
+              "role": "기존 등록 · 희토류 연결 미확인",
+              "sources": [
+                "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%9D%AC%ED%86%A0%EB%A5%98"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://robonews.stockplus.com/articles/1027095",
+        "https://kind.krx.co.kr/external/2026/05/15/001738/20260515003850/11013.htm",
+        "https://www.digitaltoday.co.kr/news/articleView.html?idxno=695728",
+        "https://www.newspim.com/news/view/20261222000386",
+        "https://www.yeongnam.com/web/view.php?key=20231018001019114",
+        "https://www.cbci.co.kr/news/articleView.html?idxno=638567",
+        "https://www.asiatime.co.kr/article/20230526500096",
+        "https://www.mt.co.kr/stock/2024/01/23/2024012309051025755",
+        "https://robonews.stockplus.com/articles/898789",
+        "https://www.etoday.co.kr/news/view/2137801",
+        "https://newsroom.posco.com/kr/%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%9D%B8%ED%84%B0%EB%82%B4%EC%85%94%EB%84%90-%E7%BE%8E-%EB%82%B4-%EC%B5%9C%EC%B4%88-%ED%9D%AC%ED%86%A0%EB%A5%98%C2%B7%EC%98%81%EA%B5%AC%EC%9E%90%EC%84%9D-%ED%86%B5/",
+        "https://www.thelec.kr/news/articleView.html?idxno=50833",
+        "https://www.lsholdings.com/ko/media/news/6d637444623958614b3531314f32736e5a46706f4f2b7962584d467837343759706276644472526d4d596b3d",
+        "https://samara.kr/disclosure/20260911000556",
+        "https://kind.krx.co.kr/external/2026/04/15/000240/20260415000696/68155.htm",
+        "https://www.yna.co.kr/amp/view/AKR20200504056251008",
+        "https://m.thebell.co.kr/m/newsview.asp?newskey=202612221521437840105556&svccode=00",
+        "https://www.g-enews.com/article/Economy/2026/12/20261223095204775944093b5d4e_1",
+        "https://robonews.stockplus.com/articles/895974",
+        "https://www.hankyung.com/article/202610138685r",
+        "https://www.etoday.co.kr/news/view/2238011",
+        "https://chemknock.co.kr/chem/greenresource",
+        "https://www.sidae.com/article/2022101113222778447",
+        "https://samara.kr/disclosure/20261015800819",
+        "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%9D%AC%ED%86%A0%EB%A5%98"
+      ],
+      "reviewedAt": "2026-12-23"
     },
     {
       "id": "10116",

@@ -46,11 +46,27 @@
 #market-brief p,#market-brief li{font-size:14px}
 }
 </style>
-<style>.nav-leaders{color:var(--accent)}@media(max-width:650px){.scanner-page .brand>span:last-child{white-space:normal}.scanner-page .brand b{font-size:17px}}</style></head>
+<style>.nav-leaders{color:var(--accent)}@media(max-width:650px){.scanner-page .brand>span:last-child{white-space:normal}.scanner-page .brand b{font-size:17px}}</style><style>
+.scanner-page .page-heading{display:grid;grid-template-columns:minmax(210px,1fr) clamp(250px,22vw,344px) minmax(280px,1fr);align-items:center}
+.scanner-page .page-heading .heading-actions{justify-self:end;justify-content:flex-end;max-width:100%}
+.rain-scene{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;box-shadow:var(--shadow)}
+.rain-scene video{display:block;width:100%;height:100%}
+.rain-scene:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:960px){
+ .scanner-page .page-heading{grid-template-columns:1fr min(42%,310px);gap:14px}
+ .scanner-page .page-heading .heading-actions{grid-column:1/-1;justify-self:start;justify-content:flex-start;margin:0}
+}
+@media(max-width:600px){
+ .scanner-page .page-heading{grid-template-columns:minmax(0,1fr)}
+ .rain-scene{max-width:390px;justify-self:center}
+}
+</style>
+</head>
 <body class="scanner-page">
   <header class="topbar"><nav class="brand" aria-label="스캐너 선택"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span><a href="./?tab=500b&v=2.7">김일구</a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=500b&v=2.7" id="nav500"><b>500B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="./?tab=150b&v=2.7" id="nav150"><b>150B</b></a><span class="brand-divider" aria-hidden="true">/</span><a href="leaders.html" class="nav-leaders"><b>주도주</b></a></span></nav><div class="top-actions"><button class="button primary" type="button" id="openMarketBrief" aria-haspopup="dialog">오늘의 시장 요약</button><a class="button secondary" href="box-levels.html">박스 지지저항선</a><a class="button secondary" href="watchlist.html">내 관심종목</a><button id="theme" class="icon-button" aria-label="화면 밝기 전환" title="화면 밝기 전환">◐</button></div></header>
   <main>
-    <section class="page-heading"><div><p class="eyebrow" id="scannerEyebrow">거래대금과 가격, 네 가지 조건</p><h1>오늘의 <span id="scannerTitle">500억봉</span></h1><p class="intro" id="scannerIntro">강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.</p></div><div class="heading-actions"><a class="button secondary" href="themes.html">테마 사전</a><span id="sessionBadge" class="session-badge">데이터 확인 중</span><button class="button secondary" id="openMarketCompare" type="button">시장별 탐지 비교</button><button class="button secondary" id="openTracking" type="button">3거래일 추적</button></div></section>
+    <section class="page-heading"><div><p class="eyebrow" id="scannerEyebrow">거래대금과 가격, 네 가지 조건</p><h1>오늘의 <span id="scannerTitle">500억봉</span></h1><p class="intro" id="scannerIntro">강한 거래가 남긴 봉을 찾고, 판정 근거를 확인하세요.</p></div><a class="rain-scene" href="assets/crosswalk-rain.mp4" target="_blank" rel="noopener" aria-label="비 오는 횡단보도 영상 크게 보기 (새 탭)" title="영상 크게 보기"><video muted loop playsinline preload="none" poster="assets/crosswalk.webp" aria-hidden="true"></video></a>
+    <div class="heading-actions"><a class="button secondary" href="themes.html">테마 사전</a><span id="sessionBadge" class="session-badge">데이터 확인 중</span><button class="button secondary" id="openMarketCompare" type="button">시장별 탐지 비교</button><button class="button secondary" id="openTracking" type="button">3거래일 추적</button></div></section>
     <div id="notice" class="notice" role="status" hidden></div>
     <section class="metrics" id="scannerMetrics" aria-label="검색 요약"><div class="metric featured"><span id="matchLabel">500억봉 탐지</span><div><strong id="matchCount">—</strong><small>종목</small><span class="metric-icon">↗</span></div><p id="matchBasis">네 가지 조건을 모두 충족</p></div><div class="metric" id="candidateMetric"><span>거래대금 후보</span><div><strong id="candidateCount">—</strong><small>종목</small></div><p id="candidateBasis">500억원 전후 후보 일봉 대조</p></div><div class="metric"><span>검색 대상</span><div><strong id="universeCount">—</strong><small>종목</small></div><p>코스피 · 코스닥 / ETF·ETN·SPAC 제외</p></div><div class="metric timing"><span>데이터 기준일</span><div><strong id="dataDate">—</strong></div><p id="updateTime">저장 결과를 불러오고 있습니다.</p></div></section>
     <section class="conditions" id="conditions500" aria-label="500억봉 조건식"><div class="condition-label"><span class="tiny-label">CONDITION</span><b>모든 조건 충족</b><span class="and-tag">AND</span></div><div class="condition"><span class="condition-letter">B</span><div><small>당일 실제 거래대금</small><b id="turnoverCondition">500억원 이상</b></div></div><button type="button" class="condition condition-filter" data-gate-filter="A" aria-pressed="false"><span class="condition-letter">A</span><span><small>당일 저가 대비 고가</small><b>+15% 이상</b></span></button><button type="button" class="condition condition-filter" data-gate-filter="C" aria-pressed="false"><span class="condition-letter">C</span><span><small>전일 종가 대비 고가</small><b>+15% 이상</b></span></button><button type="button" class="condition condition-filter" data-gate-filter="D" aria-pressed="false"><span class="condition-letter">D</span><span><small>당일 시가 대비 종가</small><b>+9% 이상</b></span></button></section>
@@ -111,4 +127,21 @@
       <details><summary>500억봉·150억봉 통과 종목 보기</summary><h3>500억봉 조건 통과 8종목</h3><ul><li>엔키화이트햇 (0091L0) +30.00% · 3,966억 원</li><li>안랩 (053800) +23.95% · 3,057억 원</li><li>한국전자인증 (041460) +29.88% · 1,780억 원</li><li>화신정공 (126640) +17.19% · 1,554억 원</li><li>아주IB투자 (027360) +17.04% · 773억 원</li><li>에이비엘바이오 (298380) +22.52% · 764억 원</li><li>샌즈랩 (411080) +29.97% · 733억 원</li><li>라온시큐어 (042510) +16.94% · 622억 원</li></ul>
 <h3>150억봉 조건 통과 12종목</h3><ul><li>모베이스전자 (012860) +12.32% · 395억 원 · 로봇 / 모베드 부품 재조명</li><li>스톤브릿지벤처스 (330730) +14.82% · 374억 원 · 창업투자 / 창투사 동반</li><li>지씨지놈 (340450) +15.97% · 324억 원 · 바이오 / 유전체 진단</li><li>리가켐바이오 (141080) +14.19% · 316억 원 · 바이오 / ADC</li><li>지투지바이오 (456160) +14.55% · 267억 원 · 바이오 / 장기지속형 주사제</li><li>파수AI (150900) +26.56% · 209억 원 · 사이버보안 / 데이터·문서보안(PQC 적용 계획)</li><li>노랑풍선 (104620) +9.97% · 184억 원 · 여행 / 여행사·사업계획</li><li>휴네시온 (290270) +30.00% · 177억 원 · 사이버보안 / 망연계</li><li>오로라 (039830) +24.62% · 169억 원 · 캐릭터·완구 / 캐릭터 IP</li><li>파이오링크 (170790) +21.18% · 167억 원 · 사이버보안 / 네트워크 보안</li><li>모니터랩 (434480) +21.30% · 162억 원 · 사이버보안 / 웹·클라우드 보안</li><li>한싹 (430690) +15.09% · 158억 원 · 사이버보안 / 망연계</li></ul></details>
     </details></details></dialog><script>(()=>{const d=document.getElementById('market-brief'),b=document.getElementById('openMarketBrief');b.addEventListener('click',()=>{if(!d.open){d.showModal();d.scrollTop=0;}});if(new URLSearchParams(location.search).get('brief')==='1')b.click();})();</script><a class="th-report-fab" href="https://premier2124-stack.github.io/thci-report/" target="_blank" rel="noopener noreferrer" aria-label="TH리포트 뉴스 사이트 새 탭에서 열기">TH리포트</a>
-<script type="module" src="market-mode.js?v=5"></script><dialog id="marketCompareDialog" style="width:min(950px,96vw);max-height:90dvh;overflow:auto"><form method="dialog"><button class="dialog-close" aria-label="닫기">×</button></form><h2>정규장 · 통합시장 탐지 비교</h2><p id="marketCompareStatus" role="status"></p><select id="marketCompareFilter" aria-label="비교 유형"><option value="all">전체</option><option>공통 탐지</option><option>정규장 단독</option><option>통합시장 단독</option><option>150B → 500B</option><option>500B → 150B</option></select><div style="overflow-x:auto"><table><thead><tr><th>종목</th><th>정규장 15:30</th><th>통합시장 20:00</th><th>구분</th></tr></thead><tbody id="marketCompareBody"></tbody></table></div></dialog><style>#marketCompareDialog td small{display:block;color:var(--muted);font-size:12px}#marketCompareDialog td,#marketCompareDialog th{padding:9px 6px;white-space:normal}#marketCompareDialog th{background:#087348;color:white}#marketCompareDialog select{margin:8px 0}</style><script type="module" src="market-compare.js?v=1"></script><script type="module" src="market-brief.js?v=20261223issues"></script></body></html>
+<script type="module" src="market-mode.js?v=5"></script><dialog id="marketCompareDialog" style="width:min(950px,96vw);max-height:90dvh;overflow:auto"><form method="dialog"><button class="dialog-close" aria-label="닫기">×</button></form><h2>정규장 · 통합시장 탐지 비교</h2><p id="marketCompareStatus" role="status"></p><select id="marketCompareFilter" aria-label="비교 유형"><option value="all">전체</option><option>공통 탐지</option><option>정규장 단독</option><option>통합시장 단독</option><option>150B → 500B</option><option>500B → 150B</option></select><div style="overflow-x:auto"><table><thead><tr><th>종목</th><th>정규장 15:30</th><th>통합시장 20:00</th><th>구분</th></tr></thead><tbody id="marketCompareBody"></tbody></table></div></dialog><style>#marketCompareDialog td small{display:block;color:var(--muted);font-size:12px}#marketCompareDialog td,#marketCompareDialog th{padding:9px 6px;white-space:normal}#marketCompareDialog th{background:#087348;color:white}#marketCompareDialog select{margin:8px 0}</style><script type="module" src="market-compare.js?v=1"></script><script type="module" src="market-brief.js?v=20261223issues"></script><script>
+{
+ const scene=document.querySelector('.rain-scene');
+ const film=scene.querySelector('video');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let visible=true;
+ function syncRain(){
+   if(!visible||document.hidden||reduced.matches||navigator.connection?.saveData){film.pause();return}
+   if(!film.hasAttribute('src'))film.src=scene.href;
+   film.muted=true;
+   film.play().catch(()=>{});
+ }
+ reduced.addEventListener('change',syncRain);
+ document.addEventListener('visibilitychange',syncRain);
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncRain()}).observe(scene);
+ else syncRain();
+}
+</script></body></html>

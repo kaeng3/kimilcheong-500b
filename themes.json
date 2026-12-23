@@ -4297,11 +4297,185 @@
         ],
         [
           "175140",
-          "휴먼테크놀로지"
+          "아고스"
+        ],
+        [
+          "012450",
+          "한화에어로스페이스"
+        ],
+        [
+          "015710",
+          "코콤"
+        ],
+        [
+          "272210",
+          "한화시스템"
+        ],
+        [
+          "005870",
+          "휴니드"
+        ],
+        [
+          "010820",
+          "퍼스텍"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%93%9C%EB%A1%A0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "드론 · 사업과 공급망",
+      "processIntro": "기체 개발과 탐지·대응, 통신·유통을 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10017-01",
+          "stage": "기체",
+          "name": "무인항공기 개발",
+          "items": [
+            {
+              "code": "003490"
+            },
+            {
+              "code": "047810"
+            },
+            {
+              "code": "012450",
+              "role": "무인기 개발 협력",
+              "sources": [
+                "https://www.hanwhaaerospace.com/kor/media/newsroom/view.do?seq=656"
+              ]
+            },
+            {
+              "code": "274090",
+              "role": "드론·도심항공 관련 제작 사업",
+              "sources": [
+                "https://cdn.financialreports.eu/financialreports/media/filings/15645/2026/RNS/15645_rns_2026-11-13_ea571512-3673-4634-b04e-ce3777f6805c.html"
+              ]
+            },
+            {
+              "code": "306620",
+              "role": "기체·지상통제 프로그램 개발 사업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/01/001076/20260701002578/11011.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10017-02",
+          "stage": "기체",
+          "name": "교육·소형 드론",
+          "items": [
+            {
+              "code": "475580"
+            }
+          ]
+        },
+        {
+          "id": "p10017-03",
+          "stage": "탐지·대응",
+          "name": "안티드론 시스템",
+          "items": [
+            {
+              "code": "015710",
+              "role": "안티드론 시스템 개발 이력",
+              "sources": [
+                "https://www.kocom.co.kr/bbs/board.php?mode=VIEW&num=63&tbl=notice"
+              ]
+            },
+            {
+              "code": "175140",
+              "role": "이전 표기 휴먼테크놀로지 · 드론 탐지·대응 사업",
+              "sources": [
+                "https://core.asiae.co.kr/article/2026072013353742401",
+                "https://kind.krx.co.kr/external/2026/06/30/000424/20260629002633/70659.htm"
+              ]
+            },
+            {
+              "code": "272210",
+              "role": "감시·통신 및 안티드론 사업",
+              "sources": [
+                "https://www.hanwhasystems.com/kr/prcenter/newsView.do?bbidx=545",
+                "https://www.hanwhasystems.com/m/kr/business/defense/land/smart_index.do"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10017-04",
+          "stage": "탐지·대응",
+          "name": "안티드론 관련 고주파 부품",
+          "items": [
+            {
+              "code": "289930",
+              "role": "안티드론 관련 공급계약 보도",
+              "sources": [
+                "https://www.ajunews.com/view/20250901144337807"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10017-05",
+          "stage": "탑재 장비",
+          "name": "통신·감시 장비",
+          "items": [
+            {
+              "code": "272210",
+              "role": "감시·통신 및 안티드론 사업",
+              "sources": [
+                "https://www.hanwhasystems.com/kr/prcenter/newsView.do?bbidx=545",
+                "https://www.hanwhasystems.com/m/kr/business/defense/land/smart_index.do"
+              ]
+            },
+            {
+              "code": "005870",
+              "role": "드론 연동 통신 솔루션",
+              "sources": [
+                "https://www.huneed.com/manetfanetsolutions"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10017-06",
+          "stage": "유통",
+          "name": "드론 유통",
+          "items": [
+            {
+              "code": "033320"
+            }
+          ]
+        },
+        {
+          "id": "p10017-07",
+          "stage": "간접 연결",
+          "name": "무인기 전문기업 연계",
+          "items": [
+            {
+              "code": "010820",
+              "role": "유콘시스템과의 무인항공기 사업 연계",
+              "sources": [
+                "https://www.droneshowkorea.com/board/bbs/board.php?bo_table=total_company&wr_id=9993"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10017-08",
+          "stage": "간접 연결",
+          "name": "유통 자회사",
+          "items": [
+            {
+              "code": "047080",
+              "role": "한빛드론의 유통·서비스",
+              "sources": [
+                "https://cdn.financialreports.eu/financialreports/media/filings/15868/2026/RNS/15868_rns_2026-11-16_3d915cb6-4e7e-4c20-ae6c-cf5ae594dce9.html"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10018",
@@ -6055,7 +6229,7 @@
         ],
         [
           "376270",
-          "에이치이엠파마"
+          "HEM파마"
         ],
         [
           "249420",
@@ -6075,7 +6249,72 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C%EB%B0%94%EC%9D%B4%EC%98%B4%EC%B9%98%EB%A3%8C%EC%A0%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "마이크로바이옴치료제 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10020-01",
+          "stage": "신약 개발",
+          "name": "마이크로바이옴 후보·연구 이력",
+          "items": [
+            {
+              "code": "311690"
+            },
+            {
+              "code": "348150"
+            },
+            {
+              "code": "314130",
+              "role": "마이크로바이옴 신약 연구 이력",
+              "sources": [
+                "https://www.khidi.or.kr/kbic/stuFileDownload?fileGubun=stu&menuId=startupComMgr&systemFileName=1571725151444.pdf&userFileName=%EC%A7%80%EB%86%88%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88.pdf#page=1"
+              ]
+            },
+            {
+              "code": "049960"
+            }
+          ]
+        },
+        {
+          "id": "p10020-02",
+          "stage": "분석 서비스",
+          "name": "장내 미생물 분석·평가",
+          "items": [
+            {
+              "code": "376270",
+              "role": "이전 표기 에이치이엠파마",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/18485/HEM%ED%8C%8C%EB%A7%88_IR%20Book_260508.pdf#page=5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10020-03",
+          "stage": "인접 사업",
+          "name": "프로바이오틱스·건강기능식품",
+          "items": [
+            {
+              "code": "238200"
+            },
+            {
+              "code": "049960"
+            },
+            {
+              "code": "318010"
+            },
+            {
+              "code": "063160"
+            },
+            {
+              "code": "249420"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10021",
@@ -6472,10 +6711,181 @@
         [
           "319400",
           "현대무벡스"
+        ],
+        [
+          "009070",
+          "KCTC"
+        ],
+        [
+          "032280",
+          "삼일"
+        ],
+        [
+          "004140",
+          "동방"
+        ],
+        [
+          "039420",
+          "케이엘넷"
+        ],
+        [
+          "381620",
+          "제닉스로보틱스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%AC%BC%EB%A5%98",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "물류 · 사업과 공급망",
+      "processIntro": "운송사·주선사와 창고 자동화 장비, 물류 계열사를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p139-01",
+          "stage": "운송",
+          "name": "택배·계약물류",
+          "items": [
+            {
+              "code": "000120"
+            },
+            {
+              "code": "002320"
+            }
+          ]
+        },
+        {
+          "id": "p139-02",
+          "stage": "운송",
+          "name": "수출입 운송·계약물류",
+          "items": [
+            {
+              "code": "129260"
+            },
+            {
+              "code": "009180"
+            },
+            {
+              "code": "086280"
+            },
+            {
+              "code": "009070",
+              "role": "수출입 컨테이너 육상 운송",
+              "sources": [
+                "https://kctc.co.kr/business/transportation.asp"
+              ]
+            },
+            {
+              "code": "032280",
+              "role": "도로 화물 운송 및 하역",
+              "sources": [
+                "https://kind.krx.co.kr/common/companysummary.do?lstCd=undefined&method=searchCompanySummary&strIsurCd=03228"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p139-03",
+          "stage": "운송",
+          "name": "항만 하역·터미널",
+          "items": [
+            {
+              "code": "004140",
+              "role": "항만 터미널·하역",
+              "sources": [
+                "https://dongbang.co.kr/service/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p139-04",
+          "stage": "운송",
+          "name": "국제 운송 주선",
+          "items": [
+            {
+              "code": "124560"
+            }
+          ]
+        },
+        {
+          "id": "p139-05",
+          "stage": "운송",
+          "name": "항공화물",
+          "items": [
+            {
+              "code": "003490"
+            }
+          ]
+        },
+        {
+          "id": "p139-06",
+          "stage": "운송",
+          "name": "컨테이너 해상운송",
+          "items": [
+            {
+              "code": "011200"
+            }
+          ]
+        },
+        {
+          "id": "p139-07",
+          "stage": "정보시스템",
+          "name": "디지털 물류·항만 정보화",
+          "items": [
+            {
+              "code": "018260"
+            },
+            {
+              "code": "039420",
+              "role": "전자물류·물류 정보화 서비스",
+              "sources": [
+                "https://www.klnet.co.kr/client/infoKlnet.do"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p139-08",
+          "stage": "물류 설비",
+          "name": "창고·운반 자동화",
+          "items": [
+            {
+              "code": "022100"
+            },
+            {
+              "code": "319400"
+            },
+            {
+              "code": "381620",
+              "role": "제조라인 무인 물류장비",
+              "sources": [
+                "https://www.kormarine.com/ko-kr/visitor/Product_dirctory/Product_detail.exh-42b1aaa4-4d26-49dc-8e00-8dde3d5f286b.agv%20%20amr.pro-d8033f46-526b-4973-953a-627097abe43a.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p139-09",
+          "stage": "간접 연결",
+          "name": "물류 계열사",
+          "items": [
+            {
+              "code": "001120",
+              "role": "LX판토스 연결 사업",
+              "sources": [
+                "https://www.lxinternational.com/asset/files/Introducing_LX_International_KOR%282603%29.pdf#page=8"
+              ]
+            },
+            {
+              "code": "006040",
+              "role": "동원로엑스 지분을 통한 물류 연결",
+              "sources": [
+                "https://m.kisrating.com/fileDown.do?fileName=rs20250428-10.pdf&gubun=2&menuCd=R8#page=2"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10023",
@@ -6603,7 +7013,64 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%94%EC%9D%B4%EB%9F%AC%EC%8A%A4",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "바이러스 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10025-01",
+          "stage": "진단",
+          "name": "분자진단·다중검사",
+          "items": [
+            {
+              "code": "096530"
+            },
+            {
+              "code": "109820"
+            }
+          ]
+        },
+        {
+          "id": "p10025-02",
+          "stage": "진단",
+          "name": "현장검사·면역진단",
+          "items": [
+            {
+              "code": "377740"
+            },
+            {
+              "code": "253840"
+            },
+            {
+              "code": "137310"
+            },
+            {
+              "code": "036220"
+            },
+            {
+              "code": "205470"
+            }
+          ]
+        },
+        {
+          "id": "p10025-03",
+          "stage": "의약품",
+          "name": "항바이러스제·항체 개발 이력",
+          "items": [
+            {
+              "code": "068270"
+            },
+            {
+              "code": "019170"
+            },
+            {
+              "code": "048410"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "20034",
@@ -6812,7 +7279,7 @@
         ],
         [
           "347700",
-          "라이프시맨틱스"
+          "스피어"
         ],
         [
           "214260",
@@ -6884,7 +7351,7 @@
         ],
         [
           "214610",
-          "미코바이오메드"
+          "롤링스톤"
         ],
         [
           "053030",
@@ -6989,12 +7456,633 @@
         [
           "494120",
           "큐리오시스"
+        ],
+        [
+          "226330",
+          "신테카바이오"
+        ],
+        [
+          "298380",
+          "에이비엘바이오"
+        ],
+        [
+          "338840",
+          "와이바이오로직스"
+        ],
+        [
+          "372320",
+          "큐로셀"
+        ],
+        [
+          "314130",
+          "지놈앤컴퍼니"
+        ],
+        [
+          "445680",
+          "큐리옥스바이오시스템즈"
+        ],
+        [
+          "334970",
+          "프레스티지바이오로직스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%94%EC%9D%B4%EC%98%A4",
       "sourceDate": "2026-12-05",
       "membershipPending": true,
-      "sourceCount": 231
+      "sourceCount": 231,
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "바이오 · 사업과 연구 분야",
+      "processIntro": "신약·진단·의료기기·지원 사업을 함께 찾는 종합 분류입니다. 원본 대비 구성종목은 계속 대조 중입니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p20034-01",
+          "stage": "연구개발",
+          "name": "AI 신약 탐색",
+          "items": [
+            {
+              "code": "226330",
+              "role": "AI 신약개발 플랫폼",
+              "sources": [
+                "https://www.syntekabio.com/ko/main"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-02",
+          "stage": "연구개발",
+          "name": "항체·표적 항암·면역",
+          "items": [
+            {
+              "code": "028300"
+            },
+            {
+              "code": "950220"
+            },
+            {
+              "code": "141080"
+            },
+            {
+              "code": "235980"
+            },
+            {
+              "code": "310210"
+            },
+            {
+              "code": "298380",
+              "role": "이중항체 기반 신약 개발",
+              "sources": [
+                "https://www.ablbio.com/kr/"
+              ]
+            },
+            {
+              "code": "338840",
+              "role": "다중항체 플랫폼·항체 연구",
+              "sources": [
+                "https://ybiologics.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-03",
+          "stage": "연구개발",
+          "name": "재생의료·세포치료",
+          "items": [
+            {
+              "code": "217730"
+            },
+            {
+              "code": "007390"
+            },
+            {
+              "code": "078160"
+            },
+            {
+              "code": "086820"
+            },
+            {
+              "code": "323990"
+            },
+            {
+              "code": "372320",
+              "role": "CAR-T 세포치료제 기업",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17873/2025%20DEC%20%ED%81%90%EB%A1%9C%EC%85%80.pdf#page=5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-04",
+          "stage": "연구개발",
+          "name": "마이크로바이옴 연구 이력",
+          "items": [
+            {
+              "code": "348150"
+            },
+            {
+              "code": "314130",
+              "role": "마이크로바이옴 및 항체 신약 연구",
+              "sources": [
+                "https://www.khidi.or.kr/kbic/stuFileDownload?fileGubun=stu&menuId=startupComMgr&systemFileName=1571725151444.pdf&userFileName=%EC%A7%80%EB%86%88%EC%95%A4%EC%BB%B4%ED%8D%BC%EB%8B%88.pdf#page=1",
+                "https://www.medipana.com/news/articleView.html?idxno=412618"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-05",
+          "stage": "연구개발",
+          "name": "대사·신경·희귀질환",
+          "items": [
+            {
+              "code": "326030"
+            },
+            {
+              "code": "347850"
+            },
+            {
+              "code": "140410"
+            },
+            {
+              "code": "138610",
+              "role": "비만 후보 개발",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=400861"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-06",
+          "stage": "연구개발",
+          "name": "약물전달·제형 기술",
+          "items": [
+            {
+              "code": "214260"
+            },
+            {
+              "code": "067370"
+            },
+            {
+              "code": "196170"
+            },
+            {
+              "code": "456160"
+            }
+          ]
+        },
+        {
+          "id": "p20034-07",
+          "stage": "연구개발",
+          "name": "세포치료 자회사",
+          "items": [
+            {
+              "code": "024850",
+              "role": "세포치료 전문기업 인수 이력",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20260827022100017",
+                "https://www.hlbinno.com/resources/upload/20250903020356832.pdf#page=5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-08",
+          "stage": "진단",
+          "name": "유전체 검사·분석",
+          "items": [
+            {
+              "code": "038290",
+              "role": "유전체 분석 서비스",
+              "sources": [
+                "https://www.macrogen.com/ko/business/research/ngs"
+              ]
+            },
+            {
+              "code": "084650"
+            },
+            {
+              "code": "950200"
+            },
+            {
+              "code": "340450"
+            }
+          ]
+        },
+        {
+          "id": "p20034-09",
+          "stage": "진단",
+          "name": "정밀진단·분석 시약",
+          "items": [
+            {
+              "code": "046210"
+            },
+            {
+              "code": "064550"
+            },
+            {
+              "code": "331920"
+            }
+          ]
+        },
+        {
+          "id": "p20034-10",
+          "stage": "진단",
+          "name": "체외진단기기·시약",
+          "items": [
+            {
+              "code": "142280"
+            },
+            {
+              "code": "039860"
+            },
+            {
+              "code": "376930"
+            }
+          ]
+        },
+        {
+          "id": "p20034-11",
+          "stage": "진단",
+          "name": "의료영상 AI",
+          "items": [
+            {
+              "code": "380550"
+            },
+            {
+              "code": "315640"
+            },
+            {
+              "code": "328130"
+            },
+            {
+              "code": "338220"
+            }
+          ]
+        },
+        {
+          "id": "p20034-12",
+          "stage": "진단",
+          "name": "영상장비·조영제",
+          "items": [
+            {
+              "code": "303810"
+            },
+            {
+              "code": "214680"
+            },
+            {
+              "code": "387690"
+            }
+          ]
+        },
+        {
+          "id": "p20034-13",
+          "stage": "진단",
+          "name": "의료기기 개발",
+          "items": [
+            {
+              "code": "094170",
+              "role": "타액 기반 모니터링 장치 개발",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17883/2026%20%EB%8F%99%EC%9A%B4%EC%95%84%EB%82%98%ED%85%8D%20IR%20%EC%9E%90%EB%A3%8C_2025.12.08.pdf#page=14"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-14",
+          "stage": "연구 지원",
+          "name": "비임상·임상시험 수탁",
+          "items": [
+            {
+              "code": "278650"
+            },
+            {
+              "code": "223250"
+            },
+            {
+              "code": "199730"
+            }
+          ]
+        },
+        {
+          "id": "p20034-15",
+          "stage": "연구 지원",
+          "name": "세포 분석·자동화",
+          "items": [
+            {
+              "code": "445680",
+              "role": "세포분석 지원 장비",
+              "sources": [
+                "https://www.curiox.co.kr/sub/company/greeting.asp"
+              ]
+            },
+            {
+              "code": "494120"
+            }
+          ]
+        },
+        {
+          "id": "p20034-16",
+          "stage": "연구 지원",
+          "name": "장비·시약·보관",
+          "items": [
+            {
+              "code": "120240"
+            },
+            {
+              "code": "068330"
+            },
+            {
+              "code": "038070"
+            }
+          ]
+        },
+        {
+          "id": "p20034-17",
+          "stage": "생산",
+          "name": "원료의약품·소재",
+          "items": [
+            {
+              "code": "214390"
+            },
+            {
+              "code": "307750"
+            },
+            {
+              "code": "114450"
+            },
+            {
+              "code": "092040"
+            },
+            {
+              "code": "002760"
+            }
+          ]
+        },
+        {
+          "id": "p20034-18",
+          "stage": "생산",
+          "name": "바이오의약품 위탁생산",
+          "items": [
+            {
+              "code": "207940"
+            },
+            {
+              "code": "053030"
+            },
+            {
+              "code": "334970",
+              "role": "바이오의약품 위탁개발·생산",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/02/13/001122/20260213002748/11012.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-19",
+          "stage": "생산",
+          "name": "백신·혈액제제",
+          "items": [
+            {
+              "code": "302440"
+            },
+            {
+              "code": "006280"
+            }
+          ]
+        },
+        {
+          "id": "p20034-20",
+          "stage": "생산",
+          "name": "바이오시밀러",
+          "items": [
+            {
+              "code": "068270"
+            }
+          ]
+        },
+        {
+          "id": "p20034-21",
+          "stage": "생산",
+          "name": "의약품 제조·판매",
+          "items": [
+            {
+              "code": "047920"
+            },
+            {
+              "code": "067290"
+            },
+            {
+              "code": "011040"
+            },
+            {
+              "code": "002720"
+            },
+            {
+              "code": "234690"
+            },
+            {
+              "code": "069620"
+            },
+            {
+              "code": "003220"
+            },
+            {
+              "code": "067080"
+            },
+            {
+              "code": "086450"
+            },
+            {
+              "code": "003000"
+            },
+            {
+              "code": "082800"
+            }
+          ]
+        },
+        {
+          "id": "p20034-22",
+          "stage": "생산",
+          "name": "펩타이드 의약품 원료",
+          "items": [
+            {
+              "code": "196300",
+              "role": "의약품 원료 생산",
+              "sources": [
+                "https://www.hlbpep.co.kr/kor/main/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-23",
+          "stage": "생산",
+          "name": "산업용 효소",
+          "items": [
+            {
+              "code": "187420",
+              "role": "바이오 소재·산업용 특수효소",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/18278/HLB%EC%A0%9C%EB%84%A5%EC%8A%A4_IR%20Book.pdf#page=4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-24",
+          "stage": "의료기기",
+          "name": "치과 재료·시술 기기",
+          "items": [
+            {
+              "code": "318060"
+            },
+            {
+              "code": "059210"
+            },
+            {
+              "code": "240550"
+            },
+            {
+              "code": "199550"
+            }
+          ]
+        },
+        {
+          "id": "p20034-25",
+          "stage": "의료기기",
+          "name": "수술·치료 기기",
+          "items": [
+            {
+              "code": "389650"
+            },
+            {
+              "code": "491000"
+            },
+            {
+              "code": "394420"
+            }
+          ]
+        },
+        {
+          "id": "p20034-26",
+          "stage": "의료기기",
+          "name": "재생의료·바이오프린팅",
+          "items": [
+            {
+              "code": "376900"
+            }
+          ]
+        },
+        {
+          "id": "p20034-27",
+          "stage": "서비스",
+          "name": "의약품 유통·의료정보",
+          "items": [
+            {
+              "code": "439580"
+            },
+            {
+              "code": "032850"
+            },
+            {
+              "code": "299170"
+            }
+          ]
+        },
+        {
+          "id": "p20034-28",
+          "stage": "서비스",
+          "name": "저온 유통",
+          "items": [
+            {
+              "code": "115450"
+            }
+          ]
+        },
+        {
+          "id": "p20034-29",
+          "stage": "기타 제품",
+          "name": "미용·헬스케어",
+          "items": [
+            {
+              "code": "145020"
+            },
+            {
+              "code": "065170"
+            }
+          ]
+        },
+        {
+          "id": "p20034-30",
+          "stage": "간접 연결",
+          "name": "제약 계열사",
+          "items": [
+            {
+              "code": "003090"
+            },
+            {
+              "code": "067630"
+            }
+          ]
+        },
+        {
+          "id": "p20034-31",
+          "stage": "사업 이력",
+          "name": "상호·업종 전환 전 의료 사업",
+          "items": [
+            {
+              "code": "347700",
+              "role": "이전 표기 라이프시맨틱스 · 옛 라이프시맨틱스의 의료 사업 이력만 보존",
+              "sources": [
+                "https://spherecorp.kr/mediasphere-news/%EC%8A%A4%ED%94%BC%EC%96%B4%EC%BD%94%ED%8D%BC%EB%A0%88%EC%9D%B4%EC%85%98%EC%9C%BC%EB%A1%9C-%EC%83%81%ED%98%B8-%EB%B3%80%EA%B2%BD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-32",
+          "stage": "사업 이력",
+          "name": "종목 상태 별도 확인",
+          "items": [
+            {
+              "code": "245620",
+              "role": "상장폐지 결정 관련 절차 이력. 거래 상태 확인 필요",
+              "sources": [
+                "https://www.awakeplus.co.kr/data/view/20261110900796"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p20034-33",
+          "stage": "사업 이력",
+          "name": "체외진단 이력",
+          "items": [
+            {
+              "code": "214610",
+              "role": "이전 표기 미코바이오메드 · 과거 미코바이오메드 진단사업 이력",
+              "sources": [
+                "https://rolling-stone.co.kr/kr/company/history.php",
+                "https://kind.krx.co.kr/common/companysummary.do?lstCd=undefined&method=searchCompanySummary&strIsurCd=21461"
+              ]
+            }
+          ]
+        }
+      ],
+      "notices": {
+        "245620": {
+          "text": "상장 상태 확인 필요",
+          "url": "https://www.awakeplus.co.kr/data/view/20261110900796",
+          "asOf": "2026-12-23"
+        }
+      }
     },
     {
       "id": "10026",
@@ -7003,7 +8091,7 @@
       "members": [
         [
           "000640",
-          "동아쏘시오홀딩스"
+          "동아제약"
         ],
         [
           "170900",
@@ -7051,7 +8139,83 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%94%EC%9D%B4%EC%98%A4%EC%8B%9C%EB%B0%80%EB%9F%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "바이오시밀러 · 사업과 연구 분야",
+      "processIntro": "분할 전 이력과 현재 제품 개발·판매 및 계열사 관계를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10026-01",
+          "stage": "개발·제품",
+          "name": "바이오시밀러 사업·개발 이력",
+          "items": [
+            {
+              "code": "068270"
+            },
+            {
+              "code": "170900"
+            },
+            {
+              "code": "000250"
+            },
+            {
+              "code": "086890"
+            },
+            {
+              "code": "007460"
+            },
+            {
+              "code": "185750"
+            },
+            {
+              "code": "950210"
+            },
+            {
+              "code": "196170"
+            }
+          ]
+        },
+        {
+          "id": "p10026-02",
+          "stage": "판매·생산",
+          "name": "그룹 제품 판매",
+          "items": [
+            {
+              "code": "068760"
+            }
+          ]
+        },
+        {
+          "id": "p10026-03",
+          "stage": "지분·분할",
+          "name": "개발 자회사 보유",
+          "items": [
+            {
+              "code": "0126Z0",
+              "role": "삼성바이오에피스의 바이오시밀러 사업을 지분으로 연결",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/11/16/001919/20261116004581/11013.htm",
+                "https://www.samsungbioepis.com/kr/newsroom/newsroomView.do?idx=605"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10026-04",
+          "stage": "지분·분할",
+          "name": "인적분할 전 사업 이력",
+          "items": [
+            {
+              "code": "207940",
+              "role": "2025년 11월 분할 이전의 에피스 사업 이력. 현재 CDMO로 구분",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/11/16/001919/20261116004581/11013.htm"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "20036",
@@ -8123,11 +9287,174 @@
         ],
         [
           "070590",
-          "한솔인티큐브"
+          "인티큐브"
+        ],
+        [
+          "044960",
+          "이글벳"
+        ],
+        [
+          "018620",
+          "우진비앤지"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "반려동물 · 사업과 공급망",
+      "processIntro": "반려동물 제품, 동물 의료와 계열사·지분 관계를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p153-01",
+          "stage": "소비재",
+          "name": "사료·영양 제품",
+          "items": [
+            {
+              "code": "003310",
+              "role": "고양이 사료 등 펫푸드",
+              "sources": [
+                "https://linkonbiz.com/product/4791"
+              ]
+            },
+            {
+              "code": "218150",
+              "role": "반려동물 영양제품 생산",
+              "sources": [
+                "https://www.petissue.co.kr/news/newsview.php?dt=m&ncode=1065615672696189"
+              ]
+            },
+            {
+              "code": "368970",
+              "role": "반려동물 사료 제조",
+              "sources": [
+                "https://osppetfood.com/kor/about/about.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p153-02",
+          "stage": "소비재",
+          "name": "사료 수입·유통",
+          "items": [
+            {
+              "code": "044960",
+              "role": "동물약품 및 반려동물 사료 수입·유통",
+              "sources": [
+                "https://eaglevet.com/download/Eaglevet_IR_Book_2024.pdf#page=6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p153-03",
+          "stage": "동물 의료",
+          "name": "체외진단",
+          "items": [
+            {
+              "code": "377740",
+              "role": "동물용 체외진단",
+              "sources": [
+                "https://bionote.co.kr/sub/product/rapid/list.html?srh_cate=6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p153-04",
+          "stage": "동물 의료",
+          "name": "동물용 영상 디텍터",
+          "items": [
+            {
+              "code": "228850",
+              "role": "동물용 X선 영상 디텍터",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/16/001548/20260316004701/11011.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p153-05",
+          "stage": "동물 의료",
+          "name": "동물용 의약품·백신",
+          "items": [
+            {
+              "code": "054670",
+              "role": "반려동물용 의약품",
+              "sources": [
+                "https://www.edaily.co.kr/News/Read?newsId=02794566645512552"
+              ]
+            },
+            {
+              "code": "072020",
+              "role": "개 대상 동물용 백신 제품군",
+              "sources": [
+                "https://www.cavaclab.com/kor/Products/Vaccines.html"
+              ]
+            },
+            {
+              "code": "044960",
+              "role": "동물약품 및 반려동물 사료 수입·유통",
+              "sources": [
+                "https://eaglevet.com/download/Eaglevet_IR_Book_2024.pdf#page=6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p153-06",
+          "stage": "동물 의료",
+          "name": "반려견 면역보조제",
+          "items": [
+            {
+              "code": "323990",
+              "role": "반려견용 면역보조제 분야",
+              "sources": [
+                "https://www.mafra.go.kr/bbs/home/793/588441/download.do#page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p153-07",
+          "stage": "간접 연결",
+          "name": "사료·헬스케어 계열사 및 지분",
+          "items": [
+            {
+              "code": "001130",
+              "role": "그룹 내 펫푸드 사업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/13/000391/20260313001236/00591.htm",
+                "https://wooriwa.com/about-us/overview/"
+              ]
+            },
+            {
+              "code": "214420",
+              "role": "반려동물 사료 업체 오션 지분 취득 이력",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/15/000317/20260515000594/11013.htm"
+              ]
+            },
+            {
+              "code": "070590",
+              "role": "이전 표기 한솔인티큐브 · 스티커스코퍼레이션 지분 60.08%로 연결. 2026년 3분기 기준",
+              "sources": [
+                "https://samara.kr/disclosure/20261112000449",
+                "https://comp.wisereport.co.kr/company/c1010001.aspx?cmp_cd=070590"
+              ]
+            },
+            {
+              "code": "018620",
+              "role": "펫푸드 업체 오에스피 주주. 2026년 3분기 기준",
+              "sources": [
+                "https://gongsifactory.com/disclosures/5334/"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10031",
@@ -8152,7 +9479,55 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%A9%EC%82%AC%EC%84%B1%EC%9D%98%EC%95%BD%ED%92%88",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "방사성의약품 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10031-01",
+          "stage": "진단",
+          "name": "영상진단용 의약품",
+          "items": [
+            {
+              "code": "176750",
+              "role": "뇌질환·암 영상진단 분야",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17317/%EB%93%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4%20IR_9%EC%9B%94_2025.pdf#page=6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10031-02",
+          "stage": "치료",
+          "name": "방사성 치료제 개발",
+          "items": [
+            {
+              "code": "220100",
+              "role": "방사성 치료제 개발",
+              "sources": [
+                "https://m.hkn24.com/news/articleView.html?idxno=350062"
+              ]
+            },
+            {
+              "code": "308430",
+              "role": "방사성 치료제 개발",
+              "sources": [
+                "https://m.hkn24.com/news/articleView.html?idxno=350062"
+              ]
+            },
+            {
+              "code": "326030",
+              "role": "방사성의약품 신약 개발",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=330777"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "76",
@@ -8242,6 +9617,34 @@
         [
           "005870",
           "휴니드"
+        ],
+        [
+          "274090",
+          "켄코아에어로스페이스"
+        ],
+        [
+          "368770",
+          "파이버프로"
+        ],
+        [
+          "361390",
+          "제노코"
+        ],
+        [
+          "214430",
+          "아이쓰리시스템"
+        ],
+        [
+          "484870",
+          "엠앤씨솔루션"
+        ],
+        [
+          "003570",
+          "SNT다이내믹스"
+        ],
+        [
+          "484590",
+          "삼양컴텍"
         ]
       ],
       "aliases": [
@@ -8250,7 +9653,235 @@
         "K-방산"
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%A9%EC%82%B0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "방산 · 사업과 공급망",
+      "processIntro": "항공·지상·함정과 전자·광학·방호 부품을 나눴습니다. 그룹 지분 관계는 별도 표시합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p76-01",
+          "stage": "체계",
+          "name": "지상 장비·자주포·전차",
+          "items": [
+            {
+              "code": "012450"
+            },
+            {
+              "code": "064350"
+            }
+          ]
+        },
+        {
+          "id": "p76-02",
+          "stage": "체계",
+          "name": "항공기·항공 엔진·정비",
+          "items": [
+            {
+              "code": "274090",
+              "role": "군용기 개조·창정비 관련 그룹 사업",
+              "sources": [
+                "https://cdn.financialreports.eu/financialreports/media/filings/15645/2026/RNS/15645_rns_2026-11-13_ea571512-3673-4634-b04e-ce3777f6805c.html"
+              ]
+            },
+            {
+              "code": "047810"
+            },
+            {
+              "code": "003490"
+            },
+            {
+              "code": "012450"
+            }
+          ]
+        },
+        {
+          "id": "p76-03",
+          "stage": "체계",
+          "name": "함정·잠수함",
+          "items": [
+            {
+              "code": "329180"
+            },
+            {
+              "code": "042660"
+            }
+          ]
+        },
+        {
+          "id": "p76-04",
+          "stage": "체계",
+          "name": "유도무기·수중 체계",
+          "items": [
+            {
+              "code": "079550"
+            }
+          ]
+        },
+        {
+          "id": "p76-05",
+          "stage": "전자·광학",
+          "name": "관성센서·항법",
+          "items": [
+            {
+              "code": "368770",
+              "role": "전술급 관성센서·항법장치",
+              "sources": [
+                "https://www.fajournal.com/news/articleView.html?idxno=21597"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p76-06",
+          "stage": "전자·광학",
+          "name": "레이더·전투체계",
+          "items": [
+            {
+              "code": "272210"
+            },
+            {
+              "code": "474610",
+              "sources": [
+                "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223900723"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p76-07",
+          "stage": "전자·광학",
+          "name": "전술통신·전자전·컴퓨터",
+          "items": [
+            {
+              "code": "361390",
+              "role": "군 전술통신체계 부품",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/07/30/000602/20250730001417/11011.htm"
+              ]
+            },
+            {
+              "code": "005870",
+              "sources": [
+                "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800162"
+              ]
+            },
+            {
+              "code": "065450"
+            },
+            {
+              "code": "448710"
+            }
+          ]
+        },
+        {
+          "id": "p76-08",
+          "stage": "전자·광학",
+          "name": "고주파 반도체·연결 부품",
+          "items": [
+            {
+              "code": "289930"
+            },
+            {
+              "code": "321370"
+            }
+          ]
+        },
+        {
+          "id": "p76-09",
+          "stage": "전자·광학",
+          "name": "적외선 센서·광학 부품",
+          "items": [
+            {
+              "code": "214430",
+              "role": "군수용 적외선 영상센서",
+              "sources": [
+                "https://www.paxnet.co.kr/WWW/data/researchCenter/attach/20221019095224962.pdf#page=1"
+              ]
+            },
+            {
+              "code": "0015G0",
+              "sources": [
+                "https://www.fnnews.com/news/202612221031081011"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p76-10",
+          "stage": "기동·방호",
+          "name": "구동·제어·변속기",
+          "items": [
+            {
+              "code": "484870",
+              "role": "방산용 구동·제어 부품",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/06/22/000345/20260622000807/00591.htm"
+              ]
+            },
+            {
+              "code": "003570",
+              "role": "방산 변속기·화포",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/02/12/000192/20260212000568/00591.htm"
+              ]
+            },
+            {
+              "code": "010820"
+            },
+            {
+              "code": "437730"
+            }
+          ]
+        },
+        {
+          "id": "p76-11",
+          "stage": "기동·방호",
+          "name": "복합장갑·방탄 보호구",
+          "items": [
+            {
+              "code": "484590",
+              "role": "전차 복합장갑·개인 방탄 보호구",
+              "sources": [
+                "https://samyangct.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p76-12",
+          "stage": "탄약",
+          "name": "탄약·탄체 단조",
+          "items": [
+            {
+              "code": "103140"
+            },
+            {
+              "code": "024740"
+            }
+          ]
+        },
+        {
+          "id": "p76-13",
+          "stage": "무인체계",
+          "name": "드론 사업",
+          "items": [
+            {
+              "code": "475580"
+            }
+          ]
+        },
+        {
+          "id": "p76-14",
+          "stage": "간접 연결",
+          "name": "그룹 방산 계열사",
+          "items": [
+            {
+              "code": "000880"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10032",
@@ -8600,7 +10231,87 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%B1%EC%8B%A0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "백신 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10034-01",
+          "stage": "사람용",
+          "name": "백신 개발·생산",
+          "items": [
+            {
+              "code": "302440",
+              "role": "독감 백신 공급",
+              "sources": [
+                "https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMzExNTM2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFzc3dvcmQlM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNmZpbmRPcG53cmQlM0QlMjZmaW5kV29yZCUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kQ2xTZXElM0QlMjZwYWdlJTNEMSUyNg%3D%3D"
+              ]
+            },
+            {
+              "code": "006280",
+              "role": "독감 백신 공급",
+              "sources": [
+                "https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMzExNTM2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFzc3dvcmQlM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNmZpbmRPcG53cmQlM0QlMjZmaW5kV29yZCUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kQ2xTZXElM0QlMjZwYWdlJTNEMSUyNg%3D%3D"
+              ]
+            },
+            {
+              "code": "206650"
+            }
+          ]
+        },
+        {
+          "id": "p10034-02",
+          "stage": "동물용",
+          "name": "동물 백신",
+          "items": [
+            {
+              "code": "041960"
+            }
+          ]
+        },
+        {
+          "id": "p10034-03",
+          "stage": "유통",
+          "name": "저온 유통·판매 이력",
+          "items": [
+            {
+              "code": "115450",
+              "role": "백신 저온 유통·관리",
+              "sources": [
+                "https://www.hlbtherapeutics.co.kr/kr/sub/business/coldchain.php"
+              ]
+            },
+            {
+              "code": "009290"
+            }
+          ]
+        },
+        {
+          "id": "p10034-04",
+          "stage": "원료·기술",
+          "name": "핵산 원료·플랫폼 관련",
+          "items": [
+            {
+              "code": "237690"
+            },
+            {
+              "code": "005690"
+            }
+          ]
+        },
+        {
+          "id": "p10034-05",
+          "stage": "간접 연결",
+          "name": "백신 계열사",
+          "items": [
+            {
+              "code": "285130"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10035",
@@ -9253,10 +10964,246 @@
         [
           "128940",
           "한미약품"
+        ],
+        [
+          "068270",
+          "셀트리온"
+        ],
+        [
+          "195940",
+          "HK이노엔"
+        ],
+        [
+          "138610",
+          "나이벡"
+        ],
+        [
+          "0126Z0",
+          "삼성에피스홀딩스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B9%84%EB%A7%8C%EC%B9%98%EB%A3%8C%EC%A0%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "비만치료제 · 사업과 연구 분야",
+      "processIntro": "비만 관련 사업을 기준으로 개발·제형·유통을 나눴습니다. GLP-1 이외의 후보와 인접 시장도 포함합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p504-01",
+          "stage": "의약품",
+          "name": "비만 치료 제품·후보 개발",
+          "items": [
+            {
+              "code": "128940",
+              "role": "에페글레나타이드 제품",
+              "sources": [
+                "https://www.hanmi.co.kr/business/product/finder/detail-8044.hm?prodSeq=8044"
+              ]
+            },
+            {
+              "code": "347850",
+              "role": "GLP-1 계열 연구개발",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17985/%5B%EB%94%94%EC%95%A4%EB%94%94%ED%8C%8C%EB%A7%88%ED%85%8D%5D%20IR%20%EC%9E%90%EB%A3%8C_202602_NH%20%ED%95%B4%EC%99%B8IR.pdf#page=5",
+                "https://www.yna.co.kr/view/AKR20261218074951008"
+              ]
+            },
+            {
+              "code": "170900",
+              "role": "복합작용 후보 DA-1726 개발 이력",
+              "sources": [
+                "https://www.stpharm.co.kr/ko/ir/ir-materials/download/685/%E3%80%8C%EB%B0%98%EC%B6%9C%E3%80%8DDong-A%20Socio%20Group_%ED%86%B5%ED%95%A9NDR_230530.pdf?download=1#page=13"
+              ]
+            },
+            {
+              "code": "249420",
+              "role": "경구용 후보 개발",
+              "sources": [
+                "https://admin.ildong.com/upload/2026-11-02/179360831372662126.pdf#page=12"
+              ]
+            },
+            {
+              "code": "256840",
+              "role": "프로앱텍과 공동연구",
+              "sources": [
+                "https://www.hankyung.com/article/202609289006P"
+              ]
+            },
+            {
+              "code": "068270",
+              "role": "GLP-1 포함 복합작용 비만 후보 CT-G32 개발",
+              "sources": [
+                "https://www.celltrion.com/ko-kr/company/media-center/press-release/5036"
+              ]
+            },
+            {
+              "code": "195940",
+              "role": "GLP-1 계열 비만치료제 국내 개발",
+              "sources": [
+                "https://www.inno-n.com/pr/news/view/1/1037"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-02",
+          "stage": "의약품",
+          "name": "별도 기전의 비만 후보",
+          "items": [
+            {
+              "code": "226950",
+              "role": "RNA 기반 비만 신약 후보. GLP-1 직접 작용제와 구분",
+              "sources": [
+                "https://www.mdtoday.co.kr/news/articleView.html?idxno=625498"
+              ]
+            },
+            {
+              "code": "138610",
+              "role": "비만 신약 후보 개발. GLP-1 직접 작용 여부와 구분",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=400861"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-03",
+          "stage": "간접 연결",
+          "name": "자회사 신약 개발 제휴",
+          "items": [
+            {
+              "code": "0126Z0",
+              "role": "자회사와 지투지바이오의 신약 공동개발 제휴",
+              "sources": [
+                "https://www.samsungbioepis.com/kr/newsroom/newsroomView.do?currentPage=1&idx=540"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-04",
+          "stage": "제형",
+          "name": "장기지속형 주사제",
+          "items": [
+            {
+              "code": "389470",
+              "role": "장기지속형 후보 IVL3021",
+              "sources": [
+                "https://inventagelab.com/ko/press-room/75?tab=press-releases"
+              ]
+            },
+            {
+              "code": "087010",
+              "role": "장기지속형 후보 PT403",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=412311",
+                "https://www.yna.co.kr/view/AKR20261218074951008"
+              ]
+            },
+            {
+              "code": "456160",
+              "role": "장기지속형 비만 후보와 기술 제휴",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=412311",
+                "https://www.samsungbioepis.com/kr/newsroom/newsroomView.do?currentPage=1&idx=540",
+                "https://kind.krx.co.kr/external/dst/irReference/18880/20260702_%EC%A7%80%ED%88%AC%EC%A7%80%EB%B0%94%EC%9D%B4%EC%98%A4%20IR%20Book_KOR_%EA%B8%B0%EC%97%85%EC%84%A4%EB%AA%85%ED%9A%8C%28IR%29.pdf#page=20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-05",
+          "stage": "제형",
+          "name": "마이크로니들 패치·개발 이력",
+          "items": [
+            {
+              "code": "069620",
+              "role": "세마글루타이드 패치 개발",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20260225032200017?input=1195m"
+              ]
+            },
+            {
+              "code": "214260",
+              "role": "패치 개발 이력. 대원제약과의 과거 협업 구분",
+              "sources": [
+                "https://news.mtn.co.kr/news-detail/2025101614141463688?sicode=01"
+              ]
+            },
+            {
+              "code": "464490",
+              "role": "비만치료용 마이크로니들 패치 관련 계약",
+              "sources": [
+                "https://financialfilings.com/filings/quadmedicine-inc/interim-quarterly-report/2026/76296532/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-06",
+          "stage": "제형",
+          "name": "경구 제형 개발",
+          "items": [
+            {
+              "code": "000250",
+              "role": "경구 세마글루타이드 개발. 허가 여부 별도 확인",
+              "sources": [
+                "https://www.pharmnews.com/news/articleView.html?idxno=304992"
+              ]
+            },
+            {
+              "code": "256940",
+              "role": "경구 후보 연구 이력",
+              "sources": [
+                "https://www.fnnews.com/news/202509261019108948"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-07",
+          "stage": "유통",
+          "name": "비만 의약품 유통",
+          "items": [
+            {
+              "code": "439580",
+              "role": "비만 의약품 유통 사업",
+              "sources": [
+                "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04742886645320672"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-08",
+          "stage": "인접 시장",
+          "name": "식품 소재·체중관리 이슈",
+          "items": [
+            {
+              "code": "214370",
+              "role": "체중관리 식품 소재 관련 시장 이슈. 의약품과 구분",
+              "sources": [
+                "https://www.biotimes.co.kr/news/articleView.html?idxno=26794"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p504-09",
+          "stage": "연구 계획",
+          "name": "개발 전략·검토",
+          "items": [
+            {
+              "code": "000100",
+              "role": "비만 치료제 연구개발 전략 발표",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=405694"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10038",
@@ -9426,7 +11373,7 @@
         ],
         [
           "333050",
-          "모코엠시스"
+          "이노테나"
         ],
         [
           "064480",
@@ -9442,7 +11389,7 @@
         ],
         [
           "290560",
-          "신시웨이"
+          "파라택시스이더리움"
         ],
         [
           "456010",
@@ -9562,7 +11509,300 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%82%AC%EC%9D%B4%EB%B2%84%EB%B3%B4%EC%95%88",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "사이버보안 · 사업과 공급망",
+      "processIntro": "보안 제품·서비스와 물리보안·양자통신 등 인접 분야를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10039-01",
+          "stage": "보호",
+          "name": "단말·서버·통합보안",
+          "items": [
+            {
+              "code": "053800",
+              "role": "단말·통합 보안",
+              "sources": [
+                "https://www.ahnlab.com/ko/product/it-endpoint-protection",
+                "https://company.ahnlab.com/kr/news/press_release_view.do?seqPressRelease=11252"
+              ]
+            },
+            {
+              "code": "184230"
+            }
+          ]
+        },
+        {
+          "id": "p10039-02",
+          "stage": "보호",
+          "name": "네트워크 접근제어",
+          "items": [
+            {
+              "code": "263860",
+              "role": "네트워크 접근제어",
+              "sources": [
+                "https://www.genians.co.kr/company/summary2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-03",
+          "stage": "보호",
+          "name": "방화벽·가상사설망·침입방지",
+          "items": [
+            {
+              "code": "356680"
+            },
+            {
+              "code": "136540",
+              "sources": [
+                "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261102900745"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-04",
+          "stage": "보호",
+          "name": "웹·애플리케이션 보안",
+          "items": [
+            {
+              "code": "434480"
+            },
+            {
+              "code": "170790"
+            }
+          ]
+        },
+        {
+          "id": "p10039-05",
+          "stage": "보호",
+          "name": "망간 자료전송",
+          "items": [
+            {
+              "code": "430690"
+            },
+            {
+              "code": "290270"
+            }
+          ]
+        },
+        {
+          "id": "p10039-06",
+          "stage": "보호",
+          "name": "문서·데이터 보호",
+          "items": [
+            {
+              "code": "150900"
+            },
+            {
+              "code": "333050",
+              "role": "이전 표기 모코엠시스 · 문서중앙화·정보보호 솔루션",
+              "sources": [
+                "https://www.mocomsys.com/vision",
+                "https://kind.krx.co.kr/common/companysummary.do?method=searchCompanySummary&strIsurCd=33305"
+              ]
+            },
+            {
+              "code": "208350"
+            }
+          ]
+        },
+        {
+          "id": "p10039-07",
+          "stage": "보호",
+          "name": "DB 보안 사업 연계",
+          "items": [
+            {
+              "code": "290560",
+              "role": "이전 표기 신시웨이 · 신시웨이 IC를 통한 DB 보안 사업",
+              "sources": [
+                "https://www.parataxiseth.co.kr/business/db-security",
+                "https://kind.krx.co.kr/common/companysummary.do?method=searchCompanySummary&strIsurCd=29056"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-08",
+          "stage": "진단·대응",
+          "name": "보안 점검·모의훈련",
+          "items": [
+            {
+              "code": "0091L0",
+              "sources": [
+                "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217900477"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-09",
+          "stage": "진단·대응",
+          "name": "위협정보·분석",
+          "items": [
+            {
+              "code": "411080"
+            },
+            {
+              "code": "488280"
+            }
+          ]
+        },
+        {
+          "id": "p10039-10",
+          "stage": "진단·대응",
+          "name": "보안 관제·운영",
+          "items": [
+            {
+              "code": "067920"
+            },
+            {
+              "code": "079940"
+            }
+          ]
+        },
+        {
+          "id": "p10039-11",
+          "stage": "인증",
+          "name": "전자서명·디지털 신원",
+          "items": [
+            {
+              "code": "041460"
+            },
+            {
+              "code": "203650"
+            },
+            {
+              "code": "042510",
+              "sources": [
+                "https://cbci.co.kr/news/articleView.html?idxno=637043"
+              ]
+            },
+            {
+              "code": "054920"
+            },
+            {
+              "code": "158430"
+            }
+          ]
+        },
+        {
+          "id": "p10039-12",
+          "stage": "인증",
+          "name": "보안 칩·스마트카드",
+          "items": [
+            {
+              "code": "456010"
+            },
+            {
+              "code": "052400",
+              "role": "보안카드·인증 기술",
+              "sources": [
+                "https://www.konacard.co.kr/news/1281"
+              ]
+            },
+            {
+              "code": "089850"
+            }
+          ]
+        },
+        {
+          "id": "p10039-13",
+          "stage": "인증",
+          "name": "음성 기반 인증 기술",
+          "items": [
+            {
+              "code": "064480",
+              "role": "화자 인증을 활용한 금융 보안 특허 보유",
+              "sources": [
+                "https://www.bridgetec.co.kr/company/performance/property.jsp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-14",
+          "stage": "산업별 보안",
+          "name": "자동차 사이버보안",
+          "items": [
+            {
+              "code": "0015S0",
+              "sources": [
+                "https://kr.investing.com/news/stock-market-news/article-2213984"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-15",
+          "stage": "산업별 보안",
+          "name": "금융 인증 인프라",
+          "items": [
+            {
+              "code": "232830",
+              "role": "생체인증·전자서명",
+              "sources": [
+                "https://samara.kr/disclosure/20260812000605"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10039-16",
+          "stage": "연관 분야",
+          "name": "양자통신 장비·광소자 이슈",
+          "items": [
+            {
+              "code": "115440"
+            },
+            {
+              "code": "046970"
+            },
+            {
+              "code": "062970"
+            }
+          ]
+        },
+        {
+          "id": "p10039-17",
+          "stage": "연관 분야",
+          "name": "양자보안 칩 이슈",
+          "items": [
+            {
+              "code": "115500"
+            }
+          ]
+        },
+        {
+          "id": "p10039-18",
+          "stage": "연관 분야",
+          "name": "물리보안·출입통제",
+          "items": [
+            {
+              "code": "236200"
+            },
+            {
+              "code": "140430"
+            }
+          ]
+        },
+        {
+          "id": "p10039-19",
+          "stage": "연관 분야",
+          "name": "보안 솔루션 공급·인프라 구축",
+          "items": [
+            {
+              "code": "049480"
+            },
+            {
+              "code": "032190"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10040",
@@ -9894,10 +12134,147 @@
         [
           "214180",
           "헥토이노베이션"
+        ],
+        [
+          "347860",
+          "알체라"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%83%9D%EC%B2%B4%EC%9D%B8%EC%8B%9D%EA%B2%B0%EC%A0%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "생체인식결제 · 사업과 공급망",
+      "processIntro": "결제카드, 본인확인, 출입인증과 결제대행은 서로 다른 사업입니다. 인접 기술만으로 결제 매출을 추정하지 않습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10042-01",
+          "stage": "결제 수단",
+          "name": "지문인식 결제카드",
+          "items": [
+            {
+              "code": "052400",
+              "role": "지문인식 결제카드 제품 인증",
+              "sources": [
+                "https://www.konacard.co.kr/news/1281"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-02",
+          "stage": "금융 인증",
+          "name": "생체정보 분산관리·전자서명",
+          "items": [
+            {
+              "code": "232830",
+              "role": "생체인증·전자서명과 금융 인프라",
+              "sources": [
+                "https://samara.kr/disclosure/20260812000605"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-03",
+          "stage": "금융 인증",
+          "name": "얼굴 대조·비대면 본인확인",
+          "items": [
+            {
+              "code": "347860",
+              "role": "금융권 비대면 얼굴 대조·본인확인",
+              "sources": [
+                "https://www.alchera.ai/solutions/ekyc",
+                "https://www.alchera.ai/resource/blog/financial-industry-specific-facial-recognition-authentication-technology"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-04",
+          "stage": "금융 인증",
+          "name": "FIDO 간편인증 솔루션",
+          "items": [
+            {
+              "code": "203650",
+              "role": "FIDO 인증 제품. 결제 승인망과 구분",
+              "sources": [
+                "https://www.dreamsecurity.com/product/access/fido"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-05",
+          "stage": "인접 기술",
+          "name": "얼굴·지문 출입 인증 장비",
+          "items": [
+            {
+              "code": "236200",
+              "role": "출입통제 중심. 결제 상용화는 별도 확인",
+              "sources": [
+                "https://supremainc.com/uploadfiles/Marketing_Materials/%5BSUPREMA-AMB-LB-KR-REV24%5D.pdf#page=14"
+              ]
+            },
+            {
+              "code": "203450",
+              "role": "얼굴·지문 인증 장비. 상점 결제 적용 미확인",
+              "sources": [
+                "https://unionbiometrics.com/portfolio/ubio-x-face-pro/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-06",
+          "stage": "인접 기술",
+          "name": "결제대행·가맹점 연동",
+          "items": [
+            {
+              "code": "035600",
+              "role": "결제대행. 생체인식 매출 미확인",
+              "sources": [
+                "https://www.inicis.com/intro_business"
+              ]
+            },
+            {
+              "code": "060250",
+              "role": "온라인 결제대행. 생체인식 매출 미확인",
+              "sources": [
+                "https://kcp.co.kr/m/service/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-07",
+          "stage": "인접 기술",
+          "name": "휴대전화 본인확인·계정 보호",
+          "items": [
+            {
+              "code": "214180",
+              "role": "휴대전화 번호 보호. 직접 생체결제 근거 미확인",
+              "sources": [
+                "https://www.hectoinnovation.co.kr/?author=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10042-08",
+          "stage": "인접 기술",
+          "name": "모바일 금융거래 보호",
+          "items": [
+            {
+              "code": "053800",
+              "role": "금융 앱 보호. 직접 생체결제 사업 미확인",
+              "sources": [
+                "https://www.ahnlab.com/ko/service/v3-mobile-plus"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10043",
@@ -10534,7 +12911,7 @@
         ],
         [
           "298060",
-          "에스씨엠생명과학"
+          "풍전약품"
         ],
         [
           "373110",
@@ -10542,7 +12919,7 @@
         ],
         [
           "182400",
-          "엔케이맥스"
+          "엔케이젠바이오텍코리아"
         ],
         [
           "263050",
@@ -10586,7 +12963,132 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%84%B8%ED%8F%AC%EC%B9%98%EB%A3%8C%EC%A0%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "세포치료제 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10047-01",
+          "stage": "개발",
+          "name": "면역세포·CAR-T",
+          "items": [
+            {
+              "code": "308080"
+            },
+            {
+              "code": "174900"
+            },
+            {
+              "code": "182400",
+              "role": "이전 표기 엔케이맥스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/11/21/000331/20251119001443/70659.htm"
+              ]
+            },
+            {
+              "code": "263050"
+            },
+            {
+              "code": "144510"
+            },
+            {
+              "code": "372320",
+              "role": "면역세포치료제 개발",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17873/2025%20DEC%20%ED%81%90%EB%A1%9C%EC%85%80.pdf#page=5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10047-02",
+          "stage": "개발",
+          "name": "줄기세포·재생의료 사업 이력",
+          "items": [
+            {
+              "code": "007390"
+            },
+            {
+              "code": "078160"
+            },
+            {
+              "code": "065660"
+            },
+            {
+              "code": "304360"
+            },
+            {
+              "code": "298060",
+              "role": "이전 표기 에스씨엠생명과학",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=645070"
+              ]
+            },
+            {
+              "code": "085660"
+            },
+            {
+              "code": "950160"
+            },
+            {
+              "code": "191420"
+            },
+            {
+              "code": "005690"
+            }
+          ]
+        },
+        {
+          "id": "p10047-03",
+          "stage": "개발 지원",
+          "name": "세포치료제 위탁생산",
+          "items": [
+            {
+              "code": "456070",
+              "role": "세포·유전자치료제 위탁생산",
+              "sources": [
+                "https://www.encellinc.com/kr/sub/business/cdmo.asp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10047-04",
+          "stage": "개발 지원",
+          "name": "배지·세포 분석·영상 장비",
+          "items": [
+            {
+              "code": "373110"
+            },
+            {
+              "code": "445680",
+              "role": "분석 자동화 장비",
+              "sources": [
+                "https://www.curiox.co.kr/sub/company/greeting.asp"
+              ]
+            },
+            {
+              "code": "460470"
+            }
+          ]
+        },
+        {
+          "id": "p10047-05",
+          "stage": "간접 연결",
+          "name": "세포치료 자회사",
+          "items": [
+            {
+              "code": "024850",
+              "role": "베리스모의 CAR-T 사업",
+              "sources": [
+                "https://www.hlbinno.com/resources/upload/20250903020356832.pdf#page=5"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10048",
@@ -11053,7 +13555,7 @@
         ],
         [
           "307750",
-          "국전약품"
+          "국전"
         ],
         [
           "006280",
@@ -11113,7 +13615,7 @@
         ],
         [
           "182400",
-          "엔케이맥스"
+          "엔케이젠바이오텍코리아"
         ],
         [
           "000100",
@@ -11177,7 +13679,153 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%8B%A0%EC%95%BD",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "신약 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10053-01",
+          "stage": "연구개발",
+          "name": "합성 신약·표적치료 개발",
+          "items": [
+            {
+              "code": "028300"
+            },
+            {
+              "code": "051910"
+            },
+            {
+              "code": "326030"
+            },
+            {
+              "code": "235980"
+            },
+            {
+              "code": "019170"
+            },
+            {
+              "code": "203400"
+            },
+            {
+              "code": "000100"
+            },
+            {
+              "code": "249420"
+            },
+            {
+              "code": "185750"
+            },
+            {
+              "code": "365270"
+            },
+            {
+              "code": "115180"
+            },
+            {
+              "code": "128940"
+            }
+          ]
+        },
+        {
+          "id": "p10053-02",
+          "stage": "연구개발",
+          "name": "항체·면역·바이오 신약",
+          "items": [
+            {
+              "code": "006280"
+            },
+            {
+              "code": "299660"
+            },
+            {
+              "code": "068270"
+            },
+            {
+              "code": "215600"
+            },
+            {
+              "code": "182400",
+              "role": "이전 표기 엔케이맥스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/11/21/000331/20251119001443/70659.htm"
+              ]
+            },
+            {
+              "code": "095700"
+            },
+            {
+              "code": "009420"
+            },
+            {
+              "code": "493410"
+            }
+          ]
+        },
+        {
+          "id": "p10053-03",
+          "stage": "연구개발",
+          "name": "세포치료·재생의료",
+          "items": [
+            {
+              "code": "166480"
+            },
+            {
+              "code": "102940"
+            }
+          ]
+        },
+        {
+          "id": "p10053-04",
+          "stage": "개발 지원",
+          "name": "제형·전달 기술",
+          "items": [
+            {
+              "code": "196170"
+            },
+            {
+              "code": "389470"
+            },
+            {
+              "code": "087010"
+            }
+          ]
+        },
+        {
+          "id": "p10053-05",
+          "stage": "개발 지원",
+          "name": "임상시험 수탁·영상 분석",
+          "items": [
+            {
+              "code": "223250"
+            },
+            {
+              "code": "199730"
+            },
+            {
+              "code": "328130"
+            }
+          ]
+        },
+        {
+          "id": "p10053-06",
+          "stage": "개발 지원",
+          "name": "원료의약품",
+          "items": [
+            {
+              "code": "214390"
+            },
+            {
+              "code": "307750",
+              "role": "이전 표기 국전약품",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=651064"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10054",
@@ -11475,7 +14123,7 @@
         ],
         [
           "182400",
-          "엔케이맥스"
+          "엔케이젠바이오텍코리아"
         ],
         [
           "052420",
@@ -11496,10 +14144,105 @@
         [
           "220100",
           "퓨쳐켐"
+        ],
+        [
+          "298380",
+          "에이비엘바이오"
+        ],
+        [
+          "261780",
+          "아리바이오랩"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%95%8C%EC%B8%A0%ED%95%98%EC%9D%B4%EB%A8%B8",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "알츠하이머 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10057-01",
+          "stage": "진단",
+          "name": "뇌영상 분석",
+          "items": [
+            {
+              "code": "380550",
+              "role": "뇌 영상 AI 분석",
+              "sources": [
+                "https://www.neurophet.com/news/press/185"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10057-02",
+          "stage": "진단",
+          "name": "PET 영상진단용 의약품",
+          "items": [
+            {
+              "code": "176750",
+              "role": "뇌질환 영상진단",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17317/%EB%93%80%EC%BC%90%EB%B0%94%EC%9D%B4%EC%98%A4%20IR_9%EC%9B%94_2025.pdf#page=6"
+              ]
+            },
+            {
+              "code": "220100"
+            }
+          ]
+        },
+        {
+          "id": "p10057-03",
+          "stage": "의약품",
+          "name": "인지증상 관련 패치·제형",
+          "items": [
+            {
+              "code": "175250"
+            },
+            {
+              "code": "456160"
+            },
+            {
+              "code": "389470"
+            }
+          ]
+        },
+        {
+          "id": "p10057-04",
+          "stage": "의약품",
+          "name": "치료 후보·공동개발 이력",
+          "items": [
+            {
+              "code": "039200"
+            },
+            {
+              "code": "001360"
+            }
+          ]
+        },
+        {
+          "id": "p10057-05",
+          "stage": "연구 계획",
+          "name": "항체 연구·예방백신 계획",
+          "items": [
+            {
+              "code": "298380",
+              "role": "알츠하이머 관련 항체 연구",
+              "sources": [
+                "https://financialfilings.com/filings/abl-bio-inc/interim-quarterly-report/2026/76319289/"
+              ]
+            },
+            {
+              "code": "261780",
+              "role": "예방백신 연구 확대 계획. 개발 성과와 구분",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=421403"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10058",
@@ -12095,7 +14838,48 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%97%91%EC%86%8C%EC%A2%80%EC%B9%98%EB%A3%8C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "엑소좀치료 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10063-01",
+          "stage": "연구개발",
+          "name": "관련 기업 투자·합병 추진 이력",
+          "items": [
+            {
+              "code": "217730",
+              "role": "관계사 합병 추진 및 관련 연구 이력",
+              "sources": [
+                "https://kangstem.com/board/irdata/view?i=684&p=10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10063-02",
+          "stage": "인접 소재",
+          "name": "화장품용 엑소좀 소재",
+          "items": [
+            {
+              "code": "388610",
+              "role": "엑소좀 소재 사업. 의약품 개발과 구분",
+              "sources": [
+                "https://www.gfcos.co.kr/s8/s8_3.php"
+              ]
+            },
+            {
+              "code": "086820",
+              "role": "식물 유래 엑소좀 화장품 소재",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/18099/%EB%B0%94%EC%9D%B4%EC%98%A4%EC%86%94%EB%A3%A8%EC%85%98BIOSOLUTION_IR_BOOK_Korean_202601_NH%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf#page=26"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10064",
@@ -12436,7 +15220,89 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%98%A4%EA%B0%80%EB%85%B8%EC%9D%B4%EB%93%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "오가노이드 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10066-01",
+          "stage": "개발",
+          "name": "오가노이드 기반 신약·재생의료",
+          "items": [
+            {
+              "code": "476040",
+              "role": "재생의료 및 평가 솔루션",
+              "sources": [
+                "https://organoidrx.com/wp-content/uploads/2026/08/%EC%98%A4%EA%B0%80%EB%85%B8%EC%9D%B4%EB%93%9C%EC%82%AC%EC%9D%B4%EC%96%B8%EC%8A%A4%EB%B0%98%EA%B8%B0%EB%B3%B4%EA%B3%A0%EC%84%9C2026.08.14.pdf#page=5"
+              ]
+            },
+            {
+              "code": "217730"
+            }
+          ]
+        },
+        {
+          "id": "p10066-02",
+          "stage": "평가",
+          "name": "모델 기반 평가·분석 서비스",
+          "items": [
+            {
+              "code": "207940",
+              "role": "오가노이드 평가 서비스",
+              "sources": [
+                "https://samsungbiologics.com/kr/services/organoid"
+              ]
+            },
+            {
+              "code": "498150"
+            },
+            {
+              "code": "001060",
+              "role": "신약 연구에 오가노이드 활용",
+              "sources": [
+                "https://www.jw-pharma.co.kr/mobile/pharma/ko/promotion/m_all_view.jsp?contentsCd=220518084209650KW50Z"
+              ]
+            },
+            {
+              "code": "069620",
+              "role": "간 오가노이드 평가 기술 확보 이력",
+              "sources": [
+                "https://www.newswire.co.kr/newsRead.php?no=1038656"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10066-03",
+          "stage": "장비",
+          "name": "3차원 세포영상 분석",
+          "items": [
+            {
+              "code": "475960",
+              "role": "3차원 영상분석 장비",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/18264/260323_Tomocube_IR_Presentation_4Q25_vf.pdf#page=21"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10066-04",
+          "stage": "간접 연결",
+          "name": "계열사 평가 서비스",
+          "items": [
+            {
+              "code": "035080",
+              "role": "그래디언트 바이오컨버전스의 항암 타깃 발굴",
+              "sources": [
+                "https://www.gradiantbio.com/about/"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "373",
@@ -13840,7 +16706,84 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9C%A0%EC%A0%84%EC%9E%90%EC%B9%98%EB%A3%8C%EC%A0%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "유전자치료제 · 사업과 연구 분야",
+      "processIntro": "치료제 연구와 유전체 분석 서비스 및 위탁생산을 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10073-01",
+          "stage": "개발",
+          "name": "RNA·유전자치료 후보",
+          "items": [
+            {
+              "code": "476830"
+            },
+            {
+              "code": "084990"
+            }
+          ]
+        },
+        {
+          "id": "p10073-02",
+          "stage": "개발",
+          "name": "유전자편집 기술",
+          "items": [
+            {
+              "code": "199800"
+            }
+          ]
+        },
+        {
+          "id": "p10073-03",
+          "stage": "개발",
+          "name": "세포·유전자 융합 분야",
+          "items": [
+            {
+              "code": "950160"
+            },
+            {
+              "code": "372320"
+            }
+          ]
+        },
+        {
+          "id": "p10073-04",
+          "stage": "생산",
+          "name": "개발·위탁생산 인프라",
+          "items": [
+            {
+              "code": "456070",
+              "role": "세포·유전자치료제 위탁생산",
+              "sources": [
+                "https://www.encellinc.com/kr/sub/business/cdmo.asp"
+              ]
+            },
+            {
+              "code": "102460"
+            },
+            {
+              "code": "011000"
+            }
+          ]
+        },
+        {
+          "id": "p10073-05",
+          "stage": "연관 서비스",
+          "name": "유전체 분석·합성 서비스",
+          "items": [
+            {
+              "code": "038290",
+              "role": "유전체 분석·합성 서비스. 치료제 개발사 분류에서 분리",
+              "sources": [
+                "https://www.macrogen.com/ko/business/research/ngs",
+                "https://www.macrogen.co.kr/ko/business/research/oligo"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "32",
@@ -14432,7 +17375,51 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9D%B8%ED%94%8C%EB%A3%A8%EC%97%94%EC%9E%90",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "인플루엔자 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10078-01",
+          "stage": "백신",
+          "name": "독감 백신 공급",
+          "items": [
+            {
+              "code": "302440",
+              "role": "독감 백신 공급",
+              "sources": [
+                "https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMzExNTM2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFzc3dvcmQlM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNmZpbmRPcG53cmQlM0QlMjZmaW5kV29yZCUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kQ2xTZXElM0QlMjZwYWdlJTNEMSUyNg%3D%3D"
+              ]
+            },
+            {
+              "code": "006280",
+              "role": "독감 백신 공급",
+              "sources": [
+                "https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMzExNTM2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFzc3dvcmQlM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNmZpbmRPcG53cmQlM0QlMjZmaW5kV29yZCUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kQ2xTZXElM0QlMjZwYWdlJTNEMSUyNg%3D%3D"
+              ]
+            },
+            {
+              "code": "007570",
+              "role": "독감 백신 공급",
+              "sources": [
+                "https://www.kdca.go.kr/kdca/2848/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQyJTJGMzExNTM2JTJGYXJ0Y2xWaWV3LmRvJTNGcGFzc3dvcmQlM0QlMjZyZ3NCZ25kZVN0ciUzRCUyNmZpbmRPcG53cmQlM0QlMjZmaW5kV29yZCUzRCUyNnJnc0VuZGRlU3RyJTNEJTI2ZmluZFR5cGUlM0QlMjZmaW5kQ2xTZXElM0QlMjZwYWdlJTNEMSUyNg%3D%3D"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10078-02",
+          "stage": "진단",
+          "name": "현장 진단기기",
+          "items": [
+            {
+              "code": "206640"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "229",
@@ -17755,7 +20742,7 @@
         ],
         [
           "114450",
-          "KPX생명과학"
+          "그린생명과학"
         ],
         [
           "289080",
@@ -17795,7 +20782,7 @@
         ],
         [
           "141080",
-          "레고켐바이오"
+          "리가켐바이오"
         ],
         [
           "328130",
@@ -17979,7 +20966,7 @@
         ],
         [
           "261780",
-          "차백신연구소"
+          "아리바이오랩"
         ],
         [
           "214370",
@@ -17987,7 +20974,7 @@
         ],
         [
           "166480",
-          "켐온"
+          "코아스템켐온"
         ],
         [
           "041960",
@@ -18087,7 +21074,7 @@
         ],
         [
           "352770",
-          "클리노믹스"
+          "셀레스트라"
         ],
         [
           "142280",
@@ -18095,7 +21082,7 @@
         ],
         [
           "214610",
-          "미코바이오메드"
+          "롤링스톤"
         ],
         [
           "064550",
@@ -18203,7 +21190,332 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A0%84%EC%97%BC%EB%B3%91",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "전염병 · 사업과 연구 분야",
+      "processIntro": "과거 감염병 관련 시장 반응을 포함합니다. 교육·원격근무 등 간접 이슈는 의료 사업과 분리했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10085-01",
+          "stage": "예방",
+          "name": "사람용 백신·개발 이력",
+          "items": [
+            {
+              "code": "302440"
+            },
+            {
+              "code": "206650"
+            },
+            {
+              "code": "006280"
+            },
+            {
+              "code": "299660"
+            },
+            {
+              "code": "185490"
+            },
+            {
+              "code": "011000"
+            },
+            {
+              "code": "261780",
+              "role": "이전 표기 차백신연구소",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/26/000652/20260526001497/70765.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10085-02",
+          "stage": "예방",
+          "name": "동물 방역·백신",
+          "items": [
+            {
+              "code": "041960"
+            }
+          ]
+        },
+        {
+          "id": "p10085-03",
+          "stage": "진단",
+          "name": "분자진단·검사 서비스 이력",
+          "items": [
+            {
+              "code": "096530"
+            },
+            {
+              "code": "084650"
+            },
+            {
+              "code": "950200"
+            },
+            {
+              "code": "064550"
+            },
+            {
+              "code": "109820"
+            },
+            {
+              "code": "363250"
+            },
+            {
+              "code": "229000"
+            }
+          ]
+        },
+        {
+          "id": "p10085-04",
+          "stage": "진단",
+          "name": "현장검사·진단기기 이력",
+          "items": [
+            {
+              "code": "142280"
+            },
+            {
+              "code": "241820"
+            },
+            {
+              "code": "039860"
+            },
+            {
+              "code": "206640"
+            },
+            {
+              "code": "253840"
+            },
+            {
+              "code": "950130"
+            },
+            {
+              "code": "205470"
+            },
+            {
+              "code": "137310"
+            },
+            {
+              "code": "335810"
+            }
+          ]
+        },
+        {
+          "id": "p10085-05",
+          "stage": "진단",
+          "name": "검사 장비·시약 관련",
+          "items": [
+            {
+              "code": "331920"
+            },
+            {
+              "code": "225220"
+            },
+            {
+              "code": "048530"
+            }
+          ]
+        },
+        {
+          "id": "p10085-06",
+          "stage": "진단",
+          "name": "진단 제품·계약 이력",
+          "items": [
+            {
+              "code": "214610",
+              "role": "이전 표기 미코바이오메드 · 옛 미코바이오메드 진단 제품 이력",
+              "sources": [
+                "https://rolling-stone.co.kr/kr/company/history.php",
+                "https://kind.krx.co.kr/common/companysummary.do?lstCd=undefined&method=searchCompanySummary&strIsurCd=21461"
+              ]
+            },
+            {
+              "code": "245620",
+              "role": "진단 제품 이력. 거래 상태 확인 필요",
+              "sources": [
+                "https://www.edgc.com/kor/bbs/content.php?co_id=covid",
+                "https://www.awakeplus.co.kr/data/view/20261110900796"
+              ]
+            },
+            {
+              "code": "305090",
+              "role": "진단키트 공급계약 이력",
+              "sources": [
+                "https://samara.kr/disclosure/20211201900171"
+              ]
+            },
+            {
+              "code": "238090",
+              "role": "진단키트 공급 협약 이력",
+              "sources": [
+                "https://www.inews24.com/view/1329347"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10085-07",
+          "stage": "진료",
+          "name": "호흡·환자 감시장비",
+          "items": [
+            {
+              "code": "058110"
+            },
+            {
+              "code": "041920"
+            }
+          ]
+        },
+        {
+          "id": "p10085-08",
+          "stage": "진료",
+          "name": "영상장비·의료 AI",
+          "items": [
+            {
+              "code": "214680"
+            },
+            {
+              "code": "328130"
+            }
+          ]
+        },
+        {
+          "id": "p10085-09",
+          "stage": "치료 연구",
+          "name": "감염병 치료 후보 연구 이력",
+          "items": [
+            {
+              "code": "068270"
+            },
+            {
+              "code": "019170"
+            },
+            {
+              "code": "048410"
+            },
+            {
+              "code": "378800"
+            },
+            {
+              "code": "183490"
+            },
+            {
+              "code": "256840"
+            },
+            {
+              "code": "249420"
+            }
+          ]
+        },
+        {
+          "id": "p10085-10",
+          "stage": "연관 인프라",
+          "name": "저온 보관·의약품 유통",
+          "items": [
+            {
+              "code": "068330"
+            },
+            {
+              "code": "439580"
+            }
+          ]
+        },
+        {
+          "id": "p10085-11",
+          "stage": "연관 인프라",
+          "name": "위생용품·공조·격리시설 이슈",
+          "items": [
+            {
+              "code": "012690"
+            },
+            {
+              "code": "011930"
+            },
+            {
+              "code": "109610"
+            },
+            {
+              "code": "002720",
+              "role": "마스크 생산설비 이력",
+              "sources": [
+                "https://www.kukjepharm.co.kr/_subpage/eng/promotion/news.php?ca=&idx=123&page=&sel_search=&txt_search=&viewMode=view"
+              ]
+            },
+            {
+              "code": "247660",
+              "role": "램프 관련 시장 이력",
+              "sources": [
+                "https://www.newsis.com/view/NISX20230102_0002144505"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10085-12",
+          "stage": "과거 시장 반응",
+          "name": "비대면 교육·원격근무",
+          "items": [
+            {
+              "code": "133750"
+            },
+            {
+              "code": "100220"
+            },
+            {
+              "code": "289010"
+            },
+            {
+              "code": "131370"
+            },
+            {
+              "code": "067010"
+            }
+          ]
+        },
+        {
+          "id": "p10085-13",
+          "stage": "과거 시장 반응",
+          "name": "의료 정보시스템",
+          "items": [
+            {
+              "code": "099750"
+            }
+          ]
+        },
+        {
+          "id": "p10085-14",
+          "stage": "간접 연결",
+          "name": "계열사·관계사 과거 이슈",
+          "items": [
+            {
+              "code": "000230",
+              "role": "일동제약의 과거 치료제 제휴 이력",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/15/002815/20260515006416/11013.htm"
+              ]
+            },
+            {
+              "code": "004720",
+              "role": "엑세스바이오의 체외진단 사업",
+              "sources": [
+                "https://www.hitnews.co.kr/news/articleView.html?idxno=48996"
+              ]
+            }
+          ]
+        }
+      ],
+      "notices": {
+        "245620": {
+          "text": "상장 상태 확인 필요",
+          "url": "https://www.awakeplus.co.kr/data/view/20261110900796",
+          "asOf": "2026-12-23"
+        },
+        "352770": {
+          "text": "상장 상태 확인 필요",
+          "url": "https://samara.kr/disclosure/20260824900238",
+          "asOf": "2026-12-23"
+        }
+      }
     },
     {
       "id": "10086",
@@ -18506,7 +21818,7 @@
         ],
         [
           "079550",
-          "LIG넥스원"
+          "LIG디펜스앤에어로스페이스"
         ],
         [
           "100090",
@@ -18635,10 +21947,342 @@
         [
           "133820",
           "화인베스틸"
+        ],
+        [
+          "017960",
+          "한국카본"
+        ],
+        [
+          "033500",
+          "동성화인텍"
+        ],
+        [
+          "023160",
+          "태광"
+        ],
+        [
+          "013030",
+          "하이록코리아"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A1%B0%EC%84%A0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "조선 · 사업과 공급망",
+      "processIntro": "선박 건조, 엔진·블록·기자재, 함정용 장비와 지분 이력을 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p298-01",
+          "stage": "건조",
+          "name": "상선·해양설비",
+          "items": [
+            {
+              "code": "329180"
+            },
+            {
+              "code": "010140"
+            },
+            {
+              "code": "042660"
+            },
+            {
+              "code": "439260"
+            },
+            {
+              "code": "097230"
+            }
+          ]
+        },
+        {
+          "id": "p298-02",
+          "stage": "건조",
+          "name": "함정·특수선",
+          "items": [
+            {
+              "code": "329180"
+            },
+            {
+              "code": "042660"
+            },
+            {
+              "code": "097230"
+            },
+            {
+              "code": "100090",
+              "role": "특수선·상선 건조",
+              "sources": [
+                "https://www.skoceanplant.com/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-03",
+          "stage": "그룹",
+          "name": "조선 중간지주·지주",
+          "items": [
+            {
+              "code": "009540"
+            },
+            {
+              "code": "267250"
+            }
+          ]
+        },
+        {
+          "id": "p298-04",
+          "stage": "선체",
+          "name": "선박 블록·구조물",
+          "items": [
+            {
+              "code": "075580"
+            },
+            {
+              "code": "460930"
+            }
+          ]
+        },
+        {
+          "id": "p298-05",
+          "stage": "선체",
+          "name": "강재·대형 주강품",
+          "items": [
+            {
+              "code": "133820"
+            },
+            {
+              "code": "054540"
+            }
+          ]
+        },
+        {
+          "id": "p298-06",
+          "stage": "선체",
+          "name": "LNG 화물창 보냉재",
+          "items": [
+            {
+              "code": "017960",
+              "role": "LNG선 화물창 보냉재 공급망",
+              "sources": [
+                "https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%A1%B0%EC%84%A0%EB%B3%B4%EB%83%89%EC%9E%AC-LNG20260331DS%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.#page=32"
+              ]
+            },
+            {
+              "code": "033500",
+              "role": "LNG선 화물창 보냉재 공급망",
+              "sources": [
+                "https://file.alphasquare.co.kr/media/pdfs/market-report/%EC%A1%B0%EC%84%A0%EB%B3%B4%EB%83%89%EC%9E%AC-LNG20260331DS%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.#page=32"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-07",
+          "stage": "동력",
+          "name": "선박 엔진",
+          "items": [
+            {
+              "code": "082740"
+            },
+            {
+              "code": "071970"
+            },
+            {
+              "code": "329180"
+            },
+            {
+              "code": "077970"
+            }
+          ]
+        },
+        {
+          "id": "p298-08",
+          "stage": "동력",
+          "name": "엔진 부품·가공",
+          "items": [
+            {
+              "code": "073010"
+            },
+            {
+              "code": "064820"
+            },
+            {
+              "code": "101930"
+            }
+          ]
+        },
+        {
+          "id": "p298-09",
+          "stage": "선박 기자재",
+          "name": "배관·피팅·밸브",
+          "items": [
+            {
+              "code": "099410"
+            },
+            {
+              "code": "014620"
+            },
+            {
+              "code": "023160",
+              "role": "조선 배관용 관이음쇠",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/12/000364/20260312001197/00660.htm"
+              ]
+            },
+            {
+              "code": "013030",
+              "role": "조선·해양용 계장 피팅 및 밸브",
+              "sources": [
+                "https://www.kormarine.com/ko-kr/visitor/exhibitor_directory/Exhibitor_Detail.hy-lok.org-37433ce4-498d-4de6-9e03-ba2ab88b149c.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-10",
+          "stage": "선박 기자재",
+          "name": "크레인·갑판장비",
+          "items": [
+            {
+              "code": "014940"
+            },
+            {
+              "code": "101000"
+            }
+          ]
+        },
+        {
+          "id": "p298-11",
+          "stage": "선박 기자재",
+          "name": "선박 조명·전기·제어",
+          "items": [
+            {
+              "code": "108380"
+            },
+            {
+              "code": "0008Z0"
+            },
+            {
+              "code": "092460"
+            }
+          ]
+        },
+        {
+          "id": "p298-12",
+          "stage": "선박 기자재",
+          "name": "환경·위생·소화설비",
+          "items": [
+            {
+              "code": "333430"
+            },
+            {
+              "code": "085310"
+            }
+          ]
+        },
+        {
+          "id": "p298-13",
+          "stage": "선박 기자재",
+          "name": "배출가스 저감 부품",
+          "items": [
+            {
+              "code": "187790",
+              "role": "선박 엔진용 탈질 촉매",
+              "sources": [
+                "https://www.nanoin.com/scr-catalyst/scr-catalyst"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-14",
+          "stage": "함정 장비",
+          "name": "전투체계·수중 감시",
+          "items": [
+            {
+              "code": "272210",
+              "role": "함정 전투체계 공급",
+              "sources": [
+                "https://www.hanwhasystems.com/kr/business/defense/naval/combat_index.do"
+              ]
+            },
+            {
+              "code": "079550",
+              "role": "이전 표기 LIG넥스원 · 해양 감시·수중 무기체계",
+              "sources": [
+                "https://www.lignex1-2025.com/LIG_2025_recruiting_book.pdf#page=18",
+                "https://www.ligdefenseaerospace.com/news/nex1newsView.do?bbs_no=7345"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-15",
+          "stage": "함정 장비",
+          "name": "잠수함 연료전지·수소 저장",
+          "items": [
+            {
+              "code": "382900"
+            },
+            {
+              "code": "136150"
+            }
+          ]
+        },
+        {
+          "id": "p298-16",
+          "stage": "함정 장비",
+          "name": "함정용 엔진 개발 협력",
+          "items": [
+            {
+              "code": "012450",
+              "role": "GE와 함정용 엔진 공동개발 협약",
+              "sources": [
+                "https://www.hanwha.co.kr/newsroom/media_center/news/news_view.do?seq=15191"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-17",
+          "stage": "유지보수",
+          "name": "부품·개조·선박 관리",
+          "items": [
+            {
+              "code": "443060"
+            }
+          ]
+        },
+        {
+          "id": "p298-18",
+          "stage": "간접 연결",
+          "name": "엔진부품사 인수 이력",
+          "items": [
+            {
+              "code": "355690",
+              "role": "선박 엔진부품 업체 지분 인수 이력",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/18/001985/20260318009148/11011.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p298-19",
+          "stage": "간접 연결",
+          "name": "조선소 지분 처분 공시",
+          "items": [
+            {
+              "code": "023790",
+              "role": "대선조선 지분 처분 공시 이력. 현재 지분율 별도 확인",
+              "sources": [
+                "https://dartbrief.com/disclosures/20261030900597"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10087",
@@ -20288,7 +23932,89 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%BD%9C%EB%93%9C%EC%B2%B4%EC%9D%B8",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "콜드체인 · 사업과 공급망",
+      "processIntro": "제품과 사업 이력에 따라 분류했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p334-01",
+          "stage": "유통",
+          "name": "저온 운송·보관",
+          "items": [
+            {
+              "code": "000120",
+              "role": "저온 유통·물류",
+              "sources": [
+                "https://www.korex.co.kr/ko/newsroom/latest/LT_00000239"
+              ]
+            },
+            {
+              "code": "002320"
+            }
+          ]
+        },
+        {
+          "id": "p334-02",
+          "stage": "유통",
+          "name": "백신 유통·온도 관리",
+          "items": [
+            {
+              "code": "115450",
+              "role": "의약품 콜드체인 관리 사업",
+              "sources": [
+                "https://www.hlbtherapeutics.co.kr/kr/sub/business/coldchain.php"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p334-03",
+          "stage": "장비",
+          "name": "초저온 냉동고·저장장비",
+          "items": [
+            {
+              "code": "131220",
+              "role": "초저온 냉동고",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=261350"
+              ]
+            },
+            {
+              "code": "068330",
+              "role": "초저온 냉동고",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=261350"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p334-04",
+          "stage": "장비",
+          "name": "냉장·냉동기기 부품",
+          "items": [
+            {
+              "code": "042110"
+            }
+          ]
+        },
+        {
+          "id": "p334-05",
+          "stage": "간접 연결",
+          "name": "의약품 유통사 투자 이력",
+          "items": [
+            {
+              "code": "119830",
+              "role": "송정약품 투자 및 지분 일부 매각 이력",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/23/001684/20260323007185/11011.htm"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10098",
@@ -20614,7 +24340,7 @@
         ],
         [
           "006490",
-          "인스코비"
+          "프리티"
         ],
         [
           "216080",
@@ -20646,7 +24372,147 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%83%88%EB%AA%A8",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "탈모 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p424-01",
+          "stage": "의약품",
+          "name": "탈모 관련 의약품 판매",
+          "items": [
+            {
+              "code": "067290",
+              "role": "탈모 의약품 판매",
+              "sources": [
+                "https://www.jw-shinyak.co.kr/shinyak/ko/prcenter/all_view.jsp?contentsCd=250122163938384UE4W3"
+              ]
+            },
+            {
+              "code": "086450"
+            },
+            {
+              "code": "004310"
+            },
+            {
+              "code": "002210",
+              "role": "외용제 제품 이력",
+              "sources": [
+                "https://kada.health.kr/result_drug_kpic?drug_code=A11APPPPP2219&herbal=0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p424-02",
+          "stage": "의약품",
+          "name": "지속형 제형 개발",
+          "items": [
+            {
+              "code": "389470",
+              "role": "장기지속형 제형 개발",
+              "sources": [
+                "https://withuspharm.com/sp_customer/customer3.php?b_name=notice&mode=view&number=453&page=1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p424-03",
+          "stage": "의약품",
+          "name": "위탁생산 계약 이력",
+          "items": [
+            {
+              "code": "330350",
+              "role": "장기지속형 제형 위탁생산 계약 이력",
+              "sources": [
+                "https://withuspharm.com/sp_customer/customer3.php?b_name=notice&mode=view&number=453&page=1"
+              ]
+            },
+            {
+              "code": "002800",
+              "role": "탈모 관련 제품 위탁생산 이력",
+              "sources": [
+                "https://www.cstimes.com/news/articleView.html?idxno=684273"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p424-04",
+          "stage": "생활용품",
+          "name": "샴푸·두피 관리 제품",
+          "items": [
+            {
+              "code": "317240"
+            },
+            {
+              "code": "064550"
+            },
+            {
+              "code": "252500"
+            },
+            {
+              "code": "214370",
+              "role": "헤어케어 제품",
+              "sources": [
+                "https://www.caregen.co.kr/52"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p424-05",
+          "stage": "생활용품",
+          "name": "화장품 기술 계약 이력",
+          "items": [
+            {
+              "code": "068270",
+              "role": "기능성 화장품 관련 라이선스 이력",
+              "sources": [
+                "https://samara.kr/disclosure/20260814003751"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p424-06",
+          "stage": "연구개발",
+          "name": "세포치료·모낭 연구",
+          "items": [
+            {
+              "code": "377220",
+              "role": "세포치료 연구",
+              "sources": [
+                "https://www.hankyung.com/article/202608115851P"
+              ]
+            },
+            {
+              "code": "217730",
+              "role": "모낭 오가노이드 연구 이력",
+              "sources": [
+                "https://kangstem.com/board/irdata/view?i=937"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p424-07",
+          "stage": "의료기기",
+          "name": "모발 관리 기기",
+          "items": [
+            {
+              "code": "336570",
+              "role": "모발 관리 의료기기 이력",
+              "sources": [
+                "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfPMN/pmn.cfm?ID=K223862"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10101",
@@ -21430,7 +25296,34 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%95%A9%EC%84%B1%EC%83%9D%EB%AC%BC%ED%95%99",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "합성생물학 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10109-01",
+          "stage": "연구 서비스",
+          "name": "유전자·올리고 합성 서비스",
+          "items": [
+            {
+              "code": "064550",
+              "role": "유전자 합성 서비스",
+              "sources": [
+                "https://www.bioneer.co.kr/literatures/catalogue/E_Gene_Synthesis.pdf#page=13"
+              ]
+            },
+            {
+              "code": "038290",
+              "role": "올리고 합성 서비스",
+              "sources": [
+                "https://www.macrogen.co.kr/ko/business/research/oligo"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10110",
@@ -21471,7 +25364,7 @@
         ],
         [
           "091810",
-          "티웨이항공"
+          "트리니티항공"
         ],
         [
           "005430",
@@ -21479,7 +25372,117 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%95%AD%EA%B3%B5",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "항공 · 사업과 공급망",
+      "processIntro": "합병으로 소멸한 종목은 과거 이력으로만 표시합니다. 존속법인과 과거 시세를 합산하지 않습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10110-01",
+          "stage": "운항",
+          "name": "대형 항공사",
+          "items": [
+            {
+              "code": "003490",
+              "role": "아시아나항공 흡수합병 존속법인",
+              "sources": [
+                "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-completion-of-merger"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10110-02",
+          "stage": "운항",
+          "name": "저비용 항공사",
+          "items": [
+            {
+              "code": "298690",
+              "role": "진에어로 통합 예정. 합병 완료 전까지 구분",
+              "sources": [
+                "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788952&pWise=mSub&pWiseSub=C3"
+              ]
+            },
+            {
+              "code": "089590"
+            },
+            {
+              "code": "272450",
+              "role": "에어부산·에어서울과 통합 예정",
+              "sources": [
+                "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156788952&pWise=mSub&pWiseSub=C3"
+              ]
+            },
+            {
+              "code": "091810",
+              "role": "이전 표기 티웨이항공",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/04/13/000292/20260413000856/68155.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10110-03",
+          "stage": "지원",
+          "name": "공항 지상조업",
+          "items": [
+            {
+              "code": "005430",
+              "role": "항공기 지상조업과 화물 처리",
+              "sources": [
+                "https://financialfilings.com/filings/korea-airport-service-coltd/annual-report/2026/32981278/"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10110-04",
+          "stage": "지원",
+          "name": "항공 정보시스템",
+          "items": [
+            {
+              "code": "267850"
+            }
+          ]
+        },
+        {
+          "id": "p10110-05",
+          "stage": "지분 관계",
+          "name": "파라타항공 인수",
+          "items": [
+            {
+              "code": "044340",
+              "role": "파라타항공 인수 이력",
+              "sources": [
+                "https://samara.kr/disclosure/20260814002136"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10110-06",
+          "stage": "합병 이력",
+          "name": "대한항공 피흡수 이력",
+          "items": [
+            {
+              "code": "020560",
+              "role": "대한항공에 흡수합병된 과거 종목. 기존 코드로 이력만 보존",
+              "sources": [
+                "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-completion-of-merger"
+              ]
+            }
+          ]
+        }
+      ],
+      "notices": {
+        "020560": {
+          "text": "흡수합병 이력",
+          "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2612-completion-of-merger",
+          "asOf": "2026-12-23"
+        }
+      }
     },
     {
       "id": "10111",
@@ -21500,7 +25503,7 @@
         ],
         [
           "307750",
-          "국전약품"
+          "국전"
         ],
         [
           "039860",
@@ -21564,7 +25567,7 @@
         ],
         [
           "291650",
-          "압타머사이언스"
+          "츌립앤사이언스"
         ],
         [
           "293780",
@@ -21648,7 +25651,7 @@
         ],
         [
           "261780",
-          "차백신연구소"
+          "아리바이오랩"
         ],
         [
           "115180",
@@ -21656,7 +25659,7 @@
         ],
         [
           "083790",
-          "크리스탈지노믹스"
+          "CG인바이츠"
         ],
         [
           "475960",
@@ -21700,7 +25703,7 @@
         ],
         [
           "187660",
-          "현대ADM"
+          "페니트리움바이오"
         ],
         [
           "004310",
@@ -21716,7 +25719,213 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%95%AD%EC%95%94%EC%A0%9C%EB%A9%B4%EC%97%AD%ED%95%AD%EC%95%94%EC%A0%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "항암제·면역항암제 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10111-01",
+          "stage": "의약품 개발",
+          "name": "표적·저분자 항암",
+          "items": [
+            {
+              "code": "028300"
+            },
+            {
+              "code": "235980"
+            },
+            {
+              "code": "310210"
+            },
+            {
+              "code": "203400"
+            },
+            {
+              "code": "039200"
+            },
+            {
+              "code": "000100"
+            },
+            {
+              "code": "115180"
+            },
+            {
+              "code": "128940"
+            },
+            {
+              "code": "083790",
+              "role": "이전 표기 크리스탈지노믹스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2023/07/31/000714/20230731001425/70765.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10111-02",
+          "stage": "의약품 개발",
+          "name": "항체·면역항암",
+          "items": [
+            {
+              "code": "052020"
+            },
+            {
+              "code": "298380"
+            },
+            {
+              "code": "424870"
+            },
+            {
+              "code": "338840"
+            },
+            {
+              "code": "358570"
+            },
+            {
+              "code": "095700"
+            },
+            {
+              "code": "314130"
+            },
+            {
+              "code": "493410"
+            },
+            {
+              "code": "950210"
+            },
+            {
+              "code": "293780",
+              "role": "면역항암 후보 연구",
+              "sources": [
+                "https://aptabio.com/upload/board/information/20260401_204324_474.pdf#page=15"
+              ]
+            },
+            {
+              "code": "321550",
+              "role": "면역항암제 연구",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/18294/TiumBio_IR%20Presentation_2026.04.pdf#page=28"
+              ]
+            },
+            {
+              "code": "378800",
+              "role": "면역항암 기술 특허 이력",
+              "sources": [
+                "https://www.shaperon.com/ko/sub/news.html?bcCat=5&bsNo=381&lsquo%3B%ED%8C%8C%ED%95%84%EB%A6%AD%EC%8B%9C%EB%A7%99%E2%80%99_%ED%95%B5%EC%8B%AC_%EA%B8%B0%EC%88%A0_3%EA%B1%B4_%EA%B8%80%EB%A1%9C%EB%B2%8C_%ED%8A%B9%ED%97%88_%ED%99%95%EB%8C%80%E2%80%A6%E2%80%98%EC%83%81%EC%97%85%ED%99%94_%EA%B0%80%EC%86%8D%EB%8F%84%E2%80%99=&page=4&qTitle=%EC%83%A4%ED%8E%98%EB%A1%A0%2C_%EC%B0%A8%EC%84%B8%EB%8C%80_%EB%A9%B4%EC%97%AD%ED%95%AD%EC%95%94%EC%A0%9C_&type=view"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10111-03",
+          "stage": "의약품 개발",
+          "name": "항체약물접합체·관련 기술",
+          "items": [
+            {
+              "code": "141080"
+            },
+            {
+              "code": "0009K0",
+              "role": "항체약물접합체 개발",
+              "sources": [
+                "https://www.thebell.co.kr/front/newsview.asp?code=0406&key=202508291754217440105033"
+              ]
+            },
+            {
+              "code": "475830"
+            }
+          ]
+        },
+        {
+          "id": "p10111-04",
+          "stage": "의약품 개발",
+          "name": "세포치료·항암 바이러스",
+          "items": [
+            {
+              "code": "174900"
+            },
+            {
+              "code": "215600"
+            },
+            {
+              "code": "199800",
+              "role": "항암 세포치료제 공동연구 협약",
+              "sources": [
+                "https://health.chosun.com/site/data/html_dir/2024/03/13/2024031301568.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10111-05",
+          "stage": "의약품 개발",
+          "name": "방사성의약품",
+          "items": [
+            {
+              "code": "220100"
+            },
+            {
+              "code": "326030"
+            }
+          ]
+        },
+        {
+          "id": "p10111-06",
+          "stage": "기술·장비",
+          "name": "약물 전달·제형",
+          "items": [
+            {
+              "code": "196170"
+            },
+            {
+              "code": "0120G0"
+            },
+            {
+              "code": "067080"
+            }
+          ]
+        },
+        {
+          "id": "p10111-07",
+          "stage": "기술·장비",
+          "name": "영상·단백질·세포 분석",
+          "items": [
+            {
+              "code": "475960"
+            },
+            {
+              "code": "468530"
+            },
+            {
+              "code": "039860"
+            }
+          ]
+        },
+        {
+          "id": "p10111-08",
+          "stage": "사업 이력",
+          "name": "과거 연구·계약",
+          "items": [
+            {
+              "code": "291650",
+              "role": "이전 표기 압타머사이언스 · 상호 변경 전 고형암 치료제 연구 이력",
+              "sources": [
+                "https://aptsci.com/kr/pr/news.php?bgu=view&idx=386",
+                "https://kind.krx.co.kr/external/2026/07/08/000516/20260708000334/70659.htm"
+              ]
+            },
+            {
+              "code": "007460",
+              "role": "파멥신과의 기술도입 계약 종료 이력",
+              "sources": [
+                "https://www.newstnt.com/news/articleView.html?idxno=606948"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "299",
@@ -21750,10 +25959,83 @@
         [
           "003280",
           "흥아해운"
+        ],
+        [
+          "465770",
+          "STX그린로지스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%95%B4%EC%9A%B4",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "해운 · 사업과 공급망",
+      "processIntro": "제품과 사업 이력에 따라 분류했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p299-01",
+          "stage": "해상운송",
+          "name": "컨테이너선",
+          "items": [
+            {
+              "code": "011200"
+            }
+          ]
+        },
+        {
+          "id": "p299-02",
+          "stage": "해상운송",
+          "name": "벌크선·용대선",
+          "items": [
+            {
+              "code": "005880"
+            },
+            {
+              "code": "028670"
+            },
+            {
+              "code": "465770",
+              "role": "벌크선 해상운송·용대선",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/11/16/002160/20261116005166/11013.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p299-03",
+          "stage": "해상운송",
+          "name": "가스·화학제품 운반",
+          "items": [
+            {
+              "code": "044450"
+            },
+            {
+              "code": "003280"
+            }
+          ]
+        },
+        {
+          "id": "p299-04",
+          "stage": "해상운송",
+          "name": "자동차 운반선",
+          "items": [
+            {
+              "code": "086280"
+            }
+          ]
+        },
+        {
+          "id": "p299-05",
+          "stage": "간접 연결",
+          "name": "해운 계열사 이슈",
+          "items": [
+            {
+              "code": "104480"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10112",
@@ -22183,7 +26465,49 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%9D%AC%EA%B7%80%EC%A7%88%ED%99%98",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "희귀질환 · 사업과 연구 분야",
+      "processIntro": "개발·공급 이력이 포함됩니다. 허가나 매출 발생 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10115-01",
+          "stage": "의약품",
+          "name": "희귀질환 치료제·개발 후보",
+          "items": [
+            {
+              "code": "006280"
+            },
+            {
+              "code": "140410"
+            },
+            {
+              "code": "086890"
+            },
+            {
+              "code": "128940"
+            }
+          ]
+        },
+        {
+          "id": "p10115-02",
+          "stage": "진단",
+          "name": "희귀질환 유전체 분석",
+          "items": [
+            {
+              "code": "394800"
+            },
+            {
+              "code": "340450",
+              "role": "희귀질환 진단 서비스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/06/16/000482/20250616001113/10002.htm"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "211",
@@ -22618,10 +26942,112 @@
         [
           "128940",
           "한미약품"
+        ],
+        [
+          "170900",
+          "동아에스티"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Aadc",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "ADC · 사업과 연구 분야",
+      "processIntro": "직접 개발, 위탁생산과 자회사 사업을 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10116-01",
+          "stage": "개발",
+          "name": "항체약물접합체·플랫폼",
+          "items": [
+            {
+              "code": "141080"
+            },
+            {
+              "code": "068270",
+              "role": "항체약물접합체 파이프라인",
+              "sources": [
+                "https://celltrion.com/ko-kr/company/media-center/stories/adc-pipeline"
+              ]
+            },
+            {
+              "code": "298380"
+            },
+            {
+              "code": "0009K0",
+              "role": "항체약물접합체 개발",
+              "sources": [
+                "https://www.thebell.co.kr/front/newsview.asp?code=0406&key=202508291754217440105033"
+              ]
+            },
+            {
+              "code": "287840"
+            },
+            {
+              "code": "314130",
+              "role": "ADC 신약 개발·기술이전 이력",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=412618"
+              ]
+            },
+            {
+              "code": "196170",
+              "role": "항체약물접합체 관련 기술",
+              "sources": [
+                "https://alteogen.com/kr/sub/technology/NexMab.php"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10116-02",
+          "stage": "개발",
+          "name": "분해제 접합체 등 인접 기술",
+          "items": [
+            {
+              "code": "475830"
+            }
+          ]
+        },
+        {
+          "id": "p10116-03",
+          "stage": "위탁생산",
+          "name": "ADC 전문 위탁생산",
+          "items": [
+            {
+              "code": "207940",
+              "role": "ADC 위탁개발·생산 서비스",
+              "sources": [
+                "https://samsungbiologics.com/kr/services/bioconjugation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10116-04",
+          "stage": "간접 연결",
+          "name": "자회사 플랫폼",
+          "items": [
+            {
+              "code": "170900",
+              "role": "자회사 앱티스의 ADC 기술이전 이력",
+              "sources": [
+                "https://dailypharm.com/user/news/345803"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10116-05",
+          "stage": "간접 연결",
+          "name": "바이오 계열사 지분",
+          "items": [
+            {
+              "code": "028260"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "20158",
@@ -23543,10 +27969,139 @@
         [
           "061250",
           "화일약품"
+        ],
+        [
+          "053030",
+          "바이넥스"
+        ],
+        [
+          "334970",
+          "프레스티지바이오로직스"
+        ],
+        [
+          "456070",
+          "이엔셀"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Acdmo",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "CDMO · 사업과 연구 분야",
+      "processIntro": "위탁개발·생산 기업과 설비·소재 공급사를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10122-01",
+          "stage": "위탁생산",
+          "name": "항체·바이오의약품",
+          "items": [
+            {
+              "code": "207940",
+              "sources": [
+                "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800003"
+              ]
+            },
+            {
+              "code": "068270"
+            },
+            {
+              "code": "053030",
+              "role": "바이오의약품 위탁개발·생산",
+              "sources": [
+                "https://www.bi-nex.com/bioMedicine/cdmoservice"
+              ]
+            },
+            {
+              "code": "334970",
+              "role": "바이오의약품 위탁생산",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/02/13/001122/20260213002748/11012.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10122-02",
+          "stage": "위탁생산",
+          "name": "백신",
+          "items": [
+            {
+              "code": "302440"
+            }
+          ]
+        },
+        {
+          "id": "p10122-03",
+          "stage": "위탁생산",
+          "name": "핵산 의약품",
+          "items": [
+            {
+              "code": "237690"
+            }
+          ]
+        },
+        {
+          "id": "p10122-04",
+          "stage": "위탁생산",
+          "name": "세포·유전자치료제",
+          "items": [
+            {
+              "code": "456070",
+              "role": "세포·유전자치료제 위탁개발·생산",
+              "sources": [
+                "https://www.encellinc.com/kr/sub/business/cdmo.asp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10122-05",
+          "stage": "위탁생산",
+          "name": "바이오의약품 개발·생산 서비스",
+          "items": [
+            {
+              "code": "128940",
+              "role": "위탁개발 및 생산 서비스",
+              "sources": [
+                "https://hanmi.co.kr/business/cmdo.hm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10122-06",
+          "stage": "생산 지원",
+          "name": "장비·소재·보관",
+          "items": [
+            {
+              "code": "305090"
+            },
+            {
+              "code": "038070"
+            },
+            {
+              "code": "092040"
+            },
+            {
+              "code": "068330"
+            }
+          ]
+        },
+        {
+          "id": "p10122-07",
+          "stage": "사업 추진",
+          "name": "항암제 생산설비 확장 계획",
+          "items": [
+            {
+              "code": "003850",
+              "role": "공장 증설과 위탁생산 확대 계획",
+              "sources": [
+                "https://www.yna.co.kr/amp/view/AKR20261112129200017"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10123",
@@ -23661,11 +28216,121 @@
         ],
         [
           "187660",
-          "현대ADM"
+          "페니트리움바이오"
+        ],
+        [
+          "359090",
+          "씨엔알리서치"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Acro",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "CRO · 사업과 연구 분야",
+      "processIntro": "의약품 임상·비임상 수탁과 소재·화장품 시험 서비스를 구분했습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10124-01",
+          "stage": "임상",
+          "name": "임상시험 수탁·관리",
+          "items": [
+            {
+              "code": "223250"
+            },
+            {
+              "code": "383930"
+            },
+            {
+              "code": "359090",
+              "role": "임상시험 수탁기관",
+              "sources": [
+                "https://www.konect.or.kr/kr/pages/cro/croViewNew.do?changeStatusApp=new&memIdx=868"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10124-02",
+          "stage": "임상",
+          "name": "생물학적 동등성·분석",
+          "items": [
+            {
+              "code": "199730"
+            }
+          ]
+        },
+        {
+          "id": "p10124-03",
+          "stage": "비임상",
+          "name": "비임상 시험 서비스",
+          "items": [
+            {
+              "code": "278650"
+            },
+            {
+              "code": "086040"
+            },
+            {
+              "code": "166480"
+            },
+            {
+              "code": "383930"
+            }
+          ]
+        },
+        {
+          "id": "p10124-04",
+          "stage": "연관 서비스",
+          "name": "의료영상·항체 연구 지원",
+          "items": [
+            {
+              "code": "380550"
+            },
+            {
+              "code": "338840"
+            }
+          ]
+        },
+        {
+          "id": "p10124-05",
+          "stage": "연관 서비스",
+          "name": "피부·화장품 인체적용시험",
+          "items": [
+            {
+              "code": "347740"
+            }
+          ]
+        },
+        {
+          "id": "p10124-06",
+          "stage": "연관 서비스",
+          "name": "정밀화학 소재 연구 수탁",
+          "items": [
+            {
+              "code": "457370",
+              "role": "정밀화학 소재 연구 수탁. 의약품 임상시험 수탁과 구분",
+              "sources": [
+                "https://hanchem.net/overview"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10124-07",
+          "stage": "사업 이력",
+          "name": "의약품 연구 수탁 이력",
+          "items": [
+            {
+              "code": "187660",
+              "role": "이전 표기 현대ADM",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=638041"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10125",
@@ -24160,10 +28825,189 @@
         [
           "084110",
           "휴온스글로벌"
+        ],
+        [
+          "195940",
+          "HK이노엔"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Aglp1",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "GLP-1 · 사업과 연구 분야",
+      "processIntro": "GLP-1 관련 근거를 우선했습니다. 별도 기전의 비만 후보는 직접 개발로 집계하지 않았습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10131-01",
+          "stage": "의약품",
+          "name": "GLP-1 계열 제품·후보",
+          "items": [
+            {
+              "code": "128940",
+              "role": "에페글레나타이드 제품",
+              "sources": [
+                "https://www.hanmi.co.kr/business/product/finder/detail-8044.hm?prodSeq=8044"
+              ]
+            },
+            {
+              "code": "347850",
+              "role": "GLP-1 계열 연구개발",
+              "sources": [
+                "https://kind.krx.co.kr/external/dst/irReference/17985/%5B%EB%94%94%EC%95%A4%EB%94%94%ED%8C%8C%EB%A7%88%ED%85%8D%5D%20IR%20%EC%9E%90%EB%A3%8C_202602_NH%20%ED%95%B4%EC%99%B8IR.pdf#page=5"
+              ]
+            },
+            {
+              "code": "249420",
+              "role": "경구용 후보 개발",
+              "sources": [
+                "https://admin.ildong.com/upload/2026-11-02/179360831372662126.pdf#page=12"
+              ]
+            },
+            {
+              "code": "180400",
+              "role": "경구용 신약 연구",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=422076"
+              ]
+            },
+            {
+              "code": "195940",
+              "role": "GLP-1 계열 비만치료제 국내 개발",
+              "sources": [
+                "https://www.inno-n.com/pr/news/view/1/1037"
+              ]
+            },
+            {
+              "code": "256940",
+              "role": "경구 GLP-1 연구 이력",
+              "sources": [
+                "https://www.fnnews.com/news/202509261019108948"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10131-02",
+          "stage": "의약품",
+          "name": "GLP-1 포함 복합작용 후보",
+          "items": [
+            {
+              "code": "170900",
+              "role": "복합작용 후보 DA-1726 개발 이력",
+              "sources": [
+                "https://www.stpharm.co.kr/ko/ir/ir-materials/download/685/%E3%80%8C%EB%B0%98%EC%B6%9C%E3%80%8DDong-A%20Socio%20Group_%ED%86%B5%ED%95%A9NDR_230530.pdf?download=1#page=13"
+              ]
+            },
+            {
+              "code": "068270",
+              "role": "GLP-1 포함 복합작용 비만 후보 CT-G32 개발",
+              "sources": [
+                "https://www.celltrion.com/ko-kr/company/media-center/press-release/5036"
+              ]
+            },
+            {
+              "code": "256840",
+              "role": "프로앱텍과 공동연구",
+              "sources": [
+                "https://www.hankyung.com/article/202609289006P"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10131-03",
+          "stage": "제형",
+          "name": "경구 제형 개발",
+          "items": [
+            {
+              "code": "000250",
+              "role": "경구 세마글루타이드 개발. 허가 여부 별도 확인",
+              "sources": [
+                "https://www.pharmnews.com/news/articleView.html?idxno=304992"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10131-04",
+          "stage": "제형",
+          "name": "장기지속형 주사제",
+          "items": [
+            {
+              "code": "456160",
+              "role": "장기지속형 비만 후보와 기술 제휴",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=412311",
+                "https://www.samsungbioepis.com/kr/newsroom/newsroomView.do?currentPage=1&idx=540"
+              ]
+            },
+            {
+              "code": "087010",
+              "role": "장기지속형 후보 PT403",
+              "sources": [
+                "https://www.medipana.com/news/articleView.html?idxno=412311"
+              ]
+            },
+            {
+              "code": "389470",
+              "role": "장기지속형 후보 IVL3021",
+              "sources": [
+                "https://inventagelab.com/ko/press-room/75?tab=press-releases"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10131-05",
+          "stage": "제형",
+          "name": "패치 개발 이력",
+          "items": [
+            {
+              "code": "214260",
+              "role": "패치 개발 이력. 대원제약과의 과거 협업 구분",
+              "sources": [
+                "https://news.mtn.co.kr/news-detail/2025101614141463688?sicode=01"
+              ]
+            },
+            {
+              "code": "069620",
+              "role": "세마글루타이드 패치 개발",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20260225032200017?input=1195m"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10131-06",
+          "stage": "유통",
+          "name": "비만 의약품 유통",
+          "items": [
+            {
+              "code": "439580",
+              "role": "비만 의약품 유통 사업",
+              "sources": [
+                "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04742886645320672"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10131-07",
+          "stage": "인접 시장",
+          "name": "식품 소재 관련 이슈",
+          "items": [
+            {
+              "code": "214370",
+              "role": "체중관리 식품 소재 관련 시장 이슈. 의약품과 구분",
+              "sources": [
+                "https://www.biotimes.co.kr/news/articleView.html?idxno=26794"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10132",
@@ -26258,7 +31102,170 @@
           "셀레믹스"
         ]
       ],
-      "sourceUrl": "https://kind.krx.co.kr/external/2026/07/02/000675/20260702001663/10001.htm"
+      "sourceUrl": "https://kind.krx.co.kr/external/2026/07/02/000675/20260702001663/10001.htm",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processHeading": "유전체 진단 · 사업과 연구 분야",
+      "processIntro": "검사기관·분석 서비스와 패널·시약 업체를 구분했습니다. 해외 기업의 정책 변화만으로 계약을 추정하지 않습니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p31015-01",
+          "stage": "분석",
+          "name": "유전체 해독·분석 서비스",
+          "items": [
+            {
+              "code": "038290",
+              "role": "유전체 분석 용역. 해외 AI 정책 기대와 직접 계약 구분",
+              "sources": [
+                "https://www.macrogen.com/ko/business/research/ngs",
+                "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215901021"
+              ]
+            },
+            {
+              "code": "950200",
+              "role": "미국 B2B 시퀀싱·유전체 분석 서비스",
+              "sources": [
+                "https://samara.kr/disclosure/20260814003582"
+              ]
+            },
+            {
+              "code": "127120",
+              "role": "유전체 데이터 생산·개인 유전체 분석 사업",
+              "sources": [
+                "https://samara.kr/disclosure/20260814002018"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p31015-02",
+          "stage": "분석",
+          "name": "자회사 분석 사업",
+          "items": [
+            {
+              "code": "066700",
+              "role": "연결 자회사 테라젠바이오 유전체 분석 용역",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/15/002055/20260515004551/11013.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p31015-03",
+          "stage": "임상 검사",
+          "name": "산전·신생아·유전질환",
+          "items": [
+            {
+              "code": "340450",
+              "role": "산전·유전희귀질환 및 암 관련 검사",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/06/16/000482/20250616001113/10002.htm",
+                "https://file.hanaw.com/download/research/FileServer/WEB/info/small_cap/2026/12/20/261221_GCGenome_F.pdf"
+              ]
+            },
+            {
+              "code": "180400",
+              "role": "배아·산전·신생아 유전체 분석 서비스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/24/000001/20260324000009/11011.htm"
+              ]
+            },
+            {
+              "code": "394800",
+              "role": "신생아 유전체 분석과 변이 해석 공급",
+              "sources": [
+                "https://cms.3billion.io/slug-3billion-k-gnbs-genomic-analysis-contract/"
+              ]
+            },
+            {
+              "code": "084650",
+              "role": "NGS·산전·암 유전자 검사",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/02/000675/20260702001663/10001.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p31015-04",
+          "stage": "임상 검사",
+          "name": "암 유전체·액체생검",
+          "items": [
+            {
+              "code": "461030",
+              "role": "ctDNA 액체생검·암 유전체 변이 분석",
+              "sources": [
+                "https://www.imbdx.com/company/intro.php"
+              ]
+            },
+            {
+              "code": "389030",
+              "role": "CancerSCAN·LiquidSCAN, 단일세포 분석",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/15/002182/20260515004853/11013.htm"
+              ]
+            },
+            {
+              "code": "229000",
+              "role": "액체생검 기반 암 유전자 분자진단 제품·서비스.",
+              "sources": [
+                "https://samara.kr/disclosure/20260813000504"
+              ]
+            },
+            {
+              "code": "217330",
+              "role": "CTC 기반 암 유전정보 분석, 지놈케어 생식유전체 진단 사업 통합 계획 공시.",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/29/000525/20260729001176/11344.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p31015-05",
+          "stage": "임상 검사",
+          "name": "암 조기진단 보조",
+          "items": [
+            {
+              "code": "228760",
+              "role": "DNA 메틸화 암 진단 보조기술",
+              "sources": [
+                "https://www.earlytect.co.kr/회사소개"
+              ]
+            },
+            {
+              "code": "340450",
+              "role": "산전·유전희귀질환 및 암 관련 검사",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/06/16/000482/20250616001113/10002.htm",
+                "https://file.hanaw.com/download/research/FileServer/WEB/info/small_cap/2026/12/20/261221_GCGenome_F.pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p31015-06",
+          "stage": "검사 지원",
+          "name": "정밀진단 패널·시약",
+          "items": [
+            {
+              "code": "354200",
+              "role": "NGS 정밀진단 패널",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/02/000675/20260702001663/10001.htm"
+              ]
+            },
+            {
+              "code": "331920",
+              "role": "NGS 타깃 패널 및 시약 공급망",
+              "sources": [
+                "https://www.celemics.com/ko/products/ready-to-use-ngs-panel/oncorisk/"
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }

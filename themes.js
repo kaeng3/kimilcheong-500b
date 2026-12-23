@@ -126,8 +126,8 @@ function renderList() {
   const items = source.themes.filter(theme => {
     if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
     return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat(),
-      ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role)])]
-      .some(text => text.toLowerCase().includes(query));
+      ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role || "")])]
+      .some(text => text.toLowerCase().replace(/\s+/g, '').includes(query.replace(/\s+/g, '')));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
   items.sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
@@ -147,9 +147,78 @@ function renderList() {
   if (!items.length) $('themeList').append(element('p', '검색 결과가 없습니다.'));
 }
 
+function renderCompactMap(theme, pane) {
+  const names = new Map(theme.members);
+  const base = './theme-charts.html?theme=' + encodeURIComponent(theme.id);
+  const header = element('div', '');
+  header.className = 'process-head';
+  const all = element('a', '전체 차트 ↗');
+  all.href = base;
+  header.append(element('h3', '세부 테마'), all);
+  const list = element('div', '');
+  list.className = 'compact-groups';
+  pane.append(header, list);
+  const q = $('query').value.toLowerCase().replace(/\s+/g, '');
+  const hit = label => q && label.toLowerCase().replace(/\s+/g, '').includes(q);
+  const covered = new Set();
+  function groupRow(id, name, codes) {
+    if (!codes.length) return;
+    const row = element('div', '');
+    row.className = 'compact-group';
+    const title = element('a', name + ' ↗');
+    title.href = base + '&process=' + encodeURIComponent(id);
+    title.title = name + ' 차트 보기';
+    if (hit(name)) title.className = 'process-hit';
+    const stocks = element('div', '');
+    stocks.className = 'compact-stocks';
+    codes.sort((a, b) => Number(matches.has(b)) - Number(matches.has(a)));
+    for (const code of codes) {
+      covered.add(code);
+      const notice = theme.notices?.[code];
+      const stock = element('a', names.get(code));
+      stock.href = title.href + '&stock=' + encodeURIComponent(code);
+      stock.title = names.get(code) + ' · ' + code;
+      if (hit(names.get(code)) || hit(code)) stock.className = 'process-hit';
+      if (notice) {
+        stock.append(element('small', ' ' + notice.text));
+        stock.title += ' · ' + notice.asOf + ' 기준';
+      } else if (matches.has(code)) {
+        stock.append(element('strong', ' 500억봉'));
+      }
+      stocks.append(stock);
+    }
+    row.append(title, stocks);
+    list.append(row);
+  }
+  for (const p of theme.processes) groupRow(p.id, p.name, p.items.map(x => x.code).filter(c => names.has(c)));
+  groupRow('review', '연관 확인 중', [...names.keys()].filter(c => !covered.has(c)));
+  const notices = Object.entries(theme.notices || {}).filter(([c]) => names.has(c));
+  for (const [code, notice] of notices) {
+    const link = element('a', names.get(code) + ' ' + notice.text + ' 안내 · ' + notice.asOf + ' 기준 ↗');
+    link.className = 'compact-notice';
+    if (/^https:\/\//.test(notice.url)) link.href = notice.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    pane.append(link);
+  }
+}
+
+$('toggleCodes').addEventListener('click', () => {
+  const show = $('memberTable').hidden;
+  $('memberTable').hidden = !show;
+  $('toggleCodes').setAttribute('aria-expanded', String(show));
+  $('toggleCodes').textContent = show ? '종목코드 접기' : '종목코드 보기';
+});
+
 function renderProcesses(theme) {
   const pane = $('processMap');
   pane.replaceChildren();
+  const compact = Boolean(theme?.compact && theme.processes?.length && !draft);
+  $('toggleCodes').hidden = !compact;
+  $('toggleCodes').textContent = '종목코드 보기';
+  $('toggleCodes').setAttribute('aria-expanded', 'false');
+  $('memberTable').hidden = compact;
+  if (compact) return renderCompactMap(theme, pane);
   if (!theme?.processes?.length || draft) return;
   const names = new Map(theme.members);
   const stages = new Map();

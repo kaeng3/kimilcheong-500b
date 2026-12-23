@@ -67,8 +67,8 @@ function renderList() {
   const items = source.themes.filter(theme => {
     if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
     return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat(),
-      ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role)])]
-      .some(text => text.toLowerCase().includes(query));
+      ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role || "")])]
+      .some(text => text.toLowerCase().replace(/\s+/g, '').includes(query.replace(/\s+/g, '')));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
   items.sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
@@ -262,6 +262,11 @@ async function showCharts(theme) {
   const request = ++chartRequest;
   const index = loadChartIndex();
   const members = [...theme.members].sort((a, b) => Number(matches.has(b[0])) - Number(matches.has(a[0])));
+  if (theme.compact) {
+    const target = chartParams.get('stock');
+    members.sort((a, b) => Number(b[0] === target) - Number(a[0] === target) ||
+      Number(Boolean(theme.notices?.[a[0]])) - Number(Boolean(theme.notices?.[b[0]])));
+  }
   if (rankedTheme !== theme.id) {
     rankedTheme = theme.id;
     referenceStock.replaceChildren(...members.map(([code, name]) => new Option(name, code)));
@@ -284,7 +289,9 @@ async function showCharts(theme) {
     link.rel = 'noopener noreferrer';
     const info = element('p', '일봉 불러오는 중');
     card.append(title, link);
-    if (theme.processes && processId) {
+    const notice = theme.notices?.[code];
+    if (notice) card.append(element('p', notice.text + ' · ' + notice.asOf + ' 기준'));
+    if (!theme.compact && theme.processes && processId) {
       const item = theme.processes.find(p => p.id === processId)?.items.find(x => x.code === code);
       card.append(element('p', item?.role || '원전 사업 연관 확인 중'));
     }
@@ -370,7 +377,9 @@ function processView(theme) {
   if (!filters.has(processId)) processId = '';
   select.value = processId;
   const codes = filters.get(processId);
+  $('processTitle').textContent = theme.compact ? '세부 테마' : '사업 단계·제작 공정';
   const link = $('processDetails');
+  link.textContent = theme.compact ? '테마 사전 ↗' : '종목별 근거 ↗';
   link.href = './themes.html?theme=' + encodeURIComponent(theme.id);
   return codes ? {...theme, id: theme.id + '/' + processId, members: theme.members.filter(([c]) => codes.has(c))} : theme;
 }

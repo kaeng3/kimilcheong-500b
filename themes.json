@@ -7004,16 +7004,174 @@
       "name": "세종시",
       "members": [
         [
-          "014440",
-          "영보화학"
+          "048430",
+          "유라테크"
         ],
         [
           "035200",
           "프럼파스트"
+        ],
+        [
+          "002800",
+          "신신제약"
+        ],
+        [
+          "002310",
+          "아세아제지"
+        ],
+        [
+          "003310",
+          "대주산업"
+        ],
+        [
+          "014440",
+          "영보화학"
+        ],
+        [
+          "013580",
+          "계룡건설"
+        ],
+        [
+          "004980",
+          "성신양회"
+        ],
+        [
+          "037440",
+          "희림"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%84%B8%EC%A2%85%EC%8B%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "aliases": [
+        "세종시",
+        "행정수도",
+        "수도 이전",
+        "세종 이전",
+        "세종시 이전",
+        "세종행",
+        "세종의사당",
+        "세종집무실",
+        "정부세종청사",
+        "공공기관 이전",
+        "공공기관 지방이전",
+        "공공기관 2차 이전",
+        "2차 공공기관",
+        "한국은행",
+        "한은",
+        "한은법",
+        "한국은행법 제7조",
+        "예금보험공사",
+        "예보 세종",
+        "서민금융진흥원",
+        "금융위 세종",
+        "행복도시",
+        "행정중심복합도시",
+        "세종 배치"
+      ],
+      "collapseCodes": true,
+      "processHeading": "세종시 · 행정수도와 공공기관 이전",
+      "processIntro": "소재지와 건설 분야로 나눴어요. 기관 배치 발표만으로 개별 기업의 수주가 확정되지는 않아요.",
+      "filterTitle": "지역·분야",
+      "processes": [
+        {
+          "id": "local",
+          "stage": "세종 소재",
+          "name": "본사·사업장",
+          "items": [
+            {
+              "code": "048430",
+              "role": "전동면 본사",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1020007"
+              ]
+            },
+            {
+              "code": "035200",
+              "role": "연동면 배관재 사업장",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1020007"
+              ]
+            },
+            {
+              "code": "002800",
+              "role": "소정면 본사·공장",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1020007"
+              ]
+            },
+            {
+              "code": "002310",
+              "role": "부강면 본사·공장",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1020007"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nearby",
+          "stage": "충청권 연관",
+          "name": "인근 지역",
+          "items": [
+            {
+              "code": "003310",
+              "role": "충남 사료공장",
+              "sources": [
+                "https://www.hankyung.com/article/2025041898866"
+              ]
+            },
+            {
+              "code": "014440",
+              "role": "청주 강내면 본사",
+              "sources": [
+                "https://robonews.stockplus.com/articles/1020007"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "works",
+          "stage": "건설·자재",
+          "name": "시공·건자재",
+          "items": [
+            {
+              "code": "013580",
+              "role": "행복도시 공동주택 시공 이력",
+              "sources": [
+                "https://www.datatooza.com/article/2025031117145258993f2b956254_80"
+              ]
+            },
+            {
+              "code": "004980",
+              "role": "부강면 시멘트·레미콘 거점",
+              "sources": [
+                "https://www.hankyung.com/article/2025041898866"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "stage": "건설·자재",
+          "name": "설계·계획",
+          "items": [
+            {
+              "code": "037440",
+              "role": "세종의사당 기본계획 연관",
+              "sources": [
+                "https://www.asiae.co.kr/article/2025041810313680852"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceUrls": [
+        "https://robonews.stockplus.com/articles/1020007",
+        "https://www.datatooza.com/article/2025031117145258993f2b956254_80",
+        "https://www.hankyung.com/article/2025041898866",
+        "https://www.asiae.co.kr/article/2025041810313680852"
+      ],
+      "reviewedAt": "2026-12-23"
     },
     {
       "id": "10047",

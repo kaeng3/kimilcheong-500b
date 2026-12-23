@@ -192,11 +192,11 @@ function renderProcesses(theme) {
   const all = element('a', '전체 차트 ↗');
   all.href = './theme-charts.html?theme=' + encodeURIComponent(theme.id);
   const subject = theme.id === '10069' ? '원전' : theme.name;
-  const heading = theme.id === '10084' ? '전력설비 품목과 공정' : subject + ' 사업 단계와 제작 공정';
+  const heading = theme.processHeading || (theme.id === '10084' ? '전력설비 품목과 공정' : subject + ' 사업 단계와 제작 공정');
   header.append(element('h3', heading), all);
-  pane.append(header, element('p', theme.id === '10084'
+  pane.append(header, element('p', theme.processIntro || (theme.id === '10084'
     ? '세부 분류를 누르면 해당 종목들의 차트를, 종목명을 누르면 해당 차트를 맨 앞에서 볼 수 있어요.'
-    : '종목별 사업과 기술을 기준으로 분류했어요. 사업 참여, 인증, 연구 이력은 개별 프로젝트 수주와 구분해 보세요.'));
+    : '종목별 사업과 기술을 기준으로 분류했어요. 사업 참여, 인증, 연구 이력은 개별 프로젝트 수주와 구분해 보세요.')));
   const nav = element('nav', '');
   nav.setAttribute('aria-label', subject + ' 세부 분류');
   const groups = [];

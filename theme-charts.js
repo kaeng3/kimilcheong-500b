@@ -388,7 +388,7 @@ function processView(theme) {
   if (!filters.has(processId)) processId = '';
   select.value = processId;
   const codes = filters.get(processId);
-  $('processTitle').textContent = theme.id === '10084' ? '품목·공정' : '사업 단계·제작 공정';
+  $('processTitle').textContent = theme.filterTitle || (theme.id === '10084' ? '품목·공정' : '사업 단계·제작 공정');
   const link = $('processDetails');
   link.textContent = '종목별 근거 ↗';
   link.href = './themes.html?theme=' + encodeURIComponent(theme.id);

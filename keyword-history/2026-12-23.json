@@ -1,0 +1,63 @@
+[
+  {
+    "id": "sj-central-20261013",
+    "day": "2026-10-13",
+    "kind": "중앙행정기관 이전 계획",
+    "summary": "금융위원회 등 44개 기관의 단계적 세종 이전 계획 발표.",
+    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148973398",
+    "counter": "12월 공공기관 지방이전 명단과 별도다. 기관 수를 합산하지 않는다.",
+    "next": "임차와 청사 신축 일정 구분",
+    "theme": "세종시",
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "sj-bok-20261216",
+    "day": "2026-12-16",
+    "kind": "선행 보도",
+    "summary": "한국은행 세종 이전 논의 보도. 2029년은 당시 제기된 시점이다.",
+    "url": "https://www01.economist.co.kr/article/view/ecn202612160024",
+    "counter": "당시 보도만으로 이전 시점과 지역이 확정되지는 않았다.",
+    "next": "정부의 이전 대상 및 배치 지역 발표",
+    "theme": "세종시",
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "sj-eligibility-20261218",
+    "parentId": "sj-bok-20261216",
+    "day": "2026-12-18",
+    "kind": "검토 대상 확인",
+    "summary": "국토교통부 차관이 한국은행의 지방이전을 검토할 수 있다고 밝혔다.",
+    "url": "https://www.yna.co.kr/view/AKR20261218142100003",
+    "counter": "검토 가능 발언과 실제 배치 결정은 구분한다.",
+    "next": "12월 23일 배치 결과",
+    "theme": "세종시",
+    "checked": "2026-12-23"
+  },
+  {
+    "id": "sj-placement-20261223",
+    "parentId": "sj-eligibility-20261218",
+    "day": "2026-12-23",
+    "kind": "정부 배치계획 발표",
+    "summary": "2차 공공기관 지방이전 대상 174곳 중 세종에 27곳 배치. 한국은행·예금보험공사·서민금융진흥원이 포함됐다.",
+    "url": "https://www.nocutnews.co.kr/news/6625941",
+    "additionalSources": [
+      "https://www.news1.kr/realestate/general/6396127",
+      "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0007&lsiSeq=276153&urlMode=lsScJoRltInfoR"
+    ],
+    "counter": "이전 시점이나 청사 신축·납품계약 확정과 구분한다. 한국은행법 제7조의 서울 소재 규정을 확인한다.",
+    "next": "법 개정 진행, 기능별 이전 범위와 시점, 부지·임차·발주 공고, 반대·지연·정정 확인",
+    "codes": [
+      "048430",
+      "035200",
+      "002800",
+      "002310",
+      "003310",
+      "014440",
+      "013580",
+      "004980",
+      "037440"
+    ],
+    "theme": "세종시",
+    "checked": "2026-12-23"
+  }
+]

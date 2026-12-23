@@ -7038,6 +7038,10 @@
         [
           "037440",
           "희림"
+        ],
+        [
+          "140430",
+          "카티스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%84%B8%EC%A2%85%EC%8B%9C",
@@ -7066,11 +7070,18 @@
         "금융위 세종",
         "행복도시",
         "행정중심복합도시",
-        "세종 배치"
+        "세종 배치",
+        "신행정수도법",
+        "대통령 세종집무실",
+        "세종 청사 보안",
+        "국회 세종 이전",
+        "세종시 행정수도",
+        "세종시 완전 이전",
+        "대통령실 세종 이전"
       ],
       "collapseCodes": true,
       "processHeading": "세종시 · 행정수도와 공공기관 이전",
-      "processIntro": "소재지와 건설 분야로 나눴어요. 기관 배치 발표만으로 개별 기업의 수주가 확정되지는 않아요.",
+      "processIntro": "소재지와 청사 관련 분야로 나눴어요. 기관 배치 발표만으로 개별 기업의 수주가 확정되지는 않아요.",
       "filterTitle": "지역·분야",
       "processes": [
         {
@@ -7131,7 +7142,7 @@
         },
         {
           "id": "works",
-          "stage": "건설·자재",
+          "stage": "청사·건설",
           "name": "시공·건자재",
           "items": [
             {
@@ -7152,7 +7163,7 @@
         },
         {
           "id": "design",
-          "stage": "건설·자재",
+          "stage": "청사·건설",
           "name": "설계·계획",
           "items": [
             {
@@ -7163,13 +7174,28 @@
               ]
             }
           ]
+        },
+        {
+          "id": "security",
+          "stage": "청사·건설",
+          "name": "청사 보안",
+          "items": [
+            {
+              "code": "140430",
+              "role": "국가 중요시설 출입·경계 보안",
+              "sources": [
+                "https://www.newspim.com/news/view/20250812000240"
+              ]
+            }
+          ]
         }
       ],
       "sourceUrls": [
         "https://robonews.stockplus.com/articles/1020007",
         "https://www.datatooza.com/article/2025031117145258993f2b956254_80",
         "https://www.hankyung.com/article/2025041898866",
-        "https://www.asiae.co.kr/article/2025041810313680852"
+        "https://www.asiae.co.kr/article/2025041810313680852",
+        "https://www.newspim.com/news/view/20250812000240"
       ],
       "reviewedAt": "2026-12-23"
     },

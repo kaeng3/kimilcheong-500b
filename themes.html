@@ -28,19 +28,9 @@
 #processMap .process-line+.process-line{border-top:1px solid var(--border)}
 #processMap .process-line>div>div{padding:3px 0}
 #processMap .process-hit{background:var(--soft);border-radius:4px}
-#processMap .process-source,#processMap .process-head a{font-size:12px;color:var(--accent);white-space:nowrap}
+#processMap .process-source,#processMap .process-notice,#processMap .process-head a{font-size:12px;color:var(--accent);white-space:nowrap}
 @media(max-width:820px){#processMap .process-line{grid-template-columns:1fr;gap:2px}#processMap section{padding:10px}#processMap button{padding:7px 8px}}
 
-#processMap .compact-groups{border:1px solid var(--border);border-radius:10px;margin:10px 0;background:var(--bg)}
-#processMap .compact-group{display:grid;grid-template-columns:minmax(155px,23%) 1fr;align-items:center;gap:10px;padding:12px 14px}
-#processMap .compact-group+.compact-group{border-top:1px solid var(--border)}
-#processMap .compact-group>a{color:var(--accent);font-size:14px;word-break:keep-all}
-#processMap .compact-stocks{display:flex;flex-wrap:wrap;gap:6px}
-#processMap .compact-stocks a{border:1px solid var(--border);border-radius:6px;background:var(--panel2);padding:5px 9px;font-size:13px}
-#processMap .compact-stocks a:is(.process-hit,:hover,:focus-visible){border-color:var(--accent);background:var(--soft);text-decoration:none}
-#processMap .compact-stocks small,#processMap a.compact-notice{color:var(--muted);font-size:12px;font-weight:400}
-#processMap .compact-stocks strong{color:var(--accent);font-size:11px}
-@media(max-width:900px){#processMap .compact-group{grid-template-columns:minmax(0,1fr);gap:6px;padding:10px}#processMap .compact-stocks a{padding:6px 8px}}
 </style>
 </head>
 <body>
@@ -85,7 +75,7 @@
 <p id="saveStatus" role="status"></p>
 </form>
 </dialog>
-<script type="module" src="themes.js?v=grid-20261223a"></script>
+<script type="module" src="themes.js?v=grid-20261223b"></script>
 <a class="th-report-fab" href="https://premier2124-stack.github.io/thci-report/" target="_blank" rel="noopener noreferrer" aria-label="TH리포트 뉴스 사이트 새 탭에서 열기">TH리포트</a>
 </body>
 </html>

@@ -106,8 +106,19 @@ function categories() {
   select.value = groups.includes(previous) ? previous : '';
 }
 
-function renderList() {
-  const query = $('query').value.trim().toLowerCase();
+const normalize = text => text.toLowerCase().replace(/\s+/g, '');
+function stockMatch(theme, query) {
+  if (!query) return 0;
+  const match = theme.members.find(([code, name]) => normalize(code) === query || normalize(name) === query);
+  if (!match) return 0;
+  return theme.processes?.some(p => p.items.some(item => item.code === match[0])) ? 2 : 1;
+}
+function renderList(searching = false) {
+  const query = normalize($('query').value);
+  const scores = new Map(source.themes.map(t => [t, stockMatch(t, query)]));
+  const inGroup = t => t.group === $('category').value || t.categories?.includes($('category').value);
+  if (searching && $('category').value && source.themes.some(t => scores.get(t)) &&
+      !source.themes.some(t => scores.get(t) && inGroup(t))) $('category').value = '';
   const group = $('category').value;
   const bookmarks = $('themeBookmarks');
   const categories = [...$('category').options].map(option => option.value);
@@ -124,13 +135,14 @@ function renderList() {
     return button;
   }));
   const items = source.themes.filter(theme => {
-    if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
+    if (group && !inGroup(theme)) return false;
     return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat(),
       ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role || "")])]
-      .some(text => text.toLowerCase().replace(/\s+/g, '').includes(query.replace(/\s+/g, '')));
+      .some(text => normalize(text).includes(query));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
-  items.sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
+  items.sort((a, b) => scores.get(b) - scores.get(a) || count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
+  if (searching && !draft && scores.get(items[0]) === 2) selected = items[0].id;
   if (!draft && !items.some(theme => theme.id === selected)) selected = items[0]?.id;
   $('themeList').replaceChildren(...items.map(theme => {
     const button = element('button', theme.name + ' · ' + theme.members.length +
@@ -147,61 +159,6 @@ function renderList() {
   if (!items.length) $('themeList').append(element('p', '검색 결과가 없습니다.'));
 }
 
-function renderCompactMap(theme, pane) {
-  const names = new Map(theme.members);
-  const base = './theme-charts.html?theme=' + encodeURIComponent(theme.id);
-  const header = element('div', '');
-  header.className = 'process-head';
-  const all = element('a', '전체 차트 ↗');
-  all.href = base;
-  header.append(element('h3', '세부 테마'), all);
-  const list = element('div', '');
-  list.className = 'compact-groups';
-  pane.append(header, list);
-  const q = $('query').value.toLowerCase().replace(/\s+/g, '');
-  const hit = label => q && label.toLowerCase().replace(/\s+/g, '').includes(q);
-  const covered = new Set();
-  function groupRow(id, name, codes) {
-    if (!codes.length) return;
-    const row = element('div', '');
-    row.className = 'compact-group';
-    const title = element('a', name + ' ↗');
-    title.href = base + '&process=' + encodeURIComponent(id);
-    title.title = name + ' 차트 보기';
-    if (hit(name)) title.className = 'process-hit';
-    const stocks = element('div', '');
-    stocks.className = 'compact-stocks';
-    codes.sort((a, b) => Number(matches.has(b)) - Number(matches.has(a)));
-    for (const code of codes) {
-      covered.add(code);
-      const notice = theme.notices?.[code];
-      const stock = element('a', names.get(code));
-      stock.href = title.href + '&stock=' + encodeURIComponent(code);
-      stock.title = names.get(code) + ' · ' + code;
-      if (hit(names.get(code)) || hit(code)) stock.className = 'process-hit';
-      if (notice) {
-        stock.append(element('small', ' ' + notice.text));
-        stock.title += ' · ' + notice.asOf + ' 기준';
-      } else if (matches.has(code)) {
-        stock.append(element('strong', ' 500억봉'));
-      }
-      stocks.append(stock);
-    }
-    row.append(title, stocks);
-    list.append(row);
-  }
-  for (const p of theme.processes) groupRow(p.id, p.name, p.items.map(x => x.code).filter(c => names.has(c)));
-  groupRow('review', '연관 확인 중', [...names.keys()].filter(c => !covered.has(c)));
-  const notices = Object.entries(theme.notices || {}).filter(([c]) => names.has(c));
-  for (const [code, notice] of notices) {
-    const link = element('a', names.get(code) + ' ' + notice.text + ' 안내 · ' + notice.asOf + ' 기준 ↗');
-    link.className = 'compact-notice';
-    if (/^https:\/\//.test(notice.url)) link.href = notice.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    pane.append(link);
-  }
-}
 
 $('toggleCodes').addEventListener('click', () => {
   const show = $('memberTable').hidden;
@@ -213,12 +170,11 @@ $('toggleCodes').addEventListener('click', () => {
 function renderProcesses(theme) {
   const pane = $('processMap');
   pane.replaceChildren();
-  const compact = Boolean(theme?.compact && theme.processes?.length && !draft);
-  $('toggleCodes').hidden = !compact;
+  const collapsed = Boolean(theme?.collapseCodes && theme.processes?.length && !draft);
+  $('toggleCodes').hidden = !collapsed;
   $('toggleCodes').textContent = '종목코드 보기';
   $('toggleCodes').setAttribute('aria-expanded', 'false');
-  $('memberTable').hidden = compact;
-  if (compact) return renderCompactMap(theme, pane);
+  $('memberTable').hidden = collapsed;
   if (!theme?.processes?.length || draft) return;
   const names = new Map(theme.members);
   const stages = new Map();
@@ -235,10 +191,14 @@ function renderProcesses(theme) {
   header.className = 'process-head';
   const all = element('a', '전체 차트 ↗');
   all.href = './theme-charts.html?theme=' + encodeURIComponent(theme.id);
-  header.append(element('h3', '원전 사업 단계와 제작 공정'), all);
-  pane.append(header, element('p', '종목별 사업과 기술을 기준으로 분류했어요. 사업 참여, 인증, 연구 이력은 개별 프로젝트 수주와 구분해 보세요.'));
+  const subject = theme.id === '10069' ? '원전' : theme.name;
+  const heading = theme.id === '10084' ? '전력설비 품목과 공정' : subject + ' 사업 단계와 제작 공정';
+  header.append(element('h3', heading), all);
+  pane.append(header, element('p', theme.id === '10084'
+    ? '세부 분류를 누르면 해당 종목들의 차트를, 종목명을 누르면 해당 차트를 맨 앞에서 볼 수 있어요.'
+    : '종목별 사업과 기술을 기준으로 분류했어요. 사업 참여, 인증, 연구 이력은 개별 프로젝트 수주와 구분해 보세요.'));
   const nav = element('nav', '');
-  nav.setAttribute('aria-label', '원전 사업 단계');
+  nav.setAttribute('aria-label', subject + ' 세부 분류');
   const groups = [];
   function addStage(stage, content) {
     const button = element('button', stage);
@@ -255,7 +215,8 @@ function renderProcesses(theme) {
   }
   addStage('전체', null);
   pane.append(nav);
-  const q = $('query').value.trim().toLowerCase();
+  const q = normalize($('query').value);
+  const exactStages = new Set();
   for (const [stage, parts] of stages) {
     const section = element('section', '');
     section.append(element('h4', stage));
@@ -267,12 +228,22 @@ function renderProcesses(theme) {
       label.href = all.href + '&process=' + encodeURIComponent(p.id);
       label.title = p.name + ' 차트 보기';
       const details = element('div', '');
-      for (const {code, role, sources} of p.items) {
+      const items = p.items.slice().sort((a, b) => Number(matches.has(b.code)) - Number(matches.has(a.code)));
+      for (const {code, role, sources = []} of items) {
         const item = element('div', '');
         const stock = element('a', names.get(code));
         stock.href = label.href + '&stock=' + encodeURIComponent(code);
-        if (q && [names.get(code), code, role, p.name, stage].some(x => x.toLowerCase().includes(q))) item.className = 'process-hit';
-        item.append(stock, ' · ' + role);
+        stock.title = names.get(code) + ' · ' + code;
+        if (q && [names.get(code), code].some(x => normalize(x) === q)) exactStages.add(section);
+        if (q && [names.get(code), code, role, p.name, stage].some(x => normalize(x || '').includes(q))) item.className = 'process-hit';
+        const notice = theme.notices?.[code];
+        if (notice) {
+          stock.append(element('small', ' ' + notice.text));
+          stock.title += ' · ' + notice.asOf + ' 기준';
+        } else if (matches.has(code)) {
+          stock.append(element('strong', ' 500억봉'));
+        }
+        item.append(stock, role ? ' · ' + role : '');
         sources.forEach((url, i) => {
           if (!/^https:\/\//.test(url)) return;
           const source = element('a', sources.length > 1 ? '근거 ' + (i + 1) : '근거');
@@ -294,9 +265,19 @@ function renderProcesses(theme) {
     const section = element('section', '');
     const label = element('a', '연관 확인 중 · ' + waiting.length + '종목 ↗');
     label.href = all.href + '&process=review';
-    section.append(label, element('p', '기존 테마에 포함된 종목 중 원전 사업의 구체적인 역할을 추가 확인하고 있어요.'), element('div', waiting.map(m => m[1]).join(' · ')));
+    section.append(label, element('p', '기존 테마에 포함된 종목 중 ' + subject + ' 관련 역할을 추가 확인하고 있어요.'), element('div', waiting.map(m => m[1]).join(' · ')));
     addStage('연관 확인 중', section);
     pane.append(section);
+  }
+  if (exactStages.size === 1) groups.find(([, section]) => exactStages.has(section))[0].onclick();
+  const notices = Object.entries(theme.notices || {}).filter(([c]) => names.has(c));
+  for (const [code, notice] of notices) {
+    const link = element('a', names.get(code) + ' ' + notice.text + ' 안내 · ' + notice.asOf + ' 기준 ↗');
+    link.className = 'process-notice';
+    if (/^https:\/\//.test(notice.url)) link.href = notice.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    pane.append(link);
   }
 }
 
@@ -359,9 +340,9 @@ function renderPending() {
   $('pendingPanel').hidden = !pending.size;
 }
 
-function render() {
+function render(searching = false) {
   renderPending();
-  renderList();
+  renderList(searching === true);
   const theme = draft || pending.get(selected)?.after || source.themes.find(item => item.id === selected);
   renderProcesses(theme);
   $('edit').disabled = !theme;
@@ -383,7 +364,7 @@ function render() {
 
 }
 
-$('query').addEventListener('input', render);
+$('query').addEventListener('input', () => { if (source) render(true); });
 $('category').addEventListener('change', render);
 $('edit').addEventListener('click', () => {
   draft = structuredClone(pending.get(selected)?.after || source.themes.find(item => item.id === selected));

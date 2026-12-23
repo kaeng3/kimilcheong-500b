@@ -9233,7 +9233,7 @@
             },
             {
               "code": "032820",
-              "role": "원전 감시·경보·제어시스템 개발 및 공급",
+              "role": "원전 계측제어설비(MMIS) 개발·공급",
               "sources": [
                 "https://www.wooritg.com/ko/business/system/?content=overview"
               ]
@@ -12154,9 +12154,16 @@
         "스마트그리드",
         "동선",
         "수배전반",
-        "전선소재"
+        "전선소재",
+        "지능형전력망",
+        "전력 고속도로",
+        "송전망",
+        "배전자동화",
+        "초고압 케이블",
+        "송전철탑",
+        "포설선",
+        "평각동선"
       ],
-      "compact": true,
       "notices": {
         "017040": {
           "text": "거래정지",
@@ -12166,136 +12173,245 @@
       },
       "processes": [
         {
-          "stage": "전력설비",
+          "stage": "변압기",
           "name": "배전·특수변압기",
           "id": "distribution",
           "items": [
             {
-              "code": "033100"
+              "code": "033100",
+              "role": "배전용·몰드변압기",
+              "sources": [
+                "https://www.cheryongelec.com/images/basic/cheryong/pdf/Eco-Friendly_Mold_Transformer.pdf#page=3"
+              ]
             },
             {
-              "code": "062040"
+              "code": "062040",
+              "role": "배전·산업용 변압기",
+              "sources": [
+                "https://www.sanil.co.kr/kr/sub/business/business.php"
+              ]
             }
           ]
         },
         {
-          "stage": "전력설비",
+          "stage": "변압기",
           "name": "초고압 변압기",
           "id": "transformer",
           "items": [
             {
-              "code": "103590"
+              "code": "103590",
+              "role": "초고압 전력변압기",
+              "sources": [
+                "https://www.iljinelectric.co.kr/business-area/heavy-electrical/uhv-transformer"
+              ]
             },
             {
-              "code": "267260"
+              "code": "267260",
+              "role": "송변전용 전력변압기",
+              "sources": [
+                "https://www.hd-hyundaielectric.com/assets/file/Total%20Solution%28K%2944P.pdf#page=22"
+              ]
             },
             {
-              "code": "298040"
+              "code": "298040",
+              "role": "초고압 변압기",
+              "sources": [
+                "https://www.hyosungheavyindustries.com/kr/business/power-products/P010101"
+              ]
             },
             {
-              "code": "010120"
+              "code": "010120",
+              "role": "초고압 변압기",
+              "sources": [
+                "https://lsholdings.com/ko/media/news/7435596c7242684a3148324a43394b49797153363675374d77584d5955566475"
+              ]
             }
           ]
         },
         {
-          "stage": "전력설비",
+          "stage": "전선·케이블",
           "name": "전선·전력케이블",
           "id": "cable",
           "items": [
             {
-              "code": "006340"
+              "code": "006340",
+              "role": "나선·절연전선",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/11/09/000156/20261109000250/11013.htm"
+              ]
             },
             {
-              "code": "000500"
+              "code": "000500",
+              "role": "초고압·중저압 케이블",
+              "sources": [
+                "https://www.gaoncable.com/"
+              ]
             },
             {
-              "code": "001440"
+              "code": "001440",
+              "role": "송전용 전력케이블",
+              "sources": [
+                "https://www.taihan.com/business/product/productDetail?idx=1"
+              ]
             },
             {
-              "code": "229640"
+              "code": "229640",
+              "role": "LS-VINA 전력케이블",
+              "sources": [
+                "https://www.lsholdings.co.kr/ko/media/news/2f394c636f4d50494a6952556f6246306b39583334517454414c477747506665"
+              ]
             },
             {
-              "code": "103590"
+              "code": "103590",
+              "role": "초고압 XLPE 케이블",
+              "sources": [
+                "https://www.iljinelectric.co.kr/business-area/cable/transmission/uhv?lang=ko"
+              ]
             }
           ]
         },
         {
-          "stage": "전력설비",
+          "stage": "전선·케이블",
           "name": "해저케이블·시공",
           "id": "subsea",
           "items": [
             {
-              "code": "060370"
+              "code": "060370",
+              "role": "해저케이블 포설",
+              "sources": [
+                "https://www.lsholdings.com/ko/media/news/5138346259723661356534673277637074576573576b5768524a386f372f4162467462754f514331656d633d"
+              ]
             },
             {
-              "code": "001440"
+              "code": "001440",
+              "role": "해저 전력케이블 제작",
+              "sources": [
+                "https://www.taihan.com/business/product/productDetail?idx=37"
+              ]
             }
           ]
         },
         {
-          "stage": "전력설비",
+          "stage": "구리·권선",
           "name": "구리·권선 소재",
           "id": "copper",
           "items": [
             {
-              "code": "024840"
+              "code": "024840",
+              "role": "전선용 동봉",
+              "sources": [
+                "https://samara.kr/disclosure/20260930000079"
+              ]
             },
             {
-              "code": "125020"
+              "code": "125020",
+              "role": "평각동선·연속전위권선",
+              "sources": [
+                "https://tcmaterials.co.kr/%EC%9D%B8%EC%82%AC%EB%A7%90/"
+              ]
             }
           ]
         },
         {
-          "stage": "전력설비",
+          "stage": "송전설비",
           "name": "송전탑·금구류",
           "id": "tower",
           "items": [
             {
-              "code": "017510"
+              "code": "017510",
+              "role": "HVDC 애자장치용 금구류",
+              "sources": [
+                "https://samara.kr/disclosure/20261029900463"
+              ]
             },
             {
-              "code": "147830"
+              "code": "147830",
+              "role": "송배전 금구류·지중선 자재",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/13/000356/20260513000701/11013.htm"
+              ]
             },
             {
-              "code": "006910"
+              "code": "006910",
+              "role": "송전철탑·철구조물",
+              "sources": [
+                "https://www.bosungpower.com/service/structure.do"
+              ]
             }
           ]
         },
         {
-          "stage": "전력설비",
+          "stage": "배전·자동화",
           "name": "배전반·차단기·자동화",
           "id": "switchgear",
           "items": [
             {
-              "code": "388050"
+              "code": "388050",
+              "role": "지능형 배전반·분전반",
+              "sources": [
+                "https://www.g2p.co.kr/business/ssp.html"
+              ]
             },
             {
-              "code": "189860"
+              "code": "189860",
+              "role": "배전반·차단기·개폐기",
+              "sources": [
+                "https://sjem.co.kr/company/company.php"
+              ]
             },
             {
-              "code": "007610"
+              "code": "007610",
+              "role": "수배전반·진공차단기",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/13/000945/20260513002071/11013.htm"
+              ]
             },
             {
-              "code": "199820"
+              "code": "199820",
+              "role": "저압 차단기·분전반",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/23/001094/20260323004960/11011.htm"
+              ]
             },
             {
-              "code": "237750"
+              "code": "237750",
+              "role": "보호계전기·배전자동화",
+              "sources": [
+                "https://www.paxnet.co.kr/WWW/data/researchCenter/attach/20200917093708034.pdf#page=4"
+              ]
             },
             {
-              "code": "054220"
+              "code": "054220",
+              "role": "변전설비 원격감시제어",
+              "sources": [
+                "https://www.vitzrosys.com/page.php?p_id=rnd1"
+              ]
             },
             {
-              "code": "042370"
+              "code": "042370",
+              "role": "자회사 비츠로일렉트릭 전력기기",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/16/002670/20260316007522/00660.htm"
+              ]
             },
             {
-              "code": "010120"
+              "code": "010120",
+              "role": "배전기기·전력 자동화",
+              "sources": [
+                "https://biz.heraldcorp.com/article/10908170"
+              ]
             },
             {
-              "code": "017040"
+              "code": "017040",
+              "role": "수배전반",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/01/000514/20260701001415/00591.htm"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "collapseCodes": true
     },
     {
       "id": "537",

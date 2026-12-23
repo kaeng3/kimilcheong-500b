@@ -61,17 +61,28 @@ function categories() {
   select.value = groups.includes(previous) ? previous : '';
 }
 
-function renderList() {
-  const query = $('query').value.trim().toLowerCase();
+const normalize = text => text.toLowerCase().replace(/\s+/g, '');
+function stockMatch(theme, query) {
+  if (!query) return 0;
+  const match = theme.members.find(([code, name]) => normalize(code) === query || normalize(name) === query);
+  if (!match) return 0;
+  return theme.processes?.some(p => p.items.some(item => item.code === match[0])) ? 2 : 1;
+}
+function renderList(searching = false) {
+  const query = normalize($('query').value);
+  const scores = new Map(source.themes.map(t => [t, stockMatch(t, query)]));
+  const inGroup = t => t.group === $('category').value || t.categories?.includes($('category').value);
+  if (searching && $('category').value && source.themes.some(t => scores.get(t)) &&
+      !source.themes.some(t => scores.get(t) && inGroup(t))) $('category').value = '';
   const group = $('category').value;
   const items = source.themes.filter(theme => {
-    if (group && theme.group !== group && !theme.categories?.includes(group)) return false;
+    if (group && !inGroup(theme)) return false;
     return !query || [theme.name, theme.group, ...(theme.aliases || []), ...theme.members.flat(),
       ...(theme.processes || []).flatMap(p => [p.stage, p.name, ...p.items.map(x => x.role || "")])]
-      .some(text => text.toLowerCase().replace(/\s+/g, '').includes(query.replace(/\s+/g, '')));
+      .some(text => normalize(text).includes(query));
   });
   const count = theme => theme.members.filter(([code]) => matches.has(code)).length;
-  items.sort((a, b) => count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
+  items.sort((a, b) => scores.get(b) - scores.get(a) || count(b) - count(a) || a.name.localeCompare(b.name, 'ko'));
   $('themeList').replaceChildren(...items.map(theme => {
     const button = element('button', theme.name + ' · ' + theme.members.length +
       (count(theme) ? ' / 500억봉 ' + count(theme) : ''));
@@ -262,8 +273,8 @@ async function showCharts(theme) {
   const request = ++chartRequest;
   const index = loadChartIndex();
   const members = [...theme.members].sort((a, b) => Number(matches.has(b[0])) - Number(matches.has(a[0])));
-  if (theme.compact) {
-    const target = chartParams.get('stock');
+  const target = chartParams.get('stock');
+  if (target || theme.notices) {
     members.sort((a, b) => Number(b[0] === target) - Number(a[0] === target) ||
       Number(Boolean(theme.notices?.[a[0]])) - Number(Boolean(theme.notices?.[b[0]])));
   }
@@ -291,9 +302,9 @@ async function showCharts(theme) {
     card.append(title, link);
     const notice = theme.notices?.[code];
     if (notice) card.append(element('p', notice.text + ' · ' + notice.asOf + ' 기준'));
-    if (!theme.compact && theme.processes && processId) {
+    if (theme.processes && processId) {
       const item = theme.processes.find(p => p.id === processId)?.items.find(x => x.code === code);
-      card.append(element('p', item?.role || '원전 사업 연관 확인 중'));
+      card.append(element('p', item?.role || '연관 확인 중'));
     }
     if (matches.has(code)) card.append(element('strong', '500억봉'));
     const label = element('p', '');
@@ -377,9 +388,9 @@ function processView(theme) {
   if (!filters.has(processId)) processId = '';
   select.value = processId;
   const codes = filters.get(processId);
-  $('processTitle').textContent = theme.compact ? '세부 테마' : '사업 단계·제작 공정';
+  $('processTitle').textContent = theme.id === '10084' ? '품목·공정' : '사업 단계·제작 공정';
   const link = $('processDetails');
-  link.textContent = theme.compact ? '테마 사전 ↗' : '종목별 근거 ↗';
+  link.textContent = '종목별 근거 ↗';
   link.href = './themes.html?theme=' + encodeURIComponent(theme.id);
   return codes ? {...theme, id: theme.id + '/' + processId, members: theme.members.filter(([c]) => codes.has(c))} : theme;
 }
@@ -406,7 +417,7 @@ function render() {
       theme.members.filter(([code]) => matches.has(code)).length + '종목' : '');
   showCharts(theme);
 }
-$('query').addEventListener('input', () => { if (source) renderList(); });
+$('query').addEventListener('input', () => { if (source) renderList(true); });
 $('category').addEventListener('change', () => { if (source) renderList(); });
 function storeScannerBars(rows) {
   for (const row of rows) {

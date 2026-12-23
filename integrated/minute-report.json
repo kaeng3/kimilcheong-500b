@@ -271,6 +271,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -537,6 +538,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -798,6 +800,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -867,6 +870,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -1133,6 +1137,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -1202,6 +1207,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -1271,6 +1277,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -1340,6 +1347,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -1606,6 +1614,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -1872,6 +1881,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -2138,6 +2148,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": false
     },
     {
@@ -2207,6 +2218,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -2448,6 +2460,105 @@
         }
       },
       "priceLevelsEligible": false,
+      "retained": true,
+      "latestAttempt": {
+        "stop": "no_progress",
+        "calls": 13,
+        "pages": [
+          {
+            "cursor": "200000",
+            "returned": 1,
+            "accepted": 1,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          }
+        ],
+        "pastData": "N"
+      },
       "followUp": true
     },
     {
@@ -2517,6 +2628,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -2621,6 +2733,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -2887,6 +3000,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -3143,6 +3257,105 @@
         }
       },
       "priceLevelsEligible": false,
+      "retained": true,
+      "latestAttempt": {
+        "stop": "no_progress",
+        "calls": 13,
+        "pages": [
+          {
+            "cursor": "200000",
+            "returned": 1,
+            "accepted": 1,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          }
+        ],
+        "pastData": "N"
+      },
       "followUp": true
     },
     {
@@ -3212,6 +3425,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -3473,6 +3687,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -3714,6 +3929,105 @@
         }
       },
       "priceLevelsEligible": false,
+      "retained": true,
+      "latestAttempt": {
+        "stop": "no_progress",
+        "calls": 13,
+        "pages": [
+          {
+            "cursor": "200000",
+            "returned": 1,
+            "accepted": 1,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          }
+        ],
+        "pastData": "N"
+      },
       "followUp": true
     },
     {
@@ -3980,6 +4294,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -4049,6 +4364,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -4315,6 +4631,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -4581,6 +4898,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -4822,6 +5140,105 @@
         }
       },
       "priceLevelsEligible": false,
+      "retained": true,
+      "latestAttempt": {
+        "stop": "no_progress",
+        "calls": 13,
+        "pages": [
+          {
+            "cursor": "200000",
+            "returned": 1,
+            "accepted": 1,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "152400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151900",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 2,
+            "error": null
+          },
+          {
+            "cursor": "151400",
+            "returned": 0,
+            "accepted": 0,
+            "attempt": 3,
+            "error": null
+          }
+        ],
+        "pastData": "N"
+      },
       "followUp": true
     },
     {
@@ -5083,6 +5500,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -5153,6 +5571,57 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": false,
+      "retained": true,
+      "latestAttempt": {
+        "stop": "start_reached",
+        "calls": 6,
+        "pages": [
+          {
+            "cursor": "200000",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "175900",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "155900",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "134000",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "114000",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "094000",
+            "returned": 91,
+            "accepted": 91,
+            "attempt": 1,
+            "error": null
+          }
+        ],
+        "pastData": "N",
+        "venueError": "ValueError"
+      },
       "followUp": true
     },
     {
@@ -5222,6 +5691,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -5291,6 +5761,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -5562,6 +6033,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -5631,6 +6103,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -5700,6 +6173,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -5769,6 +6243,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -6030,6 +6505,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -6099,6 +6575,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -6168,6 +6645,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -6434,6 +6912,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -6504,6 +6983,57 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": false,
+      "retained": true,
+      "latestAttempt": {
+        "stop": "start_reached",
+        "calls": 6,
+        "pages": [
+          {
+            "cursor": "200000",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "172300",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "143800",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "123800",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "103800",
+            "returned": 120,
+            "accepted": 120,
+            "attempt": 1,
+            "error": null
+          },
+          {
+            "cursor": "082800",
+            "returned": 29,
+            "accepted": 29,
+            "attempt": 1,
+            "error": null
+          }
+        ],
+        "pastData": "N",
+        "venueError": "ValueError"
+      },
       "followUp": true
     },
     {
@@ -6765,6 +7295,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -6834,6 +7365,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -7100,6 +7632,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -7366,6 +7899,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -7627,6 +8161,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -7893,6 +8428,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -7962,6 +8498,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -8031,6 +8568,7 @@
       },
       "alertEnabled": false,
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     },
     {
@@ -8297,6 +8835,7 @@
         }
       },
       "priceLevelsEligible": true,
+      "retained": true,
       "followUp": true
     }
   ]

@@ -1648,7 +1648,7 @@
       "members": [
         [
           "048770",
-          "TPC"
+          "TPC로보틱스"
         ],
         [
           "318060",
@@ -1688,7 +1688,55 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A3d%ED%94%84%EB%A6%B0%ED%8C%85",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "3D프린팅 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10001-01",
+          "name": "산업용 프린터·출력 서비스",
+          "stage": "기기",
+          "items": [
+            {
+              "code": "474650"
+            },
+            {
+              "code": "029530"
+            }
+          ]
+        },
+        {
+          "id": "p10001-02",
+          "name": "치과용 소재·기기",
+          "stage": "치과",
+          "items": [
+            {
+              "code": "318060"
+            },
+            {
+              "code": "261200"
+            },
+            {
+              "code": "228670"
+            }
+          ]
+        },
+        {
+          "id": "p10001-03",
+          "name": "조직·바이오 프린팅",
+          "stage": "의료",
+          "items": [
+            {
+              "code": "376900"
+            },
+            {
+              "code": "246710"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10002",
@@ -2629,7 +2677,55 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EA%B2%BD%EB%9F%89%ED%99%94",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "경량화 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10004-01",
+          "name": "알루미늄 압출·주조",
+          "stage": "금속 소재",
+          "items": [
+            {
+              "code": "001780"
+            },
+            {
+              "code": "125490"
+            },
+            {
+              "code": "198940"
+            }
+          ]
+        },
+        {
+          "id": "p10004-02",
+          "name": "핫스탬핑·차체 부품",
+          "stage": "차체",
+          "items": [
+            {
+              "code": "009900"
+            },
+            {
+              "code": "015750"
+            }
+          ]
+        },
+        {
+          "id": "p10004-03",
+          "name": "복합소재·엔지니어링 플라스틱",
+          "stage": "비금속 소재",
+          "items": [
+            {
+              "code": "108670"
+            },
+            {
+              "code": "023800"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10005",
@@ -2847,7 +2943,81 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EA%B3%B5%EC%9E%91%EA%B8%B0%EA%B3%84",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "공작기계 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10007-01",
+          "name": "선반·머시닝센터",
+          "stage": "가공 설비",
+          "items": [
+            {
+              "code": "099440"
+            },
+            {
+              "code": "101680"
+            },
+            {
+              "code": "010660"
+            },
+            {
+              "code": "000850"
+            },
+            {
+              "code": "003570"
+            }
+          ]
+        },
+        {
+          "id": "p10007-02",
+          "name": "프레스·정밀가공",
+          "stage": "가공 설비",
+          "items": [
+            {
+              "code": "009160"
+            },
+            {
+              "code": "129920"
+            }
+          ]
+        },
+        {
+          "id": "p10007-03",
+          "name": "절삭 공구",
+          "stage": "절삭·이송",
+          "items": [
+            {
+              "code": "019210"
+            }
+          ]
+        },
+        {
+          "id": "p10007-04",
+          "name": "기어·직선운동 부품",
+          "stage": "절삭·이송",
+          "items": [
+            {
+              "code": "100660"
+            },
+            {
+              "code": "004380"
+            }
+          ]
+        },
+        {
+          "id": "p10007-05",
+          "name": "공작기계 계열사",
+          "stage": "지주·계열사",
+          "items": [
+            {
+              "code": "007340"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10008",
@@ -3459,10 +3629,299 @@
         [
           "298040",
           "효성중공업"
+        ],
+        [
+          "049480",
+          "오픈베이스"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "데이터센터 · 건설과 운영 인프라",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "시공·전력·서버·통신은 관련 제품군 기준입니다. 개별 센터 납품 여부는 별도 확인이 필요합니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10013-01",
+          "name": "건설·사업관리",
+          "stage": "기획·시공",
+          "items": [
+            {
+              "code": "006360"
+            },
+            {
+              "code": "047040"
+            },
+            {
+              "code": "000720"
+            },
+            {
+              "code": "053690"
+            }
+          ]
+        },
+        {
+          "id": "p10013-02",
+          "name": "해상 데이터센터 개발 이슈",
+          "stage": "기획·시공",
+          "items": [
+            {
+              "code": "443060",
+              "role": "해상 데이터센터 설계 검토",
+              "sources": [
+                "https://www.fetv.co.kr/news/articleView.html?idxno=312519"
+              ]
+            },
+            {
+              "code": "010140",
+              "role": "부유식 데이터센터 개발 이슈",
+              "sources": [
+                "https://www.dataeconomy.co.kr/news/articleView.html?idxno=44558"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-03",
+          "name": "센터 운영·코로케이션",
+          "stage": "운영",
+          "items": [
+            {
+              "code": "093320",
+              "role": "서버 공간 임대와 운영 지원",
+              "sources": [
+                "https://www.kinx.net/service/colocation/server/"
+              ]
+            },
+            {
+              "code": "032640"
+            },
+            {
+              "code": "018260"
+            },
+            {
+              "code": "064400"
+            },
+            {
+              "code": "035420"
+            }
+          ]
+        },
+        {
+          "id": "p10013-04",
+          "name": "클라우드·데이터센터 계열사",
+          "stage": "운영",
+          "items": [
+            {
+              "code": "030200"
+            },
+            {
+              "code": "181710"
+            }
+          ]
+        },
+        {
+          "id": "p10013-05",
+          "name": "기업 전산센터 운영",
+          "stage": "운영",
+          "items": [
+            {
+              "code": "307950",
+              "role": "센터 설비 기획·운영",
+              "sources": [
+                "https://career.rememberapp.co.kr/job/posting/324477?channel=jdpage_related_list&jdViewSource=jdpage_related_list&postQuerySessionId=03529649-db77-472a-a5ce-503ae6e7cd41"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-06",
+          "name": "수전·변압기·배전반",
+          "stage": "전력 공급",
+          "items": [
+            {
+              "code": "010120"
+            },
+            {
+              "code": "298040"
+            },
+            {
+              "code": "033100"
+            },
+            {
+              "code": "062040"
+            },
+            {
+              "code": "103590"
+            },
+            {
+              "code": "388050"
+            }
+          ]
+        },
+        {
+          "id": "p10013-07",
+          "name": "케이블·도체 소재",
+          "stage": "전력 공급",
+          "items": [
+            {
+              "code": "006340"
+            },
+            {
+              "code": "103590"
+            },
+            {
+              "code": "229640"
+            },
+            {
+              "code": "024840"
+            },
+            {
+              "code": "125020"
+            }
+          ]
+        },
+        {
+          "id": "p10013-08",
+          "name": "비상발전기",
+          "stage": "전력 공급",
+          "items": [
+            {
+              "code": "119850"
+            },
+            {
+              "code": "003010"
+            }
+          ]
+        },
+        {
+          "id": "p10013-09",
+          "name": "전원장치·에너지 저장",
+          "stage": "전력 공급",
+          "items": [
+            {
+              "code": "006400",
+              "role": "배터리·에너지저장장치"
+            },
+            {
+              "code": "417200"
+            },
+            {
+              "code": "037030"
+            }
+          ]
+        },
+        {
+          "id": "p10013-10",
+          "name": "현장 발전·발전 엔진",
+          "stage": "전력 공급",
+          "items": [
+            {
+              "code": "329180",
+              "role": "발전설비 공급 계약 이력",
+              "sources": [
+                "https://www.news1.kr/amp/industry/general-industry/6253827"
+              ]
+            },
+            {
+              "code": "082740",
+              "role": "발전 엔진 사업 진출 검토",
+              "sources": [
+                "https://www.investchosun.com/m/article.html?contid=2026082880087"
+              ]
+            },
+            {
+              "code": "005090",
+              "role": "군산 현장 발전 기반 데이터센터 사업",
+              "sources": [
+                "https://www.sgcenergy.co.kr/09_ai/data01.html"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10013-11",
+          "name": "광섬유·광케이블",
+          "stage": "통신망",
+          "items": [
+            {
+              "code": "010170"
+            }
+          ]
+        },
+        {
+          "id": "p10013-12",
+          "name": "광모듈·광소자·전송장비",
+          "stage": "통신망",
+          "items": [
+            {
+              "code": "138080"
+            },
+            {
+              "code": "115440"
+            },
+            {
+              "code": "046970"
+            },
+            {
+              "code": "388790"
+            },
+            {
+              "code": "072950"
+            }
+          ]
+        },
+        {
+          "id": "p10013-13",
+          "name": "네트워크 통합·구축",
+          "stage": "통신망",
+          "items": [
+            {
+              "code": "042500"
+            },
+            {
+              "code": "038680"
+            },
+            {
+              "code": "052460"
+            }
+          ]
+        },
+        {
+          "id": "p10013-14",
+          "name": "기판·스토리지 제어",
+          "stage": "서버·저장",
+          "items": [
+            {
+              "code": "007660"
+            },
+            {
+              "code": "440110"
+            }
+          ]
+        },
+        {
+          "id": "p10013-15",
+          "name": "데이터 운영·장애 감시",
+          "stage": "서버·저장",
+          "items": [
+            {
+              "code": "263800"
+            },
+            {
+              "code": "288980"
+            },
+            {
+              "code": "049480",
+              "role": "데이터센터 기반 인프라·네트워크 서비스",
+              "sources": [
+                "https://www.openbase.co.kr/html/62"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10014",
@@ -3811,7 +4270,7 @@
         ],
         [
           "079550",
-          "LIG넥스원"
+          "LIG디펜스앤에어로스페이스"
         ],
         [
           "010120",
@@ -4039,7 +4498,7 @@
         ],
         [
           "396300",
-          "세아메카닉스"
+          "HT로보틱스"
         ],
         [
           "060230",
@@ -4263,11 +4722,11 @@
         ],
         [
           "282880",
-          "코윈테크"
+          "코윈로보틱스"
         ],
         [
           "322180",
-          "티라유텍"
+          "LS티라유텍"
         ],
         [
           "117730",
@@ -4339,7 +4798,7 @@
         ],
         [
           "007820",
-          "에스엠코어"
+          "엠엑스로보틱스"
         ],
         [
           "317830",
@@ -4435,7 +4894,7 @@
         ],
         [
           "094940",
-          "푸른기술"
+          "푸른로보틱스"
         ],
         [
           "064350",
@@ -4460,6 +4919,18 @@
         [
           "468670",
           "브릴스"
+        ],
+        [
+          "000490",
+          "대동"
+        ],
+        [
+          "079370",
+          "제우스"
+        ],
+        [
+          "290090",
+          "트윔"
         ]
       ],
       "aliases": [
@@ -4470,7 +4941,594 @@
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%A1%9C%EB%B4%87",
       "sourceDate": "2026-12-05",
       "membershipPending": true,
-      "sourceCount": 173
+      "sourceCount": 173,
+      "processHeading": "로봇 · 핵심 부품과 응용 분야",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "부품 공급 기대와 그룹 연계 이슈에는 계약이 확인되지 않은 종목도 포함됩니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p340-01",
+          "name": "감속기·정밀 기어",
+          "stage": "구동 부품",
+          "items": [
+            {
+              "code": "058610"
+            },
+            {
+              "code": "389500",
+              "role": "정밀 감속기"
+            },
+            {
+              "code": "059270"
+            },
+            {
+              "code": "101170"
+            },
+            {
+              "code": "264850"
+            },
+            {
+              "code": "008830"
+            },
+            {
+              "code": "092200"
+            },
+            {
+              "code": "024880",
+              "role": "감속기 업체 에스비비테크 지분 연결",
+              "sources": [
+                "https://www.yna.co.kr/amp/view/AKR20260210122600008"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-02",
+          "name": "모터·액추에이터",
+          "stage": "구동 부품",
+          "items": [
+            {
+              "code": "108490",
+              "role": "다이나믹셀 액추에이터",
+              "sources": [
+                "https://www.robotis.com/ko/"
+              ]
+            },
+            {
+              "code": "160190"
+            },
+            {
+              "code": "437730"
+            },
+            {
+              "code": "012200"
+            },
+            {
+              "code": "153890"
+            },
+            {
+              "code": "204320",
+              "role": "로터리·리니어 액추에이터",
+              "sources": [
+                "https://www.hlmando.com/ko/solution/open-innovation/robot-actuator.do"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-03",
+          "name": "베어링·직선운동·배선",
+          "stage": "구동 부품",
+          "items": [
+            {
+              "code": "0004V0"
+            },
+            {
+              "code": "004380",
+              "role": "직선운동 가이드"
+            },
+            {
+              "code": "413630",
+              "role": "케이블 보호·이송"
+            }
+          ]
+        },
+        {
+          "id": "p340-04",
+          "name": "경량 금속·기구 부품",
+          "stage": "구동 부품",
+          "items": [
+            {
+              "code": "125490",
+              "role": "휴머노이드 부품 납품 보도",
+              "sources": [
+                "https://www.tudi.co.kr/news/articleView.html?idxno=851"
+              ]
+            },
+            {
+              "code": "396300",
+              "role": "옛 세아메카닉스 · 로봇 기구 부품",
+              "sources": [
+                "https://htrobotics.kr/contents/greeting.php?lang=ko",
+                "https://spn.stockplus.com/news/api/v1/disclosure_views/koscom/502498"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-05",
+          "name": "라이다·거리 감지",
+          "stage": "센서·제어",
+          "items": [
+            {
+              "code": "464080",
+              "role": "라이다 센서"
+            }
+          ]
+        },
+        {
+          "id": "p340-06",
+          "name": "카메라·3D 센싱 이슈",
+          "stage": "센서·제어",
+          "items": [
+            {
+              "code": "011070"
+            },
+            {
+              "code": "190510"
+            },
+            {
+              "code": "097520"
+            },
+            {
+              "code": "009150",
+              "role": "휴머노이드 카메라 모듈",
+              "sources": [
+                "https://www.tudi.co.kr/news/articleView.html?idxno=735"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-07",
+          "name": "모션 제어·서보 드라이브",
+          "stage": "센서·제어",
+          "items": [
+            {
+              "code": "059120"
+            },
+            {
+              "code": "140670"
+            },
+            {
+              "code": "010120"
+            }
+          ]
+        },
+        {
+          "id": "p340-08",
+          "name": "머신비전·로봇 가이던스",
+          "stage": "센서·제어",
+          "items": [
+            {
+              "code": "475400"
+            },
+            {
+              "code": "300120"
+            },
+            {
+              "code": "290090",
+              "role": "3D 비전 기반 로봇 가이던스",
+              "sources": [
+                "https://twim21.com/kor/business04/sub0301.php"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-09",
+          "name": "촉각 센서·제어 보드",
+          "stage": "센서·제어",
+          "items": [
+            {
+              "code": "115610",
+              "role": "손 촉각 센서 특허 기술",
+              "sources": [
+                "https://imagis.co.kr/bbs/board.php?bo_table=s5_3&wr_id=29"
+              ]
+            },
+            {
+              "code": "012860",
+              "role": "모바일 로봇 제어 보드",
+              "sources": [
+                "https://www.datanet.co.kr/news/articleView.html?idxno=208456"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-10",
+          "name": "다관절·공장 자동화",
+          "stage": "산업용 로봇",
+          "items": [
+            {
+              "code": "090360"
+            },
+            {
+              "code": "388720"
+            },
+            {
+              "code": "459510"
+            },
+            {
+              "code": "317830"
+            },
+            {
+              "code": "090710"
+            },
+            {
+              "code": "099440"
+            },
+            {
+              "code": "079370",
+              "role": "산업용 로봇",
+              "sources": [
+                "https://www.globalzeus.com/kr/sub/products/robot.asp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-11",
+          "name": "협동로봇·작업 셀",
+          "stage": "산업용 로봇",
+          "items": [
+            {
+              "code": "454910"
+            },
+            {
+              "code": "348340"
+            },
+            {
+              "code": "277810"
+            },
+            {
+              "code": "468670"
+            },
+            {
+              "code": "094940",
+              "role": "옛 푸른기술",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/22/000768/20260522001783/70765.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-12",
+          "name": "웨이퍼·정밀 이송",
+          "stage": "산업용 로봇",
+          "items": [
+            {
+              "code": "232680"
+            },
+            {
+              "code": "160980"
+            }
+          ]
+        },
+        {
+          "id": "p340-13",
+          "name": "시험·유압 구동",
+          "stage": "산업용 로봇",
+          "items": [
+            {
+              "code": "199430"
+            }
+          ]
+        },
+        {
+          "id": "p340-14",
+          "name": "위탁 생산·조립",
+          "stage": "산업용 로봇",
+          "items": [
+            {
+              "code": "049070",
+              "role": "서비스 로봇 위탁 생산",
+              "sources": [
+                "https://www.irobotnews.com/news/articleView.html?idxno=48010"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-15",
+          "name": "자율이동·무인운반",
+          "stage": "물류 자동화",
+          "items": [
+            {
+              "code": "056080"
+            },
+            {
+              "code": "117730"
+            },
+            {
+              "code": "484810"
+            },
+            {
+              "code": "381620"
+            },
+            {
+              "code": "011210"
+            },
+            {
+              "code": "217500",
+              "role": "러셀로보틱스 무인운반 시스템",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/15/002146/20260515004770/11013.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-16",
+          "name": "창고·물류 시스템",
+          "stage": "물류 자동화",
+          "items": [
+            {
+              "code": "319400"
+            },
+            {
+              "code": "282880",
+              "role": "옛 코윈테크",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/09/10/000595/20260910001567/70765.htm"
+              ]
+            },
+            {
+              "code": "007820",
+              "role": "옛 에스엠코어",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=649116"
+              ]
+            },
+            {
+              "code": "064400"
+            },
+            {
+              "code": "022100"
+            },
+            {
+              "code": "086280",
+              "role": "물류센터 자율주행·피킹 로봇 적용",
+              "sources": [
+                "https://www.hyundaimotorgroup.com/ko/story/hyundai-glovis-physical-ai-logistics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-17",
+          "name": "관제·공장 운영 소프트웨어",
+          "stage": "물류 자동화",
+          "items": [
+            {
+              "code": "466100"
+            },
+            {
+              "code": "322180",
+              "role": "옛 티라유텍",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/04/01/001030/20250401002571/70765.htm"
+              ]
+            },
+            {
+              "code": "391710"
+            },
+            {
+              "code": "351330"
+            }
+          ]
+        },
+        {
+          "id": "p340-18",
+          "name": "수술 로봇",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "060280"
+            },
+            {
+              "code": "049950"
+            },
+            {
+              "code": "098460"
+            },
+            {
+              "code": "491000",
+              "role": "스타크 수술 로봇 개발",
+              "sources": [
+                "https://www.pharmnews.com/news/articleView.html?idxno=305469"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-19",
+          "name": "재활·웨어러블",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "455900"
+            },
+            {
+              "code": "439960"
+            },
+            {
+              "code": "460940"
+            }
+          ]
+        },
+        {
+          "id": "p340-20",
+          "name": "생활·청소·교육",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "270660"
+            },
+            {
+              "code": "066570"
+            },
+            {
+              "code": "215100"
+            },
+            {
+              "code": "056080"
+            }
+          ]
+        },
+        {
+          "id": "p340-21",
+          "name": "농업용 운반",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "000490",
+              "role": "농업용 운반로봇 출시 이력",
+              "sources": [
+                "https://recruit.daedong.co.kr/news/daedongnews/1808"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-22",
+          "name": "무인 지상차량",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "064350"
+            }
+          ]
+        },
+        {
+          "id": "p340-23",
+          "name": "사족보행·무인화",
+          "stage": "의료·서비스",
+          "items": [
+            {
+              "code": "079550",
+              "role": "옛 LIG넥스원 · 고스트로보틱스 인수 이력",
+              "sources": [
+                "https://www.newswire.co.kr/newsRead.php?no=994175",
+                "https://kind.krx.co.kr/external/2026/04/09/000841/20260409002002/68155.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-24",
+          "name": "로봇 제어·서비스 플랫폼",
+          "stage": "플랫폼·AI",
+          "items": [
+            {
+              "code": "035420"
+            },
+            {
+              "code": "466100"
+            },
+            {
+              "code": "0035S0"
+            }
+          ]
+        },
+        {
+          "id": "p340-25",
+          "name": "산업 AI·엣지 추론 이슈",
+          "stage": "플랫폼·AI",
+          "items": [
+            {
+              "code": "477850"
+            },
+            {
+              "code": "377480"
+            },
+            {
+              "code": "486990"
+            }
+          ]
+        },
+        {
+          "id": "p340-26",
+          "name": "휴머노이드 부품 공급 기대",
+          "stage": "시장 이슈",
+          "items": [
+            {
+              "code": "033240",
+              "role": "휴머노이드 부품 공급 기대 이슈",
+              "sources": [
+                "https://biz.chosun.com/stock/stock_general/2026/12/18/IO4DOFBP6NCGJPVJ2OMBY7WUJA/"
+              ]
+            },
+            {
+              "code": "448900",
+              "role": "금속사출성형·로봇 부품 기대 이슈",
+              "sources": [
+                "https://www.hankyung.com/koreamarket/consensus/pdf/2026-03-79b3166b366a13cdba44a50a9e585501#page=12"
+              ]
+            },
+            {
+              "code": "090460",
+              "role": "로봇 부품 사업 참여 추진 보도",
+              "sources": [
+                "https://www.irobotnews.com/news/articleView.html?idxno=47857"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p340-27",
+          "name": "자동차 그룹 로봇 사업",
+          "stage": "시장 이슈",
+          "items": [
+            {
+              "code": "005380",
+              "role": "그룹 로봇 사업 이슈"
+            },
+            {
+              "code": "000270"
+            },
+            {
+              "code": "012330"
+            },
+            {
+              "code": "307950",
+              "role": "그룹 소프트웨어 연계 이슈"
+            }
+          ]
+        },
+        {
+          "id": "p340-28",
+          "name": "로봇 기업 지분·계열사",
+          "stage": "시장 이슈",
+          "items": [
+            {
+              "code": "000150"
+            },
+            {
+              "code": "267250"
+            },
+            {
+              "code": "030530"
+            },
+            {
+              "code": "003550"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "202",
@@ -4721,7 +5779,7 @@
         ],
         [
           "038060",
-          "루멘스"
+          "루멘스바이오스"
         ],
         [
           "452430",
@@ -4745,7 +5803,56 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9Cled",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "마이크로LED · 제조 공정과 제품",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10021-01",
+          "name": "LED 칩·패키지",
+          "stage": "소자",
+          "items": [
+            {
+              "code": "092190"
+            },
+            {
+              "code": "046890"
+            },
+            {
+              "code": "038060",
+              "role": "옛 루멘스",
+              "sources": [
+                "https://samara.kr/disclosure/20260902900226"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10021-02",
+          "name": "디스플레이 구동 반도체",
+          "stage": "구동",
+          "items": [
+            {
+              "code": "452430"
+            }
+          ]
+        },
+        {
+          "id": "p10021-03",
+          "name": "검사·수리",
+          "stage": "장비",
+          "items": [
+            {
+              "code": "063760"
+            },
+            {
+              "code": "009310"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10022",
@@ -5067,7 +6174,7 @@
       "members": [
         [
           "038060",
-          "루멘스"
+          "루멘스바이오스"
         ],
         [
           "452430",
@@ -5079,7 +6186,40 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%AF%B8%EB%8B%88led",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "미니LED · 제조 공정과 제품",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10024-01",
+          "name": "LED 패키지·백라이트",
+          "stage": "광원",
+          "items": [
+            {
+              "code": "046890"
+            },
+            {
+              "code": "038060",
+              "role": "옛 루멘스",
+              "sources": [
+                "https://samara.kr/disclosure/20260902900226"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10024-02",
+          "name": "구동 반도체",
+          "stage": "구동",
+          "items": [
+            {
+              "code": "452430"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10025",
@@ -6792,7 +7932,7 @@
         ],
         [
           "008970",
-          "동양철관"
+          "KBI동양철관"
         ],
         [
           "014620",
@@ -6832,7 +7972,85 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%B0%EA%B4%80%EB%B0%B8%EB%B8%8C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "배관밸브 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10032-01",
+          "name": "강관 제조",
+          "stage": "배관",
+          "items": [
+            {
+              "code": "092790"
+            },
+            {
+              "code": "008970",
+              "role": "옛 동양철관",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/17/000488/20260317001886/11011.htm"
+              ]
+            },
+            {
+              "code": "306200"
+            },
+            {
+              "code": "071090"
+            },
+            {
+              "code": "005010"
+            }
+          ]
+        },
+        {
+          "id": "p10032-02",
+          "name": "강관 계열사",
+          "stage": "배관",
+          "items": [
+            {
+              "code": "003030"
+            }
+          ]
+        },
+        {
+          "id": "p10032-03",
+          "name": "배관용 피팅",
+          "stage": "이음쇠",
+          "items": [
+            {
+              "code": "014620"
+            },
+            {
+              "code": "023160"
+            }
+          ]
+        },
+        {
+          "id": "p10032-04",
+          "name": "계장용 피팅·밸브",
+          "stage": "유체 제어",
+          "items": [
+            {
+              "code": "013030"
+            },
+            {
+              "code": "452280"
+            }
+          ]
+        },
+        {
+          "id": "p10032-05",
+          "name": "산업용 밸브",
+          "stage": "유체 제어",
+          "items": [
+            {
+              "code": "039610"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10033",
@@ -7066,7 +8284,55 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B0%B8%EB%A5%98%EC%97%85",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "밸류업 · 주주환원 이슈",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "기업가치 제고와 관련해 시장에서 함께 거론된 업종 기준입니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10035-01",
+          "name": "은행계 지주",
+          "stage": "금융",
+          "items": [
+            {
+              "code": "105560"
+            },
+            {
+              "code": "055550"
+            },
+            {
+              "code": "086790"
+            }
+          ]
+        },
+        {
+          "id": "p10035-02",
+          "name": "보험·종합금융",
+          "stage": "금융",
+          "items": [
+            {
+              "code": "000810"
+            },
+            {
+              "code": "138040"
+            }
+          ]
+        },
+        {
+          "id": "p10035-03",
+          "name": "완성차·주주환원 이슈",
+          "stage": "제조",
+          "items": [
+            {
+              "code": "000270"
+            },
+            {
+              "code": "005380"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "30",
@@ -7108,10 +8374,124 @@
         [
           "001450",
           "현대해상"
+        ],
+        [
+          "000400",
+          "롯데손해보험"
+        ],
+        [
+          "000540",
+          "흥국화재"
+        ],
+        [
+          "000370",
+          "한화손해보험"
+        ],
+        [
+          "085620",
+          "미래에셋생명"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EB%B3%B4%ED%97%98",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "보험 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p30-01",
+          "name": "생명보험",
+          "stage": "보험 인수",
+          "items": [
+            {
+              "code": "032830"
+            },
+            {
+              "code": "088350"
+            },
+            {
+              "code": "085620",
+              "role": "생명보험사",
+              "sources": [
+                "https://www.klia.or.kr/klia/company/member/list.do"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p30-02",
+          "name": "손해보험",
+          "stage": "보험 인수",
+          "items": [
+            {
+              "code": "005830"
+            },
+            {
+              "code": "000810"
+            },
+            {
+              "code": "001450"
+            },
+            {
+              "code": "000400",
+              "role": "손해보험사",
+              "sources": [
+                "https://knia.or.kr/eng/member/member01"
+              ]
+            },
+            {
+              "code": "000540",
+              "role": "손해보험사",
+              "sources": [
+                "https://knia.or.kr/eng/member/member01"
+              ]
+            },
+            {
+              "code": "000370",
+              "role": "손해보험사",
+              "sources": [
+                "https://knia.or.kr/eng/member/member01"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p30-03",
+          "name": "보증보험",
+          "stage": "특수보험",
+          "items": [
+            {
+              "code": "031210"
+            }
+          ]
+        },
+        {
+          "id": "p30-04",
+          "name": "재보험",
+          "stage": "특수보험",
+          "items": [
+            {
+              "code": "003690"
+            }
+          ]
+        },
+        {
+          "id": "p30-05",
+          "name": "보험 계열사·플랫폼",
+          "stage": "간접 연결",
+          "items": [
+            {
+              "code": "138040",
+              "role": "손해보험 계열사"
+            },
+            {
+              "code": "377300",
+              "role": "보험 자회사·비교 서비스"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10036",
@@ -8467,7 +9847,77 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%84%AC%EC%9C%A0%EC%9D%98%EB%A5%98",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "섬유의류 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10045-01",
+          "name": "화학섬유·산업용 원사",
+          "stage": "원료",
+          "items": [
+            {
+              "code": "298050"
+            },
+            {
+              "code": "120110"
+            },
+            {
+              "code": "003240"
+            },
+            {
+              "code": "298020"
+            }
+          ]
+        },
+        {
+          "id": "p10045-02",
+          "name": "면사·직물",
+          "stage": "원료",
+          "items": [
+            {
+              "code": "001530"
+            }
+          ]
+        },
+        {
+          "id": "p10045-03",
+          "name": "의류 주문자 생산·설계 생산",
+          "stage": "생산",
+          "items": [
+            {
+              "code": "145170"
+            },
+            {
+              "code": "111770"
+            },
+            {
+              "code": "105630"
+            }
+          ]
+        },
+        {
+          "id": "p10045-04",
+          "name": "브랜드·의류 판매",
+          "stage": "유통",
+          "items": [
+            {
+              "code": "383220"
+            },
+            {
+              "code": "093050"
+            },
+            {
+              "code": "081660"
+            },
+            {
+              "code": "033340"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10046",
@@ -9403,7 +10853,51 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "신용카드 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10054-01",
+          "name": "카드 발급·신용공여",
+          "stage": "발급",
+          "items": [
+            {
+              "code": "029780"
+            }
+          ]
+        },
+        {
+          "id": "p10054-02",
+          "name": "가맹점 단말·승인 중계",
+          "stage": "승인·정산",
+          "items": [
+            {
+              "code": "036800"
+            },
+            {
+              "code": "025770"
+            }
+          ]
+        },
+        {
+          "id": "p10054-03",
+          "name": "전자지급결제·간편결제",
+          "stage": "승인·정산",
+          "items": [
+            {
+              "code": "060250",
+              "role": "온라인 결제대행"
+            },
+            {
+              "code": "377300",
+              "role": "간편결제"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10055",
@@ -9982,7 +11476,52 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%96%B8%ED%83%9D%ED%8A%B8",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "언택트 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10061-01",
+          "name": "원격근무·화상회의",
+          "stage": "비대면 서비스",
+          "items": [
+            {
+              "code": "131370"
+            }
+          ]
+        },
+        {
+          "id": "p10061-02",
+          "name": "원격의료·병원 플랫폼",
+          "stage": "비대면 서비스",
+          "items": [
+            {
+              "code": "033230"
+            },
+            {
+              "code": "263700"
+            }
+          ]
+        },
+        {
+          "id": "p10061-03",
+          "name": "키오스크·무인 단말",
+          "stage": "무인화",
+          "items": [
+            {
+              "code": "094940"
+            },
+            {
+              "code": "052600"
+            },
+            {
+              "code": "063570"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10062",
@@ -10222,7 +11761,48 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%97%94%EB%8D%B0%EB%AF%B9",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "엔데믹 · 대면 활동 재개 이슈",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10064-01",
+          "name": "화장품 제조·브랜드",
+          "stage": "외출 소비",
+          "items": [
+            {
+              "code": "352480"
+            },
+            {
+              "code": "090430"
+            },
+            {
+              "code": "078520"
+            },
+            {
+              "code": "192820"
+            }
+          ]
+        },
+        {
+          "id": "p10064-02",
+          "name": "공연·콘텐츠 관련 이력",
+          "stage": "대면 활동",
+          "items": [
+            {
+              "code": "035760"
+            },
+            {
+              "code": "032800"
+            },
+            {
+              "code": "352820"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10065",
@@ -11922,7 +13502,78 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9D%80%ED%96%89",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "은행 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p32-01",
+          "name": "시중은행 계열",
+          "stage": "금융지주",
+          "items": [
+            {
+              "code": "105560"
+            },
+            {
+              "code": "055550"
+            },
+            {
+              "code": "316140"
+            },
+            {
+              "code": "086790"
+            }
+          ]
+        },
+        {
+          "id": "p32-02",
+          "name": "지역은행 계열",
+          "stage": "금융지주",
+          "items": [
+            {
+              "code": "138930"
+            },
+            {
+              "code": "175330"
+            }
+          ]
+        },
+        {
+          "id": "p32-03",
+          "name": "기업금융·지역은행",
+          "stage": "은행",
+          "items": [
+            {
+              "code": "024110"
+            },
+            {
+              "code": "006220"
+            }
+          ]
+        },
+        {
+          "id": "p32-04",
+          "name": "인터넷은행",
+          "stage": "은행",
+          "items": [
+            {
+              "code": "323410"
+            }
+          ]
+        },
+        {
+          "id": "p32-05",
+          "name": "저축은행",
+          "stage": "저축은행",
+          "items": [
+            {
+              "code": "007330"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10074",
@@ -12144,7 +13795,87 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9D%8C%EC%8B%9D%EB%A3%8C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "음식료 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10075-01",
+          "name": "가공식품·수산",
+          "stage": "식품",
+          "items": [
+            {
+              "code": "097950"
+            },
+            {
+              "code": "006040"
+            },
+            {
+              "code": "003960"
+            }
+          ]
+        },
+        {
+          "id": "p10075-02",
+          "name": "면류·과자",
+          "stage": "식품",
+          "items": [
+            {
+              "code": "004370"
+            },
+            {
+              "code": "003230"
+            },
+            {
+              "code": "271560"
+            }
+          ]
+        },
+        {
+          "id": "p10075-03",
+          "name": "첨가물·건강식품",
+          "stage": "식품",
+          "items": [
+            {
+              "code": "009780"
+            },
+            {
+              "code": "353190"
+            }
+          ]
+        },
+        {
+          "id": "p10075-04",
+          "name": "주류·주정",
+          "stage": "음료",
+          "items": [
+            {
+              "code": "033920"
+            },
+            {
+              "code": "000890"
+            },
+            {
+              "code": "017890"
+            }
+          ]
+        },
+        {
+          "id": "p10075-05",
+          "name": "음료·커피 계열사",
+          "stage": "음료",
+          "items": [
+            {
+              "code": "051900"
+            },
+            {
+              "code": "026960"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "427",
@@ -12406,7 +14137,7 @@
         ],
         [
           "475400",
-          "씨메스"
+          "씨메스로보틱스"
         ],
         [
           "413630",
@@ -12422,11 +14153,11 @@
         ],
         [
           "056190",
-          "에스에프에이"
+          "SFA"
         ],
         [
           "007820",
-          "에스엠코어"
+          "엠엑스로보틱스"
         ],
         [
           "317830",
@@ -12466,7 +14197,7 @@
         ],
         [
           "282880",
-          "코윈테크"
+          "코윈로보틱스"
         ],
         [
           "060280",
@@ -12502,7 +14233,165 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%9E%90%EB%8F%99%ED%99%94",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "자동화 · 생산과 물류 공정",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10079-01",
+          "name": "공장 제어·모션 제어",
+          "stage": "제어",
+          "items": [
+            {
+              "code": "010120"
+            },
+            {
+              "code": "059120"
+            },
+            {
+              "code": "140670"
+            },
+            {
+              "code": "351330"
+            }
+          ]
+        },
+        {
+          "id": "p10079-02",
+          "name": "공장 운영·생산관리",
+          "stage": "제어",
+          "items": [
+            {
+              "code": "322180"
+            },
+            {
+              "code": "373170"
+            },
+            {
+              "code": "022100"
+            }
+          ]
+        },
+        {
+          "id": "p10079-03",
+          "name": "감속기·모터·배선",
+          "stage": "구동·부품",
+          "items": [
+            {
+              "code": "058610"
+            },
+            {
+              "code": "160190"
+            },
+            {
+              "code": "092200"
+            },
+            {
+              "code": "413630"
+            }
+          ]
+        },
+        {
+          "id": "p10079-04",
+          "name": "로봇 셀·조립 자동화",
+          "stage": "조립·검사",
+          "items": [
+            {
+              "code": "459510"
+            },
+            {
+              "code": "348340"
+            },
+            {
+              "code": "454910"
+            },
+            {
+              "code": "090360"
+            },
+            {
+              "code": "317830"
+            },
+            {
+              "code": "388720"
+            }
+          ]
+        },
+        {
+          "id": "p10079-05",
+          "name": "비전 검사·공정 장비",
+          "stage": "조립·검사",
+          "items": [
+            {
+              "code": "475400",
+              "role": "옛 씨메스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/04/16/000644/20260416001763/70765.htm"
+              ]
+            },
+            {
+              "code": "432470"
+            },
+            {
+              "code": "271830"
+            }
+          ]
+        },
+        {
+          "id": "p10079-06",
+          "name": "무인 이송·자율주행",
+          "stage": "이송·물류",
+          "items": [
+            {
+              "code": "056080"
+            },
+            {
+              "code": "117730"
+            },
+            {
+              "code": "484810"
+            },
+            {
+              "code": "381620"
+            }
+          ]
+        },
+        {
+          "id": "p10079-07",
+          "name": "물류 시스템 구축",
+          "stage": "이송·물류",
+          "items": [
+            {
+              "code": "056190",
+              "role": "옛 에스에프에이",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/06/22/000507/20260622001224/70792.htm"
+              ]
+            },
+            {
+              "code": "007820",
+              "role": "옛 에스엠코어",
+              "sources": [
+                "https://www.digitaltoday.co.kr/news/articleView.html?idxno=649116"
+              ]
+            },
+            {
+              "code": "282880",
+              "role": "옛 코윈테크",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/09/10/000595/20260910001567/70765.htm"
+              ]
+            },
+            {
+              "code": "319400"
+            },
+            {
+              "code": "391710"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10080",
@@ -15948,7 +17837,7 @@
       "members": [
         [
           "078130",
-          "국일제지"
+          "에스엠국일"
         ],
         [
           "017650",
@@ -15989,10 +17878,117 @@
         [
           "004540",
           "깨끗한나라"
+        ],
+        [
+          "009200",
+          "무림페이퍼"
+        ],
+        [
+          "001810",
+          "무림SP"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A0%9C%EC%A7%80",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "제지 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p205-01",
+          "name": "펄프·인쇄용지",
+          "stage": "원지",
+          "items": [
+            {
+              "code": "009580"
+            },
+            {
+              "code": "009200",
+              "role": "인쇄용지",
+              "sources": [
+                "https://kind.krx.co.kr/external/2025/03/17/000371/20250317001843/11011.htm"
+              ]
+            },
+            {
+              "code": "213500"
+            }
+          ]
+        },
+        {
+          "id": "p205-02",
+          "name": "특수지",
+          "stage": "원지",
+          "items": [
+            {
+              "code": "078130",
+              "role": "옛 국일제지",
+              "sources": [
+                "https://kind.krx.co.kr/corpdetail/totalinfo.do?isurCd=07813&kisComCd=341789&method=searchTotalInfo&repIsuCd=KR7078130002"
+              ]
+            },
+            {
+              "code": "001810",
+              "role": "특수지",
+              "sources": [
+                "https://www.moorim.co.kr/companyinfo/sp_outline.php"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p205-03",
+          "name": "골판지 원지",
+          "stage": "포장",
+          "items": [
+            {
+              "code": "017650"
+            },
+            {
+              "code": "016590"
+            },
+            {
+              "code": "002310"
+            }
+          ]
+        },
+        {
+          "id": "p205-04",
+          "name": "골판지·상자 가공",
+          "stage": "포장",
+          "items": [
+            {
+              "code": "023600"
+            },
+            {
+              "code": "011280"
+            },
+            {
+              "code": "002200"
+            }
+          ]
+        },
+        {
+          "id": "p205-05",
+          "name": "위생용지·백판지",
+          "stage": "생활용품",
+          "items": [
+            {
+              "code": "004540"
+            }
+          ]
+        },
+        {
+          "id": "p205-06",
+          "name": "제지 계열사",
+          "stage": "지주사",
+          "items": [
+            {
+              "code": "034810"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "298",
@@ -16767,10 +18763,165 @@
         [
           "003530",
           "한화투자증권"
+        ],
+        [
+          "001290",
+          "상상인증권"
+        ],
+        [
+          "001200",
+          "유진투자증권"
+        ],
+        [
+          "003470",
+          "유안타증권"
+        ],
+        [
+          "001270",
+          "부국증권"
+        ],
+        [
+          "001750",
+          "한양증권"
+        ],
+        [
+          "003540",
+          "대신증권"
+        ],
+        [
+          "016610",
+          "DB증권"
+        ],
+        [
+          "030210",
+          "다올투자증권"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%A6%9D%EA%B6%8C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "증권 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p33-01",
+          "name": "종합 증권·자산관리",
+          "stage": "증권업",
+          "items": [
+            {
+              "code": "005940"
+            },
+            {
+              "code": "006800"
+            },
+            {
+              "code": "016360"
+            },
+            {
+              "code": "001720"
+            },
+            {
+              "code": "003530"
+            },
+            {
+              "code": "003540",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/04/16/000560/20260416001577/00636.htm"
+              ]
+            },
+            {
+              "code": "003470",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/07/22/000800/20260722000073/99602.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p33-02",
+          "name": "온라인 위탁매매",
+          "stage": "증권업",
+          "items": [
+            {
+              "code": "039490"
+            }
+          ]
+        },
+        {
+          "id": "p33-03",
+          "name": "기업금융·위탁매매",
+          "stage": "증권업",
+          "items": [
+            {
+              "code": "078020"
+            },
+            {
+              "code": "001510"
+            },
+            {
+              "code": "190650"
+            },
+            {
+              "code": "001200",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/05/001733/20260305003867/00660.htm"
+              ]
+            },
+            {
+              "code": "001270",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/common/companysummary.do?lstCd=undefined&menuIndex=0&method=searchCompanySummaryOvrvwDetail&methodType=0&spotIsuTrdMktTpCd=1&strIsurCd=00127&taskDv=01"
+              ]
+            },
+            {
+              "code": "001750",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/common/companysummary.do?lstCd=undefined&menuIndex=0&method=searchCompanySummaryOvrvwDetail&methodType=0&spotIsuTrdMktTpCd=1&strIsurCd=00175&taskDv=01"
+              ]
+            },
+            {
+              "code": "016610",
+              "role": "증권업",
+              "sources": [
+                "https://m.kofia.or.kr/members/m_12/sub020201.do?srchCate=4"
+              ]
+            },
+            {
+              "code": "030210",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/03/12/000851/20260312002352/11011.htm"
+              ]
+            },
+            {
+              "code": "001290",
+              "role": "증권업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2024/11/29/000270/20241129000101/%28Web%292024%20%EC%83%81%EC%83%81%EC%9D%B8%EC%A6%9D%EA%B6%8C%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EA%B2%BD%EC%98%81%EB%B3%B4%EA%B3%A0%EC%84%9C_%EC%B5%9C%EC%A2%85%282024.11.29-V1%29.pdf#page=6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p33-04",
+          "name": "증권 계열사 보유",
+          "stage": "지주사",
+          "items": [
+            {
+              "code": "071050"
+            },
+            {
+              "code": "138040"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "125",
@@ -17124,10 +19275,105 @@
         [
           "319400",
           "현대무벡스"
+        ],
+        [
+          "011390",
+          "부산산업"
+        ],
+        [
+          "069460",
+          "대호에이엘"
+        ],
+        [
+          "234300",
+          "에스트래픽"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%EC%B2%A0%EB%8F%84",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "철도 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p77-01",
+          "name": "토목·터널·기초",
+          "stage": "선로 건설",
+          "items": [
+            {
+              "code": "046940"
+            },
+            {
+              "code": "026150"
+            },
+            {
+              "code": "000720"
+            }
+          ]
+        },
+        {
+          "id": "p77-02",
+          "name": "콘크리트 침목·계열사",
+          "stage": "선로 건설",
+          "items": [
+            {
+              "code": "011390",
+              "role": "계열사 콘크리트 침목 사업",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/11/16/000101/20261116000168/11013.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p77-03",
+          "name": "철도차량·전동차",
+          "stage": "차량·역사",
+          "items": [
+            {
+              "code": "064350"
+            },
+            {
+              "code": "069460",
+              "role": "철도차량 차체 구조물",
+              "sources": [
+                "https://daeho-al.com/theme/ins/html/sub02/business02.php"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p77-04",
+          "name": "승강장 안전문",
+          "stage": "차량·역사",
+          "items": [
+            {
+              "code": "319400"
+            }
+          ]
+        },
+        {
+          "id": "p77-05",
+          "name": "관제·신호·차상 제어",
+          "stage": "운행 제어",
+          "items": [
+            {
+              "code": "045390"
+            },
+            {
+              "code": "032820"
+            },
+            {
+              "code": "234300",
+              "role": "철도 신호 솔루션",
+              "sources": [
+                "https://straffic.co.kr/user/movePage/22/view"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10093",
@@ -17568,7 +19814,7 @@
         ],
         [
           "242040",
-          "나무기술"
+          "나무AX"
         ],
         [
           "018260",
@@ -17592,7 +19838,76 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "클라우드 · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10098-01",
+          "name": "클라우드·통신 인프라",
+          "stage": "서비스",
+          "items": [
+            {
+              "code": "030200"
+            },
+            {
+              "code": "181710"
+            },
+            {
+              "code": "032640"
+            }
+          ]
+        },
+        {
+          "id": "p10098-02",
+          "name": "기업 시스템 전환·운영",
+          "stage": "구축·관리",
+          "items": [
+            {
+              "code": "064400"
+            },
+            {
+              "code": "018260"
+            },
+            {
+              "code": "307950"
+            },
+            {
+              "code": "272210"
+            },
+            {
+              "code": "010280"
+            }
+          ]
+        },
+        {
+          "id": "p10098-03",
+          "name": "컨테이너·클라우드 관리",
+          "stage": "구축·관리",
+          "items": [
+            {
+              "code": "242040",
+              "role": "옛 나무기술",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/06/30/000344/20260629001270/70659.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10098-04",
+          "name": "구매·공급망 소프트웨어",
+          "stage": "응용",
+          "items": [
+            {
+              "code": "058970",
+              "role": "공급망 관리 소프트웨어"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "225",
@@ -18077,7 +20392,72 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%8F%B4%EB%8D%94%EB%B8%94",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "폴더블 · 제조 공정과 제품",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10104-01",
+          "name": "초박형 유리·가공",
+          "stage": "커버",
+          "items": [
+            {
+              "code": "484120"
+            },
+            {
+              "code": "179900"
+            }
+          ]
+        },
+        {
+          "id": "p10104-02",
+          "name": "보호 필름",
+          "stage": "커버",
+          "items": [
+            {
+              "code": "148150"
+            }
+          ]
+        },
+        {
+          "id": "p10104-03",
+          "name": "힌지·내장 지지판",
+          "stage": "기구",
+          "items": [
+            {
+              "code": "060720"
+            },
+            {
+              "code": "441270"
+            }
+          ]
+        },
+        {
+          "id": "p10104-04",
+          "name": "연성기판·모듈",
+          "stage": "회로",
+          "items": [
+            {
+              "code": "090460"
+            },
+            {
+              "code": "290550"
+            }
+          ]
+        },
+        {
+          "id": "p10104-05",
+          "name": "레이저 가공 장비",
+          "stage": "가공",
+          "items": [
+            {
+              "code": "161580"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10105",
@@ -18422,7 +20802,93 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3A%ED%95%80%ED%85%8C%ED%81%AC",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "핀테크 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p344-01",
+          "name": "인터넷은행·간편결제",
+          "stage": "금융 플랫폼",
+          "items": [
+            {
+              "code": "323410"
+            },
+            {
+              "code": "377300"
+            }
+          ]
+        },
+        {
+          "id": "p344-02",
+          "name": "계열사 연결",
+          "stage": "금융 플랫폼",
+          "items": [
+            {
+              "code": "035420"
+            },
+            {
+              "code": "035720"
+            },
+            {
+              "code": "181710"
+            }
+          ]
+        },
+        {
+          "id": "p344-03",
+          "name": "온라인·휴대폰 결제",
+          "stage": "결제",
+          "items": [
+            {
+              "code": "060250"
+            },
+            {
+              "code": "035600"
+            },
+            {
+              "code": "064260"
+            },
+            {
+              "code": "234340"
+            },
+            {
+              "code": "032190"
+            }
+          ]
+        },
+        {
+          "id": "p344-04",
+          "name": "신용정보·금융 데이터 연결",
+          "stage": "데이터",
+          "items": [
+            {
+              "code": "030190"
+            },
+            {
+              "code": "294570"
+            },
+            {
+              "code": "462860"
+            }
+          ]
+        },
+        {
+          "id": "p344-05",
+          "name": "기업 자금관리·스마트금융",
+          "stage": "금융 소프트웨어",
+          "items": [
+            {
+              "code": "053580"
+            },
+            {
+              "code": "163730"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10109",
@@ -21384,7 +23850,88 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Aipo",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "IPO · 상장 이력과 투자 회수",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "기존 상장 이력과 투자 회수 이슈를 구분했습니다. 공모 일정은 별도로 확인하세요. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10135-01",
+          "name": "벤처투자·회수 이슈",
+          "stage": "투자",
+          "items": [
+            {
+              "code": "246690",
+              "role": "투자기업 상장에 따른 회수 이슈"
+            }
+          ]
+        },
+        {
+          "id": "p10135-02",
+          "name": "의료·바이오",
+          "stage": "상장 이력",
+          "items": [
+            {
+              "code": "387690"
+            },
+            {
+              "code": "365660"
+            },
+            {
+              "code": "014950"
+            },
+            {
+              "code": "0013Y0"
+            }
+          ]
+        },
+        {
+          "id": "p10135-03",
+          "name": "로봇·산업 AI",
+          "stage": "상장 이력",
+          "items": [
+            {
+              "code": "477850"
+            },
+            {
+              "code": "468670"
+            },
+            {
+              "code": "0035S0"
+            },
+            {
+              "code": "439960"
+            }
+          ]
+        },
+        {
+          "id": "p10135-04",
+          "name": "반도체·항공 부품",
+          "stage": "상장 이력",
+          "items": [
+            {
+              "code": "179880"
+            },
+            {
+              "code": "288180"
+            },
+            {
+              "code": "0155E0"
+            }
+          ]
+        },
+        {
+          "id": "p10135-05",
+          "name": "광고 기술",
+          "stage": "상장 이력",
+          "items": [
+            {
+              "code": "0039P0"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10136",
@@ -21631,7 +24178,7 @@
         ],
         [
           "038060",
-          "루멘스"
+          "루멘스바이오스"
         ],
         [
           "141000",
@@ -21663,7 +24210,88 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Alcd",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "LCD · 제조 공정과 제품",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10138-01",
+          "name": "감광재·공정용 용제",
+          "stage": "소재",
+          "items": [
+            {
+              "code": "005290"
+            },
+            {
+              "code": "445180"
+            }
+          ]
+        },
+        {
+          "id": "p10138-02",
+          "name": "세정·열처리",
+          "stage": "전공정",
+          "items": [
+            {
+              "code": "068790"
+            },
+            {
+              "code": "079370"
+            },
+            {
+              "code": "141000"
+            }
+          ]
+        },
+        {
+          "id": "p10138-03",
+          "name": "패널 생산·구동 회로",
+          "stage": "패널",
+          "items": [
+            {
+              "code": "034220"
+            },
+            {
+              "code": "108320"
+            }
+          ]
+        },
+        {
+          "id": "p10138-04",
+          "name": "LED 백라이트",
+          "stage": "패널",
+          "items": [
+            {
+              "code": "038060",
+              "role": "옛 루멘스",
+              "sources": [
+                "https://samara.kr/disclosure/20260902900226"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10138-05",
+          "name": "광학 검사·접촉 검사",
+          "stage": "검사",
+          "items": [
+            {
+              "code": "078150"
+            },
+            {
+              "code": "137940"
+            },
+            {
+              "code": "088130"
+            },
+            {
+              "code": "321260"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10139",
@@ -21724,7 +24352,34 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Ama",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "M&A · 기업결합 이력",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "과거 기업결합 사례입니다. 현재 인수 추진 여부와 구분해 보세요. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10139-01",
+          "name": "최대주주 변경·경영권 인수 이력",
+          "stage": "로봇 기업 인수",
+          "items": [
+            {
+              "code": "277810",
+              "role": "삼성전자 최대주주 변경 관련 기업결합 승인",
+              "sources": [
+                "https://rainbow-robotics.com/%EA%B3%B5%EC%A0%95%EA%B1%B0%EB%9E%98%EC%9C%84%EC%9B%90%ED%9A%8C-%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EB%A0%88%EC%9D%B8%EB%B3%B4%EC%9A%B0%EB%A1%9C/"
+              ]
+            },
+            {
+              "code": "090360",
+              "role": "LG전자 경영권 인수 이력",
+              "sources": [
+                "https://www.yna.co.kr/view/AKR20180717105900003"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10140",
@@ -21810,7 +24465,23 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Amro",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "MRO · 제품과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10141-01",
+          "name": "소모성 자재 구매 대행",
+          "stage": "기업 조달",
+          "items": [
+            {
+              "code": "122900"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10142",
@@ -21953,10 +24624,192 @@
         [
           "014680",
           "한솔케미칼"
+        ],
+        [
+          "171090",
+          "선익시스템"
+        ],
+        [
+          "255440",
+          "야스"
+        ],
+        [
+          "371950",
+          "풍원정밀"
+        ],
+        [
+          "265520",
+          "AP시스템"
+        ],
+        [
+          "088130",
+          "동아엘텍"
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Aoled",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "OLED · 제조 공정과 제품",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10143-01",
+          "name": "유기 발광·기능성 재료",
+          "stage": "소재",
+          "items": [
+            {
+              "code": "213420"
+            },
+            {
+              "code": "239890"
+            },
+            {
+              "code": "475660"
+            },
+            {
+              "code": "083470"
+            }
+          ]
+        },
+        {
+          "id": "p10143-02",
+          "name": "공정 화학재료·보호 필름",
+          "stage": "소재",
+          "items": [
+            {
+              "code": "005290"
+            },
+            {
+              "code": "357780"
+            },
+            {
+              "code": "272290"
+            }
+          ]
+        },
+        {
+          "id": "p10143-03",
+          "name": "박막 형성·열처리",
+          "stage": "전공정",
+          "items": [
+            {
+              "code": "036930"
+            },
+            {
+              "code": "240810"
+            },
+            {
+              "code": "265520",
+              "role": "레이저 열처리 장비",
+              "sources": [
+                "https://apsystems.co.kr/business/display01.asp"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10143-04",
+          "name": "유기물 증착 장비",
+          "stage": "전공정",
+          "items": [
+            {
+              "code": "171090",
+              "role": "OLED 증착 장비",
+              "sources": [
+                "https://www.etnews.com/20260915000156"
+              ]
+            },
+            {
+              "code": "255440",
+              "role": "OLED 증착 장비",
+              "sources": [
+                "https://www.etnews.com/20260915000156"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10143-05",
+          "name": "증착용 마스크",
+          "stage": "전공정",
+          "items": [
+            {
+              "code": "347770"
+            },
+            {
+              "code": "371950",
+              "role": "OLED 증착용 금속 마스크",
+              "sources": [
+                "https://samara.kr/disclosure/20260814000952"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10143-06",
+          "name": "패널 제조·계열사",
+          "stage": "패널",
+          "items": [
+            {
+              "code": "034220"
+            },
+            {
+              "code": "005930",
+              "role": "삼성디스플레이 계열 연결"
+            }
+          ]
+        },
+        {
+          "id": "p10143-07",
+          "name": "구동 반도체",
+          "stage": "패널",
+          "items": [
+            {
+              "code": "108320"
+            }
+          ]
+        },
+        {
+          "id": "p10143-08",
+          "name": "합착·레이저 가공",
+          "stage": "후공정",
+          "items": [
+            {
+              "code": "290520"
+            },
+            {
+              "code": "039030"
+            },
+            {
+              "code": "089890"
+            }
+          ]
+        },
+        {
+          "id": "p10143-09",
+          "name": "검사·수리",
+          "stage": "후공정",
+          "items": [
+            {
+              "code": "143540"
+            },
+            {
+              "code": "009310"
+            },
+            {
+              "code": "321260"
+            },
+            {
+              "code": "088130",
+              "role": "OLED 검사 장비",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/05/15/003287/20260515007539/11013.htm"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10144",
@@ -22270,7 +25123,7 @@
         ],
         [
           "296640",
-          "이노룰스"
+          "이노에이엑스"
         ],
         [
           "100030",
@@ -22282,7 +25135,47 @@
         ]
       ],
       "sourceUrl": "https://thealphahorizon.com/market/?view=themes&as_of=2026-12-05&theme=nomad%3Atheme%3Arpa",
-      "sourceDate": "2026-12-05"
+      "sourceDate": "2026-12-05",
+      "processHeading": "RPA · 업무 자동화 단계",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p10148-01",
+          "name": "문자 인식·문서 자동화",
+          "stage": "문서 처리",
+          "items": [
+            {
+              "code": "100030"
+            }
+          ]
+        },
+        {
+          "id": "p10148-02",
+          "name": "업무 규칙·의사결정 자동화",
+          "stage": "의사결정",
+          "items": [
+            {
+              "code": "296640",
+              "role": "옛 이노룰스",
+              "sources": [
+                "https://kind.krx.co.kr/external/2026/04/16/000413/20260416001279/70765.htm"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "p10148-03",
+          "name": "RPA 솔루션·구축",
+          "stage": "업무 자동화",
+          "items": [
+            {
+              "code": "022100"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "10149",
@@ -22367,6 +25260,22 @@
           "330730",
           "스톤브릿지벤처스"
         ]
+      ],
+      "processHeading": "창업투자 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p20160-01",
+          "name": "벤처펀드 운용·투자 회수",
+          "stage": "벤처투자",
+          "items": [
+            {
+              "code": "330730"
+            }
+          ]
+        }
       ]
     },
     {
@@ -22394,6 +25303,46 @@
           "088340",
           "유라클"
         ]
+      ],
+      "processHeading": "지역화폐 · 운영과 결제",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p31001-01",
+          "name": "지역화폐 플랫폼·카드",
+          "stage": "발행·운영",
+          "items": [
+            {
+              "code": "052400",
+              "role": "지역화폐 플랫폼"
+            }
+          ]
+        },
+        {
+          "id": "p31001-02",
+          "name": "모바일 상품권·간편결제 이슈",
+          "stage": "결제",
+          "items": [
+            {
+              "code": "094480"
+            }
+          ]
+        },
+        {
+          "id": "p31001-03",
+          "name": "금융 데이터·자금관리 이슈",
+          "stage": "금융 연계",
+          "items": [
+            {
+              "code": "294570"
+            },
+            {
+              "code": "053580"
+            }
+          ]
+        }
       ]
     },
     {
@@ -22409,6 +25358,32 @@
           "234340",
           "헥토파이낸셜"
         ]
+      ],
+      "processHeading": "전자결제 · 업종과 서비스",
+      "collapseCodes": true,
+      "filterTitle": "세부 분류",
+      "processIntro": "한 종목이 여러 항목에 속해도 전체 목록에서는 한 번만 셉니다. 세부 항목을 누르면 종목 차트가 열립니다.",
+      "processes": [
+        {
+          "id": "p31006-01",
+          "name": "휴대폰·온라인 결제",
+          "stage": "결제 수단",
+          "items": [
+            {
+              "code": "094480"
+            }
+          ]
+        },
+        {
+          "id": "p31006-02",
+          "name": "계좌 기반 결제·가상계좌",
+          "stage": "결제 수단",
+          "items": [
+            {
+              "code": "234340"
+            }
+          ]
+        }
       ]
     },
     {

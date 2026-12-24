@@ -135,14 +135,34 @@ function detail() {
   void renderSimilar(r);
 }
 let savedAnchors;
+// The scanner has already cross-checked this KRX candle and reference close.
+// A rolling history may include a different session; do not overwrite a verified KRX snapshot with it.
+function selectChartBars(stock, historical) {
+  const history = (historical || []).filter(bar => bar[0] <= stock.date);
+  const snapshot = (stock.bars || []).filter(bar => bar[0] <= stock.date);
+  const latest = snapshot.at(-1);
+  const prior = snapshot.at(-2);
+  const verifiedKRX = !integrated && stock.status !== 'unresolved' &&
+    latest?.[0] === stock.date && latest[4] === stock.close &&
+    latest[1] === stock.open && latest[2] === stock.high && latest[3] === stock.low &&
+    prior?.[4] === stock.previous_close && Number.isFinite(stock.previous_close) && stock.previous_close > 0;
+  const byDate = new Map(history.map(bar => [bar[0], bar]));
+  const conflict = verifiedKRX && snapshot.some(bar => {
+    const historicalBar = byDate.get(bar[0]);
+    return historicalBar && bar.slice(1,6).some((value,i) => value !== historicalBar[i+1]);
+  });
+  // For a conflicting series, recompute only supported MAs from the verified candles.
+  // Never splice unverified prior market candles into a verified KRX 60-day chart.
+  return {bars: conflict ? mergeBars(snapshot) : mergeBars(history, snapshot), verifiedKRX, conflict};
+}
 async function enrichChart(stock) {
   const history = await loadRollingHistory(stock.code);
   const index = await loadChartIndex();
   const historical = history?.bars?.length ? history.bars : await loadBars(stock.code).catch(() => []);
-  const bars = mergeBars(historical.filter(bar=>bar[0]<=stock.date), (stock.bars || []).filter(bar => bar[0] <= stock.date));
+  const {bars, verifiedKRX, conflict} = selectChartBars(stock, historical);
   const last = bars.at(-1);
   const chartDate = last?.[0] || stock.date;
-  const close = last?.[4] ?? stock.close;
+  const close = verifiedKRX ? stock.close : (last?.[4] ?? stock.close);
   let anchor = history?.anchor;
   if (!integrated && (!anchor || anchor[2] > chartDate)) {
     savedAnchors ??= fetch(marketPath('./box-anchors.json')).then(response => response.ok ? response.json() : {}).catch(() => ({}));
@@ -152,14 +172,19 @@ async function enrichChart(stock) {
   $('detailMeta').textContent = `${stock.code} · ${marketName(stock.market)} · ${chartDate} 일봉` +
     chartDateNote(index, stock.code, last?.[0] || '');
   if (last) {
-    const previousClose = bars.at(-2)?.[4] ?? stock.previous_close;
+    const previousClose = verifiedKRX ? stock.previous_close : (bars.at(-2)?.[4] ?? stock.previous_close);
     const change = percent(close, previousClose);
     $('detailPrice').textContent = `${fmt(close)}원`;
     $('detailChange').textContent = `${pct(change)} 전일 대비`;
     $('detailChange').className = change >= 0 ? 'up' : 'down';
-    $('ohlc').querySelectorAll('b').forEach((node, i) => { node.textContent = fmt([last[1], last[2], last[3], previousClose][i]); });
+    const values = verifiedKRX ? [stock.open, stock.high, stock.low, previousClose] : [last[1], last[2], last[3], previousClose];
+    $('ohlc').querySelectorAll('b').forEach((node, i) => { node.textContent = fmt(values[i]); });
   }
-  chart({...stock, close, bars}, anchor?.[2] <= chartDate ? anchor[0] : undefined);
+  if (conflict) {
+    $('detailWarning').hidden = false;
+    $('detailWarning').textContent = [stock.warning, '박스 원자료와 정규장 검증 일봉이 달라 검증된 KRX 일봉만 표시합니다. 120일선·박스 지지저항은 대조 전 보류합니다.'].filter(Boolean).join(' · ');
+  }
+  chart({...stock, close, bars}, !conflict && anchor?.[2] <= chartDate ? anchor[0] : undefined);
 }
 
 const averageLines = [
@@ -272,9 +297,9 @@ async function renderSimilar(stock) {
     }
     const rows = async code => {
       const history = await loadBars(code).catch(() => []);
-      const live = data.rows.find(row => row.code === code)?.bars ||
-        data150?.rows.find(row => row.code === code)?.bars;
-      return mergeBars(history, live);
+      const snapshot = data.rows.find(row => row.code === code && row.bars?.length) ||
+        data150?.rows.find(row => row.code === code && row.bars?.length);
+      return snapshot ? selectChartBars(snapshot, history).bars : mergeBars(history);
     };
     const reference = await rows(stock.code);
     const dates = new Set(reference.slice(-20).map(bar => bar[0]));

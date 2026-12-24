@@ -44,7 +44,7 @@ async function showIssues(seq,priceDay){
  if(groups.size)section.append(list);
  else section.append(el('p','해당 날짜에 공개된 새 사건은 아직 등록되지 않았습니다.'));
  const more=el('a','이슈 연대기 전체 보기 ↗');more.href='./leaders.html?session=integrated#issues';section.append(more);
- live.prepend(section);
+ live.append(section);
 }
 let revision=0;
 async function render(){
@@ -70,6 +70,16 @@ async function render(){
   const count=all.filter(r=>Array.isArray(news[r.code])&&news[r.code][1]).length;
   live.replaceChildren();
   live.append(el('p',market+' · '+(big.provisional||small.provisional||big.complete===false||small.complete===false?'잠정·미완료 시세':'수집 데이터')+' · 500B '+b.length+'종목 / 150B '+s.length+'종목 · 뉴스 정리 '+count+'/'+all.length+'종목','brief-method'));
+  if(chosen?.newsDate===date && chosen?.recap?.points?.length){
+   const summary=el('section','','brief-theme');
+   summary.append(el('h3','마감 흐름 · '+chosen.recap.cutoff));
+   for(const line of chosen.recap.points)summary.append(el('p',line));
+   const links=el('p');
+   for(const [href,label] of [['./leader-roles.html','테마별 주도주'],['./?session='+(integrated?'regular':'integrated')+'&brief=1',integrated?'정규장 요약':'통합시장 요약']]){
+    const a=el('a',label+' ↗');a.href=href;links.append(a,document.createTextNode('　'));
+   }
+   summary.append(links);live.append(summary);
+  }
   if(integrated)void showIssues(seq,date);
   const current=new Map(all.map(r=>[r.code,r]));
   live.append(el('h3','오늘의 주도주 후보'));

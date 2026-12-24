@@ -1,230 +1,178 @@
 {
   "schema": 1,
-  "date": "2026-12-22",
-  "source": "KIS UN · KRX·NXT 통합시장 일봉 · 2026-12-22T21:11:47.986025+09:00",
-  "method": "KIS UN · KRX·NXT 통합시장 일봉의 네 조건 통과 500B 6종목·150B 3종목. 직전 3거래일 41종목을 종목코드로 대조했다. 판정 보류 데스틴파워. 선정은 거래대금·등락률·동반 강세·이전 선정·공시와 기사 기준이며 분봉 선행성은 미검증이다.",
+  "date": "2026-12-24",
+  "source": "한국투자증권 UN · 12월 24일 통합 일봉 · 25일 00:08 수집 완료",
+  "method": "통합시장 500B 4종목, 150B 3종목. 2,708종목 수집. 비에이치는 통합 시가 16,900원 대비 16.04% 올라 통과했다. 미래에셋벤처투자와 파수AI는 통합 전일 종가 대비 고가 상승률이 15%에 미달했다. 뉴스 기준은 12월 24일 23시 59분(한국 시각). 직전 3거래일 양 시장 추적 37종목을 중복 없이 대조했다. 제논은 전일 종가가 없어 판정 보류. 분봉상 선후 관계는 미검증이다.",
   "themes": [
     {
       "name": "우주항공",
-      "state": "3종목 · 3,633억원 · 동반 강세",
       "leaders": [
-        "211270",
-        "271160",
-        "474170"
-      ]
+        "027360"
+      ],
+      "state": "아주IB투자 500B. 미래에셋벤처투자는 정규장에서만 통과."
+    },
+    {
+      "name": "로봇",
+      "leaders": [
+        "090460",
+        "212560"
+      ],
+      "state": "비에이치 500B, 네오오토 150B. CES를 앞두고 부품 공급 기대가 부각됐다."
     },
     {
       "name": "사이버보안",
-      "state": "1종목 · 2,775억원",
       "leaders": [
-        "054920"
-      ]
+        "263860",
+        "067920"
+      ],
+      "state": "지니언스 500B, 이글루 150B. 보안주 간 종가 유지력에 차이가 났다."
     },
     {
-      "name": "바이오시밀러",
-      "state": "1종목 · 1,844억원",
+      "name": "자동차부품",
       "leaders": [
-        "0126Z0"
-      ]
+        "126640"
+      ],
+      "state": "화신정공 500B. 로봇 양산 신규 수주는 미확인."
     },
     {
-      "name": "항암제·면역항암제",
-      "state": "1종목 · 859억원",
+      "name": "방산",
       "leaders": [
-        "493410"
-      ]
-    },
-    {
-      "name": "유전체 진단",
-      "state": "1종목 · 659억원",
-      "leaders": [
-        "038290"
-      ]
-    },
-    {
-      "name": "천연가스",
-      "state": "1종목 · 318억원",
-      "leaders": [
-        "098070"
-      ]
-    },
-    {
-      "name": "바이오",
-      "state": "1종목 · 290억원",
-      "leaders": [
-        "241520"
-      ]
+        "0015G0"
+      ],
+      "state": "그린광학 150B. 정밀 광학소재 사업 재조명."
     }
   ],
   "leaders": [
     {
-      "code": "211270",
-      "name": "AP위성",
+      "code": "027360",
+      "name": "아주IB투자",
       "theme": "우주항공",
-      "classification": "500B · 테마 주도 후보",
-      "state": "신규",
-      "close": 13530,
-      "changePct": 28.73,
-      "turnoverEok": 1420.4,
+      "classification": "500B · 스페이스X 투자 기대",
+      "state": "관찰",
+      "close": 5090,
+      "changePct": 21.48,
+      "turnoverEok": 3362.6,
       "levels": {
-        "dayHigh": 13530,
-        "previous20High": 11480,
-        "ma20": 10062
+        "dayHigh": 5290,
+        "previous20High": 4465,
+        "ma20": 3628.25
       },
-      "reason": "09:35 이미 +14.89%로 업종과 동반 상승했고, 10:31 회사의 항우연 초고해상도 광학위성 데이터 인터페이스 장치 개발계약 발표가 보도됐다. 12/17 기존 위성 탑재컴퓨터 변경 공시와 별개로 이번 계약 금액은 확인되지 않았다.",
-      "selectedDate": "2026-12-22",
+      "reason": "발사체 양단 회수와 AI 인프라 투자 기대에 창투사가 동반 상승했다. 투자 이력이 부각됐고 회수 이익은 미확정이다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "271160",
-      "name": "하나에어로",
-      "theme": "우주항공",
-      "classification": "500B · 당일 테마",
-      "state": "신규",
-      "close": 8620,
-      "changePct": 22.97,
-      "turnoverEok": 1986.6,
+      "code": "090460",
+      "name": "비에이치",
+      "theme": "로봇",
+      "classification": "500B · 증권사 전망",
+      "state": "관찰",
+      "close": 19610,
+      "changePct": 16.24,
+      "turnoverEok": 3156.4,
       "levels": {
-        "dayHigh": 9070,
-        "previous20High": 9790,
-        "ma20": 6849.5
+        "dayHigh": 20550,
+        "previous20High": 17780,
+        "ma20": 16557.5
       },
-      "reason": "미국 위성통신 투자 확대와 정부 우주항공 육성 기대에 동반 급등했다. 스페이스X 공급망 진입 기대는 회사의 발사체 부품 역량에 대한 시장 기대이며 확정 공급계약과 구분했다.",
-      "selectedDate": "2026-12-22",
+      "reason": "보스턴다이내믹스 BMS 공급 이력에 내년 휴머노이드 고객 확대와 폴더블 부품 기대가 더해졌다. 신규 물량은 미확정이다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "474170",
-      "name": "루미르",
-      "theme": "우주항공",
-      "classification": "150B · 장중 회사 발표",
-      "state": "신규",
-      "close": 6660,
-      "changePct": 16.03,
-      "turnoverEok": 226.1,
-      "levels": {
-        "dayHigh": 7300,
-        "previous20High": 5860,
-        "ma20": 5254.25
-      },
-      "reason": "10:20 회사 발표 인용 보도에서 루미르X-1 제작·우주환경시험 완료와 2027년 2월 팰컨9 발사 일정을 확인했다. 예정된 발사와 발사 성공을 구분했다.",
-      "selectedDate": "2026-12-22",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "054920",
-      "name": "한컴위드",
+      "code": "263860",
+      "name": "지니언스",
       "theme": "사이버보안",
-      "classification": "500B · 장전 회사 발표",
-      "state": "신규",
-      "close": 8210,
-      "changePct": 26.31,
-      "turnoverEok": 2775.2,
+      "classification": "500B · 보안 수요 기대",
+      "state": "관찰",
+      "close": 75000,
+      "changePct": 13.98,
+      "turnoverEok": 1884.3,
       "levels": {
-        "dayHigh": 8280,
-        "previous20High": 8040,
-        "ma20": 5765
+        "dayHigh": 78400,
+        "previous20High": 77700,
+        "ma20": 61877.5
       },
-      "reason": "08:33 보도에서 한컴 xFWeb의 양자내성암호 기반 세션키 교환 특허 등록을 확인했다. 공공·금융 실증은 진행 단계이며 당일 납품 공시는 확인되지 않았다.",
-      "selectedDate": "2026-12-22",
+      "reason": "금융보안원이 AI 위협과 제로트러스트 진단 범위를 넓힌다. 접근제어·단말 보안 수요 기대가 있으며 개별 수주는 확인되지 않았다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "0126Z0",
-      "name": "삼성에피스홀딩스",
-      "theme": "바이오시밀러",
-      "classification": "500B · 정책 기대",
-      "state": "신규",
-      "close": 406000,
-      "changePct": 14.21,
-      "turnoverEok": 1844.1,
+      "code": "126640",
+      "name": "화신정공",
+      "theme": "자동차부품",
+      "classification": "500B · 자동차부품 동반",
+      "state": "관찰",
+      "close": 4260,
+      "changePct": 10.65,
+      "turnoverEok": 1049.5,
       "levels": {
-        "dayHigh": 411000,
-        "previous20High": 400000,
-        "ma20": 373400
+        "dayHigh": 4550,
+        "previous20High": 4525,
+        "ma20": 3320
       },
-      "reason": "미 상원이 현지 12/20 H.R.2290의 하원 수정안에 동의했다. 바이오시밀러 상호교환성·비교임상 요건 완화 기대가 삼성바이오에피스의 지주회사에 반영됐다. 당일 회사의 신규 승인·수주와 법안 시행은 확인되지 않았다.",
-      "selectedDate": "2026-12-22",
+      "reason": "현대차그룹의 CES 기대와 함께 자동차부품주가 강세였다. 섀시 부품 사업과 별개로 신규 로봇 공급계약은 확인되지 않았다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "493410",
-      "name": "넥스아이",
-      "theme": "항암제·면역항암제",
-      "classification": "500B · 후속 상승",
-      "state": "지속 관찰",
-      "close": 6050,
-      "changePct": 11.62,
-      "turnoverEok": 859,
+      "code": "0015G0",
+      "name": "그린광학",
+      "theme": "방산",
+      "classification": "150B · 방산 광학소재",
+      "state": "관찰",
+      "close": 14520,
+      "changePct": 13.44,
+      "turnoverEok": 455,
       "levels": {
-        "dayHigh": 6800,
-        "previous20High": 5890,
-        "ma20": 4214.25
+        "dayHigh": 16440,
+        "previous20High": 14110,
+        "ma20": 10685
       },
-      "reason": "NXI-201 국가신약개발 우수과제와 2027년 1월 JP모건 헬스케어 콘퍼런스 참가·빅파마 미팅 기대가 재부각됐다. 12/22 신규 임상 결과·기술이전 공시는 확인되지 않았다.",
-      "selectedDate": "2026-12-22",
+      "reason": "황화아연 국산화와 내년 설비 확대 계획이 부각됐다. 미국 방산 공급망 참여 요건과 실제 수주를 구분한다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "038290",
-      "name": "마크로젠",
-      "theme": "유전체 진단",
-      "classification": "500B · 테마 동반",
-      "state": "지속 관찰",
-      "close": 21550,
-      "changePct": 13.48,
-      "turnoverEok": 659.1,
+      "code": "067920",
+      "name": "이글루",
+      "theme": "사이버보안",
+      "classification": "150B · AI 보안",
+      "state": "관찰",
+      "close": 13040,
+      "changePct": 9.76,
+      "turnoverEok": 421.9,
       "levels": {
-        "dayHigh": 23400,
-        "previous20High": 18990,
-        "ma20": 13023
+        "dayHigh": 14790,
+        "previous20High": 14430,
+        "ma20": 10596
       },
-      "reason": "미 FDA의 12/15 GRAIL Galleri 승인과 12/17 앤트로픽의 공개 유전체 분석 연구가 업종 기대의 배경이다. 소마젠·아이엠비디엑스 동반 강세를 대조했다. 국내 직접 공급계약은 미확인이고 12/24 비대면진료 시행 및 기존 젠톡 제휴도 별도 배경이다.",
-      "selectedDate": "2026-12-22",
+      "reason": "AI 보안 관련 특허 축적과 관제 기술이 재조명됐다. 새 계약이나 제품 출시를 의미하지 않는다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "098070",
-      "name": "한텍",
-      "theme": "천연가스",
-      "classification": "150B · 관찰 후보",
-      "state": "신규",
-      "close": 17080,
-      "changePct": 10.48,
-      "turnoverEok": 318.4,
+      "code": "212560",
+      "name": "네오오토",
+      "theme": "로봇",
+      "classification": "150B · 감속기 개발",
+      "state": "관찰",
+      "close": 16500,
+      "changePct": 13.09,
+      "turnoverEok": 175.8,
       "levels": {
-        "dayHigh": 19820,
-        "previous20High": 16490,
-        "ma20": 14873
+        "dayHigh": 16920,
+        "previous20High": 15870,
+        "ma20": 12890.5
       },
-      "reason": "12/7 북미 열교환기 공급계약 정정과 기존 플랜트 사업을 확인했다. 당일 신규 계약이나 한텍에 귀속된 LNG 발주는 미확인이다. 통합 150B 관찰 후보로 분류했다.",
-      "selectedDate": "2026-12-22",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "241520",
-      "name": "DSC인베스트먼트",
-      "theme": "바이오",
-      "classification": "150B · 관찰 후보",
-      "state": "신규",
-      "close": 7870,
-      "changePct": 11.47,
-      "turnoverEok": 289.9,
-      "levels": {
-        "dayHigh": 8440,
-        "previous20High": 7550,
-        "ma20": 6663.5
-      },
-      "reason": "넥스아이 초기 재무적 투자자였으며 11월 상장일 일부 회수 보도가 있다. 넥스아이 동반 강세는 가능한 연결 고리이나, 당일 신규 투자·회수·잔여 보유량 변동은 확인되지 않았다.",
-      "selectedDate": "2026-12-22",
+      "reason": "자동차 기어와 로봇용 감속기 기술 개발 이력이 부각됐다. 개발과 양산 계약은 다른 단계다.",
+      "selectedDate": "2026-12-24",
       "intradayVerified": false,
       "alertEnabled": false
     }
@@ -294,432 +242,498 @@
         "098070",
         "241520"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "event": "daily_selection",
+      "codes": [
+        "027360",
+        "090460",
+        "263860",
+        "126640",
+        "0015G0",
+        "067920",
+        "212560"
+      ]
     }
   ],
-  "newsDate": "2026-12-22",
+  "newsDate": "2026-12-24",
   "news": [
     {
       "theme": "시장",
-      "title": "12월 22일 KRX·NXT 통합시장 마감",
-      "url": "https://kaeng3.github.io/kimilcheong-500b/integrated/coverage.json",
-      "source": "한국투자증권 UN 일봉",
-      "summary": "KIS UN · KRX·NXT 통합시장 일봉의 네 조건 통과 500B 6종목·150B 3종목. 직전 3거래일 41종목을 종목코드로 대조했다. 판정 보류 데스틴파워. 선정은 거래대금·등락률·동반 강세·이전 선정·공시와 기사 기준이며 분봉 선행성은 미검증이다. 우주항공 3종목 · 3,633억원 · 동반 강세 / 사이버보안 1종목 · 2,775억원 / 바이오시밀러 1종목 · 1,844억원 / 항암제·면역항암제 1종목 · 859억원"
+      "title": "기관이 지킨 코스피, 약세로 돌아선 코스닥",
+      "summary": "코스피는 1.34% 상승 출발 후 5,246.43(+0.44%)에 마쳤다. 기관이 1조 5,442억 원을 순매수했고 외국인은 3,930억 원을 순매도했다. 코스닥은 737.23(-0.45%), 원·달러 환율은 1,335.4원이었다.",
+      "url": "https://www.yna.co.kr/amp/view/AKR20261224123251008",
+      "source": "연합뉴스 16:14"
     },
     {
       "theme": "우주항공",
-      "title": "AP위성 · 장중 개발계약·우주항공",
-      "url": "https://ir.newspim.com/news/view/20261222000512",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "09:35 이미 +14.89%로 업종과 동반 상승했고, 10:31 회사의 항우연 초고해상도 광학위성 데이터 인터페이스 장치 개발계약 발표가 보도됐다. 12/17 기존 위성 탑재컴퓨터 변경 공시와 별개로 이번 계약 금액은 확인되지 않았다."
-    },
-    {
-      "theme": "우주항공",
-      "title": "하나에어로 · 당일 테마·기존 사업",
-      "url": "https://www.newspim.com/news/view/20261222000457",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "미국 위성통신 투자 확대와 정부 우주항공 육성 기대에 동반 급등했다. 스페이스X 공급망 진입 기대는 회사의 발사체 부품 역량에 대한 시장 기대이며 확정 공급계약과 구분했다."
-    },
-    {
-      "theme": "우주항공",
-      "title": "루미르 · 장중 회사 발표·위성 발사 일정",
-      "url": "https://www.newsprime.co.kr/news/article/?no=760252&sec_no=67",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "10:20 회사 발표 인용 보도에서 루미르X-1 제작·우주환경시험 완료와 2027년 2월 팰컨9 발사 일정을 확인했다. 예정된 발사와 발사 성공을 구분했다."
+      "title": "스페이스X 관련 창투사 두 곳의 강세",
+      "summary": "10시 15분 아주IB투자 +18.93%, 미래에셋벤처투자 +6.59%에서 정규장 종가 각각 +25.24%, +12.47%로 상승폭이 커졌다. 발사체 회수와 AI 투자 기대가 재료로 거론됐다. 개별 펀드 회수액은 미확정이다.",
+      "url": "https://www.etoday.co.kr/news/view/2665019?trc=main_list_news",
+      "source": "이투데이·KRX"
     },
     {
       "theme": "사이버보안",
-      "title": "한컴위드 · 장전 회사 발표·특허",
-      "url": "https://www3.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02699446645681144",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "08:33 보도에서 한컴 xFWeb의 양자내성암호 기반 세션키 교환 특허 등록을 확인했다. 공공·금융 실증은 진행 단계이며 당일 납품 공시는 확인되지 않았다."
-    },
-    {
-      "theme": "바이오시밀러",
-      "title": "삼성에피스홀딩스 · 정책 기대·미 상원 가결",
-      "url": "https://www.senate.gov/legislative/LIS/floor_activity/12_19_2026_Senate_Floor.htm",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "미 상원이 현지 12/20 H.R.2290의 하원 수정안에 동의했다. 바이오시밀러 상호교환성·비교임상 요건 완화 기대가 삼성바이오에피스의 지주회사에 반영됐다. 당일 회사의 신규 승인·수주와 법안 시행은 확인되지 않았다."
-    },
-    {
-      "theme": "항암제·면역항암제",
-      "title": "넥스아이 · 후속 상승·기존 연구",
-      "url": "https://markets.hankyung.com/stock/493410",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "NXI-201 국가신약개발 우수과제와 2027년 1월 JP모건 헬스케어 콘퍼런스 참가·빅파마 미팅 기대가 재부각됐다. 12/22 신규 임상 결과·기술이전 공시는 확인되지 않았다."
-    },
-    {
-      "theme": "유전체 진단",
-      "title": "마크로젠 · 테마 동반·유전체 진단",
-      "url": "https://www.fda.gov/medical-devices/recently-approved-devices/galleri-p260005",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "미 FDA의 12/15 GRAIL Galleri 승인과 12/17 앤트로픽의 공개 유전체 분석 연구가 업종 기대의 배경이다. 소마젠·아이엠비디엑스 동반 강세를 대조했다. 국내 직접 공급계약은 미확인이고 12/24 비대면진료 시행 및 기존 젠톡 제휴도 별도 배경이다."
-    },
-    {
-      "theme": "천연가스",
-      "title": "한텍 · 기존 수주·당일 촉매 미확인",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261207900312",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "12/7 북미 열교환기 공급계약 정정과 기존 플랜트 사업을 확인했다. 당일 신규 계약이나 한텍에 귀속된 LNG 발주는 미확인이다. 통합 150B 관찰 후보로 분류했다."
-    },
-    {
-      "theme": "바이오",
-      "title": "DSC인베스트먼트 · 기존 투자·당일 촉매 미확인",
-      "url": "https://www3.newstomato.com/ReadNews.aspx?no=1321517",
-      "source": "공시·회사 발표·원문 대조",
-      "summary": "넥스아이 초기 재무적 투자자였으며 11월 상장일 일부 회수 보도가 있다. 넥스아이 동반 강세는 가능한 연결 고리이나, 당일 신규 투자·회수·잔여 보유량 변동은 확인되지 않았다."
-    },
-    {
-      "theme": "유전체 진단",
-      "title": "미 다중암 검사 승인·AI 유전체 연구",
-      "url": "https://www.anthropic.com/conjectures",
-      "source": "앤트로픽 12/17 공식 발표",
-      "summary": "공개 유전체 데이터에서 연구 가설을 도출한 발표다. 미 FDA의 12/15 GRAIL 승인과 함께 산업 기대의 배경으로 보며, 국내 기업 직접 발주·매출은 확인되지 않았다."
-    },
-    {
-      "theme": "헬스케어",
-      "title": "12월 24일 비대면진료 제도 시행",
-      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794583",
-      "source": "보건복지부",
-      "summary": "마크로젠의 기존 젠톡 제휴와 함께 거론되는 별도 정책 재료다."
-    },
-    {
-      "theme": "유전체 진단",
-      "title": "지씨지놈 · 정규장 후 지분공시·유전체 진단",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000579",
-      "source": "공시·원문",
-      "summary": "녹십자 측 대량보유보고에서 특별관계자 매매 등으로 합산 지분율이 42.56%에서 38.65%로 낮아졌다. 장후 지분공시이며 장중 유전체 동반 흐름과 시간대를 구분했다."
-    },
-    {
-      "theme": "바이오",
-      "title": "메타바이오메드 · 당일 공시·대항 공개매수",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261222000003",
-      "source": "공시·원문",
-      "summary": "메타바이오메드가 주당 5,500원, 최대 320만주 자기주식 공개매수를 12/22~2027/1/11 실시하고 취득분 소각 계획을 공시했다. 지투지바이오의 주당 4,500원 공개매수 결과는 아직 확정 공시 전이다."
+      "title": "지니언스 강세, 엔키화이트햇과 라온시큐어는 상승폭 축소",
+      "summary": "금융권 AI 진단 확대 계획이 나왔다. 지니언스는 75,000원으로 마감했다. 엔키화이트햇과 라온시큐어는 전일 통합 고가 101,000원과 28,750원을 두 시장 종가로 지키지 못했다.",
+      "url": "https://www.news1.kr/finance/general-finance/6397418",
+      "source": "뉴스1·시장별 일봉"
     },
     {
       "theme": "로봇",
-      "title": "제이에스링크 · 정규장 후 보도·로봇 공급계약",
-      "url": "https://www.mt.co.kr/stock/2026/12/22/2026122215269611509",
-      "source": "공시·원문",
-      "summary": "15:32 보도에서 북미 고객사와 약 100억원 규모 휴머노이드 로봇 모터·액추에이터용 영구자석 계약을 확인했다. 2027년 말까지 25톤 발주 약정이며 고객사는 비공개다. 기존 유전체 진단 사업과 별개다."
+      "title": "비에이치의 휴머노이드 부품 공급 확대 기대",
+      "summary": "보스턴다이내믹스 공급 경험과 신규 고객 확대 전망이 부각됐다. 오전 관찰가 19,310원 위에서 정규장 19,900원, 통합시장 19,610원으로 마감했다. 삼성전자향 신규 계약은 미확인이다.",
+      "url": "https://www.hankyung.com/article/2026122498386",
+      "source": "한국경제·시장별 일봉"
+    },
+    {
+      "theme": "AI에이전트",
+      "title": "제논 첫 거래와 기업용 AI 플랫폼",
+      "summary": "공모가 8,000원, KRX 종가 22,850원, 통합 일봉 종가 24,250원. 전일 종가가 없어 두 시장 모두 탐지 집계에서 제외했다. 19시 50분 급등일보의 와이즈넛 조달 실적은 상반기 자료다.",
+      "url": "https://www.genon.ai/company/news/261224",
+      "source": "제논·급등일보"
+    },
+    {
+      "theme": "반도체",
+      "title": "SK하이닉스, AI·반도체 펀드에 100억 달러 출자 결정",
+      "summary": "외부 펀드 설립 후 분할 납입할 계획이다. 출자 금액·일정은 변동 가능하며 국내 장비사 발주액으로 볼 수 없다.",
+      "url": "https://www.yna.co.kr/view/AKR20261224018000003",
+      "source": "연합뉴스 07:44"
+    },
+    {
+      "theme": "첨단패키징",
+      "title": "삼성전기 유리기판, 브로드컴 초기 평가 통과 보도",
+      "summary": "패키지 신뢰성 평가의 첫 단계다. 적용 제품과 추가 검증, 대규모 양산 여부가 남았다.",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=67378&sicode=01",
+      "source": "디일렉"
+    },
+    {
+      "theme": "CXL",
+      "title": "삼성전자 MD310 국내 적합등록",
+      "summary": "2027년 초 고객사에 샘플을 제공하고 인증 후 하반기 양산을 추진한다. 네오셈 등 검사장비 공급사의 계약은 별도 확인이 필요하다.",
+      "url": "https://www.newspim.com/news/view/20261224000573",
+      "source": "뉴스핌"
+    },
+    {
+      "theme": "알츠하이머",
+      "title": "키썬라 허가와 아밀로이드 PET 검사",
+      "summary": "치료 대상 선별과 중단 판단에 PET 검사가 쓰인다. 듀켐바이오의 실제 검사 관련 매출은 별도 확인이 필요하다.",
+      "url": "https://www.etoday.co.kr/news/view/2665140?trc=right_categori_news_estudio",
+      "source": "이투데이 14:36"
+    },
+    {
+      "theme": "역노화",
+      "title": "로킷헬스케어 · 2027년 확인할 세 가지",
+      "summary": "SK증권은 2027년 노스웰 본계약 여부, 당뇨발 급여 결정과 연골 임상 결과를 관찰 대상으로 꼽았다. 세 가지 모두 확정 소식은 아니다. 정규장 종가 21,700원.",
+      "url": "https://www.newsprime.co.kr/news/article/?no=760605",
+      "source": "프라임경제 08:14"
+    },
+    {
+      "theme": "원자력",
+      "title": "한전기술의 대형 사업 일정 점검",
+      "summary": "체코 사업의 중장기 기대에도 KB증권이 수주 일정 지연을 반영했다. 정규장 종가는 82,400원으로 전일 84,000원보다 낮았다.",
+      "url": "https://www.news1.kr/finance/market-exr/6397365",
+      "source": "뉴스1"
+    },
+    {
+      "theme": "전력설비",
+      "title": "미국 전력망 장비 수입 심사안",
+      "summary": "미국 에너지부가 안보 위험이 있는 외국산 장비의 심사 절차를 제안했다. 일괄 수입 금지나 한국 업체의 발주 확정으로 해석하지 않는다.",
+      "url": "https://www.yna.co.kr/view/AKR20261224073700009?section=international%2Fall",
+      "source": "연합뉴스 11:28"
+    },
+    {
+      "theme": "반도체장비소재",
+      "title": "장후 점검 · 에스앤에스텍 EUV 블랭크마스크",
+      "summary": "삼성전자가 2027년 2월 4나노 양산 공정에서 개선품을 다시 평가할 예정이라는 보도다. 평가 통과와 실제 매출을 구분해 확인한다.",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=67390",
+      "source": "디일렉 · 급등일보 16:00 공유"
+    },
+    {
+      "theme": "리튬",
+      "title": "이녹스리튬, 고객 품질 승인 후 양산 공급",
+      "summary": "고순도 수산화리튬 공급 개시가 보도됐다. 고객사가 삼성SDI라는 내용은 보도상 추정이다.",
+      "url": "https://www.thelec.kr/news/articleView.html?idxno=67363",
+      "source": "디일렉 · 급등일보 16:42 공유"
+    },
+    {
+      "theme": "희토류",
+      "title": "중국 외교부, 미국 반도체 수출통제 법안에 반대",
+      "summary": "무역휴전 연장 뒤에도 반도체 갈등이 남았다. 중국의 실제 수출 제한 발표가 있는지 별도 점검한다.",
+      "url": "https://www.yna.co.kr/view/AKR20261224144500083?section=international%2Fchina",
+      "source": "연합뉴스 16:59"
+    },
+    {
+      "theme": "미국장",
+      "title": "23:35 미국장 초반 · 희토류 약세",
+      "summary": "한국 시각 23시 35분 다우 +0.28%, S&P 500 +0.35%, 나스닥 +0.51%. MP머티리얼스 -5.94%, USA레어어스 -8.51%. 국내 마감 이후의 움직임이다.",
+      "url": "https://www.yna.co.kr/view/AKR20261224176000009?section=market-plus%2Fall",
+      "source": "연합뉴스 23:44"
+    },
+    {
+      "theme": "사이버보안",
+      "title": "기존 보안 재료 지속 · PQC 공동사업 MOU",
+      "source": "뉴스티앤티 10:53 · 데이터넷 09:27 · 이글루·파수 회사 자료",
+      "url": "https://www.datanet.co.kr/news/articleView.html?idxno=301611",
+      "summary": "지니언스·이글루·파수AI 동반 엔진 통과; 엔키화이트햇은 대금 최상위지만 가격 조건 미충족. 아이티센피엔에스·인스피언의 PQC 공급망 보안 MOU는 독립 개별 재료이며 계약 매출 미확정."
+    },
+    {
+      "theme": "방산",
+      "title": "그린광학 CMMC 기존 재료 · LIG 실제 수주 공시",
+      "source": "급등일보 14:54경 · 12/22~23 기사 · DART 09:36/11:07",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800132",
+      "summary": "그린광학 CMMC Level 1 요건은 기존 공급망 진입 조건(급등일보 재조명). LIG 계약 2건 약 3,267억원은 별개 실제 공시, 종가 -1.49%·304.4억원; 당일 주도주로 단정하지 않음."
+    },
+    {
+      "theme": "AI",
+      "title": "인터엑스 공작기계 현장 적용 후속 개발",
+      "source": "전자신문 08:30",
+      "url": "https://www.etnews.com/20261223000496",
+      "summary": "현장 시연·협력 추진은 직전 기술 발표의 실제 후속 기사. 10,800원(-8.24%)·2,098.1억원으로 약세라 가격 지지 확인 전 우선순위 가산 제한. stocks.json 미등재, 사전 자동 편입 보류."
+    },
+    {
+      "theme": "원자력",
+      "title": "두코바니 조달 단계·미코 NEM 수주 잠정치",
+      "source": "연합뉴스 12/23 15:10 · 한국경제 12/24 10:51 · DART",
+      "url": "https://www.yna.co.kr/view/AKR20261223126100003",
+      "summary": "12/23 보조기기 사전공고(1월 수소감지기부터 2030년 3월까지 약 200품목), 12/22 EU 국가보조금 승인. 닌투언 신규 국내 개별 계약 확인 못함. 미코 NEM 자체 잠정 누적 1.86조원(편입 전 포함)과 오르비텍 CB 40억원 취득은 별개. 삼미금속 직접 입찰·수주 미확인."
+    },
+    {
+      "theme": "바이오",
+      "title": "공개매수 일정 소멸·해외 임상과 국내 수혜 분리",
+      "source": "신한 및 미래에셋 바이오 12/24 · DART 12/23",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000002",
+      "summary": "지투지바이오의 메타바이오메드 공개매수 응모 202주로 최소 물량 미달·매수 0주, 12/24 결제 일정 성과 소멸. 메타바이오메드 자체 공개매수는 별도. 해외 항암·희귀질환 임상/허가 뉴스와 국내 추적사의 실제 연결 미확인."
     }
   ],
-  "pending": {
-    "date": "2026-12-23",
-    "status": "incomplete",
-    "source": "KIS UN · KRX·NXT 통합시장 일봉 · 2026-12-23T22:08:08.006195+09:00",
-    "newsDate": "2026-12-23",
-    "coverage": {
-      "expected": 2707,
-      "collected": 2706,
-      "unreceived": [
-        "001067"
+  "priorReviews": [
+    {
+      "date": "2026-12-23",
+      "status": "incomplete",
+      "source": "KIS UN · KRX·NXT 통합시장 일봉 · 2026-12-23T22:08:08.006195+09:00",
+      "newsDate": "2026-12-23",
+      "coverage": {
+        "expected": 2707,
+        "collected": 2706,
+        "unreceived": [
+          "001067"
+        ],
+        "unresolved": [
+          "0159M0"
+        ]
+      },
+      "counts": {
+        "500B": 8,
+        "150B": 3,
+        "trackingUnique": 34,
+        "trackingOccurrences": 38
+      },
+      "summary": "원전과 희토류는 동반 상승 폭이 컸다. 보안은 엔키화이트햇으로 대금이 집중됐다. 실제 통합 일봉을 검토한 관찰 순서는 한전기술, LS에코에너지, 제이에스링크다. 1종목 미수신으로 수동 선정·신규 선정 이력은 보류했다. 통합 분봉 선행성은 미검증이다.",
+      "method": "거래대금·등락률·당일 고가 대비 종가·동반 강세·직전 거래일 지속성·공시와 원문을 함께 비교했다. 테마 집계는 공개 사전 보완 전 데이터의 당일 거래대금 150억원 이상 표본이며 복수 소속 종목을 각 해당 테마에서 집계했다.",
+      "themes": [
+        {
+          "name": "원자력",
+          "state": "20/20 상승 · 동반 강세",
+          "leaders": [
+            "052690",
+            "114190",
+            "046120"
+          ]
+        },
+        {
+          "name": "희토류",
+          "state": "6/6 상승 · 동반 강세",
+          "leaders": [
+            "229640",
+            "127120"
+          ]
+        },
+        {
+          "name": "사이버보안",
+          "state": "3/11 상승 · 개별 대금 집중",
+          "leaders": [
+            "0091L0"
+          ]
+        },
+        {
+          "name": "전력설비",
+          "state": "9/9 상승 · 동반 강세",
+          "leaders": [
+            "273940",
+            "229640"
+          ]
+        },
+        {
+          "name": "세종시",
+          "state": "2/2 상승 · 정책 동반 추정",
+          "leaders": [
+            "038500"
+          ]
+        }
       ],
-      "unresolved": [
-        "0159M0"
+      "observationPriority": [
+        "052690",
+        "229640",
+        "127120"
+      ],
+      "candidates": [
+        {
+          "code": "052690",
+          "name": "한전기술",
+          "market": "KOSPI",
+          "theme": "원자력",
+          "classification": "500B · 관찰",
+          "state": "동반 강세",
+          "close": 88100,
+          "changePct": 15.62,
+          "turnoverEok": 1146.1,
+          "levels": {
+            "dayHigh": 88200,
+            "previous20High": 92900,
+            "ma20": 75555
+          },
+          "reason": "상승 폭과 거래대금, 고가 대비 종가 강도 및 기존 두코바니 설계 계약을 함께 반영했다. 23일 신규 수주 미확인.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "229640",
+          "name": "LS에코에너지",
+          "market": "KOSPI",
+          "theme": "희토류",
+          "classification": "500B · 관찰",
+          "state": "테마 확산",
+          "close": 51400,
+          "changePct": 30.62,
+          "turnoverEok": 2086.1,
+          "levels": {
+            "dayHigh": 51400,
+            "previous20High": 46600,
+            "ma20": 40660
+          },
+          "reason": "희토류 동반 강세와 고가 마감, 2,086.1억원의 거래대금. 사마륨 생산 계획은 확인했으며 양산·판매 일정과 신규 공급 계약은 확인 대기.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "127120",
+          "name": "제이에스링크",
+          "market": "KOSDAQ",
+          "theme": "희토류",
+          "classification": "500B · 관찰",
+          "state": "개별 재료 확인",
+          "close": 28500,
+          "changePct": 25.55,
+          "turnoverEok": 1027.3,
+          "levels": {
+            "dayHigh": 28650,
+            "previous20High": 25950,
+            "ma20": 21266
+          },
+          "reason": "전날 공개한 북미 로봇 영구자석 계약이 개별 근거. 23일 17:38 조달청 제재 관련 정정은 별도 재료이며 집행정지 인용 미확인.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "0091L0",
+          "name": "엔키화이트햇",
+          "market": "KOSDAQ",
+          "theme": "사이버보안",
+          "classification": "500B · 관찰",
+          "state": "대금 집중",
+          "close": 96600,
+          "changePct": 12.06,
+          "turnoverEok": 9178.6,
+          "levels": {
+            "dayHigh": 101000,
+            "previous20High": null,
+            "ma20": null
+          },
+          "reason": "탐지군 대금 1위. 150억원 이상 표본에서 사이버보안 상승 종목은 11개 중 3개이며, 23일 신규 직접 재료는 확인되지 않았다.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "480200",
+          "name": "인터엑스",
+          "market": "KOSDAQ",
+          "theme": "AI",
+          "classification": "500B · 관찰",
+          "state": "개별·전날 IR",
+          "close": 11770,
+          "changePct": 32.55,
+          "turnoverEok": 2108.8,
+          "levels": {
+            "dayHigh": 11770,
+            "previous20High": null,
+            "ma20": null
+          },
+          "reason": "정규장 기사에 재조명된 전일 IR이 개별 단서. 통합에서 고가 마감, 해당 시장의 전일 종가 기준 등락률 적용.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "273940",
+          "name": "데스틴파워",
+          "market": "KOSDAQ",
+          "theme": "전력설비",
+          "classification": "500B · 관찰",
+          "state": "신규 상장",
+          "close": 8740,
+          "changePct": 10.35,
+          "turnoverEok": 2238.7,
+          "levels": {
+            "dayHigh": 9900,
+            "previous20High": null,
+            "ma20": null
+          },
+          "reason": "500B 통과와 높은 거래대금. 상장 2거래일째라 비교 이력이 짧다. 두산퓨얼셀 인버터 계약은 기존 재료.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "038500",
+          "name": "삼표시멘트",
+          "market": "KOSDAQ",
+          "theme": "세종시",
+          "classification": "500B · 관찰",
+          "state": "정책 동반 추정",
+          "close": 7180,
+          "changePct": 22.32,
+          "turnoverEok": 1463.1,
+          "levels": {
+            "dayHigh": 7600,
+            "previous20High": 6270,
+            "ma20": 5907
+          },
+          "reason": "정부 공공기관 이전 계획 발표. 종가가 정규장보다 180원 낮았으며 실제 시멘트 공급계약 미확인.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "114190",
+          "name": "강원에너지",
+          "market": "KOSDAQ",
+          "theme": "원자력",
+          "classification": "500B · 관찰",
+          "state": "동반 강세",
+          "close": 8350,
+          "changePct": 18.44,
+          "turnoverEok": 617.1,
+          "levels": {
+            "dayHigh": 8410,
+            "previous20High": 7960,
+            "ma20": 7151
+          },
+          "reason": "과거 보조 증기 설비 납품 이력과 원전 동반 강세가 근거이며 신규 SMR 수주 미확인.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "046120",
+          "name": "오르비텍",
+          "market": "KOSDAQ",
+          "theme": "원자력",
+          "classification": "150B · 관찰",
+          "state": "고점 후 반락",
+          "close": 4895,
+          "changePct": 12.01,
+          "turnoverEok": 447.4,
+          "levels": {
+            "dayHigh": 5620,
+            "previous20High": 4960,
+            "ma20": 3710
+          },
+          "reason": "10% 넘는 상승률에도 통합 일봉 고가 5,620원에서 종가까지 밀렸다. 업종 동반 추정.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "012030",
+          "name": "DB",
+          "market": "KOSPI",
+          "theme": "IT서비스",
+          "classification": "150B · 관찰",
+          "state": "개별 재료 미확인",
+          "close": 2730,
+          "changePct": 22.15,
+          "turnoverEok": 323.6,
+          "levels": {
+            "dayHigh": 2910,
+            "previous20High": 2880,
+            "ma20": 2385
+          },
+          "reason": "150B 통과와 22.15% 상승. 사업 근거는 확인했으나 당일 급등의 직접 재료 미확인.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        },
+        {
+          "code": "0015G0",
+          "name": "그린광학",
+          "market": "KOSDAQ",
+          "theme": "방산",
+          "classification": "150B · 관찰",
+          "state": "보도·신규 계약 미확인",
+          "close": 12800,
+          "changePct": 15.42,
+          "turnoverEok": 297.5,
+          "levels": {
+            "dayHigh": 14110,
+            "previous20High": 11500,
+            "ma20": 10391
+          },
+          "reason": "CMMC 자체평가 및 미 국방부 등록에 대한 보도와 거래대금 확대. 공급 계약·매출 확정 미확인.",
+          "intradayVerified": false,
+          "alertEnabled": false
+        }
+      ],
+      "news": [
+        {
+          "theme": "시장",
+          "title": "12월 23일 KRX·NXT 통합 일봉 부분 수신",
+          "url": "https://kaeng3.github.io/kimilcheong-500b/integrated/coverage.json",
+          "source": "한국투자증권 UN 일봉",
+          "summary": "2,707종목 중 2,706종목 수신. 001067 미수신, 0159M0 전일봉 부재. 500B 8·150B 3, 직전 3거래일 추적 34종목."
+        },
+        {
+          "theme": "원자력",
+          "title": "EU 체코 두코바니 지원 승인",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2891",
+          "source": "EU 집행위",
+          "summary": "현지 22일 기존 프로젝트의 정부 지원 승인. 국내 후보사의 23일 신규 공급 계약과 구별."
+        },
+        {
+          "theme": "원자력",
+          "title": "체코 현지 공급망 조사 입찰 공고",
+          "url": "https://www.khnp.co.kr/main/selectBbsNttView.do?bbsNo=71&key=2289&nttNo=78433",
+          "source": "한국수력원자력",
+          "summary": "23일 공개된 조사·보조기기 관련 일정은 공고 단계이며 개별 후보 선정이나 수주 확정은 미확인."
+        },
+        {
+          "theme": "희토류",
+          "title": "북미 휴머노이드용 영구자석 계약 재조명",
+          "url": "https://www.widedaily.com/news/articleView.html?idxno=306790",
+          "source": "회사 발표 인용 보도",
+          "summary": "12/22 공개 약 100억원 계약. 23일 정규장 후 별도 조달청 제재 사건 상고·집행정지 신청 정정."
+        },
+        {
+          "theme": "바이오",
+          "title": "루닛 임원 거래계획 공시",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000721",
+          "source": "DART",
+          "summary": "23일 17:03~04 시간외매도 계획 공시로, 실제 거래일·수량·가격은 확인 대기. NXT 18:22 관측과 KIS 통합 마감은 구분."
+        }
       ]
-    },
-    "counts": {
-      "500B": 8,
-      "150B": 3,
-      "trackingUnique": 34,
-      "trackingOccurrences": 38
-    },
-    "summary": "원전과 희토류는 동반 상승 폭이 컸다. 보안은 엔키화이트햇으로 대금이 집중됐다. 실제 통합 일봉을 검토한 관찰 순서는 한전기술, LS에코에너지, 제이에스링크다. 1종목 미수신으로 수동 선정·신규 선정 이력은 보류했다. 통합 분봉 선행성은 미검증이다.",
-    "method": "거래대금·등락률·당일 고가 대비 종가·동반 강세·직전 거래일 지속성·공시와 원문을 함께 비교했다. 테마 집계는 공개 사전 보완 전 데이터의 당일 거래대금 150억원 이상 표본이며 복수 소속 종목을 각 해당 테마에서 집계했다.",
-    "themes": [
-      {
-        "name": "원자력",
-        "state": "20/20 상승 · 동반 강세",
-        "leaders": [
-          "052690",
-          "114190",
-          "046120"
-        ]
-      },
-      {
-        "name": "희토류",
-        "state": "6/6 상승 · 동반 강세",
-        "leaders": [
-          "229640",
-          "127120"
-        ]
-      },
-      {
-        "name": "사이버보안",
-        "state": "3/11 상승 · 개별 대금 집중",
-        "leaders": [
-          "0091L0"
-        ]
-      },
-      {
-        "name": "전력설비",
-        "state": "9/9 상승 · 동반 강세",
-        "leaders": [
-          "273940",
-          "229640"
-        ]
-      },
-      {
-        "name": "세종시",
-        "state": "2/2 상승 · 정책 동반 추정",
-        "leaders": [
-          "038500"
-        ]
-      }
-    ],
-    "observationPriority": [
-      "052690",
-      "229640",
-      "127120"
-    ],
-    "candidates": [
-      {
-        "code": "052690",
-        "name": "한전기술",
-        "market": "KOSPI",
-        "theme": "원자력",
-        "classification": "500B · 관찰",
-        "state": "동반 강세",
-        "close": 88100,
-        "changePct": 15.62,
-        "turnoverEok": 1146.1,
-        "levels": {
-          "dayHigh": 88200,
-          "previous20High": 92900,
-          "ma20": 75555
-        },
-        "reason": "상승 폭과 거래대금, 고가 대비 종가 강도 및 기존 두코바니 설계 계약을 함께 반영했다. 23일 신규 수주 미확인.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "229640",
-        "name": "LS에코에너지",
-        "market": "KOSPI",
-        "theme": "희토류",
-        "classification": "500B · 관찰",
-        "state": "테마 확산",
-        "close": 51400,
-        "changePct": 30.62,
-        "turnoverEok": 2086.1,
-        "levels": {
-          "dayHigh": 51400,
-          "previous20High": 46600,
-          "ma20": 40660
-        },
-        "reason": "희토류 동반 강세와 고가 마감, 2,086.1억원의 거래대금. 사마륨 생산 계획은 확인했으며 양산·판매 일정과 신규 공급 계약은 확인 대기.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "127120",
-        "name": "제이에스링크",
-        "market": "KOSDAQ",
-        "theme": "희토류",
-        "classification": "500B · 관찰",
-        "state": "개별 재료 확인",
-        "close": 28500,
-        "changePct": 25.55,
-        "turnoverEok": 1027.3,
-        "levels": {
-          "dayHigh": 28650,
-          "previous20High": 25950,
-          "ma20": 21266
-        },
-        "reason": "전날 공개한 북미 로봇 영구자석 계약이 개별 근거. 23일 17:38 조달청 제재 관련 정정은 별도 재료이며 집행정지 인용 미확인.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "0091L0",
-        "name": "엔키화이트햇",
-        "market": "KOSDAQ",
-        "theme": "사이버보안",
-        "classification": "500B · 관찰",
-        "state": "대금 집중",
-        "close": 96600,
-        "changePct": 12.06,
-        "turnoverEok": 9178.6,
-        "levels": {
-          "dayHigh": 101000,
-          "previous20High": null,
-          "ma20": null
-        },
-        "reason": "탐지군 대금 1위. 150억원 이상 표본에서 사이버보안 상승 종목은 11개 중 3개이며, 23일 신규 직접 재료는 확인되지 않았다.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "480200",
-        "name": "인터엑스",
-        "market": "KOSDAQ",
-        "theme": "AI",
-        "classification": "500B · 관찰",
-        "state": "개별·전날 IR",
-        "close": 11770,
-        "changePct": 32.55,
-        "turnoverEok": 2108.8,
-        "levels": {
-          "dayHigh": 11770,
-          "previous20High": null,
-          "ma20": null
-        },
-        "reason": "정규장 기사에 재조명된 전일 IR이 개별 단서. 통합에서 고가 마감, 해당 시장의 전일 종가 기준 등락률 적용.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "273940",
-        "name": "데스틴파워",
-        "market": "KOSDAQ",
-        "theme": "전력설비",
-        "classification": "500B · 관찰",
-        "state": "신규 상장",
-        "close": 8740,
-        "changePct": 10.35,
-        "turnoverEok": 2238.7,
-        "levels": {
-          "dayHigh": 9900,
-          "previous20High": null,
-          "ma20": null
-        },
-        "reason": "500B 통과와 높은 거래대금. 상장 2거래일째라 비교 이력이 짧다. 두산퓨얼셀 인버터 계약은 기존 재료.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "038500",
-        "name": "삼표시멘트",
-        "market": "KOSDAQ",
-        "theme": "세종시",
-        "classification": "500B · 관찰",
-        "state": "정책 동반 추정",
-        "close": 7180,
-        "changePct": 22.32,
-        "turnoverEok": 1463.1,
-        "levels": {
-          "dayHigh": 7600,
-          "previous20High": 6270,
-          "ma20": 5907
-        },
-        "reason": "정부 공공기관 이전 계획 발표. 종가가 정규장보다 180원 낮았으며 실제 시멘트 공급계약 미확인.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "114190",
-        "name": "강원에너지",
-        "market": "KOSDAQ",
-        "theme": "원자력",
-        "classification": "500B · 관찰",
-        "state": "동반 강세",
-        "close": 8350,
-        "changePct": 18.44,
-        "turnoverEok": 617.1,
-        "levels": {
-          "dayHigh": 8410,
-          "previous20High": 7960,
-          "ma20": 7151
-        },
-        "reason": "과거 보조 증기 설비 납품 이력과 원전 동반 강세가 근거이며 신규 SMR 수주 미확인.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "046120",
-        "name": "오르비텍",
-        "market": "KOSDAQ",
-        "theme": "원자력",
-        "classification": "150B · 관찰",
-        "state": "고점 후 반락",
-        "close": 4895,
-        "changePct": 12.01,
-        "turnoverEok": 447.4,
-        "levels": {
-          "dayHigh": 5620,
-          "previous20High": 4960,
-          "ma20": 3710
-        },
-        "reason": "10% 넘는 상승률에도 통합 일봉 고가 5,620원에서 종가까지 밀렸다. 업종 동반 추정.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "012030",
-        "name": "DB",
-        "market": "KOSPI",
-        "theme": "IT서비스",
-        "classification": "150B · 관찰",
-        "state": "개별 재료 미확인",
-        "close": 2730,
-        "changePct": 22.15,
-        "turnoverEok": 323.6,
-        "levels": {
-          "dayHigh": 2910,
-          "previous20High": 2880,
-          "ma20": 2385
-        },
-        "reason": "150B 통과와 22.15% 상승. 사업 근거는 확인했으나 당일 급등의 직접 재료 미확인.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      },
-      {
-        "code": "0015G0",
-        "name": "그린광학",
-        "market": "KOSDAQ",
-        "theme": "방산",
-        "classification": "150B · 관찰",
-        "state": "보도·신규 계약 미확인",
-        "close": 12800,
-        "changePct": 15.42,
-        "turnoverEok": 297.5,
-        "levels": {
-          "dayHigh": 14110,
-          "previous20High": 11500,
-          "ma20": 10391
-        },
-        "reason": "CMMC 자체평가 및 미 국방부 등록에 대한 보도와 거래대금 확대. 공급 계약·매출 확정 미확인.",
-        "intradayVerified": false,
-        "alertEnabled": false
-      }
-    ],
-    "news": [
-      {
-        "theme": "시장",
-        "title": "12월 23일 KRX·NXT 통합 일봉 부분 수신",
-        "url": "https://kaeng3.github.io/kimilcheong-500b/integrated/coverage.json",
-        "source": "한국투자증권 UN 일봉",
-        "summary": "2,707종목 중 2,706종목 수신. 001067 미수신, 0159M0 전일봉 부재. 500B 8·150B 3, 직전 3거래일 추적 34종목."
-      },
-      {
-        "theme": "원자력",
-        "title": "EU 체코 두코바니 지원 승인",
-        "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2891",
-        "source": "EU 집행위",
-        "summary": "현지 22일 기존 프로젝트의 정부 지원 승인. 국내 후보사의 23일 신규 공급 계약과 구별."
-      },
-      {
-        "theme": "원자력",
-        "title": "체코 현지 공급망 조사 입찰 공고",
-        "url": "https://www.khnp.co.kr/main/selectBbsNttView.do?bbsNo=71&key=2289&nttNo=78433",
-        "source": "한국수력원자력",
-        "summary": "23일 공개된 조사·보조기기 관련 일정은 공고 단계이며 개별 후보 선정이나 수주 확정은 미확인."
-      },
-      {
-        "theme": "희토류",
-        "title": "북미 휴머노이드용 영구자석 계약 재조명",
-        "url": "https://www.widedaily.com/news/articleView.html?idxno=306790",
-        "source": "회사 발표 인용 보도",
-        "summary": "12/22 공개 약 100억원 계약. 23일 정규장 후 별도 조달청 제재 사건 상고·집행정지 신청 정정."
-      },
-      {
-        "theme": "바이오",
-        "title": "루닛 임원 거래계획 공시",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000721",
-        "source": "DART",
-        "summary": "23일 17:03~04 시간외매도 계획 공시로, 실제 거래일·수량·가격은 확인 대기. NXT 18:22 관측과 KIS 통합 마감은 구분."
-      }
+    }
+  ],
+  "recap": {
+    "cutoff": "12월 24일 23시 59분",
+    "points": [
+      "코스피 +0.44% · 코스닥 −0.45%. 기관의 코스피 순매수는 1조 5,442억 원이었다. 창투사와 로봇 부품에 매수세가 몰렸고 보안주는 종목별 차이가 컸다.",
+      "통합 500B는 아주IB투자·비에이치·지니언스·화신정공이다. 비에이치는 통합 시가 대비 16.04% 상승했다. 미래에셋벤처투자와 파수AI는 통합 전일 종가 대비 고가 상승률이 15% 미만이었다.",
+      "장후에는 중국의 미국 반도체 법안 반대와 에스앤에스텍 EUV 소재 재평가 일정을 확인했다. 23시 35분 미국장은 나스닥 +0.51%, 희토류주는 약세였다.",
+      "다음 장에는 아주IB투자·비에이치·지니언스의 거래대금과 종가 유지 여부를 본다. 제논은 첫 거래로 판정 보류했다."
     ]
   }
 }

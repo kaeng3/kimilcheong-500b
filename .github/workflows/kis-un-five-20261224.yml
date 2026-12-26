@@ -1,0 +1,30 @@
+name: KIS five-symbol read-only check 2026-12-24
+on:
+  push:
+    branches: ['test/kis-un-five-20261224']
+    paths: ['.github/workflows/kis-un-five-20261224.yml']
+permissions:
+  contents: read
+concurrency:
+  group: kis-un-five-readonly-20261224
+  cancel-in-progress: false
+jobs:
+  probe:
+    if: github.repository == 'kaeng3/kimilcheong-500b' && github.ref == 'refs/heads/test/kis-un-five-20261224'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ffee1dbc1954ffa00fb491af94c286a19ba514ba
+          persist-credentials: false
+          sparse-checkout: |
+            kis_five_readonly.py
+          sparse-checkout-cone-mode: false
+      - name: Verify pinned probe
+        run: test "$(git hash-object kis_five_readonly.py)" = "995a299782572fd7c1e4759cf9a93f6da9319806"
+      - name: Check five UN sessions without publishing
+        env:
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+        run: python3 -I -B -u kis_five_readonly.py --live --stdout

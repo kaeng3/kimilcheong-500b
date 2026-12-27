@@ -37903,6 +37903,531 @@
           "asOf": "2026-12-23"
         }
       }
+    },
+    {
+      "id": "31017",
+      "group": "금융",
+      "categories": [
+        "신규주"
+      ],
+      "name": "2025년 상반기 신규주",
+      "aliases": [
+        "신규주 2025년 상반기",
+        "2025H1",
+        "IPO",
+        "신규상장"
+      ],
+      "members": [
+        ["340450", "지씨지놈"],
+        ["474650", "링크솔루션"],
+        ["475430", "키스트론"],
+        ["287840", "인투셀"],
+        ["483650", "달바글로벌"],
+        ["489460", "바이오비쥬"],
+        ["424870", "이뮨온시아"],
+        ["376900", "로킷헬스케어"],
+        ["476040", "오가노이드사이언스"],
+        ["136150", "원일티엔아이"],
+        ["459510", "나우로보틱스"],
+        ["081180", "쎄크"],
+        ["481070", "에이유브랜즈"],
+        ["462860", "더즌"],
+        ["444530", "심플랫폼"],
+        ["484810", "티엑스알로보틱스"],
+        ["098070", "한텍"],
+        ["480370", "씨케이솔루션"],
+        ["031210", "서울보증보험"],
+        ["226590", "엠디바이스"],
+        ["393970", "대진첨단소재"],
+        ["489500", "엘케이켐"],
+        ["479960", "위너스일렉"],
+        ["463480", "모티브링크"],
+        ["303810", "동국생명과학"],
+        ["475830", "오름테라퓨틱"],
+        ["240550", "동방메디컬"],
+        ["212710", "아이에스티이"],
+        ["064400", "LG씨엔에스"],
+        ["462980", "아이지넷"],
+        ["452450", "피아이이"],
+        ["482630", "삼양엔씨켐"],
+        ["373160", "데이원컴퍼니"],
+        ["450950", "아스테라시스"],
+        ["096250", "와이즈넛"],
+        ["475460", "미트박스"]
+      ],
+      "sourceUrl": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain",
+      "sourceDate": "2026-12-27",
+      "processHeading": "2025년 상반기 신규주 · 상장일순",
+      "processIntro": "한국거래소 신규상장 분류 기준. 코스피·코스닥에서 스팩 자체와 이전·재상장을 제외했습니다. 월별로 상장일과 시장을 표시합니다.",
+      "collapseCodes": true,
+      "filterTitle": "상장월",
+      "processes": [
+        {
+          "id": "p31017-06",
+          "stage": "상장월",
+          "name": "6월",
+          "items": [
+            {"code":"340450","role":"2025-06-11 · 코스닥 · 그외 기타 전문, 과학 및 기술 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-06-11"},
+            {"code":"474650","role":"2025-06-10 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-06-10"},
+            {"code":"475430","role":"2025-06-02 · 코스닥 · 절연선 및 케이블 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-06-02"}
+          ]
+        },
+        {
+          "id": "p31017-05",
+          "stage": "상장월",
+          "name": "5월",
+          "items": [
+            {"code":"287840","role":"2025-05-23 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-23"},
+            {"code":"483650","role":"2025-05-22 · 코스피 · 기타 화학제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-22"},
+            {"code":"489460","role":"2025-05-20 · 코스닥 · 기타 화학제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-20"},
+            {"code":"424870","role":"2025-05-19 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-19"},
+            {"code":"376900","role":"2025-05-12 · 코스닥 · 의료용품 및 기타 의약 관련제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-12"},
+            {"code":"476040","role":"2025-05-09 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-09"},
+            {"code":"136150","role":"2025-05-09 · 코스닥 · 일반 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-09"},
+            {"code":"459510","role":"2025-05-08 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-05-08"}
+          ]
+        },
+        {
+          "id": "p31017-04",
+          "stage": "상장월",
+          "name": "4월",
+          "items": [
+            {"code":"081180","role":"2025-04-28 · 코스닥 · 일반 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-04-28"},
+            {"code":"481070","role":"2025-04-03 · 코스닥 · 섬유, 의복, 신발 및 가죽제품 소매업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-04-03"}
+          ]
+        },
+        {
+          "id": "p31017-03",
+          "stage": "상장월",
+          "name": "3월",
+          "items": [
+            {"code":"462860","role":"2025-03-24 · 코스닥 · 전기 통신업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-24"},
+            {"code":"444530","role":"2025-03-21 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-21"},
+            {"code":"484810","role":"2025-03-20 · 코스닥 · 일반 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-20"},
+            {"code":"098070","role":"2025-03-20 · 코스닥 · 구조용 금속제품, 탱크 및 증기발생기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-20"},
+            {"code":"480370","role":"2025-03-17 · 코스피 · 일반 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-17"},
+            {"code":"031210","role":"2025-03-14 · 코스피 · 보험업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-14"},
+            {"code":"226590","role":"2025-03-07 · 코스닥 · 전자부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-07"},
+            {"code":"393970","role":"2025-03-06 · 코스닥 · 플라스틱제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-03-06"}
+          ]
+        },
+        {
+          "id": "p31017-02",
+          "stage": "상장월",
+          "name": "2월",
+          "items": [
+            {"code":"489500","role":"2025-02-25 · 코스닥 · 기타 화학제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-25"},
+            {"code":"479960","role":"2025-02-24 · 코스닥 · 기타 전기장비 제조업 · 상장 당시 위너스","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-24"},
+            {"code":"463480","role":"2025-02-20 · 코스닥 · 전자부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-20"},
+            {"code":"303810","role":"2025-02-17 · 코스닥 · 의약품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-17"},
+            {"code":"475830","role":"2025-02-14 · 코스닥 · 기초 의약물질 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-14"},
+            {"code":"240550","role":"2025-02-13 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-13"},
+            {"code":"212710","role":"2025-02-12 · 코스닥 · 반도체 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-12"},
+            {"code":"064400","role":"2025-02-05 · 코스피 · 컴퓨터 프로그래밍, 시스템 통합 및 관리업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-05"},
+            {"code":"462980","role":"2025-02-04 · 코스닥 · 기타 정보 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-04"},
+            {"code":"452450","role":"2025-02-04 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-04"},
+            {"code":"482630","role":"2025-02-03 · 코스닥 · 기타 화학제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-02-03"}
+          ]
+        },
+        {
+          "id": "p31017-01",
+          "stage": "상장월",
+          "name": "1월",
+          "items": [
+            {"code":"373160","role":"2025-01-24 · 코스닥 · 기타 교육기관","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-01-24"},
+            {"code":"450950","role":"2025-01-24 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-01-24"},
+            {"code":"096250","role":"2025-01-24 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-01-24"},
+            {"code":"475460","role":"2025-01-23 · 코스닥 · 기타 정보 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-01-23"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31018",
+      "group": "금융",
+      "categories": [
+        "신규주"
+      ],
+      "name": "2025년 하반기 신규주",
+      "aliases": [
+        "신규주 2025년 하반기",
+        "2025H2",
+        "IPO",
+        "신규상장"
+      ],
+      "members": [
+        ["490470", "세미파이브"],
+        ["491000", "리브스메드"],
+        ["0013V0", "삼진식품"],
+        ["476830", "알지노믹스"],
+        ["478340", "나라스페이스테크놀로지"],
+        ["0007C0", "아크릴"],
+        ["217590", "티엠씨"],
+        ["464490", "쿼드메디슨"],
+        ["261520", "이지스"],
+        ["0015S0", "페스카로"],
+        ["950250", "테라뷰"],
+        ["0009K0", "에임드바이오"],
+        ["0015N0", "아로마티카"],
+        ["488900", "비츠로넥스텍"],
+        ["388210", "씨엠티엑스"],
+        ["403850", "더핑크퐁컴퍼니"],
+        ["0015G0", "그린광학"],
+        ["061090", "세나테크놀로지"],
+        ["494120", "큐리오시스"],
+        ["469610", "이노테크"],
+        ["486990", "노타"],
+        ["317450", "명인제약"],
+        ["488280", "에스투더블유"],
+        ["318060", "그래피"],
+        ["0010V0", "제이피아이헬스케어"],
+        ["125490", "한라캐스트"],
+        ["0008Z0", "에스엔시스"],
+        ["484590", "삼양컴텍"],
+        ["456160", "지투지바이오"],
+        ["309710", "아이티켐"],
+        ["439260", "대한조선"],
+        ["468530", "프로티나"],
+        ["475230", "엔알비"],
+        ["380550", "뉴로핏"],
+        ["484120", "도우인시스"],
+        ["331740", "아우토크립트"],
+        ["0030R0", "대신밸류리츠"],
+        ["234030", "싸이닉솔루션"],
+        ["463020", "뉴엔AI"]
+      ],
+      "sourceUrl": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain",
+      "sourceDate": "2026-12-27",
+      "processHeading": "2025년 하반기 신규주 · 상장일순",
+      "processIntro": "한국거래소 신규상장 분류 기준. 코스피·코스닥에서 스팩 자체와 이전·재상장을 제외했습니다. 월별로 상장일과 시장을 표시합니다.",
+      "collapseCodes": true,
+      "filterTitle": "상장월",
+      "processes": [
+        {
+          "id": "p31018-12",
+          "stage": "상장월",
+          "name": "12월",
+          "items": [
+            {"code":"490470","role":"2025-12-29 · 코스닥 · 건축기술, 엔지니어링 및 관련 기술 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-29"},
+            {"code":"491000","role":"2025-12-24 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-24"},
+            {"code":"0013V0","role":"2025-12-22 · 코스닥 · 수산물 가공 및 저장 처리업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-22"},
+            {"code":"476830","role":"2025-12-18 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-18"},
+            {"code":"478340","role":"2025-12-17 · 코스닥 · 항공기,우주선 및 부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-17"},
+            {"code":"0007C0","role":"2025-12-16 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-16"},
+            {"code":"217590","role":"2025-12-15 · 코스피 · 절연선 및 케이블 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-15"},
+            {"code":"464490","role":"2025-12-12 · 코스닥 · 기초 의약물질 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-12"},
+            {"code":"261520","role":"2025-12-11 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-11"},
+            {"code":"0015S0","role":"2025-12-10 · 코스닥 · 그외 기타 전문, 과학 및 기술 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-10"},
+            {"code":"950250","role":"2025-12-09 · 코스닥 · 주식예탁증권","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-09"},
+            {"code":"0009K0","role":"2025-12-04 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-12-04"}
+          ]
+        },
+        {
+          "id": "p31018-11",
+          "stage": "상장월",
+          "name": "11월",
+          "items": [
+            {"code":"0015N0","role":"2025-11-27 · 코스닥 · 기타 화학제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-27"},
+            {"code":"488900","role":"2025-11-21 · 코스닥 · 항공기,우주선 및 부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-21"},
+            {"code":"388210","role":"2025-11-20 · 코스닥 · 전자부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-20"},
+            {"code":"403850","role":"2025-11-18 · 코스닥 · 영화, 비디오물, 방송프로그램 제작 및 배급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-18"},
+            {"code":"0015G0","role":"2025-11-17 · 코스닥 · 사진장비 및 광학기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-17"},
+            {"code":"061090","role":"2025-11-14 · 코스닥 · 통신 및 방송 장비 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-14"},
+            {"code":"494120","role":"2025-11-13 · 코스닥 · 사진장비 및 광학기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-13"},
+            {"code":"469610","role":"2025-11-07 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-07"},
+            {"code":"486990","role":"2025-11-03 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-11-03"}
+          ]
+        },
+        {
+          "id": "p31018-10",
+          "stage": "상장월",
+          "name": "10월",
+          "items": [
+            {"code":"317450","role":"2025-10-01 · 코스피 · 의약품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-10-01"}
+          ]
+        },
+        {
+          "id": "p31018-09",
+          "stage": "상장월",
+          "name": "9월",
+          "items": [
+            {"code":"488280","role":"2025-09-19 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-09-19"}
+          ]
+        },
+        {
+          "id": "p31018-08",
+          "stage": "상장월",
+          "name": "8월",
+          "items": [
+            {"code":"318060","role":"2025-08-25 · 코스닥 · 합성고무 및 플라스틱 물질 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-25"},
+            {"code":"0010V0","role":"2025-08-21 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-21"},
+            {"code":"125490","role":"2025-08-20 · 코스닥 · 자동차 신품 부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-20"},
+            {"code":"0008Z0","role":"2025-08-19 · 코스닥 · 전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-19"},
+            {"code":"484590","role":"2025-08-18 · 코스닥 · 무기 및 총포탄 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-18"},
+            {"code":"456160","role":"2025-08-14 · 코스닥 · 의약품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-14"},
+            {"code":"309710","role":"2025-08-07 · 코스닥 · 기초 의약물질 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-07"},
+            {"code":"439260","role":"2025-08-01 · 코스피 · 선박 및 보트 건조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-08-01"}
+          ]
+        },
+        {
+          "id": "p31018-07",
+          "stage": "상장월",
+          "name": "7월",
+          "items": [
+            {"code":"468530","role":"2025-07-29 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-29"},
+            {"code":"475230","role":"2025-07-28 · 코스닥 · 기타 금속 가공제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-28"},
+            {"code":"380550","role":"2025-07-25 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-25"},
+            {"code":"484120","role":"2025-07-23 · 코스닥 · 전자부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-23"},
+            {"code":"331740","role":"2025-07-15 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-15"},
+            {"code":"0030R0","role":"2025-07-10 · 코스피 · 부동산투자회사","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-10"},
+            {"code":"234030","role":"2025-07-07 · 코스닥 · 반도체 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-07"},
+            {"code":"463020","role":"2025-07-04 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2025-07-04"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31019",
+      "group": "금융",
+      "categories": [
+        "신규주"
+      ],
+      "name": "2026년 상반기 신규주",
+      "aliases": [
+        "신규주 2026년 상반기",
+        "2026H1",
+        "IPO",
+        "신규상장"
+      ],
+      "members": [
+        ["475040", "스트라드비젼"],
+        ["153890", "져스텍"],
+        ["0117P0", "피스피스스튜디오"],
+        ["477850", "마키나락스"],
+        ["487580", "폴레드"],
+        ["439960", "코스모로보틱스"],
+        ["0011T0", "채비"],
+        ["0007J0", "인벤테라"],
+        ["394420", "리센스메디컬"],
+        ["0088M0", "메쥬"],
+        ["408470", "한패스"],
+        ["493280", "아이엠바이오로직스"],
+        ["0082N0", "카나프테라퓨틱스"],
+        ["0011A0", "액스비스"],
+        ["458350", "에스팀"],
+        ["279570", "케이뱅크"],
+        ["0001A0", "덕양에너젠"]
+      ],
+      "sourceUrl": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain",
+      "sourceDate": "2026-12-27",
+      "processHeading": "2026년 상반기 신규주 · 상장일순",
+      "processIntro": "한국거래소 신규상장 분류 기준. 코스피·코스닥에서 스팩 자체와 이전·재상장을 제외했습니다. 월별로 상장일과 시장을 표시합니다.",
+      "collapseCodes": true,
+      "filterTitle": "상장월",
+      "processes": [
+        {
+          "id": "p31019-06",
+          "stage": "상장월",
+          "name": "6월",
+          "items": [
+            {"code":"475040","role":"2026-06-30 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-06-30"},
+            {"code":"153890","role":"2026-06-29 · 코스닥 · 전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-06-29"},
+            {"code":"0117P0","role":"2026-06-08 · 코스닥 · 섬유, 의복, 신발 및 가죽제품 소매업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-06-08"}
+          ]
+        },
+        {
+          "id": "p31019-05",
+          "stage": "상장월",
+          "name": "5월",
+          "items": [
+            {"code":"477850","role":"2026-05-20 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-05-20"},
+            {"code":"487580","role":"2026-05-14 · 코스닥 · 가정용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-05-14"},
+            {"code":"439960","role":"2026-05-11 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-05-11"}
+          ]
+        },
+        {
+          "id": "p31019-04",
+          "stage": "상장월",
+          "name": "4월",
+          "items": [
+            {"code":"0011T0","role":"2026-04-29 · 코스닥 · 전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-04-29"},
+            {"code":"0007J0","role":"2026-04-02 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-04-02"}
+          ]
+        },
+        {
+          "id": "p31019-03",
+          "stage": "상장월",
+          "name": "3월",
+          "items": [
+            {"code":"394420","role":"2026-03-31 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-31"},
+            {"code":"0088M0","role":"2026-03-26 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-26"},
+            {"code":"408470","role":"2026-03-25 · 코스닥 · 기타 금융업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-25"},
+            {"code":"493280","role":"2026-03-20 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-20"},
+            {"code":"0082N0","role":"2026-03-16 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-16"},
+            {"code":"0011A0","role":"2026-03-09 · 코스닥 · 기타 전기장비 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-09"},
+            {"code":"458350","role":"2026-03-06 · 코스닥 · 기타 사업지원 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-06"},
+            {"code":"279570","role":"2026-03-05 · 코스피 · 은행 및 저축기관","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-03-05"}
+          ]
+        },
+        {
+          "id": "p31019-01",
+          "stage": "상장월",
+          "name": "1월",
+          "items": [
+            {"code":"0001A0","role":"2026-01-30 · 코스닥 · 연료용 가스 제조 및 배관공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-01-30"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31020",
+      "group": "금융",
+      "categories": [
+        "신규주"
+      ],
+      "name": "2026년 하반기 신규주",
+      "aliases": [
+        "신규주 2026년 하반기",
+        "2026H2",
+        "IPO",
+        "신규상장"
+      ],
+      "members": [
+        ["0158J0", "제논"],
+        ["0159M0", "엠디에스코리아"],
+        ["273940", "데스틴파워"],
+        ["480200", "인터엑스"],
+        ["0012G0", "다비오"],
+        ["0091L0", "엔키화이트햇"],
+        ["0175C0", "유캐스트"],
+        ["498150", "엠비디"],
+        ["271160", "하나에어로"],
+        ["471800", "에이엘로봇"],
+        ["493260", "옵토닉스"],
+        ["345290", "영광와이케이엠씨"],
+        ["493410", "넥스아이"],
+        ["0153R0", "바로팜"],
+        ["0162D0", "동원파츠"],
+        ["495910", "이에스티"],
+        ["0147B0", "래블업"],
+        ["359410", "영광"],
+        ["420610", "인텔리빅스"],
+        ["439270", "크리에이츠"],
+        ["0053F0", "티앤이코리아"],
+        ["0015M0", "디티에스"],
+        ["0013Y0", "엠에스바이오"],
+        ["0158S0", "엘리스"],
+        ["179880", "멜콘"],
+        ["468670", "브릴스"],
+        ["266690", "덕산넵코어스"],
+        ["486510", "글로벌테크놀로지"],
+        ["0035S0", "빅웨이브로보틱스"],
+        ["0010S0", "와이즈플래닛컴퍼니"],
+        ["0161M0", "네오사피엔스"],
+        ["386380", "스카이랩스"],
+        ["0155E0", "해치텍"],
+        ["417030", "니어스랩"],
+        ["282620", "기도산업"],
+        ["950260", "인제니아테라퓨틱스(Reg.S)"],
+        ["487400", "케이앤에스아이앤씨"],
+        ["483350", "딜리셔스"],
+        ["0156T0", "에이치엘지노믹스"],
+        ["387690", "레메디"],
+        ["365660", "레몬헬스케어"],
+        ["0039P0", "매드업"]
+      ],
+      "sourceUrl": "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain",
+      "sourceDate": "2026-12-27",
+      "processHeading": "2026년 하반기 신규주 · 상장일순",
+      "processIntro": "한국거래소 신규상장 분류 기준. 코스피·코스닥에서 스팩 자체와 이전·재상장을 제외했습니다. 월별로 상장일과 시장을 표시합니다.",
+      "collapseCodes": true,
+      "filterTitle": "상장월",
+      "processes": [
+        {
+          "id": "p31020-12",
+          "stage": "상장월",
+          "name": "12월",
+          "items": [
+            {"code":"0158J0","role":"2026-12-24 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-12-24"},
+            {"code":"0159M0","role":"2026-12-23 · 코스닥 · 기타 식품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-12-23"},
+            {"code":"273940","role":"2026-12-22 · 코스닥 · 전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-12-22"},
+            {"code":"480200","role":"2026-12-21 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-12-21"},
+            {"code":"0012G0","role":"2026-12-18 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-12-18"},
+            {"code":"0091L0","role":"2026-12-11 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-12-11"}
+          ]
+        },
+        {
+          "id": "p31020-11",
+          "stage": "상장월",
+          "name": "11월",
+          "items": [
+            {"code":"0175C0","role":"2026-11-30 · 코스닥 · 통신 및 방송 장비 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-30"},
+            {"code":"498150","role":"2026-11-24 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-24"},
+            {"code":"271160","role":"2026-11-20 · 코스닥 · 항공기,우주선 및 부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-20"},
+            {"code":"471800","role":"2026-11-18 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-18"},
+            {"code":"493260","role":"2026-11-17 · 코스닥 · 측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-17"},
+            {"code":"345290","role":"2026-11-16 · 코스닥 · 기타 금속 가공제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-16"},
+            {"code":"493410","role":"2026-11-12 · 코스닥 · 자연과학 및 공학 연구개발업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-12"},
+            {"code":"0153R0","role":"2026-11-11 · 코스닥 · 기타 정보 서비스업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-11"},
+            {"code":"0162D0","role":"2026-11-10 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-10"},
+            {"code":"495910","role":"2026-11-04 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-04"},
+            {"code":"0147B0","role":"2026-11-03 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-03"},
+            {"code":"359410","role":"2026-11-02 · 코스닥 · 구조용 금속제품, 탱크 및 증기발생기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-11-02"}
+          ]
+        },
+        {
+          "id": "p31020-10",
+          "stage": "상장월",
+          "name": "10월",
+          "items": [
+            {"code":"420610","role":"2026-10-30 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-30"},
+            {"code":"439270","role":"2026-10-30 · 코스닥 · 그외 기타 제품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-30"},
+            {"code":"0053F0","role":"2026-10-29 · 코스닥 · 일반 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-29"},
+            {"code":"0015M0","role":"2026-10-23 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-23"},
+            {"code":"0013Y0","role":"2026-10-22 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-22"},
+            {"code":"0158S0","role":"2026-10-20 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-20"},
+            {"code":"179880","role":"2026-10-15 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-15"},
+            {"code":"468670","role":"2026-10-01 · 코스닥 · 특수 목적용 기계 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-10-01"}
+          ]
+        },
+        {
+          "id": "p31020-09",
+          "stage": "상장월",
+          "name": "9월",
+          "items": [
+            {"code":"266690","role":"2026-09-30 · 코스닥 · 항공기,우주선 및 부품 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-09-30"},
+            {"code":"486510","role":"2026-09-29 · 코스닥 · 반도체 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-09-29"},
+            {"code":"0035S0","role":"2026-09-29 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-09-29"},
+            {"code":"0010S0","role":"2026-09-23 · 코스닥 · 기타 생활용품 소매업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-09-23"},
+            {"code":"0161M0","role":"2026-09-21 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-09-21"},
+            {"code":"386380","role":"2026-09-04 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-09-04"}
+          ]
+        },
+        {
+          "id": "p31020-08",
+          "stage": "상장월",
+          "name": "8월",
+          "items": [
+            {"code":"0155E0","role":"2026-08-25 · 코스닥 · 반도체 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-08-25"},
+            {"code":"417030","role":"2026-08-24 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-08-24"},
+            {"code":"282620","role":"2026-08-21 · 코스닥 · 봉제의복 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-08-21"},
+            {"code":"950260","role":"2026-08-18 · 코스닥 · 주식예탁증권","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-08-18"},
+            {"code":"487400","role":"2026-08-13 · 코스닥 · 통신 및 방송 장비 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-08-13"},
+            {"code":"483350","role":"2026-08-12 · 코스닥 · 무점포 소매업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-08-12"}
+          ]
+        },
+        {
+          "id": "p31020-07",
+          "stage": "상장월",
+          "name": "7월",
+          "items": [
+            {"code":"0156T0","role":"2026-07-24 · 코스닥 · 기초 의약물질 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-07-24"},
+            {"code":"387690","role":"2026-07-13 · 코스닥 · 의료용 기기 제조업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-07-13"},
+            {"code":"365660","role":"2026-07-06 · 코스닥 · 소프트웨어 개발 및 공급업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-07-06"},
+            {"code":"0039P0","role":"2026-07-01 · 코스닥 · 광고업","sources":["https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"],"listedAt":"2026-07-01"}
+          ]
+        }
+      ]
     }
   ]
 }

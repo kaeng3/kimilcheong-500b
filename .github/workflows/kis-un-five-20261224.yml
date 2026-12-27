@@ -26,14 +26,20 @@ jobs:
       - name: Check official public market data
         run: |
           python3 -I -B -u - <<'PY'
-          import urllib.request,json
+          import json,urllib.request
           for c in ('263860','136540','0147B0','032190','0015S0'):
-              for url in ['https://api.stock.naver.com/chart/domestic/item/'+c+'/minute?startDateTime=202612240830&endDateTime=202612241600&timeframe=1','https://m.stock.naver.com/api/stock/'+c+'/integration']:
+              def get(url):
+                  return json.load(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=10))
+              try:
+                  vs=get('https://api.stock.naver.com/chart/domestic/item/'+c+'/minute?startDateTime=202612240800&endDateTime=202612242000&timeframe=1')
+                  print("NAVER",c,json.dumps([[r['localDateTime'],r['accumulatedTradingVolume'],int(r['openPrice']),int(r['highPrice']),int(r['lowPrice']),int(r['currentPrice'])] for r in vs if r['localDateTime'][8:]>'153000' or r['localDateTime'][8:]<='090000'],separators=(',',':')),len(vs),sum(r['accumulatedTradingVolume'] for r in vs))
+              except Exception as e: print("NVERR",c,type(e).__name__)
+              for m in ('KRX','NXT'):
                   try:
-                      d=json.load(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=8))
-                      if isinstance(d,list):print("NV",c,len(d),d[:1],d[-1:])
-                      else:print('NV',c,list(d.keys())[:30],[(x.get("key"),x.get("value")) for x in d.get('totalInfos',[]) if '시간외' in x.get('key','') or '거래량' in x.get('key','')])
-                  except Exception as e: print('NV',c,type(e).__name__,getattr(e,'code',None))
+                      items=get('https://m.stock.naver.com/front-api/stock/domestic/price/list?code='+c+'&exchangeType='+m)['result']['items']
+                      print("PRICES",c,m,[(x.get('tradingDateKst'),x.get("accumulatedTradingVolume"),x.get("regularMarketClosingPrice")) for x in items[:2]])
+                  except Exception as e: print("PRICES",c,m,type(e).__name__)
+          
           PY
       - name: Check KIS read-only market data
         env:
@@ -57,19 +63,19 @@ jobs:
           def safe(r):
               return {k:v for k,v in r.items() if re.fullmatch('[0-9.+ -]{1,25}',str(v)) and re.search('date|vol|pbmn|hour|prpr|oprc|hgpr|lwpr|clpr|prdy_vrss|time|flng|cnqn|pbpr|over_yn|mrkt_warn|mang_issu',k)}
           for s in a['DAILY']:
-              ans={}
-              for hour in ['160100','153100','085900','084000']:
-                  try:
-                      r=call(s,'J','inquire-time-itemconclusion','FHPST01060000',FID_INPUT_HOUR_1=hour)
-                      vs=r.get('output2') or []
-                      ans[hour]=[r.get('rt_cd'),safe(r.get('output1') or {}),len(vs),[safe(x) for x in vs[:1]], [safe(x) for x in vs[-1:]]]
-                  except Exception as e: ans[hour]=type(e).__name__
-              for hour in ['160000','084000']:
-                  try:
-                      r=call(s,'J','inquire-time-itemchartprice','FHKST03010200',FID_INPUT_HOUR_1=hour,FID_PW_DATA_INCU_YN='N',FID_ETC_CLS_CODE='')
-                      ans['bar'+hour]=[safe(x) for x in (r.get('output2') or []) if x.get("stck_cntg_hour","")>="153000" or x.get("stck_cntg_hour","")<"090000"][:3]
-                  except Exception as e: ans['bar'+hour]=type(e).__name__
-              r=call(s,'J','inquire-price','FHKST01010100')
-              ans['price']={k:v for k,v in (r.get('output') or {}).items() if k in ('short_over_yn','mrkt_warn_cls_code','invt_caful_yn','mang_issu_cls_code','stck_prpr','acml_vol','acml_tr_pbmn') or 'nxt' in k.lower()}
-              print('CLOSE',s,json.dumps(ans,separators=(',',':')))
+              stats={}
+              for m in ['UN','J']:
+                  for t in ['160100','153100','085900']:
+                      try:
+                          r=call(s,m,'inquire-time-itemconclusion','FHPST01060000',FID_INPUT_HOUR_1=t)
+                          vs=r.get('output2') or []
+                          stats[m+t]=[len(vs),safe(vs[0]) if vs else None]
+                      except Exception as e: stats[m+t]=type(e).__name__
+                  for t in ['153000','150000','090000']:
+                      try:
+                          r=call(s,m,'inquire-time-itemchartprice','FHKST03010200',FID_INPUT_HOUR_1=t,FID_PW_DATA_INCU_YN='N',FID_ETC_CLS_CODE='')
+                          vs=r.get('output2') or []
+                          stats[m+'bars'+t]=[len(vs),sum(int(v.get('cntg_vol') or 0)>0 for v in vs),safe(vs[0]) if vs else None]
+                      except Exception as e: stats[m+'bars'+t]=type(e).__name__
+              print('EXACT',s,json.dumps(stats,separators=(',',':')))
           PY

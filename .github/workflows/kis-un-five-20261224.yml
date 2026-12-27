@@ -1,4 +1,4 @@
-name: KIS five-symbol read-only check 2026-12-24
+name: KIS restricted levels replay 45 stocks 2026-12-24
 on:
   push:
     branches: ['test/kis-un-five-20261224']
@@ -16,57 +16,59 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6785a6b20e35f866a3b1de4fb0c9ff71cf350f0b
+          ref: cc022cd58442e2bd87defcfe2cfb18c569dba3a5
           persist-credentials: false
-      - name: Run offline tests
+          fetch-depth: 32
+      - name: Test and compare real chart output to previous build
         run: |
-          python3 -m unittest discover -s tests -p 'test_*minute*.py' -v
-          python3 -m unittest discover -s tests -p 'test_close_sessions.py' -v
-          node --test tests/minute-quality.test.js
-      - name: Audit five sessions with read-only KIS queries
-        env:
-          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
-          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py' -v
+          node --test tests/*.test.js
+          mkdir -p _site/integrated
+          git show fca114d753530d770ec0cd8e1df2f2ef1a4f8f54:build_integrated_leaders.mjs > old-levels.mjs
+          node old-levels.mjs
+          cp _site/integrated/leader-levels.json "$RUNNER_TEMP/before.json"
+          cp _site/integrated/leaders.json "$RUNNER_TEMP/picks.json"
+          node build_integrated_leaders.mjs
+          cmp "$RUNNER_TEMP/picks.json" _site/integrated/leaders.json
+          python3 build_leader_research.py --integrated
           python3 -B -u - <<'PY'
-          import json, os, copy
+          import os, json
           from pathlib import Path
-          from unittest.mock import patch
-          import collect_integrated_minutes as collector
-          import venue_minutes
-          from minute_quality import usable
-          from leader_targets import integrated_targets
-          from kis_five_readonly import DAILY, DATE
-          from close_sessions import recover
+          from collections import Counter
+          from build_leader_research import verified_sessions, zone_snapshot, read
           root=Path('integrated')
-          old=collector.read(root/'minute-report.json')
-          assert old["date"]==DATE and old["expected"]==45
-          partial={r['code'] for r in old["results"] if r["status"]=="partial"}
-          assert partial==set(DAILY)
-          def checked_selection(root,date,detected):
-              selected=integrated_targets(root,date,detected)
-              assert date==DATE and {r["code"] for r in selected}=={r['code'] for r in old["results"]}
-              for r in selected:
-                  c=r["code"]
-                  doc=collector.read(root/"intraday"/c/(DATE+".json"))
-                  assert usable(doc,c,date,r)==(c not in partial)
-              return selected
-          raw_query=venue_minutes.query
-          def checked_query(headers,day,code,market):
-              assert code in partial and day==DATE and market in ("J","NX")
-              return raw_query(headers,day,code,market)
-          with patch.object(collector,"integrated_targets",checked_selection), patch.object(venue_minutes,"query",checked_query):
-              collector.main()
-          result=collector.read(root/'minute-report.json')
-          assert result["partialWithBalancedSessions"]==5
-          assert result["reconciled"]==40 and result["partial"]==5 and not result["complete"]
-          for r in result["results"]:
-              if r['code'] in partial:
-                  x=r['sessionAudit']
-                  assert not r['priceLevelsEligible'] and not r['alertEnabled']
-                  assert x['status']=='sessions_balanced' and x['volumeGap']==x['valueGap']==0
-                  print('SESSION_OK',r['code'],x['preVolume'],x['regularVolume'],x['postVolume'],x['volume'],x['value'])
-          print("PASS: 40 integrated + 5 session audits, prior eligibility unchanged")
+          report=read(root/'minute-report.json')
+          date=report['date']
+          assert date=='2026-12-24' and report['expected']==45 and not report['complete']
+          target={x["code"]:x["status"] for x in report["results"]}
+          before={x['code']:x for x in read(Path(os.environ['RUNNER_TEMP'])/'before.json')['results']}
+          rows=read('_site/integrated/leader-levels.json')['results']
+          after={x['code']:x for x in rows}
+          print("BEFORE",len(before),Counter(x['status'] for x in before.values()))
+          print("AFTER",len(rows),Counter(x['status'] for x in rows),"missing",target.keys()-after.keys(),"extra",after.keys()-target.keys())
+          assert len(target)==len(rows)==45 and target.keys()==after.keys()==before.keys()
+          count=Counter()
+          for code,status in target.items():
+              r=after[code]
+              levels=[]
+              sessions=verified_sessions(code,date,root,for_levels=levels)
+              data=dict(levels)[date]
+              assert data and zone_snapshot([(date,data)],r)['zones'],code
+              assert r['priceLevelsEligible'] and not r['alertEnabled'] and r['topTurnover'],code
+              assert len(r['support'])+len(r['near'])+len(r['resistance'])>0,code
+              assert r['status']==data['status'],code
+              assert before[code]['status']==status,code
+              if status=='reconciled':
+                  assert r==before[code] and dict(sessions)[date],code
+              else:
+                  assert not dict(sessions)[date] and r['status']=='restricted_exact',code
+                  assert r['valueGap']==r['volumeGap']==0 and not before[code]['topTurnover'],code
+              count[r['status']]+=1
+              summary={k:r[k] for k in ['code','close','status','priceLevelsEligible','alertEnabled','restriction','volumeGap','valueGap'] if k in r}
+              for k in ['support','near','resistance']:
+                  summary[k]=[z['center'] for z in r[k]]
+              print('LEVEL '+json.dumps(summary,separators=(',',':')))
+          assert count=={'reconciled':40,'restricted_exact':5}
+          print("PASS all 45, standard 40 unchanged, exact 5, no alerts, unchanged selections")
           PY
-      - name: Verify unchanged intraday archives and eligibility checks
-        run: git diff --exit-code -- integrated/intraday minute_quality.py minute-quality.mjs
+          git diff --exit-code -- integrated/intraday integrated/minute-report.json session-audits

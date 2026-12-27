@@ -12,7 +12,7 @@ from minute_quality import usable
 from venue_minutes import fallback
 
 DAY = "2026-12-24"
-CODE = "0147B0"
+CODE = "9999T0"
 DAILY = dict(code=CODE, date=DAY, open=100, high=100, low=100, close=100,
              volume=149, value=14870, followUp=True)
 ROWS = {sessions.clock(540+i*30): (100,100,100,100,10,270+(i+1)*1000)
@@ -108,3 +108,39 @@ class SessionTests(unittest.TestCase):
                 self.assertEqual(p.read_bytes(),original)
             finally:
                 os.chdir(old)
+
+
+class MeasuredSessionTests(unittest.TestCase):
+    def test_measured_dec24_ticks_and_five_regular_archives(self):
+        doc=job.read(Path("session-audits")/(DAY+".json"))
+        self.assertEqual({x["code"] for x in doc["results"]},
+                         {"263860","136540","0147B0","032190","0015S0"})
+        total=0
+        for x in doc["results"]:
+            code=x["code"]
+            with self.subTest(code=code):
+                proof=x["proof"]
+                d=x["daily"]
+                pre,p=sessions.close_minutes(proof["pre"],"083000","084000",proof["previous"],0)
+                post,end=sessions.close_minutes(proof["post"],"154000","160000",d["close"],proof["regularEnd"])
+                self.assertEqual(pre,x["audit"]["preMinutes"])
+                self.assertEqual(post,x["audit"]["postMinutes"])
+                self.assertEqual(end,d["volume"])
+                q=end-proof["regularEnd"]
+                self.assertEqual(proof["turnover1530"]+q*d["close"],d["value"])
+                self.assertFalse(x["audit"]["priceLevelsEligible"])
+                self.assertFalse(x["audit"]["alertEnabled"])
+                archived=job.read(Path("integrated/intraday")/code/(DAY+".json"))
+                bars=copy.deepcopy(archived["bars"])
+                self.assertEqual(sum(b["volume"] for b in bars)+p+q,end)
+                bars[0]["value"]-=x["firstBucketPreOpenValueRemoved"]
+                self.assertEqual(sum(b["value"] for b in bars)+p*proof["previous"]+q*d["close"],d["value"])
+                self.assertEqual(sum(b["value"] for b in bars),x["audit"]["regularValue"])
+                total+=p+q
+        self.assertEqual(total,12607)
+
+    def test_reject_revision_before_using_historical_ticks(self):
+        doc=job.read(Path("session-audits")/(DAY+".json"))
+        x=doc["results"][0]
+        with self.assertRaisesRegex(ValueError,"changed_daily"):
+            sessions.recover({},x["code"],DAY,dict(x["daily"],volume=1),{})

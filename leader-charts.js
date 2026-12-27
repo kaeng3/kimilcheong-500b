@@ -25,12 +25,17 @@ function levelRecord(code){
  if(!levels||!selection||(levels.selectionDate??levels.date)!==selection.date)return null;
  const r=levels.results.find(x=>x.code===code);return r&&r.status!=='missing'?r:null;
 }
+// Both the canvas and price list must show the full set of verified zones.
+function volumeZones(r){
+ if(r?.status==='restricted_exact')return [...r.support,...r.near,...r.resistance];
+ return r?.topTurnover||[];
+}
 function chartMarks(code){
  const r=levelRecord(code);if(!r)return [];
  const enabled=k=>document.querySelector('[data-line-kind="'+k+'"]')?.checked;
  return [
  ...(enabled('box')?[...(r.nearestBoxSupport||[]),...(r.nearestBoxResistance||[])].map(price=>({price,kind:'box'})):[]),
- ...(enabled('volume')?(r.topTurnover||[]).map(z=>({price:z.center,kind:'volume',triple:z.box?.length&&z.ma?.length})):[]),
+ ...(enabled('volume')?volumeZones(r).map(z=>({price:z.center,kind:'volume',triple:z.box?.length&&z.ma?.length})):[]),
  ...(enabled('ma')?(r.mas||[]).map(m=>({price:m.price,kind:'ma'})):[])];
 }
 function draw(canvas,bars,stock,full=false){
@@ -68,10 +73,12 @@ function redrawZoom(){
  $('leaderZoomMeta').textContent=last[0]+' 종가 '+fmt(close)+'원 · '+bars.length+'거래일';
  const r=levels?.date===last[0]?levelRecord(stock.code):null;
  const box=r?(r.boxPrices||[...(r.nearestBoxSupport||[]),...(r.nearestBoxResistance||[])]):[];
- const top=(r?.topTurnover||[]).map(z=>({price:z.center,label:(z.value/1e8).toFixed(1)+'억'+(z.estimated?'*':'')+(z.box?.length&&z.ma?.length?' · ★★★':z.box?.length?' · 박스 중첩':'')}));
+ const restricted=r?.status==='restricted_exact';
+ const sideLabel={support:'지지',near:'종가 부근',resistance:'저항'};
+ const top=volumeZones(r).map(z=>({price:z.center,label:(restricted?sideLabel[z.side]+' · ':'')+(z.value/1e8).toFixed(1)+'억'+(z.estimated?'*':'')+(z.box?.length&&z.ma?.length?' · ★★★':z.box?.length?' · 박스 중첩':'')}));
  const ma=(r?.mas||[]).map(m=>({price:m.price,label:'예상 '+m.period+'일선'}));
  const today=periods.flatMap((n,i)=>Number.isFinite(last[6+i])?[n+'일 '+fmt(last[6+i])+'원']:[]);
- $('leaderZoomLevels').innerHTML=category('① 박스 지지저항선','box',box.map(price=>({price,label:'박스'})),close,r?.boxDate?'<small>기준일 '+escape(r.boxDate)+'</small>':'')+category('② 분봉 거래대금 TOP 5','volume',top,close,'<small>5분봉 거래대금/거래량 대표가 · * 추정 포함'+(r?.status==='partial'?' · 부분 수집 / 일봉 대조 불일치':r?.status==='daily_only'?' · 분봉 미확보':r?.status==='reconciled'?' · 일봉 거래량/거래대금 대조 통과':'')+'</small>')+category('③ 일봉 이동평균선','ma',ma,close,'<small>다음 거래일 종가가 오늘과 같다고 가정</small><p>오늘 이평선<br>'+escape(today.join(' · ')||'자료 없음')+'</p>');
+ $('leaderZoomLevels').innerHTML=category('① 박스 지지저항선','box',box.map(price=>({price,label:'박스'})),close,r?.boxDate?'<small>기준일 '+escape(r.boxDate)+'</small>':'')+category(restricted?'② 정규장 지지·저항':'② 분봉 거래대금 TOP 5','volume',top,close,restricted?'<small>거래 제한 종목 · 일봉 거래량·대금 정확히 일치 · 정규장 체결 기준</small>':'<small>5분봉 거래대금/거래량 대표가 · * 추정 포함'+(r?.status==='partial'?' · 부분 수집 / 일봉 대조 불일치':r?.status==='daily_only'?' · 분봉 미확보':r?.status==='reconciled'?' · 일봉 거래량/거래대금 대조 통과':'')+'</small>')+category('③ 일봉 이동평균선','ma',ma,close,'<small>다음 거래일 종가가 오늘과 같다고 가정</small><p>오늘 이평선<br>'+escape(today.join(' · ')||'자료 없음')+'</p>');
  $('leaderZoomInfo').innerHTML='<strong>선정 정보 · '+escape(stock.state)+'</strong><p>'+escape(stock.trackingBasis||'')+'</p><p>선정 당시 · '+escape(stock.reason)+'</p><p>선정일 '+escape(stock.selectedDate||'미선정')+' · 거래대금 '+fmt(stock.turnoverEok)+'억 · 선정일 고점 '+(Number.isFinite(stock.levels?.dayHigh)?fmt(stock.levels.dayHigh):'—')+'원</p><a class="button secondary" href="https://finance.naver.com/item/main.naver?code='+encodeURIComponent(stock.code)+'" target="_blank" rel="noopener noreferrer">종목 정보 ↗</a> <a class="button secondary" href="watchlist.html?code='+encodeURIComponent(stock.code)+'">관심 추가</a>';
  const info=$('leaderZoomInfo');const note=document.createElement('div');info.append(note);void loadDailyNews().then(data=>{if(note.isConnected)paintStockNews(note,stockNews(data,stock.selectedDate||selection?.date,stock.code),stock.selectedDate||selection?.date);});
  const research=$('leaderZoomResearch');research.innerHTML='<div class="research-card" data-research-code="'+escape(stock.code)+'"></div>';window.paintLeaderResearch?.();

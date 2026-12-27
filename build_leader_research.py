@@ -5,6 +5,7 @@ from statistics import median
 from collections import defaultdict
 from build_box_history import write_json
 from minute_quality import usable
+from restricted_levels import restricted
 from leader_targets import regular_ok
 from follow_analysis import analyze_selection
 from zone_reactions import replay
@@ -41,13 +42,14 @@ def pattern(bars,date):
     status="고점 근접" if quiet and 0<=distance<=5 else "휴식 관찰" if quiet else "횡보 조건 미충족"
     return {"status":status,"volumeRatio":ratio,"rangePct":spread,"resistance":resistance,"distancePct":distance,"window":5}
 
-def verified_sessions(code,date,root):
+def verified_sessions(code,date,root,*,for_levels=None):
     folder=root/"intraday"/code
     paths=sorted(p for p in folder.glob("*.json") if p.stem<=date)[-40:]
     integrated=root!=Path(".")
     history=read(root/"box-history"/(code+".json"),{}) if integrated else {}
     sessions=[]
     for p in paths:
+        obj=None
         try:
             obj=read(p,{})
             if integrated:
@@ -57,11 +59,21 @@ def verified_sessions(code,date,root):
         except (OSError,ValueError,TypeError,AttributeError,KeyError):
             valid=False
         sessions.append((p.stem,obj if valid else None))
+        # The list used by watch, follow and reaction replay remains UN-only.
+        if for_levels is not None:
+            candidate=obj if valid else None
+            if integrated and not valid and isinstance(history,dict):
+                raw=history.get("raw")
+                if isinstance(raw,dict):
+                    candidate=restricted(obj,code,p.stem,raw.get(p.stem),root)
+            for_levels.append((p.stem,candidate))
     return sessions
 
 
 def cumulative(code,date,levels,root=Path(".")):
-    return zone_snapshot(verified_sessions(code,date,root)[-20:],levels)
+    level_sessions=[]
+    verified_sessions(code,date,root,for_levels=level_sessions)
+    return zone_snapshot(level_sessions[-20:],levels)
 
 
 def zone_snapshot(sessions,levels):
@@ -126,7 +138,8 @@ def build(root=Path("."),output=Path("_site"),selection=None):
         code=r["code"]
         bars=daily_bars(code,date,root)
         selected=recent.get(code,{}).get("selectedDate")
-        sessions=verified_sessions(code,date,root)
+        level_sessions=[]
+        sessions=verified_sessions(code,date,root,for_levels=level_sessions)
         reactions=replay(sessions,first.get(code),date,zone_snapshot)
         follow=None
         if root==Path("."):
@@ -205,7 +218,7 @@ def build(root=Path("."),output=Path("_site"),selection=None):
             sample=[returns(b,n) for b in peers if len(b)>n and len(bars)>n and b[-n-1][0]==bars[-n-1][0]]
             sample=[v for v in sample if v is not None]
             strength.append({"period":n,"return":own,"peerMedian":median(sample) if sample else None,"peerCount":len(sample),"percentile":round(100*sum(v<=own for v in sample)/len(sample),1) if own is not None and sample else None})
-        results.append({"code":code,"watch":watch,"reactions":reactions,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":zone_snapshot(sessions[-20:],by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
+        results.append({"code":code,"watch":watch,"reactions":reactions,"follow":follow,"history":observed,"observedSelections":sum(x["state"]!="목록 외" for x in observed),"pattern":pattern(bars,date),"cumulative":zone_snapshot(level_sessions[-20:],by_code.get(code,{})),"strength":strength,"dailyDate":bars[-1][0] if bars else None})
     history_results=[]
     historical_codes={r["code"]:r.get("name",r["code"]) for h in history for r in h["leaders"]}
     for code,name in historical_codes.items():

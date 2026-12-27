@@ -6,6 +6,7 @@ from collect_leader_minutes import request,collect,aggregate,read,write
 from scan import KST,evaluate,THRESHOLD_150,THRESHOLD
 from minute_quality import usable
 from venue_minutes import fallback
+from restricted_levels import restricted
 from leader_targets import integrated_targets
 
 def read_existing(path):
@@ -49,6 +50,7 @@ def main():
             reports.append({**{k:v for k,v in old.items() if k!="bars"},"retained":True,"alertEnabled":False})
             continue
         obj=None
+        session_audit={}
         try:
             minutes=collect(headers,code,target.strftime("%Y%m%d"),market="UN",start=480,end=1200,diagnostics=diagnostics)
             if minutes:
@@ -64,8 +66,10 @@ def main():
             diagnostics["unError"]=type(exc).__name__
         if not probe and not usable(obj,code,date,r):
             try:
-                candidate=fallback(headers,date,code,r)
-                if usable(candidate,code,date,r) or not obj or candidate["coverage"]["minutes"]>obj["coverage"]["minutes"]:
+                candidate=fallback(headers,date,code,r,session_audit=session_audit)
+                if (usable(candidate,code,date,r) or not obj
+                        or restricted(candidate,code,date,r,root,session_audit.get("evidenceDocument"))
+                        or candidate["coverage"]["minutes"]>obj["coverage"]["minutes"]):
                     candidate["diagnostics"]["UN"]=diagnostics
                     obj=candidate
             except Exception as exc:
@@ -77,10 +81,27 @@ def main():
             reports.append({k:v for k,v in obj.items() if k!="bars"})
         else:
             reports.append(dict(code=code,date=date,status="failed",diagnostics=diagnostics,priceLevelsEligible=False,alertEnabled=False))
-        print(code,reports[-1]["status"],flush=True)
+        document=session_audit.pop("evidenceDocument",None)
+        if not probe and reports[-1]["status"]=="partial":
+            stored=old if reports[-1].get("retained") else obj
+            levels=restricted(stored,code,date,r,root,document)
+            if levels:
+                if document:
+                    write(path.parent/"sessions"/path.name,document)
+                reports[-1].update(priceLevelsEligible=True,levelBasis=levels["status"],
+                                   restriction=levels["reason"],alertEnabled=False)
+        if session_audit:
+            reports[-1]["sessionAudit"]=session_audit
+        print(code,reports[-1]["status"],session_audit.get("status",""),flush=True)
     for result,row in zip(reports,selected):
         result["followUp"]=bool(row.get("followUp"))
     counts={k:sum(r["status"]==k for r in reports) for k in ("reconciled","partial","failed")}
-    write(root/"minute-report.json",{"date":date,"probe":probe,"expected":len(selected),**counts,"complete":bool(selected) and counts["reconciled"]==len(selected),"results":reports})
+    balanced=sum(r["status"]=="partial" and r.get("sessionAudit",{}).get("status")=="sessions_balanced" for r in reports)
+    write(root/"minute-report.json",{"date":date,"probe":probe,"expected":len(selected),**counts,
+          "partialWithBalancedSessions":balanced,
+          "restrictedExact":sum(r.get("levelBasis")=="restricted_exact" for r in reports),
+          "levelsEligible":sum(r["status"]=="reconciled" or r.get("levelBasis")=="restricted_exact"
+                               for r in reports),
+          "complete":bool(selected) and counts["reconciled"]==len(selected),"results":reports})
     # Persist even an all-failed report so stale success cannot mask an outage.
 if __name__=="__main__":main()

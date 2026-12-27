@@ -8,24 +8,28 @@ on:
         description: '공개 시세를 새로 수집합니다'
         type: boolean
         default: true
+      force_refresh:
+        description: '같은 회차에 성공한 공개 시세도 다시 수집 (refresh_market 필요)'
+        type: boolean
+        default: false
       collect_leader_minutes:
         description: '등록 주도주 분봉을 수집합니다'
         type: boolean
         default: false
   schedule:
     - cron: '31 6 * * 1-5'
-    - cron: '17 9 * * 1-5'
     - cron: '1 11 * * 1-5'
 permissions:
   contents: write
   actions: write
   pages: write
   id-token: write
-concurrency:
-  group: scanner500-pages
-  cancel-in-progress: false
 jobs:
   scan-and-deploy:
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: scanner500-pages
+      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 55
     environment:
@@ -34,6 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -45,38 +50,51 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
           node --test tests/*.test.js
-      - name: Refresh public observations
+      - name: Check successful KST observation window
+        id: window
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh market]'))
+        env:
+          FORCE: ${{ inputs.force_refresh }}
+        run: python workflow_close.py public
+      - name: Refresh public observations
+        if: steps.window.outputs.refresh == 'true'
         run: python scan.py
       - name: Preserve latest observations
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh market]'))
+        if: steps.window.outputs.refresh == 'true'
         run: |
           git config user.name '500B Scanner'
           git config user.email 'action@github.com'
           git add latest.json update-status.json 150b.json
           if ! git diff --cached --quiet; then
             git commit -m 'data: refresh 500B observations [skip ci]'
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
       - name: Restore box history
         id: box-cache
         uses: actions/cache/restore@v4
         with:
           path: box-history
-          key: box-history-v3-${{ github.run_id }}
+          key: box-history-v3-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: box-history-v3-
+      - name: Check rolling history cache
+        id: box-plan
+        if: steps.box-cache.outputs.cache-matched-key == '' || steps.window.outcome == 'success' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh charts]'))
+        env:
+          FORCE: ${{ steps.window.outputs.refresh == 'true' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh charts]')) }}
+        run: python workflow_close.py box
       - name: Refresh rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh market]') || contains(github.event.head_commit.message, '[refresh charts]')))
+        if: steps.box-plan.outputs.refresh == 'true'
         run: |
           mkdir -p box-history
           cp -n box-history-seed/*.json box-history/
           python build_box_history.py
       - name: Preserve rolling box history
-        if: steps.box-cache.outputs.cache-matched-key == '' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh market]') || contains(github.event.head_commit.message, '[refresh charts]')))
+        if: steps.box-plan.outputs.refresh == 'true'
         uses: actions/cache/save@v4
         with:
           path: box-history
-          key: box-history-v3-${{ github.run_id }}
+          key: box-history-v3-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Check leader collection trigger
         id: leader-trigger
         env:
@@ -88,11 +106,11 @@ jobs:
         run: |
           collect=false
           if [[ "$EVENT" == schedule && "$CRON" == '1 11 * * 1-5' ]]; then
-            collect=true
+            collect=$(python workflow_close.py leaders)
           elif [[ "$EVENT" == workflow_dispatch && "$MANUAL" == true ]]; then
             collect=true
           elif [[ "$EVENT" == push ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null && ! git diff --quiet "$BEFORE" "$HEAD_SHA" -- leaders.json; then
-            collect=true
+            collect=$(python workflow_close.py leaders)
           fi
           echo "collect=$collect" >> "$GITHUB_OUTPUT"
       - name: Collect selected leader minutes after close
@@ -153,19 +171,17 @@ jobs:
         id: deployment
         with:
           artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Request integrated daily collection after market close
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh market]'))
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TZ: Asia/Seoul
-        run: |
-          target=$(python -c 'import json; print(json.load(open("latest.json"))["date"])')
-          today=$(date +%F)
-          if [[ "$target" > "$today" || ( "$target" == "$today" && $(date +%H) < 20 ) ]]; then
-            echo 'Integrated close not yet available.'; exit 0
-          fi
-          current=$(python -c 'import json; print(json.load(open("integrated/coverage.json"))["date"])')
-          if [[ "$current" == "$target" || "$current" > "$target" ]]; then exit 0; fi
-          active=$(gh run list --workflow kis-integrated.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
-          if [[ "$active" != 0 ]]; then echo 'Integrated collection already queued or running.'; exit 0; fi
-          gh workflow run kis-integrated.yml --ref main -f target_date="$target" -f bootstrap=false
+
+  integrated-close:
+    needs: scan-and-deploy
+    # A Pages failure must not prevent collection for a confirmed trading day.
+    if: ${{ !cancelled() && github.event_name == 'schedule' && github.event.schedule == '1 11 * * 1-5' }}
+    permissions:
+      contents: write
+      actions: write
+    uses: ./.github/workflows/kis-integrated.yml
+    with:
+      primary: true
+    secrets:
+      KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+      KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}

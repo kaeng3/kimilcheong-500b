@@ -1,30 +1,41 @@
 name: KIS integrated daily collection
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/kis-integrated.yml']
+  workflow_call:
+    inputs:
+      primary:
+        type: boolean
+        required: true
+    secrets:
+      KIS_APP_KEY:
+        required: true
+      KIS_APP_SECRET:
+        required: true
   workflow_dispatch:
     inputs:
       bootstrap:
         type: boolean
         default: false
       target_date:
-        description: 'Historical date YYYY-MM-DD (optional)'
+        description: 'YYYY-MM-DD (미입력 시 오늘 거래일 확인)'
         type: string
         default: ''
+      force:
+        description: '동일 거래일 일봉과 분봉 재검증'
+        type: boolean
+        default: false
   schedule:
-    - cron: '1 11 * * 1-5'
-    - cron: '5 12 * * 1-5' # Retry if the 20:01 KST collection was missed
+    - cron: '5 12 * * 1-5' # 21:05 KST recovery only
 permissions:
   contents: write
   actions: write
 concurrency:
   group: kis-integrated-data
-  cancel-in-progress: false
+  queue: max
 jobs:
   collect:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,42 +44,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Collect separate integrated history
+      - name: Collect and persist verified stages
+        id: close
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          MODE: ${{ inputs.primary && 'primary' || github.event_name == 'schedule' && 'retry' || 'manual' }}
           TARGET: ${{ inputs.target_date }}
           BOOTSTRAP: ${{ inputs.bootstrap }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          args=()
-          # Use the latest confirmed regular trading date to recover delayed schedules.
-          # Never treat an unfinished integrated session as a final close.
-          if [[ "$EVENT" != workflow_dispatch ]]; then
-            export TZ=Asia/Seoul
-            TARGET=$(python -c 'import json; print(json.load(open("latest.json"))["date"])')
-            today=$(date +%F)
-            if [[ "$TARGET" > "$today" || ( "$TARGET" == "$today" && $(date +%H) < 20 ) ]]; then
-              echo 'Integrated session has not closed.'; exit 0
-            fi
-            current=$(python -c 'import json; print(json.load(open("integrated/coverage.json"))["date"])')
-            if [[ "$current" == "$TARGET" || "$current" > "$TARGET" ]]; then
-              echo 'Integrated daily snapshot already collected.'; exit 0
-            fi
-          fi
-          if [[ -n "$TARGET" ]]; then args+=(--date "$TARGET"); fi
-          if [[ "$BOOTSTRAP" == true ]]; then args+=(--bootstrap); fi
-          python collect_integrated_daily.py "${args[@]}"
-      - name: Save and publish
+          FORCE: ${{ inputs.force }}
+        run: python workflow_close.py "$MODE"
+      - name: Publish saved changes once, including partial diagnostics
+        if: ${{ !cancelled() && steps.close.outputs.changed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ ! -f integrated/latest.json ]]; then exit 0; fi
-          git config user.name 'KIS Integrated'
-          git config user.email 'action@github.com'
-          git add integrated
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'data: integrated market history'
-          git pull --rebase origin main
-          git push origin HEAD:main
-          gh workflow run scan-and-deploy.yml --ref main -f refresh_market=false -f collect_leader_minutes=false
+        run: gh workflow run scan-and-deploy.yml --ref main -f refresh_market=false -f collect_leader_minutes=false

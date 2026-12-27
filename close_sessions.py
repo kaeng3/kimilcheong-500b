@@ -208,4 +208,11 @@ def recover(headers, code, date, daily, rows):
             result = reconcile(code, date, daily, rows, saved["proof"])
             require(all(result[k] == v for k,v in saved["audit"].items()), "changed_session")
             return result
-    return reconcile(code, date, daily, rows, evidence(headers, code, date, daily))
+    proof = evidence(headers, code, date, daily)
+    audit = reconcile(code, date, daily, rows, proof)
+    o, h, l, c, v, total = rows["090000"]
+    removed = audit["preValue"] if l*v <= total <= h*v else 0
+    item = dict(code=code, daily={k: daily[k] for k in DAILY_KEYS}, proof=proof,
+                firstRegularMinute=list(rows["090000"]), lastRegularMinute=list(rows["153000"]),
+                firstBucketPreOpenValueRemoved=removed, audit=audit)
+    return dict(audit, evidenceDocument=dict(date=date, checks=dict(nxDailyRows=0), results=[item]))

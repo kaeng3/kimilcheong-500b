@@ -1,0 +1,865 @@
+{
+  "date": "2026-12-24",
+  "run": "https://github.com/kaeng3/kimilcheong-500b/actions/runs/52032452525",
+  "testedCommit": "cc022cd58442e2bd87defcfe2cfb18c569dba3a5",
+  "comparedWith": "fca114d753530d770ec0cd8e1df2f2ef1a4f8f54",
+  "source": "저장된 12월 24일 분봉·일봉과 장전·장후 종가 체결을 재검증한 통합 차트 빌드",
+  "units": "원",
+  "method": "지지·종가 부근·저항 구간의 대표가를 기존 점수와 거래대금 순으로 표시. 빈 배열은 해당 방향의 유효 구간 없음. 거래 제한 종목은 장전·장후 종가 체결을 일봉 대조에만 포함하고 정규장 체결로 가격대 산출.",
+  "rawMinuteReport": {
+    "expected": 45,
+    "reconciled": 40,
+    "partial": 5,
+    "complete": false
+  },
+  "levels": {
+    "eligible": 45,
+    "standardUnchanged": 40,
+    "restrictedExact": 5,
+    "alertsEnabled": 0
+  },
+  "tests": {
+    "python": 70,
+    "javascript": 25,
+    "selectionUnchanged": true
+  },
+  "results": [
+    {
+      "code": "027360",
+      "close": 5090,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        4655,
+        5010,
+        4585
+      ],
+      "near": [],
+      "resistance": [
+        5190,
+        5180,
+        5150
+      ]
+    },
+    {
+      "code": "090460",
+      "close": 19610,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        18960,
+        19100,
+        18730
+      ],
+      "near": [],
+      "resistance": [
+        19950,
+        20000,
+        19800
+      ]
+    },
+    {
+      "code": "263860",
+      "close": 75000,
+      "status": "restricted_exact",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "restriction": "investment_warning",
+      "volumeGap": 0,
+      "valueGap": 0,
+      "support": [
+        67900,
+        72600,
+        72200
+      ],
+      "near": [],
+      "resistance": [
+        77300,
+        76700,
+        75800
+      ]
+    },
+    {
+      "code": "126640",
+      "close": 4260,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        4245,
+        4190,
+        3985
+      ],
+      "near": [
+        4265
+      ],
+      "resistance": [
+        4350,
+        4470,
+        4390
+      ]
+    },
+    {
+      "code": "0015G0",
+      "close": 14520,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        14470,
+        12470,
+        13480
+      ],
+      "near": [],
+      "resistance": [
+        15360,
+        14680,
+        15660
+      ]
+    },
+    {
+      "code": "067920",
+      "close": 13040,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        12830
+      ],
+      "near": [
+        13010
+      ],
+      "resistance": [
+        13560,
+        13500,
+        13650
+      ]
+    },
+    {
+      "code": "212560",
+      "close": 16500,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        15060,
+        15300,
+        14920
+      ],
+      "near": [],
+      "resistance": [
+        16730
+      ]
+    },
+    {
+      "code": "0091L0",
+      "close": 99600,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        99300,
+        98900,
+        98500
+      ],
+      "near": [],
+      "resistance": [
+        104600,
+        102400,
+        109300
+      ]
+    },
+    {
+      "code": "053800",
+      "close": 358000,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        349500,
+        352000,
+        345000
+      ],
+      "near": [
+        358000,
+        357000
+      ],
+      "resistance": [
+        365500,
+        363500,
+        366500
+      ]
+    },
+    {
+      "code": "136540",
+      "close": 27100,
+      "status": "restricted_exact",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "restriction": "short_over",
+      "volumeGap": 0,
+      "valueGap": 0,
+      "support": [
+        27000,
+        26650
+      ],
+      "near": [
+        27100
+      ],
+      "resistance": []
+    },
+    {
+      "code": "059090",
+      "close": 22800,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        22600,
+        22700,
+        22300
+      ],
+      "near": [
+        22800
+      ],
+      "resistance": [
+        23900,
+        22900,
+        24050
+      ]
+    },
+    {
+      "code": "001450",
+      "close": 45350,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        45150
+      ],
+      "near": [
+        45300
+      ],
+      "resistance": [
+        45550,
+        46500,
+        46250
+      ]
+    },
+    {
+      "code": "042510",
+      "close": 28100,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        27500,
+        28000,
+        27650
+      ],
+      "near": [],
+      "resistance": [
+        29150,
+        29300,
+        28750
+      ]
+    },
+    {
+      "code": "0147B0",
+      "close": 17600,
+      "status": "restricted_exact",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "restriction": "investment_warning",
+      "volumeGap": 0,
+      "valueGap": 0,
+      "support": [
+        17110,
+        17180,
+        17290
+      ],
+      "near": [
+        17600
+      ],
+      "resistance": [
+        17930
+      ]
+    },
+    {
+      "code": "033240",
+      "close": 22000,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        21900,
+        21850
+      ],
+      "near": [
+        22050
+      ],
+      "resistance": [
+        22950,
+        23150,
+        23000
+      ]
+    },
+    {
+      "code": "122640",
+      "close": 30200,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [
+        30150,
+        30250
+      ],
+      "resistance": [
+        30750,
+        30450,
+        30550
+      ]
+    },
+    {
+      "code": "032190",
+      "close": 23350,
+      "status": "restricted_exact",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "restriction": "short_over",
+      "volumeGap": 0,
+      "valueGap": 0,
+      "support": [
+        22650,
+        22500
+      ],
+      "near": [
+        23350
+      ],
+      "resistance": []
+    },
+    {
+      "code": "115440",
+      "close": 13840,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        13710,
+        13610
+      ],
+      "near": [
+        13810,
+        13870
+      ],
+      "resistance": [
+        14160,
+        14560,
+        14390
+      ]
+    },
+    {
+      "code": "456160",
+      "close": 49350,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        49150
+      ],
+      "near": [
+        49300
+      ],
+      "resistance": [
+        53200,
+        52500,
+        50100
+      ]
+    },
+    {
+      "code": "012210",
+      "close": 9430,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        9240,
+        9190,
+        9340
+      ],
+      "near": [
+        9420
+      ],
+      "resistance": [
+        9730,
+        10020,
+        9780
+      ]
+    },
+    {
+      "code": "493410",
+      "close": 5520,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        5430,
+        5480,
+        5400
+      ],
+      "near": [
+        5510,
+        5530
+      ],
+      "resistance": [
+        5650,
+        5790,
+        5630
+      ]
+    },
+    {
+      "code": "0015S0",
+      "close": 10460,
+      "status": "restricted_exact",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "restriction": "short_over",
+      "volumeGap": 0,
+      "valueGap": 0,
+      "support": [],
+      "near": [
+        10460
+      ],
+      "resistance": [
+        10840,
+        10500,
+        10600
+      ]
+    },
+    {
+      "code": "056360",
+      "close": 8460,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        8380,
+        8420
+      ],
+      "near": [
+        8470
+      ],
+      "resistance": [
+        8910,
+        8980,
+        8860
+      ]
+    },
+    {
+      "code": "046120",
+      "close": 4595,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        4520,
+        4580,
+        4545
+      ],
+      "near": [],
+      "resistance": [
+        4630,
+        4930,
+        4790
+      ]
+    },
+    {
+      "code": "005380",
+      "close": 326000,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        317500,
+        319500,
+        323000
+      ],
+      "near": [
+        326000
+      ],
+      "resistance": [
+        336000,
+        331500,
+        329500
+      ]
+    },
+    {
+      "code": "307950",
+      "close": 498500,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        489500,
+        492000,
+        481500
+      ],
+      "near": [
+        498500
+      ],
+      "resistance": [
+        502000,
+        505000,
+        501000
+      ]
+    },
+    {
+      "code": "468530",
+      "close": 95600,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        93700,
+        93900,
+        95200
+      ],
+      "near": [
+        95600
+      ],
+      "resistance": [
+        96200,
+        96900
+      ]
+    },
+    {
+      "code": "340450",
+      "close": 14080,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        13460,
+        13650,
+        13310
+      ],
+      "near": [
+        14120,
+        14070
+      ],
+      "resistance": [
+        14160,
+        14270,
+        14380
+      ]
+    },
+    {
+      "code": "394800",
+      "close": 11020,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        10930,
+        10840
+      ],
+      "near": [
+        11020
+      ],
+      "resistance": [
+        11610,
+        11530,
+        11070
+      ]
+    },
+    {
+      "code": "445680",
+      "close": 55200,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        54600
+      ],
+      "near": [
+        55300,
+        55100
+      ],
+      "resistance": [
+        56600,
+        56500,
+        57900
+      ]
+    },
+    {
+      "code": "475960",
+      "close": 42650,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        42050,
+        42450,
+        42250
+      ],
+      "near": [
+        42650
+      ],
+      "resistance": [
+        45000,
+        44200,
+        43100
+      ]
+    },
+    {
+      "code": "059210",
+      "close": 4390,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        4365,
+        4375,
+        4325
+      ],
+      "near": [
+        4390
+      ],
+      "resistance": [
+        4415
+      ]
+    },
+    {
+      "code": "376900",
+      "close": 21900,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        21700,
+        21250,
+        21600
+      ],
+      "near": [
+        21850
+      ],
+      "resistance": [
+        23850,
+        23450,
+        22100
+      ]
+    },
+    {
+      "code": "458870",
+      "close": 19840,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [
+        19840,
+        19890
+      ],
+      "resistance": [
+        19980,
+        20100,
+        20150
+      ]
+    },
+    {
+      "code": "261780",
+      "close": 4320,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        4205,
+        4230,
+        4260
+      ],
+      "near": [
+        4315
+      ],
+      "resistance": [
+        4485,
+        4430,
+        4460
+      ]
+    },
+    {
+      "code": "494120",
+      "close": 25250,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        25150,
+        25050
+      ],
+      "near": [
+        25250
+      ],
+      "resistance": [
+        25900,
+        26750,
+        25450
+      ]
+    },
+    {
+      "code": "038290",
+      "close": 19670,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        19200,
+        19010,
+        19460
+      ],
+      "near": [],
+      "resistance": [
+        19920,
+        19790,
+        20100
+      ]
+    },
+    {
+      "code": "058970",
+      "close": 16910,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        16830,
+        16750,
+        16630
+      ],
+      "near": [
+        16950,
+        16890
+      ],
+      "resistance": [
+        17240,
+        17100,
+        17010
+      ]
+    },
+    {
+      "code": "211270",
+      "close": 13850,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [
+        13830
+      ],
+      "resistance": [
+        14360,
+        14120,
+        14460
+      ]
+    },
+    {
+      "code": "271160",
+      "close": 7520,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [],
+      "resistance": [
+        7750,
+        8290,
+        7800
+      ]
+    },
+    {
+      "code": "474170",
+      "close": 6400,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        6370
+      ],
+      "near": [
+        6400
+      ],
+      "resistance": [
+        6590,
+        6800,
+        6700
+      ]
+    },
+    {
+      "code": "054920",
+      "close": 7160,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [],
+      "resistance": [
+        7560,
+        7380,
+        7760
+      ]
+    },
+    {
+      "code": "0126Z0",
+      "close": 410500,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [
+        408500,
+        406000
+      ],
+      "near": [
+        411500,
+        410500
+      ],
+      "resistance": [
+        414500,
+        418500,
+        421000
+      ]
+    },
+    {
+      "code": "098070",
+      "close": 18170,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [
+        18150
+      ],
+      "resistance": [
+        18570,
+        18530,
+        18810
+      ]
+    },
+    {
+      "code": "241520",
+      "close": 7440,
+      "status": "reconciled",
+      "priceLevelsEligible": true,
+      "alertEnabled": false,
+      "support": [],
+      "near": [
+        7430
+      ],
+      "resistance": [
+        7560,
+        7540,
+        7670
+      ]
+    }
+  ]
+}

@@ -178,15 +178,12 @@ function renderProcesses(theme) {
   if (!theme?.processes?.length || draft) return;
   const names = new Map(theme.members);
   const stages = new Map();
-  const covered = new Set();
   for (const p of theme.processes) {
     const items = p.items.filter(item => names.has(item.code));
     if (!items.length) continue;
     if (!stages.has(p.stage)) stages.set(p.stage, []);
     stages.get(p.stage).push({...p, items});
-    items.forEach(item => covered.add(item.code));
   }
-  const waiting = theme.members.filter(([c]) => !covered.has(c));
   const header = element('div', '');
   header.className = 'process-head';
   const all = element('a', '전체 차트 ↗');
@@ -259,14 +256,6 @@ function renderProcesses(theme) {
       row.append(label, details);
       section.append(row);
     }
-    pane.append(section);
-  }
-  if (waiting.length) {
-    const section = element('section', '');
-    const label = element('a', '연관 확인 중 · ' + waiting.length + '종목 ↗');
-    label.href = all.href + '&process=review';
-    section.append(label, element('p', '기존 테마에 포함된 종목 중 ' + subject + ' 관련 역할을 추가 확인하고 있어요.'), element('div', waiting.map(m => m[1]).join(' · ')));
-    addStage('연관 확인 중', section);
     pane.append(section);
   }
   if (exactStages.size === 1) groups.find(([, section]) => exactStages.has(section))[0].onclick();

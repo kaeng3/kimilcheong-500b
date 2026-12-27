@@ -274,7 +274,11 @@ function loadThemes() {
       const response = await fetch('./themes.json', {cache:'no-cache'});
       if (!response.ok) throw Error('테마 자료 조회 실패');
       return response.json();
-    }).catch(error => {
+    }).then(data => ({
+      ...data,
+      // 검토 대기 종목끼리 유사 차트를 추천하거나 확정 테마로 집계하지 않는다.
+      themes: data.themes.filter(t => t.group !== '미분류')
+    })).catch(error => {
       themeData = undefined;
       throw error;
     });

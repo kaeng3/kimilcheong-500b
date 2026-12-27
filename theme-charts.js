@@ -304,7 +304,7 @@ async function showCharts(theme) {
     if (notice) card.append(element('p', notice.text + ' · ' + notice.asOf + ' 기준'));
     if (theme.processes && processId) {
       const item = theme.processes.find(p => p.id === processId)?.items.find(x => x.code === code);
-      card.append(element('p', item?.role || '연관 확인 중'));
+      if (item?.role) card.append(element('p', item.role));
     }
     if (matches.has(code)) card.append(element('strong', '500억봉'));
     const label = element('p', '');
@@ -378,12 +378,6 @@ function processView(theme) {
     }
     filters.set(p.id, codes);
     sections.get(p.stage).append(new Option(p.name + ' · ' + codes.size + '종목', p.id));
-  }
-  const other = new Set(available);
-  for (const codes of filters.values()) for (const c of codes) other.delete(c);
-  if (other.size) {
-    filters.set('review', other);
-    select.append(new Option('연관 확인 중 · ' + other.size + '종목', 'review'));
   }
   if (!filters.has(processId)) processId = '';
   select.value = processId;

@@ -113,11 +113,10 @@ def fallback(headers,day,code,daily,*,session_audit=None):
             and not markets["NX"] and parts["regular"] == len(markets["J"])
             and coverage["first"] == "090000" and coverage["last"] == "153000"
             and all(s["matches"].values()) and s["volume"] < daily["volume"]):
-        from close_sessions import evidence, reconcile
+        from close_sessions import recover
         try:
-            proof = evidence(headers, code, day, daily)
-            session_audit.update(reconcile(code, day, daily, markets["J"], proof))
-        except (ValueError, KeyError, TypeError, IndexError, RuntimeError) as exc:
+            session_audit.update(recover(headers, code, day, daily, markets["J"]))
+        except (ValueError, KeyError, TypeError, IndexError, RuntimeError, OSError) as exc:
             session_audit.update(status="unverified", priceLevelsEligible=False, alertEnabled=False,
                                  reason=str(exc) if type(exc) is ValueError else type(exc).__name__)
     return obj

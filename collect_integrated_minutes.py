@@ -49,6 +49,7 @@ def main():
             reports.append({**{k:v for k,v in old.items() if k!="bars"},"retained":True,"alertEnabled":False})
             continue
         obj=None
+        session_audit={}
         try:
             minutes=collect(headers,code,target.strftime("%Y%m%d"),market="UN",start=480,end=1200,diagnostics=diagnostics)
             if minutes:
@@ -64,7 +65,7 @@ def main():
             diagnostics["unError"]=type(exc).__name__
         if not probe and not usable(obj,code,date,r):
             try:
-                candidate=fallback(headers,date,code,r)
+                candidate=fallback(headers,date,code,r,session_audit=session_audit)
                 if usable(candidate,code,date,r) or not obj or candidate["coverage"]["minutes"]>obj["coverage"]["minutes"]:
                     candidate["diagnostics"]["UN"]=diagnostics
                     obj=candidate
@@ -77,10 +78,15 @@ def main():
             reports.append({k:v for k,v in obj.items() if k!="bars"})
         else:
             reports.append(dict(code=code,date=date,status="failed",diagnostics=diagnostics,priceLevelsEligible=False,alertEnabled=False))
-        print(code,reports[-1]["status"],flush=True)
+        if session_audit:
+            reports[-1]["sessionAudit"]=session_audit
+        print(code,reports[-1]["status"],session_audit.get("status",""),flush=True)
     for result,row in zip(reports,selected):
         result["followUp"]=bool(row.get("followUp"))
     counts={k:sum(r["status"]==k for r in reports) for k in ("reconciled","partial","failed")}
-    write(root/"minute-report.json",{"date":date,"probe":probe,"expected":len(selected),**counts,"complete":bool(selected) and counts["reconciled"]==len(selected),"results":reports})
+    balanced=sum(r["status"]=="partial" and r.get("sessionAudit",{}).get("status")=="sessions_balanced" for r in reports)
+    write(root/"minute-report.json",{"date":date,"probe":probe,"expected":len(selected),**counts,
+          "partialWithBalancedSessions":balanced,
+          "complete":bool(selected) and counts["reconciled"]==len(selected),"results":reports})
     # Persist even an all-failed report so stale success cannot mask an outage.
 if __name__=="__main__":main()

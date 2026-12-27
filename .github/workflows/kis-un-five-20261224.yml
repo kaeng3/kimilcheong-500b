@@ -23,68 +23,63 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Verify pinned probe
         run: test "$(git hash-object kis_five_readonly.py)" = "995a299782572fd7c1e4759cf9a93f6da9319806"
-      - name: Count target-day rows and directly probe the post-close windows
+      - name: Check official public market data
+        run: |
+          python3 -I -B -u - <<'PY'
+          import urllib.request, re, json
+          for name in ['marketData','transactionStatusMain','transactionStatusConclusion']:
+              try:
+                  url = 'https://www.nextrade.co.kr/menu/'+name+'/menuList.do'
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+                  page=urllib.request.urlopen(req,timeout=15).read().decode('utf8','replace')
+                  print('NXT',name,len(page),[s.strip()[:220] for s in page.splitlines() if re.search(r'\.ajax|\.json|url\s*:|\.do[\x27"]|\.js\?|\.js"|name="(trade|search|start|end|begin|sc|page|isu|mkt)',s) and 'href=' not in s.lower()][-55:])
+              except Exception as e: print('NXT',name,type(e).__name__,getattr(e,'code',None))
+          for c in ('263860','136540','0147B0','032190','0015S0'):
+              try:
+                  url='https://m.stock.naver.com/api/stock/'+c+'/basic'
+                  obj=json.load(urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'}),timeout=10))
+                  print('CURRENT',c,{k:v for k,v in obj.items() if k in ['stockName','localTradedAt','stockEndType','stockExchangeType','marketStatus','overMarketPriceInfo'] or 'nxt' in k.lower()})
+              except Exception as e: print('CURRENT',c,type(e).__name__)
+          PY
+      - name: Check KIS read-only market data
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: |
           python3 -I -B -u - <<'PY'
-          import runpy, json, re, time
-          from collections import Counter
-          api = runpy.run_path("kis_five_readonly.py")
-          headers = api["credentials"]()
-          day = api["DAY"]
-          def sample(code, market, mode, cursor):
-              time.sleep(0.55)
-              args = dict(FID_COND_MRKT_DIV_CODE=market, FID_INPUT_ISCD=code,
-                          FID_INPUT_HOUR_1=cursor, FID_INPUT_DATE_1=day,
-                          FID_PW_DATA_INCU_YN=mode, FID_FAKE_TICK_INCU_YN="")
-              data = api["request"]("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice", headers, args)
-              if data.get("rt_cd") != "0" or not isinstance(data.get("output2"), list):
-                  return {"error":"invalid_response"}
-              counts = Counter()
-              dates = Counter()
-              valid = set()
-              for row in data["output2"]:
-                  date = row.get("stck_bsop_date")
-                  if not isinstance(date,str) or not re.fullmatch("[0-9]{8}", date):
-                      counts["invalid_date"] += 1
-                      continue
-                  dates[date] += 1
-                  if date != day:
-                      counts["other_day"] += 1
-                      continue
-                  t = row.get("stck_cntg_hour")
-                  m = api["minute_index"](t)
-                  if m is None or not 480 <= m <= api["minute_index"](cursor):
-                      counts["out_of_window"] += 1
-                      continue
+          import runpy, json, time, re
+          a=runpy.run_path("kis_five_readonly.py")
+          for i in range(3):
+              try:
+                  h=a["credentials"]()
+                  break
+              except Exception:
+                  if i==2: raise
+                  time.sleep(12)
+          def call(symbol,market,api,tr,**kw):
+              time.sleep(.45)
+              p=dict(FID_COND_MRKT_DIV_CODE=market,FID_INPUT_ISCD=symbol,**kw)
+              return a["request"]('/uapi/domestic-stock/v1/quotations/'+api,dict(h,tr_id=tr),p)
+          def safe(r):
+              return {k:v for k,v in r.items() if re.fullmatch('[0-9.+ -]{1,25}',str(v)) and re.search('date|vol|pbmn|hour|prpr|oprc|hgpr|lwpr|clpr|prdy_vrss|time|flng',k)}
+          for symbol in a['DAILY']:
+              out={}
+              for m in ['NX','J','UN']:
                   try:
-                      o,h,l,c,v = [int(row[k]) for k in ("stck_oprc","stck_hgpr","stck_lwpr","stck_prpr","cntg_vol")]
-                  except (KeyError, ValueError, TypeError):
-                      counts["bad_number"] += 1
-                      continue
-                  if not (0 < l <= min(o,c) <= max(o,c) <= h and v > 0):
-                      counts["bad_bar_or_zero"] += 1
-                      continue
-                  if t not in valid:
-                      counts[api["session"](t)] += 1
-                      valid.add(t)
-              return {"raw":len(data["output2"]), "dates":dict(dates), "counts":dict(counts),
-                      "first":min(valid,default=None), "last":max(valid,default=None)}
-          errors = 0
-          for code in api["DAILY"]:
-              summary = {}
-              for venue, mode, times in [("UN","Y",["200000","153000","150000","090000"]),
-                                         ("J","N",["180000","175000","160000","155900","154000"]),
-                                         ("NX","N",["180000","154000"])]:
-                  for cursor in times:
-                      try:
-                          entry = sample(code,venue,mode,cursor)
-                      except Exception as exc:
-                          entry = {"error":type(exc).__name__}
-                      errors += int("error" in entry)
-                      summary[venue+"-"+mode+"-"+cursor] = entry
-              print("KIS_WINDOW", code, json.dumps(summary,separators=(",", ":")), flush=True)
-          raise SystemExit(1 if errors else 0)
+                      r=call(symbol,m,'inquire-daily-itemchartprice','FHKST03010100',FID_INPUT_DATE_1='20261223',FID_INPUT_DATE_2='20261224',FID_PERIOD_DIV_CODE='D',FID_ORG_ADJ_PRC='1')
+                      out[m]=[r.get('rt_cd'),[safe(x) for x in r.get('output2',[]) if x.get('stck_bsop_date') in ['20261223','20261224']]]
+                  except Exception as e: out[m]=type(e).__name__
+              for name,tr,params in [('daily-overtimeprice','FHPST02320000',{}),('time-overtimeconclusion','FHPST02310000',dict(FID_HOUR_CLS_CODE='1')),('price','FHKST01010100',{}),('price-2','FHPST01010000',{})]:
+                  try:
+                      r=call(symbol,'J','inquire-'+name,tr,**params)
+                      v=r.get('output2') or []
+                      f=r.get('output1') or r.get('output') or {}
+                      out[name]=[r.get('rt_cd'),safe(f),len(v),[safe(x) for x in v[:1] if x], [safe(x) for x in v if x.get("stck_bsop_date")=="20261224"]]
+                  except Exception as e: out[name]=type(e).__name__
+              for hour in ['200000','090000','083900']:
+                  try:
+                      r=call(symbol,'J','inquire-time-dailychartprice','FHKST03010230',FID_INPUT_DATE_1='20261224',FID_INPUT_HOUR_1=hour,FID_PW_DATA_INCU_YN='N',FID_FAKE_TICK_INCU_YN='')
+                      out[hour]=[safe(x) for x in (r.get('output2') or [])[:1]]
+                  except Exception as e: out[hour]=type(e).__name__
+              print('SESSION',symbol,json.dumps(out,separators=(',',':')))
           PY

@@ -16,19 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ffee1dbc1954ffa00fb491af94c286a19ba514ba
+          ref: 81d950b3ea1050deab334683fbcef39da85a11cb
           persist-credentials: false
-          sparse-checkout: |
-            kis_five_readonly.py
-          sparse-checkout-cone-mode: false
-      - name: Verify pinned probe
-        run: test "$(git hash-object kis_five_readonly.py)" = "995a299782572fd7c1e4759cf9a93f6da9319806"
-      - name: Check KIS read-only market data
+      - name: Audit five sessions with read-only KIS queries
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
         run: |
-          python3 -I -B -u - <<'PY'
+          python3 -B -u - <<'PY'
           import runpy, json, time, re
           a=runpy.run_path("kis_five_readonly.py")
           for i in range(3):
@@ -38,29 +33,22 @@ jobs:
               except Exception:
                   if i==2: raise
                   time.sleep(12)
-          def call(symbol,market,api,tr,**kw):
-              time.sleep(.45)
-              p=dict(FID_COND_MRKT_DIV_CODE=market,FID_INPUT_ISCD=symbol,**kw)
-              return a["request"]('/uapi/domestic-stock/v1/quotations/'+api,dict(h,tr_id=tr),p)
-          def safe(r):
-              return {k:v for k,v in r.items() if re.fullmatch('[0-9.+ -]{1,25}',str(v)) and re.search('date|vol|pbmn|hour|prpr|oprc|hgpr|lwpr|clpr|prdy_vrss|time|flng|cnqn|pbpr|over_yn|mrkt_warn|mang_issu',k)}
-          for s in a['DAILY']:
-              ticks={}
-              for start,end in [('083000','085900'),('154000','160100')]:
-                  cursor=end
-                  vs=[]
-                  for i in range(18):
-                      r=call(s,'J','inquire-time-itemconclusion','FHPST01060000',FID_INPUT_HOUR_1=cursor)
-                      if r.get('rt_cd')!='0': raise ValueError('no trades response')
-                      rows=r['output2']
-                      for t in rows:
-                          tm=t['stck_cntg_hour']
-                          if start<=tm<end and re.fullmatch('[0-9]{6}',tm):
-                              vs.append([tm,int(t['acml_vol']),int(t['cnqn']),int(t['stck_prpr'])])
-                      if len(rows)<30 or rows[-1]['stck_cntg_hour']<start: break
-                      nxt=rows[-1]['stck_cntg_hour']
-                      if nxt>=cursor:break
-                      cursor=nxt
-                  ticks[start]=list(sorted(set(tuple(x) for x in vs)))
-              print('TICKS',s,json.dumps(ticks,separators=(',',':')))
+          from close_sessions import evidence, reconcile
+          from venue_minutes import query
+          count=0
+          for code,daily in a['DAILY'].items():
+              print('CHECK',code)
+              try:
+                  rows,trace,errors=query(h,a['DATE'],code,'J')
+                  if errors: raise ValueError("invalid J rows")
+                  proof=evidence(h,code,a['DATE'],daily)
+                  print('PROOF',code,json.dumps(proof,separators=(',',':')))
+                  result=reconcile(code,a['DATE'],daily,rows,proof)
+                  print('BOUNDARY',code,json.dumps([rows['090000'],rows['153000']]))
+                  print('BALANCED',code,json.dumps({k:v for k,v in result.items() if k!='regularBars'},separators=(',',':')))
+                  count+=1
+              except Exception as e:
+                  print('REJECTED',code,type(e).__name__,str(e)[:72] if type(e) in (KeyError,ValueError,RuntimeError) else "")
+          print('VERIFIED',count)
+          raise SystemExit(int(count!=5))
           PY

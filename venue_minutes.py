@@ -79,7 +79,7 @@ def combine(markets,d):
         ambiguous=sum(b["open"] is None or b["close"] is None for b in bars),dailyMatched=ok,alertEnabled=False)
 
 
-def fallback(headers,day,code,daily):
+def fallback(headers,day,code,daily,*,session_audit=None):
     markets={}; traces={}
     for venue in ("J","NX"):
         rows,traces[venue],errors=query(headers,day,code,venue)
@@ -107,4 +107,17 @@ def fallback(headers,day,code,daily):
              status="reconciled" if ok else "partial",diagnostics={"venues":traces})
     obj["priceLevelsEligible"]=usable(obj,code,day,daily)
     if not obj["priceLevelsEligible"]:obj["status"]="partial"
+    # The old UN source gate deliberately excludes regular-only J sessions.
+    # Keep a separate audit, even if the caller retains a prior partial file.
+    if (session_audit is not None and obj["status"] == "partial"
+            and not markets["NX"] and parts["regular"] == len(markets["J"])
+            and coverage["first"] == "090000" and coverage["last"] == "153000"
+            and all(s["matches"].values()) and s["volume"] < daily["volume"]):
+        from close_sessions import evidence, reconcile
+        try:
+            proof = evidence(headers, code, day, daily)
+            session_audit.update(reconcile(code, day, daily, markets["J"], proof))
+        except (ValueError, KeyError, TypeError, IndexError, RuntimeError) as exc:
+            session_audit.update(status="unverified", priceLevelsEligible=False, alertEnabled=False,
+                                 reason=str(exc) if type(exc) is ValueError else type(exc).__name__)
     return obj

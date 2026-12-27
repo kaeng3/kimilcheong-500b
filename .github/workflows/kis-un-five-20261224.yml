@@ -23,8 +23,68 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Verify pinned probe
         run: test "$(git hash-object kis_five_readonly.py)" = "995a299782572fd7c1e4759cf9a93f6da9319806"
-      - name: Check five UN sessions without publishing
+      - name: Count target-day rows and directly probe the post-close windows
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-        run: python3 -I -B -u kis_five_readonly.py --live --stdout
+        run: |
+          python3 -I -B -u - <<'PY'
+          import runpy, json, re, time
+          from collections import Counter
+          api = runpy.run_path("kis_five_readonly.py")
+          headers = api["credentials"]()
+          day = api["DAY"]
+          def sample(code, market, mode, cursor):
+              time.sleep(0.55)
+              args = dict(FID_COND_MRKT_DIV_CODE=market, FID_INPUT_ISCD=code,
+                          FID_INPUT_HOUR_1=cursor, FID_INPUT_DATE_1=day,
+                          FID_PW_DATA_INCU_YN=mode, FID_FAKE_TICK_INCU_YN="")
+              data = api["request"]("/uapi/domestic-stock/v1/quotations/inquire-time-dailychartprice", headers, args)
+              if data.get("rt_cd") != "0" or not isinstance(data.get("output2"), list):
+                  return {"error":"invalid_response"}
+              counts = Counter()
+              dates = Counter()
+              valid = set()
+              for row in data["output2"]:
+                  date = row.get("stck_bsop_date")
+                  if not isinstance(date,str) or not re.fullmatch("[0-9]{8}", date):
+                      counts["invalid_date"] += 1
+                      continue
+                  dates[date] += 1
+                  if date != day:
+                      counts["other_day"] += 1
+                      continue
+                  t = row.get("stck_cntg_hour")
+                  m = api["minute_index"](t)
+                  if m is None or not 480 <= m <= api["minute_index"](cursor):
+                      counts["out_of_window"] += 1
+                      continue
+                  try:
+                      o,h,l,c,v = [int(row[k]) for k in ("stck_oprc","stck_hgpr","stck_lwpr","stck_prpr","cntg_vol")]
+                  except (KeyError, ValueError, TypeError):
+                      counts["bad_number"] += 1
+                      continue
+                  if not (0 < l <= min(o,c) <= max(o,c) <= h and v > 0):
+                      counts["bad_bar_or_zero"] += 1
+                      continue
+                  if t not in valid:
+                      counts[api["session"](t)] += 1
+                      valid.add(t)
+              return {"raw":len(data["output2"]), "dates":dict(dates), "counts":dict(counts),
+                      "first":min(valid,default=None), "last":max(valid,default=None)}
+          errors = 0
+          for code in api["DAILY"]:
+              summary = {}
+              for venue, mode, times in [("UN","Y",["200000","153000","150000","090000"]),
+                                         ("J","N",["180000","175000","160000","155900","154000"]),
+                                         ("NX","N",["180000","154000"])]:
+                  for cursor in times:
+                      try:
+                          entry = sample(code,venue,mode,cursor)
+                      except Exception as exc:
+                          entry = {"error":type(exc).__name__}
+                      errors += int("error" in entry)
+                      summary[venue+"-"+mode+"-"+cursor] = entry
+              print("KIS_WINDOW", code, json.dumps(summary,separators=(",", ":")), flush=True)
+          raise SystemExit(1 if errors else 0)
+          PY

@@ -4,9 +4,11 @@ The tick endpoint has no date parameter. Only use the most recent completed
 session when dated KIS responses and boundary counters all agree.
 """
 import datetime as dt
+import json
 import re
 import time
 from collections import defaultdict
+from pathlib import Path
 
 from collect_leader_minutes import request, clock
 from minute_quality import minute_index, integer
@@ -142,6 +144,9 @@ def reconcile(code, date, daily, rows, proof):
     """Return a separate accounting record. No synthetic time or UN eligibility."""
     require(proof["code"] == code and proof["date"] == date and
             proof["singlePriceVolume"] == 0, "identity")
+    require(daily.get("code", code) == code and daily.get("date", date) == date and
+            all(integer(daily[k],1) for k in DAILY_KEYS) and integer(proof["previous"],1),
+            "daily_identity")
     require(proof["reason"] in ("investment_warning", "short_over"), "restriction")
     previous, close = proof["previous"], daily["close"]
     pre, counter = close_minutes(proof["pre"], "083000", "084000", previous, 0)
@@ -184,3 +189,23 @@ def reconcile(code, date, daily, rows, proof):
                 preMinutes=pre, postMinutes=post, regularBars=regular["bars"],
                 volumeGap=0, valueGap=0, status="sessions_balanced",
                 priceLevelsEligible=False, alertEnabled=False)
+
+
+def recover(headers, code, date, daily, rows):
+    """Use saved dated executions for replay. Validate them against fresh J rows."""
+    day = dt.date.fromisoformat(date)
+    path = Path("session-audits") / (day.isoformat() + ".json")
+    if path.exists():
+        document = json.loads(path.read_text(encoding="utf-8"))
+        require(document["date"] == date, "archive_date")
+        matches = [item for item in document["results"] if item["code"] == code]
+        if matches:
+            require(len(matches) == 1, "duplicate_archive")
+            saved = matches[0]
+            require(all(saved["daily"][k] == daily[k] for k in DAILY_KEYS), "changed_daily")
+            require(list(rows["090000"]) == saved["firstRegularMinute"] and
+                    list(rows["153000"]) == saved["lastRegularMinute"], "changed_boundary")
+            result = reconcile(code, date, daily, rows, saved["proof"])
+            require(all(result[k] == v for k,v in saved["audit"].items()), "changed_session")
+            return result
+    return reconcile(code, date, daily, rows, evidence(headers, code, date, daily))

@@ -175,7 +175,7 @@ jobs:
   integrated-close:
     needs: scan-and-deploy
     # A Pages failure must not prevent collection for a confirmed trading day.
-    if: ${{ !cancelled() && github.event_name == 'schedule' && github.event.schedule == '1 11 * * 1-5' }}
+    if: ${{ !cancelled() && ((github.event_name == 'schedule' && github.event.schedule == '1 11 * * 1-5') || (github.event_name == 'push' && github.event.head_commit.message == 'data: run integrated close for 2026-12-28 [recover-un-20261228]')) }}
     permissions:
       contents: write
       actions: write

@@ -175,6 +175,17 @@ def execute(mode, now, *, target="", bootstrap=False, force=False):
         if not ready or updated == stamp:
             raise RuntimeError("UN daily snapshot was not refreshed")
         stamp = updated
+    # Run before the minutes/no-op branch, including recovery of a missing selection.
+    # Historical summary-only snapshots do not contain the scanner input.
+    selection = read(UN / "leader-selection.json")
+    select_daily = "rows" in read(UN / "latest.json") and (
+        selection.get("date") != day or
+        (selection.get("selectionMode") == "rules" and
+         (selection.get("as_of") != stamp or not (UN / "leader-history" / (day + ".json")).exists()))
+    )
+    if select_daily:
+        subprocess.run(["node", "select_integrated.mjs"], check=True)
+    if collect_daily or select_daily:
         save("daily")
 
     report = read(REPORT)

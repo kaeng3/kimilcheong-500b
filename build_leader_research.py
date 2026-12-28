@@ -15,11 +15,18 @@ def read(p,default=None):
     return json.loads(Path(p).read_text(encoding="utf-8")) if Path(p).exists() else default
 
 def snapshot(selection):
-    return {k:selection[k] for k in ("date","leaders","themes")}
+    keys = ("date","leaders","themes")
+    if selection.get("selectionMode") == "rules":
+        keys += ("selectionMode","as_of","complete","valid","universe")
+    return {k:selection[k] for k in keys}
 
 def save_selection(selection,folder=Path("leader-history")):
     folder.mkdir(exist_ok=True,parents=True)
-    write_json(folder/(selection["date"]+".json"),snapshot(selection))
+    path=folder/(selection["date"]+".json")
+    data=snapshot(selection)
+    if selection.get("selectionMode")=="rules" and read(path)==data:
+        return
+    write_json(path,data)
 
 def daily_bars(code,date,root=Path(".")):
     d=read(root / "box-history"/(code+".json"),{}) or {}

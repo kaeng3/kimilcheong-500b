@@ -1,7 +1,13 @@
 {
-  "date": "2026-12-24",
-  "valid": 2708,
+  "date": "2026-12-28",
+  "valid": 2707,
   "universe": 2708,
-  "missing": [],
+  "missing": [
+    {
+      "code": "001067",
+      "name": "JW중외제약2우B",
+      "reason": "ValueError"
+    }
+  ],
   "history120": 2662
 }

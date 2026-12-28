@@ -92,6 +92,12 @@ class CloseTests(unittest.TestCase):
         self.assertEqual(len(self.calls), 4)
         self.assertEqual(self.calls[0][1], ("--date", DAY))
 
+    def test_refresh_recovery_never_collects_stale_trading_date(self):
+        self.public("20:05", day=PREV)
+        for hm in ("15:31", "20:01", "23:30"):
+            w.execute("primary", clock(hm))
+        self.assertEqual(self.calls, [])
+
     def test_no_work_on_holiday(self):
         self.public("20:10", day=PREV)
         w.execute("retry", clock("21:05"))
@@ -341,6 +347,38 @@ class GitBoundaryTests(unittest.TestCase):
         w.save("minutes")
         self.assertFalse(self.output.exists())
         self.assertEqual(self.git("rev-list", "--count", "origin/main").strip(), "3")
+
+    def test_daily_dispatch_precedes_minute_collection(self):
+        import subprocess
+        real_run = subprocess.run
+        events = []
+        def spy(args, **kwargs):
+            if args[0] == "gh":
+                events.append("dispatch")
+                self.assertIn("refresh_market=false", args)
+                return subprocess.CompletedProcess(args, 0)
+            if "collect_integrated_minutes.py" in args:
+                events.append("minutes")
+                self.assertIn("daily_published=true", self.output.read_text())
+            return real_run(args, **kwargs)
+        with patch.dict(os.environ, {"PUBLISH_DAILY": "true"}), patch.object(subprocess, "run", side_effect=spy):
+            w.execute("primary", clock())
+        self.assertEqual(events, ["dispatch", "minutes"])
+        self.assertIn("minutes_changed=true", self.output.read_text())
+
+    def test_failed_daily_dispatch_keeps_collection_and_final_fallback(self):
+        import subprocess
+        real_run = subprocess.run
+        def spy(args, **kwargs):
+            if args[0] == "gh":
+                raise subprocess.CalledProcessError(1, args)
+            return real_run(args, **kwargs)
+        with patch.dict(os.environ, {"PUBLISH_DAILY": "true"}), patch.object(subprocess, "run", side_effect=spy):
+            w.execute("primary", clock())
+        data = self.output.read_text()
+        self.assertIn("daily_changed=true", data)
+        self.assertIn("minutes_changed=true", data)
+        self.assertNotIn("daily_published=true", data)
 
     def test_failed_push_does_not_request_pages(self):
         import subprocess

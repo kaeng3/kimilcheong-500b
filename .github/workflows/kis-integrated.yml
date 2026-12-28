@@ -53,9 +53,11 @@ jobs:
           TARGET: ${{ inputs.target_date }}
           BOOTSTRAP: ${{ inputs.bootstrap }}
           FORCE: ${{ inputs.force }}
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_DAILY: 'true'
         run: python workflow_close.py "$MODE"
-      - name: Publish saved changes once, including partial diagnostics
-        if: ${{ !cancelled() && steps.close.outputs.changed == 'true' }}
+      - name: Publish saved minutes or recover failed daily dispatch
+        if: ${{ !cancelled() && steps.close.outputs.changed == 'true' && (steps.close.outputs.daily_published != 'true' || steps.close.outputs.minutes_changed == 'true') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run scan-and-deploy.yml --ref main -f refresh_market=false -f collect_leader_minutes=false

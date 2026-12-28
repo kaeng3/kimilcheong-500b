@@ -76,7 +76,7 @@ def run(script, *args):
 
 
 def save(stage):
-    """Push only the stage's output. Signal Pages only after a successful push."""
+    """Push only the stage's output. Publish daily promptly after a successful push."""
     def git(*args):
         subprocess.run(["git", *args], check=True)
 
@@ -98,6 +98,18 @@ def save(stage):
     git("push", "origin", "HEAD:main")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         print("changed=true", file=out)
+        print(f"{stage}_changed=true", file=out)
+        if stage == "daily" and os.environ.get("PUBLISH_DAILY") == "true":
+            # Daily Pages must not wait for lengthy minute collection.
+            # The final workflow step retries a failed dispatch.
+            try:
+                subprocess.run(["gh", "workflow", "run", "scan-and-deploy.yml",
+                                "--ref", "main", "-f", "refresh_market=false",
+                                "-f", "collect_leader_minutes=false"], check=True)
+            except (OSError, subprocess.CalledProcessError):
+                print("::warning::Daily Pages dispatch failed; will retry after collection")
+            else:
+                print("daily_published=true", file=out)
 
 
 def snapshot(day):
@@ -127,6 +139,11 @@ def execute(mode, now, *, target="", bootstrap=False, force=False):
     elif mode in ("primary", "retry"):
         day = iso(read("latest.json")["date"])
         bootstrap = force = False
+        # Never collect a stale public trading date after a failed refresh.
+        window_day = (now - dt.timedelta(days=1)).date().isoformat() if now.hour < 8 else today
+        if day != window_day:
+            print("Skip: no confirmed trading date for this window", day)
+            return
     else:
         raise ValueError("Unknown mode")
     if day > today or (day == today and now.hour < 20):

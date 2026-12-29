@@ -433,3 +433,7 @@ leader_issues.mjs의 전체 후보 합집합과 대조한다. role-history/YYYY-
 ### 2026-12-29 통합시장 20시 장마감 지연 개선
 - 실제 20:01 회차: GitHub 예약 미발생으로 20:06:52 기존 트리 refresh 시작, KRX 20:08:15 수집 완료, rolling chart/Pages 이후 UN child 20:13:58 시작. 20:31까지 UN 12/28 이전값. 기존 2,708종목 순차 0.6초 고정 대기만 최소 27분(네트워크/재시도 제외). 즉 UI 날짜만 바꾸거나 또 수집하지 않음.
 - KRX chart/Pages 완료를 기다리지 않고 UN job을 병행 시작. 15:31 당일 KRX 스냅샷/20:00 이후/98% 및 동일날짜 검증은 유지, KRX 실패/휴장 때 이전값 미사용, 21:05 기존 recovery와 concurrency 유지. UN daily는 4개 읽기 전용 worker 공유 0.25초 start spacing(최대 약 4요청/초), 재시도도 공유 limiter, per-ticker 결과와 메인 직렬 합산/분류/coverage 동일. 한국투자증권 공식 실전 API 샘플은 0.05초 최소 간격; 보수적 여유, 실계좌 속도 검증은 다음 거래일에 별도. 기존 minute 수집/조건식 및 예약 시간 변경 없음. Git 동시 push의 non-fast-forward만 최대 3번 정상 rebase 재시도(충돌 또는 네트워크/인증 실패 시 중지). 45개 오프라인 테스트 통과, synthetic fixture 50종목 single/parallel 동일 결과, 98% 허용/96% 중지, 재시도 pacing, local Git rebase 회귀, YAML 확인. 진행 중인 이전 UN 수집은 취소/재시작하지 않고 유지.
+
+
+### 2026-12-29 통합 일봉 배포 확인
+- 기존 UN 20:13:58→21:13:31 수집 완료, 2,707/2,708(동원시스템즈우 014825 ValueError, 전일 JW중외제약2우B는 당일 누락 아님), complete=false·provisional=false. 실조건 재검산 500B 18·150B 10, 자동 rules 28 및 일자별 이력, 공개 integrated/coverage/latest/150b/leader-selection/leaders/leader-research 실제 12/29 검증. 분봉 별도 실행 중. 형식적 완결성 실패로 PM 역할 등급·통합 수동선정 확정 보류, rules 자동 선정은 유지. 새 후보 SK이터닉스·뷰노·금양그린파워·바이오톡스텍의 관련 뉴스/개별 공시 및 리스크 구분. 3개 기존 테마 keyword 누락 보완. 추가 가격수집 없음. 새 병렬 방식은 다음 거래일 실제 마감에서 검증.

@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-29",
+  "checks": {
+    "nxDailyRows": 0
+  },
+  "results": [
+    {
+      "code": "0015G0",
+      "daily": {
+        "open": 14710,
+        "high": 14710,
+        "low": 14490,
+        "close": 14520,
+        "volume": 178427,
+        "value": 2594791140
+      },
+      "proof": {
+        "code": "0015G0",
+        "date": "2026-12-29",
+        "prior": "20261228",
+        "previous": 15220,
+        "reason": "short_over",
+        "regularEnd": 175237,
+        "turnover1530": 2548472340,
+        "singlePriceVolume": 0,
+        "pre": [
+          [
+            "083200",
+            10,
+            10,
+            15220
+          ],
+          [
+            "083212",
+            60,
+            50,
+            15220
+          ]
+        ],
+        "post": [
+          [
+            "154000",
+            177239,
+            2002,
+            14520
+          ],
+          [
+            "154000",
+            178239,
+            1000,
+            14520
+          ],
+          [
+            "154014",
+            178240,
+            1,
+            14520
+          ],
+          [
+            "154121",
+            178260,
+            20,
+            14520
+          ],
+          [
+            "154145",
+            178263,
+            3,
+            14520
+          ],
+          [
+            "154202",
+            178270,
+            7,
+            14520
+          ],
+          [
+            "154209",
+            178370,
+            100,
+            14520
+          ],
+          [
+            "154209",
+            178380,
+            10,
+            14520
+          ],
+          [
+            "154217",
+            178383,
+            3,
+            14520
+          ],
+          [
+            "154231",
+            178384,
+            1,
+            14520
+          ],
+          [
+            "154354",
+            178393,
+            9,
+            14520
+          ],
+          [
+            "154853",
+            178403,
+            10,
+            14520
+          ],
+          [
+            "154859",
+            178423,
+            20,
+            14520
+          ],
+          [
+            "154940",
+            178427,
+            4,
+            14520
+          ]
+        ]
+      },
+      "firstRegularMinute": [
+        14710,
+        14710,
+        14710,
+        14710,
+        6331,
+        94042210
+      ],
+      "lastRegularMinute": [
+        14520,
+        14520,
+        14520,
+        14520,
+        16946,
+        2548472340
+      ],
+      "firstBucketPreOpenValueRemoved": 0,
+      "audit": {
+        "code": "0015G0",
+        "date": "2026-12-29",
+        "source": "KRX J dated minutes + J closing-price executions",
+        "reason": "short_over",
+        "singlePriceVolume": 0,
+        "preVolume": 60,
+        "regularVolume": 175177,
+        "postVolume": 3190,
+        "regularValue": 2547559140,
+        "preValue": 913200,
+        "postValue": 46318800,
+        "volume": 178427,
+        "value": 2594791140,
+        "regularMinutes": 14,
+        "preMinutes": [
+          [
+            "083200",
+            15220,
+            60
+          ]
+        ],
+        "postMinutes": [
+          [
+            "154000",
+            14520,
+            3003
+          ],
+          [
+            "154100",
+            14520,
+            23
+          ],
+          [
+            "154200",
+            14520,
+            121
+          ],
+          [
+            "154300",
+            14520,
+            9
+          ],
+          [
+            "154800",
+            14520,
+            30
+          ],
+          [
+            "154900",
+            14520,
+            4
+          ]
+        ],
+        "regularBars": [
+          {
+            "time": "090000",
+            "open": 14710,
+            "high": 14710,
+            "low": 14710,
+            "close": 14710,
+            "volume": 6331,
+            "value": 93129010,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "093000",
+            "open": 14490,
+            "high": 14490,
+            "low": 14490,
+            "close": 14490,
+            "volume": 26281,
+            "value": 380811690,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "100000",
+            "open": 14490,
+            "high": 14490,
+            "low": 14490,
+            "close": 14490,
+            "volume": 30174,
+            "value": 437221260,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "103000",
+            "open": 14580,
+            "high": 14580,
+            "low": 14580,
+            "close": 14580,
+            "volume": 12520,
+            "value": 182541600,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "110000",
+            "open": 14520,
+            "high": 14520,
+            "low": 14520,
+            "close": 14520,
+            "volume": 18427,
+            "value": 267560040,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "113000",
+            "open": 14520,
+            "high": 14520,
+            "low": 14520,
+            "close": 14520,
+            "volume": 7879,
+            "value": 114403080,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "120000",
+            "open": 14550,
+            "high": 14550,
+            "low": 14550,
+            "close": 14550,
+            "volume": 11818,
+            "value": 171951900,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "123000",
+            "open": 14590,
+            "high": 14590,
+            "low": 14590,
+            "close": 14590,
+            "volume": 8085,
+            "value": 117960150,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "130000",
+            "open": 14660,
+            "high": 14660,
+            "low": 14660,
+            "close": 14660,
+            "volume": 6751,
+            "value": 98969660,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "133000",
+            "open": 14550,
+            "high": 14550,
+            "low": 14550,
+            "close": 14550,
+            "volume": 8309,
+            "value": 120895950,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "140000",
+            "open": 14600,
+            "high": 14600,
+            "low": 14600,
+            "close": 14600,
+            "volume": 7860,
+            "value": 114756000,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "143000",
+            "open": 14610,
+            "high": 14610,
+            "low": 14610,
+            "close": 14610,
+            "volume": 5240,
+            "value": 76556400,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "150000",
+            "open": 14580,
+            "high": 14580,
+            "low": 14580,
+            "close": 14580,
+            "volume": 8556,
+            "value": 124746480,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          },
+          {
+            "time": "153000",
+            "open": 14520,
+            "high": 14520,
+            "low": 14520,
+            "close": 14520,
+            "volume": 16946,
+            "value": 246055920,
+            "minutes": 1,
+            "estimatedMinutes": 0
+          }
+        ],
+        "volumeGap": 0,
+        "valueGap": 0,
+        "status": "sessions_balanced",
+        "priceLevelsEligible": false,
+        "alertEnabled": false
+      }
+    }
+  ]
+}

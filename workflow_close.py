@@ -94,8 +94,20 @@ def save(stage):
     git("config", "user.name", "KIS Integrated")
     git("config", "user.email", "action@github.com")
     git("commit", "-m", f"data: integrated {stage} observations")
-    git("pull", "--rebase", "origin", "main")
-    git("push", "origin", "HEAD:main")
+    # KRX and UN can now finish independently. A concurrent ordinary push
+    # must not lose the daily result: rebase and retry a non-fast-forward
+    # rejection only. Any rebase conflict or auth/network failure stops.
+    for attempt in range(3):
+        git("pull", "--rebase", "origin", "main")
+        pushed = subprocess.run(["git", "push", "origin", "HEAD:main"],
+                                capture_output=True, text=True)
+        if pushed.returncode == 0:
+            break
+        message = pushed.stderr.lower()
+        if attempt == 2 or not any(mark in message for mark in
+                ("non-fast-forward", "fetch first", "cannot lock ref")):
+            pushed.check_returncode()
+        print("Concurrent main update, rebasing saved stage before retry")
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         print("changed=true", file=out)
         print(f"{stage}_changed=true", file=out)
@@ -221,3 +233,4 @@ if __name__ == "__main__":
     else:
         execute(command, now, target=env.get("TARGET", ""),
                 bootstrap=env.get("BOOTSTRAP") == "true", force=env.get("FORCE") == "true")
+

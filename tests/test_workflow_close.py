@@ -380,6 +380,23 @@ class GitBoundaryTests(unittest.TestCase):
         self.assertIn("minutes_changed=true", data)
         self.assertNotIn("daily_published=true", data)
 
+    def test_concurrent_main_push_rebases_then_publishes(self):
+        import subprocess
+        run = subprocess.run
+        count = 0
+        def race(args, **kwargs):
+            nonlocal count
+            if args[:3] == ["git", "push", "origin"]:
+                count += 1
+                if count == 1:
+                    return subprocess.CompletedProcess(args, 1, "", "rejected (fetch first)")
+            return run(args, **kwargs)
+        with patch.object(subprocess, "run", side_effect=race):
+            w.execute("primary", clock())
+        self.assertEqual(count, 3)
+        self.assertIn("daily_changed=true", self.output.read_text())
+        self.assertIn("minutes_changed=true", self.output.read_text())
+
     def test_failed_push_does_not_request_pages(self):
         import subprocess
         self.git("remote", "set-url", "--push", "origin", str(Path.cwd() / "absent"))
@@ -396,3 +413,4 @@ class GitBoundaryTests(unittest.TestCase):
         with patch.object(subprocess, "run", side_effect=fake), self.assertRaises(subprocess.CalledProcessError):
             w.save("daily")
         self.assertFalse(self.output.exists())
+

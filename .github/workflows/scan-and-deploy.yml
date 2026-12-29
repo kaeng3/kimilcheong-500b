@@ -173,8 +173,10 @@ jobs:
           artifact_name: pages-${{ github.run_id }}-${{ github.run_attempt }}
 
   integrated-close:
-    needs: scan-and-deploy
-    # Explicit refresh recovers a missed evening cron; Python guards KST close.
+    # Start the independent UN collection immediately; do not wait for KRX
+    # chart rebuilding, minute collection or Pages. Python guards the KST close
+    # and same-date KRX observation (the 15:31 snapshot is sufficient).
+    # Explicit refresh recovers a missed evening cron.
     # Deployment-only requests never collect.
     if: ${{ !cancelled() && ((github.event_name == 'schedule' && github.event.schedule == '1 11 * * 1-5') || (github.event_name == 'workflow_dispatch' && inputs.refresh_market) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh market]'))) }}
     permissions:
@@ -186,3 +188,4 @@ jobs:
     secrets:
       KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
       KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+

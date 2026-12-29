@@ -1,66 +1,149 @@
 {
   "schema": 1,
-  "date": "2026-12-28",
-  "source": "12월 28일 KRX 정규장 종가 · 20:06:30 수집 검증 완료",
-  "method": "전체 2,710종목, 500B 5·150B 9. 150B 전용 조건식 재판정, 미해결 0. 직전 3거래일 양 시장 기록 29종목(정규 19·통합 26, 중복 제외)을 대조. 통합 당일 시세·분봉 별도 미확인. 수동 후보 9종목, 자동 탐지 전원과 별개.",
+  "date": "2026-12-29",
+  "source": "12월 29일 KRX 정규장 종가 · 20:08:15 재수집 검증",
+  "method": "전체 2,710종목, stale 0, 오류 0, complete=true, provisional=false. 실제 조건식 재평가 500B 15·150B 9. 3거래일 추적 및 장후 뉴스 재검토, 수동 연구 후보 11종목(분봉 미검증), 자동 탐지와 별개.",
   "themes": [
     {
-      "name": "사이버보안",
+      "name": "양자보안",
       "leaders": [
-        "053800",
-        "0015S0",
-        "067920"
+        "0158J0"
       ],
-      "state": "500B 안랩·페스카로, 150B 이글루·아톤. 금융권 PQC 계획과 AI 보안 수요. 실제 공급 계약은 별도."
+      "state": "제논 연구 후보; 개별 수주·분봉 확인 별도."
+    },
+    {
+      "name": "태양광",
+      "leaders": [
+        "009830",
+        "322000",
+        "010060"
+      ],
+      "state": "한화솔루션·HD현대에너지솔루션·OCI홀딩스 연구 후보; 개별 수주·분봉 확인 별도."
     },
     {
       "name": "로봇",
       "leaders": [
         "060720"
       ],
-      "state": "KH바텍 정규장 재상승. CES 기대와 확정 수주 구분."
+      "state": "KH바텍 연구 후보; 개별 수주·분봉 확인 별도."
     },
     {
-      "name": "헬스케어",
+      "name": "ESS·전력설비",
       "leaders": [
-        "032620",
-        "0088M0"
+        "178320"
       ],
-      "state": "GC메디아이 500B·메쥬 150B, 비대면진료 및 병원 모니터링. 업체별 매출 경로 별도."
+      "state": "서진시스템 연구 후보; 개별 수주·분봉 확인 별도."
+    },
+    {
+      "name": "AI전력인프라",
+      "leaders": [
+        "273940"
+      ],
+      "state": "데스틴파워 연구 후보; 개별 수주·분봉 확인 별도."
+    },
+    {
+      "name": "산업 AI",
+      "leaders": [
+        "480200"
+      ],
+      "state": "인터엑스 연구 후보; 개별 수주·분봉 확인 별도."
+    },
+    {
+      "name": "사이버보안",
+      "leaders": [
+        "488280"
+      ],
+      "state": "에스투더블유 연구 후보; 개별 수주·분봉 확인 별도."
+    },
+    {
+      "name": "우주항공",
+      "leaders": [
+        "347700"
+      ],
+      "state": "스피어 연구 후보; 개별 수주·분봉 확인 별도."
     },
     {
       "name": "유전체 진단",
       "leaders": [
-        "038290"
+        "950200"
       ],
-      "state": "마크로젠 500B·쓰리빌리언 150B. GRAIL 승인 재부각, 계열 동조 주의."
-    },
-    {
-      "name": "실험실 자동화",
-      "leaders": [
-        "494120",
-        "445680"
-      ],
-      "state": "큐리오시스·큐리옥스 150B. 이름 유사하지만 별개 장비/계약."
+      "state": "소마젠 연구 후보; 개별 수주·분봉 확인 별도."
     }
   ],
   "leaders": [
     {
-      "code": "053800",
-      "name": "안랩",
-      "theme": "사이버보안",
-      "classification": "500B · 정규장 조건 통과 대금 1위",
-      "state": "재점화",
-      "close": 410000,
-      "changePct": 14.53,
-      "turnoverEok": 5019.8,
+      "code": "0158J0",
+      "name": "제논",
+      "theme": "양자보안",
+      "classification": "500B · 당일 대금 1위",
+      "state": "신규 관찰",
+      "close": 38600,
+      "changePct": 29.97,
+      "turnoverEok": 5918,
       "levels": {
-        "dayHigh": 415000,
-        "previous20High": 395000,
-        "ma20": 255030
+        "dayHigh": 38600,
+        "previous20High": null,
+        "ma20": null
       },
-      "reason": "AI 보안 수요와 금융권 PQC 전환 논의. 신규 계약은 미확인, 투자경고 재지정에 주의.",
-      "selectedDate": "2026-12-16",
+      "reason": "키페어 PQC 협력 재부각, 신규 상장 후 급등. 실제 금융 고객 공급·매출 미확인.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "009830",
+      "name": "한화솔루션",
+      "theme": "태양광",
+      "classification": "500B · 테마 대금 선두",
+      "state": "재점화",
+      "close": 27200,
+      "changePct": 19.82,
+      "turnoverEok": 2915.1,
+      "levels": {
+        "dayHigh": 27450,
+        "previous20High": 25400,
+        "ma20": 23020
+      },
+      "reason": "중국 생산능력 조정 방향 공개 후 태양광 동반 강세. 구체적 감산량·판가 개선 미확인.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "322000",
+      "name": "HD현대에너지솔루션",
+      "theme": "태양광",
+      "classification": "500B · 동반 강세",
+      "state": "재점화",
+      "close": 109200,
+      "changePct": 26.98,
+      "turnoverEok": 1085.4,
+      "levels": {
+        "dayHigh": 110800,
+        "previous20High": 94500,
+        "ma20": 86255
+      },
+      "reason": "한화솔루션·OCI홀딩스와 동반 급등, 중국 공급 조절 기대. 업체별 수익성 개선 검증 필요.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "010060",
+      "name": "OCI홀딩스",
+      "theme": "태양광",
+      "classification": "500B · 소재 동반",
+      "state": "재점화",
+      "close": 234000,
+      "changePct": 17.82,
+      "turnoverEok": 1152.5,
+      "levels": {
+        "dayHigh": 236000,
+        "previous20High": 212000,
+        "ma20": 190175
+      },
+      "reason": "폴리실리콘 등 공급 조절 수익 경로 관찰, 실제 판가 변화 미확인.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
@@ -68,151 +151,132 @@
       "code": "060720",
       "name": "KH바텍",
       "theme": "로봇",
-      "classification": "500B · 상단 박스 회복",
-      "state": "신규 관찰",
-      "close": 18730,
-      "changePct": 15.12,
-      "turnoverEok": 1713.5,
+      "classification": "500B · 상단 박스 돌파",
+      "state": "재점화",
+      "close": 20750,
+      "changePct": 10.78,
+      "turnoverEok": 2552.2,
       "levels": {
-        "dayHigh": 19860,
-        "previous20High": 18790,
-        "ma20": 16728
+        "dayHigh": 21550,
+        "previous20High": 19860,
+        "ma20": 16951.5
       },
-      "reason": "11/24 로봇 기대 양봉 후 고가권 횡보, 12/28 거래 재유입. 삼성 CES 기대는 확정 납품 아님.",
+      "reason": "28일 독자 감속기 협력 추진 보도에 이틀 거래 증가, 양산 계약 미확정. 단기 전일 고점 지지 주시.",
       "selectedDate": "2026-12-28",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "032620",
-      "name": "GC메디아이",
-      "theme": "헬스케어",
-      "classification": "500B · 비대면진료·EMR",
+      "code": "178320",
+      "name": "서진시스템",
+      "theme": "ESS·전력설비",
+      "classification": "500B · 상한가",
       "state": "신규 관찰",
-      "close": 4620,
-      "changePct": 12.68,
-      "turnoverEok": 983.2,
+      "close": 35150,
+      "changePct": 29.94,
+      "turnoverEok": 2345.7,
       "levels": {
-        "dayHigh": 5000,
-        "previous20High": 4750,
-        "ma20": 3498.25
+        "dayHigh": 35150,
+        "previous20High": 39200,
+        "ma20": 30162.5
       },
-      "reason": "24일 제도 시행과 전자차트 업데이트, 30일 청구 기능 예정. 내년 AI 유료 전환율 검증.",
-      "selectedDate": "2026-12-28",
+      "reason": "기존 SOFC 수주 및 ESS 정상화 기대. 2027 영업이익 전망은 실적 확정과 다름.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "0015S0",
-      "name": "페스카로",
+      "code": "273940",
+      "name": "데스틴파워",
+      "theme": "AI전력인프라",
+      "classification": "500B · 거래대금 유입",
+      "state": "신규 관찰",
+      "close": 10890,
+      "changePct": 23.89,
+      "turnoverEok": 2160,
+      "levels": {
+        "dayHigh": 11360,
+        "previous20High": null,
+        "ma20": null
+      },
+      "reason": "10월 기존 두산퓨얼셀 발전용 인버터 계약에 데이터센터 물량 포함, 고객집중 및 신규상장 변동성.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "480200",
+      "name": "인터엑스",
+      "theme": "산업 AI",
+      "classification": "500B · 재점화",
+      "state": "재점화",
+      "close": 14950,
+      "changePct": 26.8,
+      "turnoverEok": 2779.8,
+      "levels": {
+        "dayHigh": 15220,
+        "previous20High": null,
+        "ma20": null
+      },
+      "reason": "KETI 공동 산업 AI 데이터 전처리 플랫폼 28일 공개. 상용 주문·이익 개선 미확인.",
+      "selectedDate": "2026-12-23",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "488280",
+      "name": "에스투더블유",
       "theme": "사이버보안",
-      "classification": "500B · 차량보안 동반",
-      "state": "재관찰",
-      "close": 12900,
-      "changePct": 23.33,
-      "turnoverEok": 855.9,
+      "classification": "150B · 보안 동반",
+      "state": "신규 관찰",
+      "close": 16800,
+      "changePct": 11.26,
+      "turnoverEok": 409.1,
       "levels": {
-        "dayHigh": 13055,
-        "previous20High": 13190,
-        "ma20": 8679.5
+        "dayHigh": 19000,
+        "previous20High": 20300,
+        "ma20": 15451.5
       },
-      "reason": "12/21 발표 2030년 매출 목표 및 피지컬 AI 보안 확대 기대; 신규 양산 계약 미확인.",
-      "selectedDate": "2026-12-18",
+      "reason": "AI 보안 플랫폼 수요 리서치, 일본 법인 출범은 6월, 신규 계약 아님.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "038290",
-      "name": "마크로젠",
+      "code": "347700",
+      "name": "스피어",
+      "theme": "우주항공",
+      "classification": "500B · 동반 강세",
+      "state": "신규 관찰",
+      "close": 31250,
+      "changePct": 22.07,
+      "turnoverEok": 1271.4,
+      "levels": {
+        "dayHigh": 31400,
+        "previous20High": 28950,
+        "ma20": 25685
+      },
+      "reason": "기존 해외 특수합금 조건부 계약, 우주산업 기대 동반. 당일 신규 발주 확인 보류.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "950200",
+      "name": "소마젠",
       "theme": "유전체 진단",
-      "classification": "500B · 유전체 진단 재점화",
-      "state": "재관찰",
-      "close": 24800,
-      "changePct": 27.44,
-      "turnoverEok": 612.3,
+      "classification": "150B · 후발 강세",
+      "state": "위험 관찰",
+      "close": 6730,
+      "changePct": 28.68,
+      "turnoverEok": 283.2,
       "levels": {
-        "dayHigh": 25250,
-        "previous20High": 23400,
-        "ma20": 14525.5
+        "dayHigh": 6790,
+        "previous20High": 5230,
+        "ma20": 3148
       },
-      "reason": "GRAIL 이전 승인 재부각, 29일 10시 온라인 IR. 소마젠은 연결 자회사; 직접 주문 미확인.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "067920",
-      "name": "이글루",
-      "theme": "사이버보안",
-      "classification": "150B · 보안관제 거래대금 495.89억",
-      "state": "재관찰",
-      "close": 15390,
-      "changePct": 15.63,
-      "turnoverEok": 495.9,
-      "levels": {
-        "dayHigh": 16340,
-        "previous20High": 14790,
-        "ma20": 11046.5
-      },
-      "reason": "AI 자율 보안관제 시제품 12/18 발표 재부각, 정규장 기준 500B 미만. 신규 고객 계약 미확인.",
-      "selectedDate": "2026-12-24",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "0088M0",
-      "name": "메쥬",
-      "theme": "헬스케어",
-      "classification": "150B · 웨어러블 모니터링",
-      "state": "신규 관찰",
-      "close": 18790,
-      "changePct": 17.07,
-      "turnoverEok": 352.7,
-      "levels": {
-        "dayHigh": 19840,
-        "previous20High": 17410,
-        "ma20": 15198.5
-      },
-      "reason": "12/22 M350 혈압 측정 변경허가; 출시 일정 협의 및 실제 공급 확대 확인.",
-      "selectedDate": "2026-12-28",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "494120",
-      "name": "큐리오시스",
-      "theme": "실험실 자동화",
-      "classification": "150B · 세포 분석 자동화",
-      "state": "재관찰",
-      "close": 29150,
-      "changePct": 15.67,
-      "turnoverEok": 228.8,
-      "levels": {
-        "dayHigh": 30450,
-        "previous20High": 28400,
-        "ma20": 18317.5
-      },
-      "reason": "7월 5년 공급계약과 1월 출시 기대. 개별 주문량과 실제 매출을 확인.",
-      "selectedDate": "2026-12-21",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "445680",
-      "name": "큐리옥스바이오시스템즈",
-      "theme": "실험실 자동화",
-      "classification": "150B · 자동화 동반 강세",
-      "state": "재관찰",
-      "close": 65400,
-      "changePct": 18.69,
-      "turnoverEok": 323.6,
-      "levels": {
-        "dayHigh": 69600,
-        "previous20High": 59500,
-        "ma20": 47892.5
-      },
-      "reason": "세포 분석 장비의 독립적인 산업 노출. 큐리오시스 Merck 계약과 구분. 당일 새 주문 미확인.",
-      "selectedDate": "2026-12-21",
+      "reason": "가상세포 관련 장기 수요 논리와 기존 CZI 재료 재부각. 29일 투자경고 지정, 신계약 미확인.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     }
@@ -328,137 +392,63 @@
         "494120",
         "445680"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "event": "daily_selection",
+      "codes": [
+        "0158J0",
+        "009830",
+        "322000",
+        "010060",
+        "060720",
+        "178320",
+        "273940",
+        "480200",
+        "488280",
+        "347700",
+        "950200"
+      ]
     }
   ],
-  "newsDate": "2026-12-28",
+  "newsDate": "2026-12-29",
   "news": [
     {
       "theme": "시장",
-      "title": "코스피 5,139.09(-2.05%) · 코스닥 737.70(+0.06%)",
-      "summary": "대중 반도체 수출규제 우려에 대형 반도체 약세, 보안 및 일부 의료·바이오 강세. 15:30 정규장 종가.",
-      "url": "https://www.yna.co.kr/view/AKR20261228119651008?section=economy%2Feconomic-policy",
-      "source": "연합뉴스 16:28"
+      "title": "코스피 5,238.44(+1.93%) · 코스닥 761.80(+3.27%)",
+      "summary": "연말 개인 수급 회복과 태양광·로봇·바이오 강세, 기존 보안주 차익실현. KRX 정규장 종가.",
+      "url": "https://www.yna.co.kr/view/AKR20261229134051008?section=economy%2Feconomic-policy",
+      "source": "연합뉴스 16:34"
     },
     {
-      "theme": "사이버보안",
-      "title": "안랩 500B · 410,000원",
-      "summary": "금융권 PQC 공동 전환 간담회와 보안 사고 지속. 12/28 투자경고 지정, 신규 개별 수주 미확인.",
-      "url": "https://kind.krx.co.kr/external/2026/12/24/000779/20261224001740/70804.htm",
-      "source": "뉴스·거래소"
+      "theme": "태양광",
+      "title": "중국 생산능력 조정",
+      "summary": "27일 정책 방향 발표, 국내 29일 동반 강세. 구체 수주·감산량 미확인.",
+      "url": "https://www.yna.co.kr/view/AKR20261229095651008?section=economy%2Feconomic-policy",
+      "source": "연합뉴스 15:41"
     },
     {
       "theme": "로봇",
-      "title": "KH바텍 500B · 18,730원",
-      "summary": "CES 2027 로봇·정밀가공 부품 기대 재부각. 삼성 협력 보도; 새 양산 수주 미확인.",
-      "url": "https://www.news1.kr/finance/market-exr/6399977",
-      "source": "뉴스"
+      "title": "KH바텍 독자 감속기 협력 추진",
+      "summary": "공급 협력 추진, 양산 계약 미확정.",
+      "url": "https://www.newstap.co.kr/news/articleView.html?idxno=328613",
+      "source": "뉴스탭 12/28 17:00"
     },
     {
-      "theme": "헬스케어",
-      "title": "GC메디아이 500B · 4,620원",
-      "summary": "12/24 비대면진료 제도 시행에 의사랑 진료·처방 기능 업데이트(16·23일 배포). 12/30 청구 기능 예정, 의사랑AI 유료 전환 계획은 향후 수익 검증 대상.",
-      "url": "https://www.datatooza.com/article/20261224082427629afd33d0cda_80",
-      "source": "뉴스"
-    },
-    {
-      "theme": "사이버보안",
-      "title": "페스카로 500B · 12,900원",
-      "summary": "차량·피지컬 AI 보안 동반 강세. 12/21 발표 2030년 매출 2000억 목표는 재부각; 신규 양산 수주 미확인.",
-      "url": "https://www.widedaily.com/news/articleView.html?idxno=306684",
-      "source": "테마 추정"
-    },
-    {
-      "theme": "유전체 진단",
-      "title": "마크로젠 500B · 24,800원",
-      "summary": "12/29 10:00~12:00 온라인 IR 일정 28일 공시(13:37). GRAIL 12/15 승인 재부각, 소마젠은 연결 자회사(9월말 54.1%); GRAIL 수주 미확인.",
-      "url": "https://samara.kr/disclosure/20261228900250",
-      "source": "공시·테마"
-    },
-    {
-      "theme": "사이버보안",
-      "title": "이글루 150B · 15,390원",
-      "summary": "12/18 KISA 지원사업 에이전틱 보안 플랫폼 AiR works 시제품 완료 발표 재부각. 당일 신규 유료 고객 계약 미확인.",
-      "url": "https://www.igloo.co.kr/newsroom/press/kisa-ai-%EB%B3%B4%EC%95%88-%EA%B3%BC%EC%A0%9C-%EC%99%84%EB%A3%8C-%EC%9E%90%EC%9C%A8%ED%98%95-soc-%EA%B5%AC%ED%98%84-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8B%B1-ai-%ED%94%8C%EB%9E%AB/",
-      "source": "뉴스"
-    },
-    {
-      "theme": "양자보안",
-      "title": "아톤 150B · 8,970원",
-      "summary": "금융권 PQC 전환 간담회 및 12/14 Vantage PQC 적용 계획 재부각. 12/2 정정 분기보고서의 자회사 51억 대여 및 회수 위험 확인 대상; 신규 공급계약 미확인.",
-      "url": "https://www.leadeconomy.co.kr/news/articleView.html?idxno=12109",
-      "source": "테마 추정"
-    },
-    {
-      "theme": "희토류",
-      "title": "현대비앤지스틸 150B · 14,460원",
-      "summary": "10월 성림첨단산업 894억 추가 출자, 지분 39.3%로 확대 이력 재부각. 미국 칩 통제에 중국 희토류 대응 기대; 실제 수출금지나 새 계약 미확인.",
-      "url": "https://www.widedaily.com/news/articleView.html?idxno=306952",
-      "source": "뉴스"
-    },
-    {
-      "theme": "헬스케어",
-      "title": "메쥬 150B · 18,790원",
-      "summary": "12/22 하이카디 M350 혈압 측정 허가 완료. 원격 환자 모니터링 제품 출시 일정은 판매사와 협의, 추가 당일 수주 미확인.",
-      "url": "https://www.me-zoo.com/board/board.php?bbsid=news&idx=61",
-      "source": "뉴스"
-    },
-    {
-      "theme": "실험실 자동화",
-      "title": "큐리옥스바이오시스템즈 150B · 65,400원",
-      "summary": "연초 JP모건 헬스케어 행사·세포 분석 자동화 기대. 7월 Merck 계약은 큐리오시스의 별도 건, 큐리옥스의 신규 주문 미확인.",
-      "url": "https://www.g-enews.com/article/Economy/2026/12/2026122809590647844093b5d4e_1",
-      "source": "테마 추정"
-    },
-    {
-      "theme": "오가노이드",
-      "title": "엠비디 150B · 9,000원",
-      "summary": "대학·병원과 공동 개발한 3D 기도 오가노이드 평가 플랫폼(논문 11/20 공개, 12/24 후속 보도) 재부각. 개발 성과이며 신규 판매 계약은 미확인; 시장경보 확인 필요.",
-      "url": "https://www.goodmorningcc.com/news/articleView.html?idxno=458346",
-      "source": "뉴스"
-    },
-    {
-      "theme": "실험실 자동화",
-      "title": "큐리오시스 150B · 29,150원",
-      "summary": "미국 암 조기진단·AI 실험실 자동화 동조. 7월 글로벌 공급계약 및 1월 제품 출시 기대, 당일 신규 수주 미확인.",
-      "url": "https://www.g-enews.com/article/Economy/2026/12/2026122809590647844093b5d4e_1",
-      "source": "뉴스"
-    },
-    {
-      "theme": "유전체 진단",
-      "title": "쓰리빌리언 150B · 12,830원",
-      "summary": "희귀질환 유전체 분석·의료AI 동반 강세. 12/14 전환가액 조정에 따른 잠재 희석과 신규 검사 수요 확인 필요.",
-      "url": "https://www.widedaily.com/news/articleView.html?idxno=306953",
-      "source": "테마 추정"
-    },
-    {
-      "theme": "우주항공",
-      "title": "알멕 150B · 56,100원",
-      "summary": "12/2 오르비텍 항공사업부 330억원 인수 결정 및 우주 구조재 샘플 연구 이력 재부각. 양산 발주와 실제 계약 이행은 미확인.",
-      "url": "https://www.incheonilbo.com/news/articleView.html?idxno=1340232",
-      "source": "뉴스"
-    },
-    {
-      "theme": "양자보안",
-      "title": "금융권 PQC 전환 간담회 결과",
-      "summary": "28일 15시 회의, 2027년 1월 협의체 구성·공동 테스트베드 계획. 특정 업체 낙찰 아님.",
-      "url": "https://m.korea.kr/briefing/pressReleaseView.do?newsId=156795622",
-      "source": "금융위 공식 보도자료"
-    },
-    {
-      "theme": "사이버보안",
-      "title": "중국 금융회사 보안 예산 확대 보도",
-      "summary": "로이터가 중국 3대 국유은행의 내년 보안예산 확대 계획(약 10~15%)을 보도. PQC 시범·조달 기회와 실제 한국 업체 수주 구분.",
-      "url": "https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/",
-      "source": "Reuters 12/28"
+      "theme": "반도체 소부장",
+      "title": "피에스케이 SK하이닉스 577.203억 계약",
+      "summary": "17:27 장후 공시로 정규장 가격의 원인 아님.",
+      "url": "https://samara.kr/disclosure/20261229901003",
+      "source": "공시 17:27"
     }
   ],
   "recap": {
-    "cutoff": "12월 28일 20시 23분",
+    "cutoff": "12월 29일 20시 10분",
     "points": [
-      "정규장 전수 수집 복구: 500B 5개·150B 9개. 통합 데이터와 역할 등급은 별도 검증 전 보류.",
-      "기존 주도주 안랩 재점화 및 지니언스 조정 거래 감소. 중국 금융 보안 지출과 국내 PQC 실증 계획 확인.",
-      "KH바텍 상단 박스 재상승, GC메디아이 비대면진료 제도·EMR 연계, 마크로젠 29일 IR 관찰. 업종 기대와 실제 계약 구분.",
-      "12/29 연말 배당락(비에이치 포함), 마크로젠 10시 IR, 세미파이브 의무보유 해제 예정 주의."
+      "정규장 500B 15·150B 9 최종. 태양광·ESS·로봇 강세, 사이버보안 종목별 차별화.",
+      "지아이이노베이션 28일 알레르기 기술이전·29일 호주 임상 변경 승인, 실제 효능 미확인.",
+      "피에스케이 17:27 SK하이닉스 577억 공급계약. 삼천당제약 기존 BPI 계약 2027/6/30 협의 예상 일정으로 정정.",
+      "12/30 최종 한국 거래일, 철도망 고시와 GC메디아이 청구 기능 일정을 확인."
     ]
   }
 }

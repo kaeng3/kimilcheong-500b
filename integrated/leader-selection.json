@@ -1,42 +1,61 @@
 {
   "schema": 1,
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "leaders": [
     {
-      "code": "053800",
-      "name": "안랩",
-      "theme": "사이버보안",
+      "code": "0158J0",
+      "name": "제논",
+      "theme": "AI에이전트",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 410000,
-      "changePct": 14.53,
-      "turnoverEok": 5034,
+      "close": 38600,
+      "changePct": 29.97,
+      "turnoverEok": 5920,
       "levels": {
-        "dayHigh": 415000,
-        "previous20High": 395000,
-        "ma20": 255800
+        "dayHigh": 38600,
+        "previous20High": null,
+        "ma20": null
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "229640",
-      "name": "LS에코에너지",
-      "theme": "희토류",
+      "code": "009830",
+      "name": "한화솔루션",
+      "theme": "태양광",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 54100,
-      "changePct": 21.85,
-      "turnoverEok": 4565,
+      "close": 27350,
+      "changePct": 20.48,
+      "turnoverEok": 3509,
       "levels": {
-        "dayHigh": 56300,
-        "previous20High": 51400,
-        "ma20": 42177.5
+        "dayHigh": 28050,
+        "previous20High": 25400,
+        "ma20": 23120
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "480200",
+      "name": "인터엑스",
+      "theme": "IPO",
+      "classification": "500B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 15000,
+      "changePct": 29.87,
+      "turnoverEok": 2959,
+      "levels": {
+        "dayHigh": 15270,
+        "previous20High": null,
+        "ma20": null
+      },
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
@@ -46,372 +65,635 @@
       "theme": "로봇",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 18340,
-      "changePct": 13.35,
-      "turnoverEok": 1817,
+      "close": 20900,
+      "changePct": 13.96,
+      "turnoverEok": 2646,
       "levels": {
-        "dayHigh": 19860,
-        "previous20High": 18790,
-        "ma20": 16656
+        "dayHigh": 21550,
+        "previous20High": 19860,
+        "ma20": 16878.5
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "468530",
-      "name": "프로티나",
-      "theme": "헬스케어",
+      "code": "178320",
+      "name": "서진시스템",
+      "theme": "ESS",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 106500,
-      "changePct": 11.4,
-      "turnoverEok": 1250,
+      "close": 35150,
+      "changePct": 31.16,
+      "turnoverEok": 2358,
       "levels": {
-        "dayHigh": 112300,
-        "previous20High": 107800,
-        "ma20": 76915
+        "dayHigh": 35150,
+        "previous20High": 39200,
+        "ma20": 30282.5
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "0015S0",
-      "name": "페스카로",
-      "theme": "사이버보안",
+      "code": "273940",
+      "name": "데스틴파워",
+      "theme": "ESS",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 13220,
-      "changePct": 26.39,
-      "turnoverEok": 1122,
+      "close": 11000,
+      "changePct": 26.73,
+      "turnoverEok": 2337,
       "levels": {
-        "dayHigh": 13570,
-        "previous20High": 13190,
-        "ma20": 8709.5
+        "dayHigh": 11360,
+        "previous20High": null,
+        "ma20": null
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "038290",
-      "name": "마크로젠",
-      "theme": "유전체 진단",
+      "code": "010060",
+      "name": "OCI홀딩스",
+      "theme": "태양광",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 24300,
-      "changePct": 23.54,
-      "turnoverEok": 644,
+      "close": 235500,
+      "changePct": 19.18,
+      "turnoverEok": 2155,
       "levels": {
-        "dayHigh": 25250,
-        "previous20High": 23400,
-        "ma20": 14512
+        "dayHigh": 238000,
+        "previous20High": 214500,
+        "ma20": 190530
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "445680",
-      "name": "큐리옥스바이오시스템즈",
-      "theme": "실험실 자동화",
+      "code": "0012G0",
+      "name": "다비오",
+      "theme": "IPO",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 64400,
-      "changePct": 16.67,
-      "turnoverEok": 615,
+      "close": 16460,
+      "changePct": 15.02,
+      "turnoverEok": 1552,
       "levels": {
-        "dayHigh": 69600,
-        "previous20High": 59500,
-        "ma20": 47840
+        "dayHigh": 17330,
+        "previous20High": null,
+        "ma20": null
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "024060",
-      "name": "흥구석유",
-      "theme": "자원",
+      "code": "347700",
+      "name": "스피어",
+      "theme": "우주항공",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 10560,
-      "changePct": 10.92,
-      "turnoverEok": 571,
+      "close": 31550,
+      "changePct": 25.2,
+      "turnoverEok": 1356,
       "levels": {
-        "dayHigh": 11530,
-        "previous20High": 10450,
-        "ma20": 9791
+        "dayHigh": 31700,
+        "previous20High": 28950,
+        "ma20": 25652.5
       },
       "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "067920",
-      "name": "이글루",
-      "theme": "사이버보안",
+      "code": "466100",
+      "name": "클로봇",
+      "theme": "AI",
       "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 15290,
-      "changePct": 17.25,
-      "turnoverEok": 546,
+      "close": 29750,
+      "changePct": 17.13,
+      "turnoverEok": 1332,
       "levels": {
-        "dayHigh": 16340,
-        "previous20High": 14790,
-        "ma20": 11005.5
-      },
-      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "004560",
-      "name": "현대비앤지스틸",
-      "theme": "희토류",
-      "classification": "150B · 통합 자동 선정",
-      "state": "관찰",
-      "close": 14040,
-      "changePct": 15.37,
-      "turnoverEok": 465,
-      "levels": {
-        "dayHigh": 15360,
-        "previous20High": 14165,
-        "ma20": 11141
-      },
-      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "095500",
-      "name": "미래나노텍",
-      "theme": "비철금속",
-      "classification": "150B · 통합 자동 선정",
-      "state": "관찰",
-      "close": 6000,
-      "changePct": 11.11,
-      "turnoverEok": 448,
-      "levels": {
-        "dayHigh": 6730,
-        "previous20High": 6150,
-        "ma20": 5530.5
-      },
-      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
-      "intradayVerified": false,
-      "alertEnabled": false
-    },
-    {
-      "code": "494120",
-      "name": "큐리오시스",
-      "theme": "실험실 자동화",
-      "classification": "150B · 통합 자동 선정",
-      "state": "관찰",
-      "close": 29150,
-      "changePct": 15.45,
-      "turnoverEok": 394,
-      "levels": {
-        "dayHigh": 30450,
+        "dayHigh": 29800,
         "previous20High": 28400,
-        "ma20": 18370
+        "ma20": 25415
       },
-      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "0088M0",
-      "name": "메쥬",
-      "theme": "헬스케어",
-      "classification": "150B · 통합 자동 선정",
+      "code": "322000",
+      "name": "HD현대에너지솔루션",
+      "theme": "태양광",
+      "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 18650,
-      "changePct": 16.78,
-      "turnoverEok": 375,
+      "close": 110700,
+      "changePct": 29.93,
+      "turnoverEok": 1309,
       "levels": {
-        "dayHigh": 19840,
-        "previous20High": 17500,
-        "ma20": 15213
+        "dayHigh": 111800,
+        "previous20High": 94500,
+        "ma20": 86615
       },
-      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "394800",
-      "name": "쓰리빌리언",
-      "theme": "유전체 진단",
-      "classification": "150B · 통합 자동 선정",
+      "code": "000250",
+      "name": "삼천당제약",
+      "theme": "비만치료제",
+      "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 12700,
-      "changePct": 15.25,
-      "turnoverEok": 369,
+      "close": 233000,
+      "changePct": 21.04,
+      "turnoverEok": 1282,
       "levels": {
-        "dayHigh": 13170,
-        "previous20High": 13970,
-        "ma20": 9814.5
+        "dayHigh": 234000,
+        "previous20High": 219000,
+        "ma20": 196010
       },
-      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
-      "code": "498150",
-      "name": "엠비디",
-      "theme": "오가노이드",
-      "classification": "150B · 통합 자동 선정",
+      "code": "486990",
+      "name": "노타",
+      "theme": "AI",
+      "classification": "500B · 통합 자동 선정",
       "state": "관찰",
-      "close": 9000,
-      "changePct": 27.3,
-      "turnoverEok": 252,
+      "close": 23450,
+      "changePct": 22.2,
+      "turnoverEok": 1244,
       "levels": {
-        "dayHigh": 9100,
-        "previous20High": 8000,
-        "ma20": 4377
+        "dayHigh": 23950,
+        "previous20High": 21350,
+        "ma20": 16985.5
       },
-      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     },
     {
       "code": "064550",
       "name": "바이오니아",
-      "theme": "합성생물학",
+      "theme": "바이오",
+      "classification": "500B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 9390,
+      "changePct": 10.08,
+      "turnoverEok": 826,
+      "levels": {
+        "dayHigh": 10560,
+        "previous20High": 8850,
+        "ma20": 7469.5
+      },
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "295310",
+      "name": "에이치브이엠",
+      "theme": "비철금속",
+      "classification": "500B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 88800,
+      "changePct": 19.03,
+      "turnoverEok": 708,
+      "levels": {
+        "dayHigh": 89600,
+        "previous20High": 79600,
+        "ma20": 70420
+      },
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "475150",
+      "name": "SK이터닉스",
+      "theme": "ESS",
+      "classification": "500B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 37400,
+      "changePct": 13.85,
+      "turnoverEok": 686,
+      "levels": {
+        "dayHigh": 38650,
+        "previous20High": 36500,
+        "ma20": 32762.5
+      },
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "087010",
+      "name": "펩트론",
+      "theme": "비만치료제",
+      "classification": "500B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 113800,
+      "changePct": 21.19,
+      "turnoverEok": 615,
+      "levels": {
+        "dayHigh": 117500,
+        "previous20High": 108900,
+        "ma20": 88215
+      },
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "471800",
+      "name": "에이엘로봇",
+      "theme": "로봇",
+      "classification": "500B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 30300,
+      "changePct": 13.06,
+      "turnoverEok": 507,
+      "levels": {
+        "dayHigh": 31350,
+        "previous20High": 29350,
+        "ma20": 20749.5
+      },
+      "reason": "통합 일봉 500B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "475400",
+      "name": "씨메스로보틱스",
+      "theme": "AI",
       "classification": "150B · 통합 자동 선정",
       "state": "관찰",
-      "close": 8530,
-      "changePct": 16.69,
-      "turnoverEok": 201,
+      "close": 28650,
+      "changePct": 13.47,
+      "turnoverEok": 498,
       "levels": {
-        "dayHigh": 8850,
-        "previous20High": 8160,
-        "ma20": 7374
+        "dayHigh": 29600,
+        "previous20High": 29600,
+        "ma20": 24740
       },
       "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
-      "selectedDate": "2026-12-28",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "488280",
+      "name": "에스투더블유",
+      "theme": "AI에이전트",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 16870,
+      "changePct": 13.45,
+      "turnoverEok": 420,
+      "levels": {
+        "dayHigh": 19000,
+        "previous20High": 20300,
+        "ma20": 15457.5
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "354320",
+      "name": "알멕",
+      "theme": "비철금속",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 69900,
+      "changePct": 26.17,
+      "turnoverEok": 414,
+      "levels": {
+        "dayHigh": 71800,
+        "previous20High": 59400,
+        "ma20": 50417.5
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "358570",
+      "name": "지아이이노베이션",
+      "theme": "헬스케어",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 11650,
+      "changePct": 15.92,
+      "turnoverEok": 387,
+      "levels": {
+        "dayHigh": 11660,
+        "previous20High": 11300,
+        "ma20": 10076.5
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "092300",
+      "name": "현우산업",
+      "theme": "전기차",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 3715,
+      "changePct": 12.41,
+      "turnoverEok": 305,
+      "levels": {
+        "dayHigh": 4290,
+        "previous20High": 3530,
+        "ma20": 3115.5
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "950200",
+      "name": "소마젠",
+      "theme": "바이오",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 6730,
+      "changePct": 28.68,
+      "turnoverEok": 285,
+      "levels": {
+        "dayHigh": 6790,
+        "previous20High": 5230,
+        "ma20": 3151
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "493410",
+      "name": "넥스아이",
+      "theme": "신약",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 6400,
+      "changePct": 22.14,
+      "turnoverEok": 283,
+      "levels": {
+        "dayHigh": 6520,
+        "previous20High": 6800,
+        "ma20": 4642.25
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "338220",
+      "name": "뷰노",
+      "theme": "헬스케어",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 8210,
+      "changePct": 10.65,
+      "turnoverEok": 208,
+      "levels": {
+        "dayHigh": 8650,
+        "previous20High": 9740,
+        "ma20": 7345.5
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "282720",
+      "name": "금양그린파워",
+      "theme": "AI전력인프라",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 9680,
+      "changePct": 12.43,
+      "turnoverEok": 206,
+      "levels": {
+        "dayHigh": 10180,
+        "previous20High": 12520,
+        "ma20": 9569
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
+      "intradayVerified": false,
+      "alertEnabled": false
+    },
+    {
+      "code": "086040",
+      "name": "바이오톡스텍",
+      "theme": "CRO",
+      "classification": "150B · 통합 자동 선정",
+      "state": "관찰",
+      "close": 4845,
+      "changePct": 14.4,
+      "turnoverEok": 201,
+      "levels": {
+        "dayHigh": 5480,
+        "previous20High": 4235,
+        "ma20": 2730.75
+      },
+      "reason": "통합 일봉 150B 조건 충족. 테마는 사전 기준이며 개별 상승 원인과 장중 선행성은 미검증.",
+      "selectedDate": "2026-12-29",
       "intradayVerified": false,
       "alertEnabled": false
     }
   ],
   "themes": [
     {
-      "name": "사이버보안",
+      "name": "AI에이전트",
       "leaders": [
-        "053800",
-        "0015S0",
-        "067920"
+        "0158J0",
+        "488280"
       ],
-      "state": "3종목 · 거래대금 6702억"
+      "state": "2종목 · 거래대금 6340억"
     },
     {
-      "name": "희토류",
+      "name": "태양광",
       "leaders": [
-        "229640",
-        "004560"
+        "009830",
+        "010060",
+        "322000"
       ],
-      "state": "2종목 · 거래대금 5030억"
+      "state": "3종목 · 거래대금 6973억"
+    },
+    {
+      "name": "IPO",
+      "leaders": [
+        "480200",
+        "0012G0"
+      ],
+      "state": "2종목 · 거래대금 4511억"
     },
     {
       "name": "로봇",
       "leaders": [
-        "060720"
+        "060720",
+        "471800"
       ],
-      "state": "1종목 · 거래대금 1817억"
+      "state": "2종목 · 거래대금 3153억"
     },
     {
-      "name": "헬스케어",
+      "name": "ESS",
       "leaders": [
-        "468530",
-        "0088M0"
+        "178320",
+        "273940",
+        "475150"
       ],
-      "state": "2종목 · 거래대금 1625억"
+      "state": "3종목 · 거래대금 5381억"
     },
     {
-      "name": "유전체 진단",
+      "name": "우주항공",
       "leaders": [
-        "038290",
-        "394800"
+        "347700"
       ],
-      "state": "2종목 · 거래대금 1013억"
+      "state": "1종목 · 거래대금 1356억"
     },
     {
-      "name": "실험실 자동화",
+      "name": "AI",
       "leaders": [
-        "445680",
-        "494120"
+        "466100",
+        "486990",
+        "475400"
       ],
-      "state": "2종목 · 거래대금 1009억"
+      "state": "3종목 · 거래대금 3074억"
     },
     {
-      "name": "자원",
+      "name": "비만치료제",
       "leaders": [
-        "024060"
+        "000250",
+        "087010"
       ],
-      "state": "1종목 · 거래대금 571억"
+      "state": "2종목 · 거래대금 1897억"
+    },
+    {
+      "name": "바이오",
+      "leaders": [
+        "064550",
+        "950200"
+      ],
+      "state": "2종목 · 거래대금 1111억"
     },
     {
       "name": "비철금속",
       "leaders": [
-        "095500"
+        "295310",
+        "354320"
       ],
-      "state": "1종목 · 거래대금 448억"
+      "state": "2종목 · 거래대금 1122억"
     },
     {
-      "name": "오가노이드",
+      "name": "헬스케어",
       "leaders": [
-        "498150"
+        "358570",
+        "338220"
       ],
-      "state": "1종목 · 거래대금 252억"
+      "state": "2종목 · 거래대금 595억"
     },
     {
-      "name": "합성생물학",
+      "name": "전기차",
       "leaders": [
-        "064550"
+        "092300"
+      ],
+      "state": "1종목 · 거래대금 305억"
+    },
+    {
+      "name": "신약",
+      "leaders": [
+        "493410"
+      ],
+      "state": "1종목 · 거래대금 283억"
+    },
+    {
+      "name": "AI전력인프라",
+      "leaders": [
+        "282720"
+      ],
+      "state": "1종목 · 거래대금 206억"
+    },
+    {
+      "name": "CRO",
+      "leaders": [
+        "086040"
       ],
       "state": "1종목 · 거래대금 201억"
     }
   ],
   "selectionMode": "rules",
-  "as_of": "2026-12-28T22:34:19.885336+09:00",
+  "as_of": "2026-12-29T21:13:31.015577+09:00",
   "complete": false,
   "valid": 2707,
   "universe": 2708,
   "source": "한국투자증권 UN 일봉",
-  "method": "통합 일봉 자동 선정 · 500B 9종목, 150B 7종목 · 2707/2708종목 수집. 뉴스·분봉 검토 전 후보이며 수동 선정 시 대체됩니다.",
+  "method": "통합 일봉 자동 선정 · 500B 18종목, 150B 10종목 · 2707/2708종목 수집. 뉴스·분봉 검토 전 후보이며 수동 선정 시 대체됩니다.",
   "history": [
     {
-      "date": "2026-12-28",
+      "date": "2026-12-29",
       "codes": [
-        "053800",
-        "229640",
+        "0158J0",
+        "009830",
+        "480200",
         "060720",
-        "468530",
-        "0015S0",
-        "038290",
-        "445680",
-        "024060",
-        "067920",
-        "004560",
-        "095500",
-        "494120",
-        "0088M0",
-        "394800",
-        "498150",
-        "064550"
+        "178320",
+        "273940",
+        "010060",
+        "0012G0",
+        "347700",
+        "466100",
+        "322000",
+        "000250",
+        "486990",
+        "064550",
+        "295310",
+        "475150",
+        "087010",
+        "471800",
+        "475400",
+        "488280",
+        "354320",
+        "358570",
+        "092300",
+        "950200",
+        "493410",
+        "338220",
+        "282720",
+        "086040"
       ]
     }
   ],

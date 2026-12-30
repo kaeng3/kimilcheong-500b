@@ -1,0 +1,1637 @@
+{
+  "code": "282720",
+  "date": "2026-12-30",
+  "source": "KIS J extended / UN daily reconciliation",
+  "venueMinutes": {
+    "J": {
+      "preClose": 0,
+      "regular": 359,
+      "postClose": 0,
+      "after": 162,
+      "other": 0
+    },
+    "NX": 0
+  },
+  "probe": false,
+  "close": 9560,
+  "coverage": {
+    "minutes": 521,
+    "first": "090000",
+    "last": "195900",
+    "estimatedMinutes": 2,
+    "closeMatches": true,
+    "volumeRatio": 0.9989404053200344,
+    "valueRatio": 0.998950371357141
+  },
+  "bars": [
+    {
+      "time": "090000",
+      "open": 9520,
+      "close": 9460,
+      "high": 9690,
+      "low": 9440,
+      "volume": 41949,
+      "value": 401064480,
+      "estimatedMinutes": 1,
+      "minutes": 5
+    },
+    {
+      "time": "090500",
+      "open": 9450,
+      "close": 9570,
+      "high": 9610,
+      "low": 9450,
+      "volume": 12339,
+      "value": 117865110,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "091000",
+      "open": 9520,
+      "close": 9660,
+      "high": 9700,
+      "low": 9460,
+      "volume": 20015,
+      "value": 191013695,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "091500",
+      "open": 9610,
+      "close": 9680,
+      "high": 9740,
+      "low": 9590,
+      "volume": 14842,
+      "value": 143676305,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "092000",
+      "open": 9680,
+      "close": 9730,
+      "high": 9760,
+      "low": 9660,
+      "volume": 14356,
+      "value": 139324850,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "092500",
+      "open": 9690,
+      "close": 9670,
+      "high": 9800,
+      "low": 9650,
+      "volume": 24356,
+      "value": 237159630,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "093000",
+      "open": 9670,
+      "close": 9700,
+      "high": 9740,
+      "low": 9640,
+      "volume": 10382,
+      "value": 100471250,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "093500",
+      "open": 9700,
+      "close": 9630,
+      "high": 9710,
+      "low": 9630,
+      "volume": 7940,
+      "value": 76813365,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "094000",
+      "open": 9630,
+      "close": 9680,
+      "high": 9720,
+      "low": 9620,
+      "volume": 4980,
+      "value": 48083580,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "094500",
+      "open": 9660,
+      "close": 9650,
+      "high": 9690,
+      "low": 9640,
+      "volume": 3105,
+      "value": 29980660,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "095000",
+      "open": 9650,
+      "close": 9670,
+      "high": 9670,
+      "low": 9600,
+      "volume": 9584,
+      "value": 92219930,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "095500",
+      "open": 9670,
+      "close": 9630,
+      "high": 9700,
+      "low": 9630,
+      "volume": 6690,
+      "value": 64710460,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "100000",
+      "open": 9640,
+      "close": 9590,
+      "high": 9650,
+      "low": 9590,
+      "volume": 6411,
+      "value": 61597460,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "100500",
+      "open": 9600,
+      "close": 9560,
+      "high": 9620,
+      "low": 9560,
+      "volume": 2939,
+      "value": 28177030,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "101000",
+      "open": 9570,
+      "close": 9600,
+      "high": 9610,
+      "low": 9560,
+      "volume": 1416,
+      "value": 13575000,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "101500",
+      "open": 9600,
+      "close": 9580,
+      "high": 9600,
+      "low": 9580,
+      "volume": 1526,
+      "value": 14637310,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "102000",
+      "open": 9580,
+      "close": 9610,
+      "high": 9610,
+      "low": 9570,
+      "volume": 465,
+      "value": 4459230,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "102500",
+      "open": 9610,
+      "close": 9630,
+      "high": 9630,
+      "low": 9600,
+      "volume": 259,
+      "value": 2487750,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "103000",
+      "open": 9620,
+      "close": 9600,
+      "high": 9630,
+      "low": 9600,
+      "volume": 3312,
+      "value": 31842210,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "103500",
+      "open": 9600,
+      "close": 9590,
+      "high": 9620,
+      "low": 9590,
+      "volume": 2546,
+      "value": 24433380,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "104000",
+      "open": 9590,
+      "close": 9580,
+      "high": 9620,
+      "low": 9580,
+      "volume": 686,
+      "value": 6579780,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "104500",
+      "open": 9580,
+      "close": 9610,
+      "high": 9610,
+      "low": 9580,
+      "volume": 1446,
+      "value": 13858410,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "105000",
+      "open": 9610,
+      "close": 9625,
+      "high": 9650,
+      "low": 9610,
+      "volume": 1333,
+      "value": 12829045,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "105500",
+      "open": 9625,
+      "close": 9590,
+      "high": 9625,
+      "low": 9580,
+      "volume": 3389,
+      "value": 32519130,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "110000",
+      "open": 9580,
+      "close": 9600,
+      "high": 9600,
+      "low": 9570,
+      "volume": 2030,
+      "value": 19444590,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "110500",
+      "open": 9580,
+      "close": 9570,
+      "high": 9610,
+      "low": 9570,
+      "volume": 1708,
+      "value": 16381700,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "111000",
+      "open": 9570,
+      "close": 9600,
+      "high": 9610,
+      "low": 9570,
+      "volume": 792,
+      "value": 7593180,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "111500",
+      "open": 9610,
+      "close": 9600,
+      "high": 9610,
+      "low": 9600,
+      "volume": 583,
+      "value": 5601370,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "112000",
+      "open": 9600,
+      "close": 9600,
+      "high": 9610,
+      "low": 9590,
+      "volume": 474,
+      "value": 4550210,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "112500",
+      "open": 9600,
+      "close": 9680,
+      "high": 9680,
+      "low": 9600,
+      "volume": 3090,
+      "value": 29858830,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "113000",
+      "open": 9640,
+      "close": 9660,
+      "high": 9670,
+      "low": 9620,
+      "volume": 988,
+      "value": 9521710,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "113500",
+      "open": 9650,
+      "close": 9650,
+      "high": 9660,
+      "low": 9610,
+      "volume": 1238,
+      "value": 11909640,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "114000",
+      "open": 9650,
+      "close": 9670,
+      "high": 9670,
+      "low": 9640,
+      "volume": 554,
+      "value": 5355560,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "114500",
+      "open": 9640,
+      "close": 9630,
+      "high": 9670,
+      "low": 9620,
+      "volume": 291,
+      "value": 2804570,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "115000",
+      "open": 9630,
+      "close": 9630,
+      "high": 9630,
+      "low": 9600,
+      "volume": 1005,
+      "value": 9663690,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "115500",
+      "open": 9630,
+      "close": 9640,
+      "high": 9660,
+      "low": 9630,
+      "volume": 272,
+      "value": 2623590,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "120000",
+      "open": 9640,
+      "close": 9650,
+      "high": 9660,
+      "low": 9630,
+      "volume": 479,
+      "value": 4621310,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "120500",
+      "open": 9640,
+      "close": 9620,
+      "high": 9640,
+      "low": 9620,
+      "volume": 785,
+      "value": 7554850,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "121000",
+      "open": 9620,
+      "close": 9610,
+      "high": 9620,
+      "low": 9610,
+      "volume": 567,
+      "value": 5449630,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "121500",
+      "open": 9610,
+      "close": 9600,
+      "high": 9610,
+      "low": 9600,
+      "volume": 1343,
+      "value": 12898280,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "122000",
+      "open": 9600,
+      "close": 9590,
+      "high": 9610,
+      "low": 9590,
+      "volume": 450,
+      "value": 4319920,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "122500",
+      "open": 9600,
+      "close": 9600,
+      "high": 9620,
+      "low": 9600,
+      "volume": 1449,
+      "value": 13921080,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "123000",
+      "open": 9600,
+      "close": 9570,
+      "high": 9600,
+      "low": 9570,
+      "volume": 2626,
+      "value": 25167410,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "123500",
+      "open": 9570,
+      "close": 9580,
+      "high": 9590,
+      "low": 9550,
+      "volume": 3121,
+      "value": 29849530,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "124000",
+      "open": 9580,
+      "close": 9580,
+      "high": 9580,
+      "low": 9570,
+      "volume": 371,
+      "value": 3553220,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "124500",
+      "open": 9580,
+      "close": 9560,
+      "high": 9580,
+      "low": 9560,
+      "volume": 2327,
+      "value": 22254680,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "125000",
+      "open": 9550,
+      "close": 9570,
+      "high": 9590,
+      "low": 9550,
+      "volume": 1299,
+      "value": 12410200,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "125500",
+      "open": 9570,
+      "close": 9540,
+      "high": 9590,
+      "low": 9540,
+      "volume": 1962,
+      "value": 18756890,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "130000",
+      "open": 9540,
+      "close": 9550,
+      "high": 9560,
+      "low": 9540,
+      "volume": 497,
+      "value": 4745480,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "130500",
+      "open": 9550,
+      "close": 9550,
+      "high": 9550,
+      "low": 9540,
+      "volume": 1948,
+      "value": 18594050,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "131000",
+      "open": 9550,
+      "close": 9600,
+      "high": 9620,
+      "low": 9540,
+      "volume": 762,
+      "value": 7285950,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "131500",
+      "open": 9570,
+      "close": 9570,
+      "high": 9570,
+      "low": 9540,
+      "volume": 303,
+      "value": 2893950,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "132000",
+      "open": 9570,
+      "close": 9580,
+      "high": 9580,
+      "low": 9550,
+      "volume": 666,
+      "value": 6376380,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "132500",
+      "open": 9600,
+      "close": 9580,
+      "high": 9600,
+      "low": 9570,
+      "volume": 500,
+      "value": 4788990,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "133000",
+      "open": 9580,
+      "close": 9570,
+      "high": 9580,
+      "low": 9570,
+      "volume": 247,
+      "value": 2365880,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "133500",
+      "open": 9570,
+      "close": 9590,
+      "high": 9600,
+      "low": 9540,
+      "volume": 1499,
+      "value": 14316260,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "134000",
+      "open": 9560,
+      "close": 9560,
+      "high": 9560,
+      "low": 9540,
+      "volume": 558,
+      "value": 5329390,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "134500",
+      "open": 9560,
+      "close": 9670,
+      "high": 9700,
+      "low": 9550,
+      "volume": 9105,
+      "value": 87752820,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "135000",
+      "open": 9680,
+      "close": 9670,
+      "high": 9680,
+      "low": 9640,
+      "volume": 3435,
+      "value": 33188950,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "135500",
+      "open": 9670,
+      "close": 9670,
+      "high": 9670,
+      "low": 9650,
+      "volume": 466,
+      "value": 4504170,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "140000",
+      "open": 9670,
+      "close": 9630,
+      "high": 9670,
+      "low": 9630,
+      "volume": 1146,
+      "value": 11060860,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "140500",
+      "open": 9630,
+      "close": 9640,
+      "high": 9660,
+      "low": 9630,
+      "volume": 379,
+      "value": 3653400,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "141000",
+      "open": 9640,
+      "close": 9640,
+      "high": 9650,
+      "low": 9640,
+      "volume": 788,
+      "value": 7596910,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "141500",
+      "open": 9650,
+      "close": 9620,
+      "high": 9650,
+      "low": 9620,
+      "volume": 1663,
+      "value": 16014850,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "142000",
+      "open": 9610,
+      "close": 9610,
+      "high": 9640,
+      "low": 9610,
+      "volume": 370,
+      "value": 3557780,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "142500",
+      "open": 9610,
+      "close": 9640,
+      "high": 9640,
+      "low": 9610,
+      "volume": 1467,
+      "value": 14105660,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "143000",
+      "open": 9640,
+      "close": 9630,
+      "high": 9640,
+      "low": 9610,
+      "volume": 1603,
+      "value": 15424535,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "143500",
+      "open": 9640,
+      "close": 9640,
+      "high": 9640,
+      "low": 9630,
+      "volume": 552,
+      "value": 5316090,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "144000",
+      "open": 9630,
+      "close": 9640,
+      "high": 9650,
+      "low": 9630,
+      "volume": 429,
+      "value": 4135480,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "144500",
+      "open": 9640,
+      "close": 9650,
+      "high": 9660,
+      "low": 9640,
+      "volume": 1155,
+      "value": 11145940,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "145000",
+      "open": 9650,
+      "close": 9650,
+      "high": 9650,
+      "low": 9630,
+      "volume": 673,
+      "value": 6485540,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "145500",
+      "open": 9630,
+      "close": 9620,
+      "high": 9630,
+      "low": 9570,
+      "volume": 3319,
+      "value": 31861110,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "150000",
+      "open": 9620,
+      "close": 9610,
+      "high": 9620,
+      "low": 9590,
+      "volume": 1290,
+      "value": 12395730,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "150500",
+      "open": 9600,
+      "close": 9660,
+      "high": 9660,
+      "low": 9600,
+      "volume": 1359,
+      "value": 13057650,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "151000",
+      "open": 9620,
+      "close": 9610,
+      "high": 9630,
+      "low": 9600,
+      "volume": 4520,
+      "value": 43462640,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "151500",
+      "open": 9610,
+      "close": 9630,
+      "high": 9630,
+      "low": 9610,
+      "volume": 810,
+      "value": 7792390,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "153000",
+      "open": 9630,
+      "close": 9630,
+      "high": 9630,
+      "low": 9630,
+      "volume": 3434,
+      "value": 33069420,
+      "estimatedMinutes": 0,
+      "minutes": 1
+    },
+    {
+      "time": "160000",
+      "open": 9410,
+      "close": 9650,
+      "high": 9690,
+      "low": 9410,
+      "volume": 414,
+      "value": 3987280,
+      "estimatedMinutes": 1,
+      "minutes": 4
+    },
+    {
+      "time": "160500",
+      "open": 9650,
+      "close": 9580,
+      "high": 9650,
+      "low": 9580,
+      "volume": 803,
+      "value": 7696290,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "161000",
+      "open": 9580,
+      "close": 9640,
+      "high": 9640,
+      "low": 9580,
+      "volume": 155,
+      "value": 1484990,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "161500",
+      "open": 9610,
+      "close": 9640,
+      "high": 9640,
+      "low": 9590,
+      "volume": 239,
+      "value": 2295670,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "162000",
+      "open": 9640,
+      "close": 9630,
+      "high": 9640,
+      "low": 9600,
+      "volume": 22,
+      "value": 212030,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "162500",
+      "open": 9630,
+      "close": 9630,
+      "high": 9630,
+      "low": 9630,
+      "volume": 87,
+      "value": 837810,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "163000",
+      "open": 9630,
+      "close": 9620,
+      "high": 9630,
+      "low": 9620,
+      "volume": 164,
+      "value": 1579220,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "163500",
+      "open": 9620,
+      "close": 9630,
+      "high": 9630,
+      "low": 9620,
+      "volume": 66,
+      "value": 635380,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "164000",
+      "open": 9620,
+      "close": 9610,
+      "high": 9620,
+      "low": 9610,
+      "volume": 95,
+      "value": 913010,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "164500",
+      "open": 9610,
+      "close": 9590,
+      "high": 9610,
+      "low": 9590,
+      "volume": 891,
+      "value": 8551860,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "165000",
+      "open": 9600,
+      "close": 9590,
+      "high": 9620,
+      "low": 9590,
+      "volume": 497,
+      "value": 4767100,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "165500",
+      "open": 9590,
+      "close": 9620,
+      "high": 9620,
+      "low": 9590,
+      "volume": 35,
+      "value": 335680,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "170000",
+      "open": 9600,
+      "close": 9630,
+      "high": 9630,
+      "low": 9600,
+      "volume": 146,
+      "value": 1404350,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "170500",
+      "open": 9630,
+      "close": 9620,
+      "high": 9650,
+      "low": 9600,
+      "volume": 749,
+      "value": 7204570,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "171000",
+      "open": 9620,
+      "close": 9620,
+      "high": 9640,
+      "low": 9610,
+      "volume": 124,
+      "value": 1193520,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "171500",
+      "open": 9620,
+      "close": 9580,
+      "high": 9620,
+      "low": 9570,
+      "volume": 2667,
+      "value": 25557560,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "172000",
+      "open": 9580,
+      "close": 9580,
+      "high": 9580,
+      "low": 9580,
+      "volume": 188,
+      "value": 1801040,
+      "estimatedMinutes": 0,
+      "minutes": 1
+    },
+    {
+      "time": "172500",
+      "open": 9610,
+      "close": 9610,
+      "high": 9610,
+      "low": 9610,
+      "volume": 1,
+      "value": 9610,
+      "estimatedMinutes": 0,
+      "minutes": 1
+    },
+    {
+      "time": "173000",
+      "open": 9600,
+      "close": 9620,
+      "high": 9620,
+      "low": 9590,
+      "volume": 126,
+      "value": 1209160,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "173500",
+      "open": 9630,
+      "close": 9630,
+      "high": 9630,
+      "low": 9590,
+      "volume": 302,
+      "value": 2906200,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "174000",
+      "open": 9600,
+      "close": 9590,
+      "high": 9600,
+      "low": 9590,
+      "volume": 633,
+      "value": 6070970,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "174500",
+      "open": 9590,
+      "close": 9550,
+      "high": 9590,
+      "low": 9550,
+      "volume": 1713,
+      "value": 16385980,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "175000",
+      "open": 9550,
+      "close": 9570,
+      "high": 9570,
+      "low": 9550,
+      "volume": 121,
+      "value": 1155730,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "175500",
+      "open": 9570,
+      "close": 9590,
+      "high": 9590,
+      "low": 9570,
+      "volume": 459,
+      "value": 4397310,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "180000",
+      "open": 9590,
+      "close": 9590,
+      "high": 9590,
+      "low": 9590,
+      "volume": 1,
+      "value": 9590,
+      "estimatedMinutes": 0,
+      "minutes": 1
+    },
+    {
+      "time": "180500",
+      "open": 9590,
+      "close": 9570,
+      "high": 9590,
+      "low": 9570,
+      "volume": 300,
+      "value": 2875350,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "181000",
+      "open": 9570,
+      "close": 9570,
+      "high": 9580,
+      "low": 9560,
+      "volume": 774,
+      "value": 7405690,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "181500",
+      "open": 9580,
+      "close": 9580,
+      "high": 9580,
+      "low": 9580,
+      "volume": 200,
+      "value": 1916000,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "182000",
+      "open": 9570,
+      "close": 9570,
+      "high": 9570,
+      "low": 9570,
+      "volume": 197,
+      "value": 1885290,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "182500",
+      "open": 9560,
+      "close": 9570,
+      "high": 9570,
+      "low": 9560,
+      "volume": 171,
+      "value": 1635520,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "183000",
+      "open": 9570,
+      "close": 9570,
+      "high": 9580,
+      "low": 9570,
+      "volume": 174,
+      "value": 1665350,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "183500",
+      "open": 9570,
+      "close": 9570,
+      "high": 9570,
+      "low": 9570,
+      "volume": 245,
+      "value": 2344650,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "184000",
+      "open": 9570,
+      "close": 9590,
+      "high": 9590,
+      "low": 9570,
+      "volume": 53,
+      "value": 507230,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "184500",
+      "open": 9570,
+      "close": 9570,
+      "high": 9570,
+      "low": 9570,
+      "volume": 125,
+      "value": 1196250,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "185000",
+      "open": 9570,
+      "close": 9570,
+      "high": 9570,
+      "low": 9570,
+      "volume": 266,
+      "value": 2545620,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "185500",
+      "open": 9570,
+      "close": 9570,
+      "high": 9580,
+      "low": 9570,
+      "volume": 132,
+      "value": 1263390,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "190000",
+      "open": 9580,
+      "close": 9580,
+      "high": 9580,
+      "low": 9570,
+      "volume": 707,
+      "value": 6772560,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "190500",
+      "open": 9580,
+      "close": 9560,
+      "high": 9580,
+      "low": 9560,
+      "volume": 484,
+      "value": 4630900,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "191000",
+      "open": 9560,
+      "close": 9570,
+      "high": 9570,
+      "low": 9560,
+      "volume": 965,
+      "value": 9234610,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "191500",
+      "open": 9570,
+      "close": 9580,
+      "high": 9580,
+      "low": 9570,
+      "volume": 627,
+      "value": 6005440,
+      "estimatedMinutes": 0,
+      "minutes": 2
+    },
+    {
+      "time": "192000",
+      "open": 9580,
+      "close": 9560,
+      "high": 9580,
+      "low": 9560,
+      "volume": 797,
+      "value": 7625960,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "192500",
+      "open": 9560,
+      "close": 9570,
+      "high": 9570,
+      "low": 9560,
+      "volume": 154,
+      "value": 1473490,
+      "estimatedMinutes": 0,
+      "minutes": 3
+    },
+    {
+      "time": "193000",
+      "open": 9570,
+      "close": 9580,
+      "high": 9580,
+      "low": 9570,
+      "volume": 469,
+      "value": 4489410,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "193500",
+      "open": 9580,
+      "close": 9580,
+      "high": 9580,
+      "low": 9570,
+      "volume": 1559,
+      "value": 14932460,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "194000",
+      "open": 9580,
+      "close": 9590,
+      "high": 9590,
+      "low": 9580,
+      "volume": 1668,
+      "value": 15990520,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "194500",
+      "open": 9590,
+      "close": 9590,
+      "high": 9590,
+      "low": 9560,
+      "volume": 2012,
+      "value": 19271390,
+      "estimatedMinutes": 0,
+      "minutes": 4
+    },
+    {
+      "time": "195000",
+      "open": 9590,
+      "close": 9600,
+      "high": 9600,
+      "low": 9570,
+      "volume": 1060,
+      "value": 10157900,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    },
+    {
+      "time": "195500",
+      "open": 9600,
+      "close": 9560,
+      "high": 9610,
+      "low": 9550,
+      "volume": 4004,
+      "value": 38285680,
+      "estimatedMinutes": 0,
+      "minutes": 5
+    }
+  ],
+  "alertEnabled": false,
+  "status": "reconciled",
+  "diagnostics": {
+    "venues": {
+      "J": [
+        [
+          "200000",
+          120,
+          120
+        ],
+        [
+          "170500",
+          120,
+          120
+        ],
+        [
+          "135800",
+          120,
+          120
+        ],
+        [
+          "114500",
+          120,
+          120
+        ],
+        [
+          "094000",
+          41,
+          41
+        ],
+        [
+          "085900",
+          0,
+          0
+        ],
+        [
+          "084000",
+          0,
+          0
+        ],
+        [
+          "080000",
+          0,
+          0
+        ]
+      ],
+      "NX": [
+        [
+          "200000",
+          0,
+          0
+        ],
+        [
+          "195900",
+          0,
+          0
+        ],
+        [
+          "185900",
+          0,
+          0
+        ],
+        [
+          "175900",
+          0,
+          0
+        ],
+        [
+          "165900",
+          0,
+          0
+        ],
+        [
+          "160000",
+          0,
+          0
+        ],
+        [
+          "155900",
+          0,
+          0
+        ],
+        [
+          "153000",
+          0,
+          0
+        ],
+        [
+          "143000",
+          0,
+          0
+        ],
+        [
+          "133000",
+          0,
+          0
+        ],
+        [
+          "123000",
+          0,
+          0
+        ],
+        [
+          "113000",
+          0,
+          0
+        ],
+        [
+          "103000",
+          0,
+          0
+        ],
+        [
+          "093000",
+          0,
+          0
+        ],
+        [
+          "090000",
+          0,
+          0
+        ],
+        [
+          "084000",
+          0,
+          0
+        ],
+        [
+          "080000",
+          0,
+          0
+        ]
+      ]
+    },
+    "UN": {
+      "stop": "no_progress",
+      "calls": 13,
+      "pages": [
+        {
+          "cursor": "200000",
+          "returned": 1,
+          "accepted": 1,
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "cursor": "195800",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "cursor": "195800",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 2,
+          "error": null
+        },
+        {
+          "cursor": "195800",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 3,
+          "error": null
+        },
+        {
+          "cursor": "195300",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "cursor": "195300",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 2,
+          "error": null
+        },
+        {
+          "cursor": "195300",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 3,
+          "error": null
+        },
+        {
+          "cursor": "194800",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "cursor": "194800",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 2,
+          "error": null
+        },
+        {
+          "cursor": "194800",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 3,
+          "error": null
+        },
+        {
+          "cursor": "194300",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 1,
+          "error": null
+        },
+        {
+          "cursor": "194300",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 2,
+          "error": null
+        },
+        {
+          "cursor": "194300",
+          "returned": 0,
+          "accepted": 0,
+          "attempt": 3,
+          "error": null
+        }
+      ],
+      "pastData": "N"
+    }
+  },
+  "priceLevelsEligible": true
+}

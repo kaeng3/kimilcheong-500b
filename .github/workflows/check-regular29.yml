@@ -16,21 +16,27 @@ jobs:
       - name: Verify missing issues
         run: |
           python3 - <<'PY'
-          from scan import get_json,normalize_days
           import json
+          def regular29(code,day):
+              from scan import get_json
+              import datetime
+              data={}
+              for page in range(1,8):
+                  x=get_json(f'https://m.stock.naver.com/front-api/stock/domestic/price/list?code={code}&exchangeType=KRX&page={page}&pageSize=20')['result']
+                  before=len(data)
+                  for r in x.get('items',[]):
+                      t=r['tradingDateKst']
+                      datetime.date.fromisoformat(t)
+                      vals=[int(r[k]) for k in ('openingPrice','highPrice','lowPrice','regularMarketClosingPrice','tradingVolume')]
+                      o,h,l,c,v=vals
+                      if t<=day and 0<l<=min(o,c)<=max(o,c)<=h and v>=0:data[t]=[t,*vals]
+                  if len(data)==before or len(data)>=125 or not x.get('hasNext'):break
+              return sorted(data.values())[-125:]
           result={}
           for code in ('0120X0','0106J0'):
-              try:
-                  rows=normalize_days(get_json(f'https://finance.daum.net/api/quote/A{code}/days?symbolCode=A{code}&page=1&perPage=80&pagination=true',f'https://finance.daum.net/quotes/A{code}'),code)
-                  result[code]=[ [r[k] for k in ['date','open','high','low','close','volume','value']] for r in rows if r['date']<='2026-12-30' ]
-                  print(code,'regular daily',len(rows),str(rows[-1])[:200])
-              except Exception as e: print(code,'daily unavailable',type(e).__name__)
-              try:
-                  price=get_json(f'https://m.stock.naver.com/front-api/stock/domestic/price/list?code={code}&exchangeType=KRX')
-                  print(code,'crosscheck',str(price)[:500])
-              except Exception as e: print(code,'no crosscheck',type(e).__name__)
+              result[code]=regular29(code,'2026-12-30')
+              print(code,'regular daily',len(result[code]),result[code][-1:])
           json.dump(result,open('regular.json','w'))
-          PY
       - uses: actions/upload-artifact@v4
         with:
           name: regular29

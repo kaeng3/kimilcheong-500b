@@ -2,7 +2,7 @@ name: One time UN annual box research
 on:
   push:
     branches: [research/box-annual-2026]
-    paths: ['research13/collect.py']
+    paths: ['research13/weights.py']
 permissions:
   contents: read
 jobs:
@@ -22,6 +22,7 @@ jobs:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
       - run: python research13/test.py
+      - run: python research13/weights.py
       - run: cat research13/precision.csv research13/liquidity.csv research13/matched.csv
       - uses: actions/upload-artifact@v4
         with:
@@ -33,5 +34,7 @@ jobs:
             research13/liquidity.csv
             research13/matched.csv
             research13/daily.csv
+            research13/weights.csv
+            research13/audit.csv
             research13/events.csv
           retention-days: 7

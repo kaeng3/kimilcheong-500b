@@ -1841,24 +1841,97 @@ function pool24(i){
  }).sort((a,b)=>b.days-a.days||b.gain-a.gain)
 }
 function leaders24(){
- const all=pool24(day18),yes=all.filter(r=>r.ok),wait=all.filter(r=>!r.ok),prev=pool24(day18-1).filter(r=>r.ok),gone=prev.filter(r=>!yes.some(a=>a.x.code===r.x.code)),date=dates18[day18];
- function entry(r){
- const risk=r.entries.filter(z=>z[0]>=dates18[Math.max(0,day18-4)]&&/투자경고 지정[,，. ]/.test(z[1])&&!/지정예고/.test(z[1])).at(-1);const {x,ok,latest,direct}=r,seen=prev.some(a=>a.x.code===x.code),headline=ok?direct[4]:r.why;
- return `<details class="lead24"><summary><div><small>${esc(x.theme)}</small><h3>${esc(x.name)}</h3><strong>${ok?(seen?'후보 유지':'새 후보'):'검토 대기'}</strong></div>
- <div class="curve24">${draw23(r.bars,pattern23(r),false,15)}</div>
- <div><b>${n(r.c)}원</b><div style="color:var(--up)">${r.k}거래일 +${r.gain.toFixed(1)}%</div><small>${esc(r.last)} · ${r.days}일째</small></div>
- <div class="reason24"><b>${ok?fmt18(direct[0])+' · ':''}${headline}</b>${risk?'<div style="color:var(--res);font-size:12px">투자경고 관련 기록 · '+fmt18(risk[0])+'</div>':''}<br><small>${latest?fmt18(latest[0])+' · '+(ok&&latest===direct?'최근 5거래일 중 '+r.active.length+'일 관련 근거':latest[4]):'관련 근거 미분류'}</small></div><span>⌄</span></summary>
- <div class="inner24"><div><button onclick="select26('${x.code}')">종목 연구 · 유사차트 ›</button>${full23(r)}<small>${r.path.map(v=>fmt18(v[0])+' '+esc(v[1])).join(' → ')}</small></div>
- <div><h3>재료 흐름</h3><p>최근 강세 기록 ${r.up}일 · 관련 근거 ${r.active.length}일</p>
- ${r.entries.slice().reverse().map(([t,reason,url,kind,label])=>`<article><b>${fmt18(t)}　${kind===2?'기업 소식':kind===1?'관련 동향':'참고 · 집계 제외'}</b> ${url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">출처 ↗</a>':''}<div>${esc(reason)}</div></article>`).join('')||'저장된 뉴스가 없습니다.'}</div></div></details>`
+ const date=dates18[day18],history=dates18.slice(0,day18+1).map((_,i)=>pool24(i));
+ const all=history.at(-1),yes=all.filter(r=>r.ok),wait=all.filter(r=>!r.ok);
+ const sets=history.map(a=>new Set(a.filter(r=>r.ok).map(r=>r.x.code)));
+ const gone=(history.at(-2)||[]).filter(r=>r.ok&&!sets.at(-1).has(r.x.code));
+ const prior=sets.slice(0,-1).findLastIndex(a=>a.size);
+ function missing(c,i){
+  const q=history[i]?.find(r=>r.x.code===c);
+  if(!q)return evaluate18(rows.find(x=>x.code===c),i)?'상승 지속 조건 미충족':'당일 추적 기록 없음';
+  if(!q.direct)return '최근 5일 기업 재료 미확인';
+  return new Set(q.active.map(x=>x[0])).size<2?'다른 날짜의 관련 근거 필요':'최근 3일 관련 근거 없음'
  }
- return `<section class="leaders24"><div class="bar24"><h2>주도주 후보 <em>${yes.length}</em></h2><select aria-label="후보 기준 거래일" onchange="L04.day18(+this.value)">${dates18.map((d,i)=>'<option value="'+i+'" '+(i===day18?'selected':'')+'>'+d.replaceAll('-','.')+'</option>').join('')}</select></div>
- <p>500/150억봉 추적 ${data19().length}종목　→　상승 지속 ${all.length}종목　→　재료 동반 <b>${yes.length}종목</b></p>
- ${yes.map(entry).join('')||'<p class="empty24">'+(day18<3?'누적 기록이 4거래일 미만입니다.':'두 조건을 함께 충족한 종목이 없습니다.')+'</p>'}
- <small>종목을 펼치면 일봉과 뉴스 출처가 나옵니다. 현재 단계가 오래 유지된 순서입니다.</small>
- <details class="fold24"><summary>상승 지속 · 재료 검토 대기　${wait.length}</summary>${wait.map(entry).join('')||'대기 종목 없음'}</details>
- ${gone.length?`<details class="fold24"><summary>전 거래일 후보에서 이탈　${gone.length}</summary>${gone.map(r=>'<p>'+esc(r.x.name)+' · '+(wait.find(z=>z.x.code===r.x.code)?.why||'상승 조건 미충족 또는 당일 기록 없음')+'</p>').join('')}</details>`:''}
- <details class="fold24"><summary>후보 선정 기준과 자료 범위</summary>
+ function state(c){
+  let entered=-1,events=[],streak=0,first=-1;
+  sets.forEach((a,i)=>{
+   if(a.has(c)){
+    if(!streak){events.push([i,first<0?'첫 선정':'재진입']);entered=i;if(first<0)first=i}
+    streak++
+   }else if(streak){events.push([i,'이탈 · '+missing(c,i)]);streak=0}
+  });
+  return {events,streak,entered,label:streak>1?'유지 '+streak+'일째':entered===first?'첫 선정':'재진입'}
+ }
+ const link=z=>/^https?:\/\//i.test(z?.[2]||'')?'<a href="'+esc(z[2])+'" target="_blank" rel="noopener noreferrer">출처 ↗</a>':'';
+ function news(z,label){
+  return z?'<div class="news47"><small>'+label+' '+fmt18(z[0])+'</small><span>'+esc(z[4]||z[1])+'</span>'+link(z)+'</div>':''
+ }
+ function card(r,waiting=false){
+  const {x,bars,c,gap,last,entries,active}=r,code=x.code,st=state(code),prev=bars.at(-2)[4],change=100*(c/prev-1);
+  const direct=active.filter(v=>v[3]===2).at(-1),other=active.filter(v=>v[3]===1).at(-1);
+  const risk=entries.filter(z=>z[0]>=dates18[Math.max(0,day18-4)]&&/투자경고 지정[,，. ]/.test(z[1])&&!/지정예고/.test(z[1])).at(-1);
+  const recent=st.events.filter(([i])=>i<st.entered).at(-1);
+  const lead=st.label==='재진입'&&recent&&direct?(direct[0]>dates18[recent[0]]?'이탈 후 기업 소식':'기존 기업 소식'):'기업 소식';
+  const notes=[news(direct,lead),news(other,other&&direct&&other[0]>direct[0]?'후속 동향':'관련 동향')].join('');
+  return `<article class="card47">
+   <div class="line47"><h3>${esc(x.name)} <small>${esc(x.theme)}</small></h3><strong class="tag47">${waiting?'검토 대기':st.label}</strong></div>
+   <div class="line47 quote47"><div><b>${n(c)}원</b> <strong style="color:var(--${change>0?'up':change<0?'down':'fg'})">${fmt19(change)}</strong></div><span>3일선 대비 ${fmt19(gap)}</span></div>
+   <div class="hint47">${waiting?missing(code,day18):fmt18(dates18[st.entered])+' 선정 · '+esc(last)+' '+r.days+'일째'}${risk?' <strong>투자경고 기록 '+fmt18(risk[0])+'</strong>':''}</div>
+   ${full23(r)}
+   <div class="basis47">${notes||'최근 5거래일 관련 근거 미확인'}</div>
+   <div class="links47"><button onclick="select26('${code}')">종목 연구 ›</button>${indexMap.has(code)?'<button onclick="focusBox('+indexMap.get(code)+')">박스 차트 ›</button>':''}</div>
+   <details class="history47"><summary>선정 이력 · 재료 근거</summary>
+   ${st.events.map(([i,t])=>'<button onclick="L04.day18('+i+')">'+fmt18(dates18[i])+' '+esc(t)+'</button>').join('')}
+   <p>최근 강세 ${r.up}일 · ${r.k}거래일 ${fmt19(r.gain)} · 근거 ${new Set(active.map(x=>x[0])).size}일</p>
+   <p>${r.runs.map(z=>fmt18(z.d)+' '+esc(z.s)).join(' → ')}</p>
+   ${entries.slice().reverse().map(z=>'<div class="note47"><b>'+fmt18(z[0])+' · '+(z[3]===2?'기업 소식':z[3]===1?'관련 동향':'집계 제외')+'</b> '+link(z)+'<p>'+esc(z[1])+'</p></div>').join('')||'저장된 뉴스 없음'}
+   </details>
+  </article>`
+ }
+ return `<section class="watch47">
+ <style>
+ .watch47{max-width:1160px;margin:10px auto 30px;color:var(--fg);font-size:14px;line-height:1.55}
+ .watch47 .line47,.watch47 .nav47,.watch47 .links47{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+ .watch47 .line47{justify-content:space-between}
+ .watch47 h2,.watch47 h3{margin:0;letter-spacing:-.5px;font-size:21px}
+ .watch47 h2 b,.watch47 a,.watch47 button{color:var(--accent)}
+ .watch47 small,.watch47 .sub47,.watch47 .hint47,.watch47 .quote47 span{color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0}
+ .watch47 .nav47{gap:4px}.watch47 .nav47 :is(button,select){background:var(--card);color:var(--fg);border:1px solid var(--line);padding:0 9px;height:38px;border-radius:9px;font-size:14px}
+ .watch47 .nav47 button{font-size:20px;width:36px}.watch47 button:disabled{opacity:.35}
+ .watch47 .sub47{margin:7px 0 14px}
+ .watch47 .grid47{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:15px;margin-bottom:14px}
+ .watch47 .card47,.watch47 .fold47,.watch47 .empty47{min-width:0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:17px;overflow-wrap:anywhere}
+ .watch47 .card47:only-child{grid-column:1/-1;width:100%;max-width:790px;margin:auto}
+ .watch47 .tag47,.watch47 .links47 button,.watch47 .history47 button,.watch47 .empty47 button{background:color-mix(in srgb,var(--accent) 9%,var(--card));border-radius:8px;color:var(--accent);padding:6px 10px;font-size:13px;font-weight:700}
+ .watch47 .quote47{margin:6px 0 1px}.watch47 .quote47 b{font-size:24px;letter-spacing:-.6px;margin-right:4px}
+ .watch47 .hint47 strong{color:var(--res,#ad5800);padding-left:6px}
+ .watch47 .frame23{margin:12px 0 8px;border:0;padding:0;box-shadow:none}
+ .watch47 .frame23 svg.svg23{margin:4px 0;max-height:335px}
+ .watch47 .frame23 .legend23,.watch47 .frame23 .read23,.watch47 .frame23 .refs23,.watch47 .frame23 small{font-size:12px;line-height:1.5}
+ .watch47 .frame23 .refs23:empty,.watch47 .frame23 small:empty{display:none}
+ .watch47 .basis47{padding:8px 0;border-top:1px solid var(--line)}
+ .watch47 .news47{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:10px;padding:4px 0}
+ .watch47 .news47 span{font-weight:600}.watch47 .news47 a{font-size:12px;white-space:nowrap}
+ .watch47 .links47{margin:5px 0 14px}.watch47 .links47 button{flex:1;padding:9px}
+ .watch47 summary{font-weight:650;cursor:pointer}.watch47 .history47{border-top:1px solid var(--line);padding-top:11px}
+ .watch47 .history47 button{margin:8px 4px 0 0}.watch47 .note47{border-top:1px solid var(--line);padding:10px 0}
+ .watch47 p{margin:6px 0 9px}.watch47 .fold47{margin:10px 0;padding:14px 18px}
+ .watch47 .empty47{text-align:center;padding:35px 14px}.watch47 .empty47 button{margin-top:12px}
+ .watch47 .waiting47{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+ .watch47 .waiting47 summary small{margin-left:10px}.watch47 .waiting47 .card47{margin-top:10px}
+ .watch47 .exit47{padding:10px 13px;background:var(--soft);border-radius:10px;margin-bottom:10px}
+ @media(max-width:860px){.watch47 .grid47{grid-template-columns:minmax(0,1fr)}.watch47 .card47{padding:14px}.watch47 .fold47{padding:12px}.watch47 .waiting47 .card47{border:0;padding:7px 0}.watch47 .news47{gap:7px;font-size:13px}.watch47 .news47 small{font-size:11px}.watch47 .card47 h3{font-size:19px}.watch47 .quote47 b{font-size:21px}.watch47 .quote47 span{font-size:12px}.watch47 h2{font-size:18px}.watch47 .nav47 :is(button,select){padding:0 6px;font-size:13px}.watch47 .nav47 button{width:30px;font-size:17px}}
+ </style>
+ <div class="line47"><h2>주도주 후보 <b>${yes.length}</b></h2><div class="nav47">
+ <button aria-label="이전 후보 거래일" onclick="L04.move18(-1)" ${day18?'':'disabled'}>‹</button>
+ <select aria-label="후보 기준 거래일" onchange="L04.day18(+this.value)">${dates18.map((d,i)=>'<option value="'+i+'" '+(day18===i?'selected':'')+'>'+d.replaceAll('-','.')+'</option>').join('')}</select>
+ <button aria-label="다음 후보 거래일" onclick="L04.move18(1)" ${day18===dates18.length-1?'disabled':''}>›</button></div></div>
+ <div class="sub47">추적 ${data19().length}종목　›　상승 지속 ${all.length}종목　›　재료 동반 ${yes.length}종목</div>
+ ${gone.map(r=>'<div class="exit47"><b>후보 이탈　'+esc(r.x.name)+'</b> · '+missing(r.x.code,day18)+'</div>').join('')}
+ ${yes.length?'<div class="grid47">'+yes.map(r=>card(r)).join('')+'</div>':'<div class="empty47"><h3>'+fmt18(date)+' 후보 없음</h3><p>'+(day18<3?'추적 기록이 4거래일 미만이에요.':'상승 지속과 재료 조건을 함께 충족한 종목이 없어요.')+'</p>'+(prior>=0?'<button onclick="L04.day18('+prior+')">'+fmt18(dates18[prior])+' 직전 후보 보기 ›</button>':'')+'</div>'}
+ <details class="fold47"><summary>상승 지속 · 재료 검토 대기　${wait.length}</summary>${wait.map(r=>'<details class="waiting47"><summary>'+esc(r.x.name)+'<small>'+missing(r.x.code,day18)+'</small></summary>'+card(r,true)+'</details>').join('')||'<p>대기 종목 없음</p>'}</details>
+ <details class="fold47"><summary>후보 선정 기준과 자료 범위</summary>
+ <p>첫 선정과 재진입은 ${dates18[0]} 이후의 추적 기록 기준입니다. 후보 유지 일수와 주가 패턴이 이어진 일수는 별도로 계산합니다. 3일선 이격은 참고 지표이며 가격 조건에는 5일선을 씁니다. 종목 연구와 박스 차트는 최신 마감 자료로 열립니다.</p>
  <p>추적 기록이 4일 이상이고 최근 최대 5일 중 3일 이상 상승 진행·고가놀이·첫 돌파·재돌파에 해당해야 합니다. 종가가 5일선과 5거래일 전 종가(기록이 짧으면 추적 첫날 종가)를 모두 넘어야 합니다. 약화·추적 종료·원장 밖은 제외합니다.</p>
  <p>최근 5거래일 중 서로 다른 2일 이상 해당 종목 관련 근거가 있고, 그중 한 번 이상 기업의 제품 출시·계약·기술 검증 등이 있어야 합니다. 마지막 관련 기록은 최근 3거래일 이내여야 합니다. 업종 기대는 보조 근거로만 사용합니다.</p>
  <p>2026년 12월 이후 신규 자료는 종목별 뉴스 요약에서 기업 이벤트와 후속 동향을 자동 분류합니다. 원문을 확인하세요.  뉴스 날짜는 일자 기준으로 장후 보도가 포함될 수 있습니다. 동일 사건의 지속이나 주가 상승 원인을 확정하지 않습니다.</p></details>

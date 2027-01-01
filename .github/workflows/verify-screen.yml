@@ -1,0 +1,20 @@
+name: Verify public screen
+on:
+  push:
+    branches: [research/stock-study-29]
+    paths: ['market31/**','.github/workflows/verify-screen.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production
+          persist-credentials: false
+      - run: cd production && python ../market31/build.py

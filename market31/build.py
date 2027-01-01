@@ -1,6 +1,6 @@
 """Assemble the Pages UI from existing public scanner outputs only."""
 from pathlib import Path
-import gzip,json,shutil,sys,re,subprocess,os
+import gzip,json,sys,re,subprocess,os,signal
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(Path.cwd()))
 def read(p,default=None):
@@ -14,6 +14,10 @@ def build():
     directory.update(dict(idx['stocks']))
     markets=read(root/'markets.json')
     profiles={}
+    def stop_listing(*_):
+        raise SystemExit('listing timed out')
+    signal.signal(signal.SIGALRM,stop_listing)
+    signal.alarm(140)
     try:
         from scan import market_rows
         rows,errors=market_rows()
@@ -21,8 +25,9 @@ def build():
             directory={r['itemCode']:r['stockName'] for r in rows}
             for r in rows:
                 c=r['itemCode'];markets[c]=r['market']
-                profiles[c]={k:str(r[k]) for k in ('listedSharesCount','industryName') if r.get(k)}
-    except Exception as e:print('listing fallback',type(e).__name__)
+                profiles[c]={k:str(r[k]) for k in ('marketValue','localTradedAt','listedSharesCount','industryName') if r.get(k)}
+    except (Exception,SystemExit) as e:print('listing fallback',type(e).__name__)
+    finally:signal.alarm(0)
     for key,base in [('UN','integrated/'),('KRX','')]:
         records={}
         x=read(base+'latest.json')

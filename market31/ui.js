@@ -1294,7 +1294,7 @@ function use29(data){
  universe26.set(d.code,d);register28(d.code,d.name,d.market28);
  const z=catalog28.get(d.code);if(z.source29==='한국투자증권 UN')vector29(z)
  }
- counts29={count:values.length,day:values.filter(v=>v.b.at(-1)?.[0]===asof29).length,profile:values.filter(v=>Object.keys(v.company).length||v.basic.listedSharesCount).length,issuer:values.filter(v=>v.issuer29).length,news:values.filter(v=>v.titles?.length).length,reports:values.filter(v=>!v.titles?.length&&!v.issuer29&&v.news29.length).length,comparable:Math.max(0,...[...groups29.values()].map(v=>v.length))};
+ counts29={count:values.length,day:values.filter(v=>v.b.at(-1)?.[0]===asof29).length,profile:values.filter(v=>Object.keys(v.company).length||v.basic.marketValue||v.basic.listedSharesCount).length,issuer:values.filter(v=>v.issuer29).length,news:values.filter(v=>v.titles?.length).length,reports:values.filter(v=>!v.titles?.length&&!v.issuer29&&v.news29.length).length,comparable:Math.max(0,...[...groups29.values()].map(v=>v.length))};
  try{for(const [c,n,m] of JSON.parse(localStorage.getItem('list28')||'[]'))if(!catalog28.has(c)){register28(c,n,m,true);catalog28.get(c).import28=true}}catch{}
 }
 function coverage29(){
@@ -1305,11 +1305,11 @@ function profile29(d){
  const c=d.company||{},b=d.basic||{},iso=t=>/^20\d{6}$|^19\d{6}$/.test(t||'')?t.slice(0,4)+'.'+t.slice(4,6)+'.'+t.slice(6):'';
  const shares=Number(c.lstg_stqt||String(b.listedSharesCount||'').replaceAll(',','')),price=d.b.at(-1)?.[4],cap=shares&&price?Math.round(price*shares/1e8):0;
  const listing=iso(d.market28==='KOSPI'?c.scts_mket_lstg_dt:c.kosdaq_mket_lstg_dt);
- const entries=[['시장',d.market28],['업종',c.std_idst_clsf_cd_name||c.idx_bztp_scls_cd_name||c.idx_bztp_mcls_cd_name||b.industryName],['상장일',listing],['상장주수',shares>0?n(shares)+'주':''],['시가총액 추정',cap>0?n(cap)+'억 원':''],['액면가',+c.papr>0?n(+c.papr)+'원':'']].filter(x=>x[1]);
- return `<section class="box firm29"><div class="title27"><h2>기업 기본정보</h2><small>${Object.keys(c).length?'한국투자증권 · '+esc(d.companyDate) :b.listedSharesCount?'네이버 증권 · 종목 명부':'종목 명부'}</small></div>
+ const entries=[['시장',d.market28],['시가총액',b.marketValue&&/^[0-9,]+$/.test(b.marketValue)?b.marketValue+'억 원':''],['업종',c.std_idst_clsf_cd_name||c.idx_bztp_scls_cd_name||c.idx_bztp_mcls_cd_name||b.industryName],['상장일',listing],['상장주수',shares>0?n(shares)+'주':''],['시가총액 추정',cap>0?n(cap)+'억 원':''],['액면가',+c.papr>0?n(+c.papr)+'원':'']].filter(x=>x[1]);
+ return `<section class="box firm29"><div class="title27"><h2>기업 기본정보</h2><small>${Object.keys(c).length?'한국투자증권 · '+esc(d.companyDate) :b.marketValue?'네이버 증권 · '+esc((b.localTradedAt||'').slice(0,10)):'종목 명부'}</small></div>
  ${c.prdt_name&&c.prdt_name!==d.name?'<div class="legal29">'+esc(c.prdt_name)+'</div>':''}
  <dl>${entries.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')}</dl>
- <small>${cap?'시가총액은 종가 × 해당 종목 상장주수 기준입니다.':!Object.keys(c).length?'상세 기업정보 미수신':''}</small>
+ <small>${cap?'시가총액은 종가 × 해당 종목 상장주수 기준입니다.':!Object.keys(c).length&&!b.marketValue?'상세 기업정보 미수신':''}</small>
  <div class="links29"><a href="https://finance.naver.com/item/main.naver?code=${d.code}" target="_blank" rel="noopener noreferrer">네이버 증권 ↗</a><a href="https://finance.naver.com/item/news.naver?code=${d.code}" target="_blank" rel="noopener noreferrer">종목 뉴스·공시 ↗</a></div></section>`
 }
 function plot29(d){

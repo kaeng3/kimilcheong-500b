@@ -1,0 +1,72 @@
+name: Leader tab Chrome verification
+on:
+  push:
+    branches: [test/leader-cards-47]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53157280825
+          name: pages-53157280825-1
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Check leaders in Chrome
+        run: |
+          mkdir -p _site shots
+          sudo apt-get install -y fonts-noto-cjk || (sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk)
+          fc-match :lang=ko
+          tar xf artifact/artifact.tar -C _site ./index.html ./market31
+          cp market31/ui.js _site/market31/
+          node market31/check.cjs
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python -m http.server 8417 --bind 127.0.0.1 -d _site >/dev/null 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome',headless:true});
+           for(let width of [1440,390,360,320,880]){
+            const mobile=width<=850,page=await browser.newPage({viewport:{width,height:mobile?844:980},isMobile:mobile,hasTouch:mobile});
+            const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)});
+            page.setDefaultTimeout(6500);
+            const L=q=>page.locator(q),tap=async e=>mobile?e.tap():e.click(),shot=name=>page.screenshot({path:'shots/'+width+name+'.png',fullPage:true}),cards=L('.grid47 .card47'),date=L('.nav47 select');
+            try{
+             await page.goto('http://127.0.0.1:8417/');
+             await L('#nav-r').waitFor();await tap(L('#nav-leaders'));await date.waitFor();await page.evaluate(()=>document.fonts.ready);
+             const sizes=async()=>{const a=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,...Array.from(document.querySelectorAll('.grid47 .card47')).map(e=>e.scrollWidth-e.clientWidth)]);assert(a[0]>=a[1]-1&&a.slice(2).every(x=>x<2));return a};
+             await shot('A');
+             console.log('CHECK',width,await sizes(),await L('.grid47 h3').allTextContents(),await L('.grid47 .tag47').allTextContents());
+             assert.equal(await cards.count(),2);assert.deepEqual(await L('.grid47 .tag47').allTextContents(),['재진입','첫 선정']);
+             assert.equal(await L('.grid47 .svg23').count(),2);assert.equal(await L('.waiting47').count(),12);
+             await tap(L('.grid47 .history47 summary').first());assert.match(await L('.grid47 .history47').first().innerText(),/이탈/);await sizes();
+             for(let [i,n] of [[7,0],[6,0],[5,1],[4,3],[3,2],[0,0],[8,2]]){
+               await date.selectOption(''+i);assert.equal(await cards.count(),n);await sizes();
+               if(i===7){await shot('Z');await tap(L('.empty47 button'));assert.equal(await date.inputValue(),'5')}
+               if(i===6)assert.equal(await L('.exit47').count(),1);
+               if(i===5)await shot('S');
+             }
+             await tap(L('.fold47 summary').first());await tap(L('.waiting47 summary').first());await L('.waiting47 .svg23').first().waitFor();
+             await tap(L('.grid47 .links47 button').first());await L('#nav-u[aria-selected=true]').waitFor();
+             await tap(L('#nav-leaders'));await tap(L('.grid47 .links47 button').nth(1));await L('#box43 canvas').waitFor();
+             await tap(L('#nav-c'));await L('#theme46 .tile').first().waitFor();await tap(L('#nav-r'));await L('#nav-r[aria-selected=true]').waitFor();
+             assert.deepEqual(errors,[]);console.log('PASS',width)
+            }catch(e){await shot('error');console.log('FAIL',width,e.message);process.exitCode=1}
+            await page.close()
+           }
+           await browser.close()
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-check
+          path: shots
+          retention-days: 1

@@ -101,7 +101,7 @@ if __name__=='__main__':
                     y=get(c,kind)
                     if kind=='company':
                         if isinstance(y,list):y=y[0]
-                        if not y or y.get('pdno',c).strip()!=c: raise ValueError()
+                        if not y or str(y.get('pdno','')).strip() not in (c,'A'+c,'00000A'+c): raise ValueError()
                         row['company_date']=date
                         row['company']={k:str(y[k]).strip() for k in ('prdt_name','prdt_eng_name','lstg_stqt','papr','scts_mket_lstg_dt','kosdaq_mket_lstg_dt','idx_bztp_lcls_cd_name','idx_bztp_mcls_cd_name','idx_bztp_scls_cd_name','std_idst_clsf_cd_name') if y.get(k)}
                     else:

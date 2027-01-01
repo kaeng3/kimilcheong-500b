@@ -2,7 +2,7 @@ name: Research study export
 on:
   push:
     branches: [research/stock-study-29]
-    paths: ['collect_study29.py', '.github/workflows/study29.yml']
+    paths: ['integrated/box-history/index.json', 'daily-news.json', 'research29.refresh']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,18 +12,21 @@ concurrency:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -u collect_study29.py
+      - name: Check joins and fallback
+        run: python3 verify_sync.py
+      - name: Export market research
+        run: python3 -u sync_study29.py
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: study29
           path: study29/study.json
+          if-no-files-found: error
           retention-days: 2

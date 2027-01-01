@@ -1,0 +1,76 @@
+name: Theme tab Chrome verification
+on:
+  push:
+    branches: [test/theme-life-46]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53155219202
+          name: pages-53155219202-1
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Check themes in Chrome
+        run: |
+          mkdir -p _site shots
+          sudo apt-get install -y fonts-noto-cjk || (sudo apt-get update -qq && sudo apt-get install -y fonts-noto-cjk)
+          fc-match :lang=ko
+          tar xf artifact/artifact.tar -C _site ./index.html ./market31
+          cp market31/ui.js _site/market31/
+          node market31/check.cjs
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python -m http.server 8417 --bind 127.0.0.1 -d _site >/dev/null 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome',headless:true});
+           for(let width of [1440,390,360,320,880]){
+            const mobile=width<=850,page=await browser.newPage({viewport:{width,height:mobile?844:980},isMobile:mobile,hasTouch:mobile});
+            const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)});
+            page.setDefaultTimeout(6500);
+            const L=q=>page.locator(q),el=q=>L('#theme46 '+q),txt=q=>el(q).innerText(),tap=async e=>mobile?e.tap():e.click(),click=q=>tap(el(q)),shot=name=>page.screenshot({path:'shots/'+width+name+'.png',fullPage:true});
+            try{
+             await page.goto('http://127.0.0.1:8417/');
+             await L('#nav-r').waitFor();await tap(L('#nav-c'));await el('.tile').first().waitFor();
+             await page.evaluate(()=>document.fonts.ready);await shot('A');
+             assert.equal(await el('.tile').count(),mobile?12:16);
+             const sizes=await el('main').evaluate(e=>[document.documentElement.scrollWidth,innerWidth,e.scrollWidth,e.clientWidth,Array.from(e.querySelectorAll('.tile')).filter(t=>t.scrollHeight>t.clientHeight+2||t.scrollWidth>t.clientWidth+2).map(t=>t.innerText)]);
+             console.log('WIDTH',width,JSON.stringify(sizes));assert(sizes[0]<=sizes[1]+1&&sizes[2]<=sizes[3]+1);
+             await click('#d1');assert.match(await txt('#date'),/12\/23/);
+             await click('#play');await el('#d2.current').waitFor();await click('#play');await click('#d5');
+             await tap(el('.tile').filter({hasText:'사이버보안'}).first());await el('#info').waitFor();
+             console.log('CHECK',width,await txt('#rate'),await txt('#stats'),(await txt('#life')).replaceAll('\n',' '));
+             assert.equal(await txt('#rate'),'+6.94%');assert.equal(await el('#life button').count(),5);
+             await click('#life button:first-child');assert.equal(await el('#life button').count(),1);
+             if(mobile)await click('#close');await click('#d5');
+             await click('#all');assert.equal(await el('#choices .item').count(),228);
+             await el('#word').fill('접근제어');assert.match(await txt('#choices'),/사이버보안/);
+             await el('#word').fill('263860');await click('[data-action="chooseStock"][data-args="263860"]');
+             await el('.more').waitFor();await page.waitForTimeout(350);await shot('B');
+             assert.match(await txt('.more'),/263860/);
+             await click('[data-study="263860"]');await L('#nav-u[aria-selected=true]').waitFor();
+             await tap(L('#nav-c'));await el('.tile').first().waitFor();
+             await tap(L('#nav-b'));await L('#box43 canvas').waitFor();
+             await tap(L('#nav-r'));await L('#nav-r[aria-selected=true]').waitFor();
+             assert.deepEqual(errors,[]);console.log('PASS',width)
+            }catch(e){await shot('error');console.log('FAIL',width,e.message);process.exitCode=1}
+            await page.close()
+           }
+           await browser.close()
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: theme-check
+          path: shots
+          retention-days: 1

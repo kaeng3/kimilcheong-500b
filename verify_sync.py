@@ -16,7 +16,7 @@ def test():
             def request(path,h,params=None,body=None):
                 if body:return {'access_token':'mock'}
                 if path.endswith('stock-info'):
-                    return {'rt_cd':'0','output':dict(pdno=params['PDNO'],prdt_name='test')}
+                    return {'rt_cd':'0','output':dict(pdno=('00000A' if int(params['PDNO'])%2 else '')+params['PDNO'],prdt_name='test')}
                 c=params['FID_INPUT_ISCD']
                 return {'rt_cd':'0','output':[dict(iscd10=c,data_dt='20261229',hts_pbnt_titl_cntt='관련 뉴스'),dict(iscd1='999999',data_dt='20261230',hts_pbnt_titl_cntt='다른 종목'),dict(iscd1=c,data_dt='20270102',hts_pbnt_titl_cntt='미래 기사')]}
             def fakebars(h,c,a,b):return {'2026-12-30':dict(open=100,high=101,low=90,close=99,volume=348,value=35500)}

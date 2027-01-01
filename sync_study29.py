@@ -60,12 +60,14 @@ if __name__=='__main__':
             if attempt==2:raise
             time.sleep(35)
     h={'authorization':'Bearer '+token,'appkey':key,'appsecret':secret,'custtype':'P','content-type':'application/json'}
-    def get(c,kind):
+    def get(c,kind,archive=False):
         if kind=='company':
             path='search-stock-info';tr='CTPF1002R';params=dict(PRDT_TYPE_CD='300',PDNO=c)
         else:
             path='news-title';tr='FHKST01011800'
             params=dict(FID_NEWS_OFER_ENTP_CODE='',FID_COND_MRKT_CLS_CODE='',FID_INPUT_ISCD=c,FID_TITL_CNTT='',FID_INPUT_DATE_1='',FID_INPUT_HOUR_1='',FID_RANK_SORT_CLS_CODE='',FID_INPUT_SRNO='')
+        if archive and kind=='news':
+            params.update(FID_NEWS_OFER_ENTP_CODE='2',FID_COND_MRKT_CLS_CODE='00',FID_INPUT_DATE_1=date.replace('-',''),FID_INPUT_HOUR_1='235959',FID_RANK_SORT_CLS_CODE='01',FID_INPUT_SRNO='1')
         j=request('/uapi/domestic-stock/v1/quotations/'+path,dict(h,tr_id=tr),params)
         if j.get('rt_cd')!='0':raise ValueError('KIS rejected '+kind)
         return j.get('output',[])
@@ -98,7 +100,7 @@ if __name__=='__main__':
             for attempt in range(3):
                 try:
                     limiter.wait()
-                    y=get(c,kind)
+                    y=get(c,kind,archive=kind=="news" and attempt>0)
                     if kind=='company':
                         if isinstance(y,list):y=y[0]
                         if not y or str(y.get('pdno','')).strip() not in (c,'A'+c,'00000A'+c): raise ValueError()
@@ -114,6 +116,7 @@ if __name__=='__main__':
                             if c not in [str(z.get('iscd'+str(i),'')).strip() for i in range(1,11)]:continue
                             found.append((t,z.get('data_tm',''),headline))
                         row['titles']=sorted(set(found),reverse=True)[:8]
+                        if not found and attempt==0 and c.endswith('0'):continue
                     break
                 except Exception:time.sleep(attempt+1)
         return c

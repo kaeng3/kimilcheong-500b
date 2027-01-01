@@ -27,12 +27,13 @@ def build():
             if obj['date']!=p.stem: raise ValueError("bad selection date")
             feed['selections'][p.stem]=obj['leaders']
     for t in read('themes.json')['themes']:
-        feed['themes'].append([t['group'],t['name'],t['members']])
+        feed['themes'].append([t['group'],t['name'],t['members'],[[q.get('stage',''),q.get('name',''),[[z['code'],z.get('role','')] for z in q.get('items',[]) if z.get('code')]] for q in t.get('processes') or []]])
     if len(feed['themes'])<10: raise ValueError("missing themes")
-    if date>'2026-12-30':
+    if idx['checked_at']!='2026-12-30T20:17:49.776424+09:00':
         study=read('study29/study.json')
         if study['date']!=date or study['version']!=idx['checked_at']: raise ValueError("study mismatch")
         feed['study']=study
+    Path('../version.json').write_text(json.dumps({k:feed[k] for k in ('main','version','date')}))
     print(date,feed['main'],len(feed['themes']),[len(v['items']) for v in feed['markets'].values()],len(feed['selections']))
     Path('../feed.json').write_text(json.dumps(feed,ensure_ascii=False,separators=(',',':'),allow_nan=False))
 if __name__=='__main__':build()

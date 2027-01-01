@@ -5,6 +5,41 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(Path.cwd()))
 def read(p,default=None):
     return json.loads(Path(p).read_text()) if Path(p).is_file() else default
+def route_legacy_pages(out):
+    """Keep the standalone legacy box chart. Retire only generated page views."""
+    routes = {
+        'scanner.html': 'r',
+        'leaders.html': 'leaders',
+        'leader-roles.html': 'leaders',
+        'themes.html': 'c',
+        'theme-charts.html': 'c',
+        'watchlist.html': 'u',
+    }
+    for page, tab in routes.items():
+        dest = './#' + tab
+        (out/page).write_text(
+            '<!doctype html><html lang="ko"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>김일청 500B</title>'
+            f'<meta http-equiv="refresh" content="0;url={dest}">'
+            f'<a href="{dest}">김일청 500B 열기</a></html>', encoding='utf-8')
+    # Keep the existing chart, session and code handling. Remove obsolete watchlist actions.
+    box = out/'box-levels.html'
+    if box.is_file():
+        html = box.read_text(encoding='utf-8')
+        html = re.sub(r'<a\b[^>]*href="watchlist\.html"[^>]*>[^<]*</a>', '', html)
+        html = html.replace('href="leaders.html"', 'href="./#leaders"')
+        html = html.replace('box-levels.js?v=20261217-news', 'box-levels.js?v=box44')
+        box.write_text(html, encoding='utf-8')
+        script = out/'box-levels.js'
+        js = script.read_text(encoding='utf-8')
+        js = re.sub(r"(?m)^ *\$\('boxWatchAdd'\)\.href = [^\n]*$", "", js)
+        script.write_text(js, encoding='utf-8')
+    loader = out/'market31/load.js'
+    if loader.exists():
+        loader.write_text(loader.read_text().replace(' · <a href="scanner.html">기존 조회 화면</a>', ''))
+
+
 def build():
     idx=read('integrated/box-history/index.json')
     date=idx['date']
@@ -72,6 +107,7 @@ def build():
     (out/'index.html').write_text((root/'index.html').read_text().replace('BUILD31',version))
     for name in ['ui.js','join.js','load.js']:
         (target/name).write_text((root/name).read_text().replace('BUILD31',version))
+    route_legacy_pages(out)
     (target/'version.json').write_text(json.dumps(dict(version=version)))
     seed=json.loads(gzip.decompress((root/'history.gz').read_bytes()))
     (target/'market.bin').write_bytes(gzip.compress(json.dumps([seed,feed],ensure_ascii=False,separators=(',',':'),allow_nan=False).encode(),compresslevel=5))

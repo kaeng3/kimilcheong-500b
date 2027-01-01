@@ -54,6 +54,10 @@ function combine30(seed,f){
   }
   if(!x.path.length)continue;
   Object.assign(x,{state:x.path.at(-1)[1],day:date,close:b.at(-1)[4],prices:b.slice(-20).map(y=>y[4]),picked:String(x.last===date?'True':'False')});
+  if(date>'2026-12-30'){
+   const gap=b.length>=3?100*(b.at(-1)[4]*3/b.slice(-3).reduce((sum,y)=>sum+y[4],0)-1):null;
+   Object.assign(x,{ma3gap:gap?.toFixed(2)||'',specific:'미산출',corr60:'',positive:'',peers:'',later:'',group:x.state==='추적 종료'?'종료':x.state==='판정 유보'?'원장 밖':Math.abs(gap??99)<=2&&b.at(-1)[5]<b.at(-2)[5]&&['고가놀이','기간 조정','이평 눌림','재돌파 준비'].includes(x.state)&&b.at(-1)[5]<=.6*(b.find(y=>y[0]===x.anchor)?.[5]||0)?'가격 조건 충족':'기타 추적'});
+  }
   seed.rows.push(x);
   const list=seed.news24[c]??=[],seen=new Set(list.map(y=>y[1]));
   for(const t of Object.keys(f.news).sort()){

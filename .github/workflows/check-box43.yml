@@ -1,0 +1,69 @@
+name: Box tab Chrome verification
+on:
+  push:
+    branches: [test/box-chart-43]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 53135319196
+          name: pages-53135319196-2
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Check box in Chrome
+        run: |
+          mkdir -p _site shots
+          tar xf artifact/artifact.tar -C _site ./index.html ./market31
+          cp market31/ui.js _site/market31/
+          node market31/check.cjs
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python -m http.server 8417 --bind 127.0.0.1 -d _site >/dev/null 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome',headless:true});
+           for(let width of [1440,390,360]){
+            const mobile=width<500, page=await browser.newPage({viewport:{width,height:mobile?844:960},isMobile:mobile,hasTouch:mobile});
+            const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('ERROR',e.message)});
+            page.setDefaultTimeout(9000);
+            const L=q=>page.locator(q),box=q=>L('#box43 '+q),txt=q=>box(q).innerText(),tap=async el=>mobile?el.tap():el.click(),shot=name=>page.screenshot({path:'shots/'+width+name+'.png',fullPage:true});
+            try{
+             await page.goto('http://127.0.0.1:8417/');
+             await L('#view').getByText('강원에너지',{exact:true}).first().waitFor({timeout:4500}).catch(()=>{});
+             await tap(L('#nav-b'));await box('#query').waitFor();
+             async function search(q){await box('#query').fill(q);await tap(box('#results button').first())}
+             await search('강원에너지');assert.equal(await txt('#lo'),'지지 10,450원');assert.equal(await txt('#hi'),'저항 10,950원');
+             for(let i of [0,1,2]){await tap(box('#steps button').nth(i));assert.equal(await txt('#steps .on'),[1,3,5][i]+'단')}
+             await shot('A');
+             await search('263860');
+             console.log('CHECK',width,await txt('#nm'),await txt('#price'),await txt('#chg'),await txt('#five'),await txt('#one'),await txt('#range'));
+             assert.equal(await txt('#five'),'8');assert.equal(await txt('#one'),'1');assert.equal(await txt('#chg'),'+21.68%');
+             await shot('B');
+             const sizes=await box('main').evaluate(e=>[document.documentElement.scrollWidth,innerWidth,e.scrollWidth,e.clientWidth]);
+             console.log('WIDTH',sizes);assert(sizes[0]<=sizes[1]+1&&sizes[2]<=sizes[3]+1);
+             for(let i of [0,1,2])await tap(box('#period button').nth(i));
+             await tap(box('canvas'));await tap(box('#reset'));
+             await tap(box('summary'));assert.equal(await box('tr').count(),6);
+             await tap(L('#nav-r'));await tap(L('#nav-b'));await box('canvas').waitFor();
+             assert.deepEqual(errors,[]);console.log('PASS',width)
+            }catch(e){await shot('error');console.log('FAIL',width,e.message,await L('body').innerText().then(s=>s.slice(0,420)));process.exitCode=1}
+            await page.close()
+           }
+           await browser.close()
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: box-check
+          path: shots
+          retention-days: 1

@@ -159,6 +159,8 @@ jobs:
           python build_leader_research.py
           node build_integrated_leaders.mjs
           python build_leader_research.py --integrated
+          cp _site/index.html _site/scanner.html
+          python market31/build.py
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -188,4 +190,3 @@ jobs:
     secrets:
       KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
       KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-

@@ -1,0 +1,10 @@
+import {webcrypto as web} from 'node:crypto';
+import fs from 'node:fs';
+import {gzipSync} from 'node:zlib';
+const sub=web.subtle;
+const key=await sub.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+const pub=await sub.importKey('spki',fs.readFileSync('lab30/reader.der.b64','utf8').trim()?Buffer.from(fs.readFileSync('lab30/reader.der.b64','utf8'),'base64'):null,{name:'RSA-OAEP',hash:'SHA-256'},false,['wrapKey']);
+const iv=web.getRandomValues(new Uint8Array(12));
+const wrapped=await sub.wrapKey('raw',key,pub,'RSA-OAEP');
+const body=await sub.encrypt({name:'AES-GCM',iv},key,gzipSync(fs.readFileSync('feed.json')));
+fs.writeFileSync('latest.bin',Buffer.concat([iv,Buffer.from(wrapped),Buffer.from(body)]));
